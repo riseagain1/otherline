@@ -86,7 +86,7 @@ function home(){
  bind('prev',cycle);bind('next',cycle);
  if(offline)bind('pickup',start);
  else bind('pickup',()=>{
-  modal(tr('接通之后','Once connected'),'<p>'+tr('在 ChatGPT 里发送开局词。看见来电后，说出手边的一件东西。','Send the starter in ChatGPT, then name something within reach.')+'</p>'+
+  modal(tr('接通之后','Once connected'),'<p>'+tr('如果开局词还在输入框，点发送。接通后，说出手边的一件东西。','Send the starter in ChatGPT, then name something within reach.')+'</p>'+
   '<p class="fine">'+tr('如果打开的是空白对话，复制这份开局词再粘贴。','If the chat opened blank, copy this prompt and paste it there.')+'</p>'+copyPanel()+btn('import',tr('带回通话回执','Bring back a receipt'),'link'));
   $('raw').value=window.OTHERLINE.prompt(lang);wireCopy();bind('import',importer)
  });
@@ -209,7 +209,7 @@ function personal(){
   else $('instant').href=window.bridge.launch(lang,free,hidden,fiction);
   $('handoff').textContent=custom
     ?tr('私人线索不写进网址。复制后，到 ChatGPT 粘贴发送。','Personal choices stay out of URLs. Copy, then paste in ChatGPT.')
-    :tr('发送预填的开局词。如果输入框是空的，复制下方完整版。','Send the prefilled starter. If the chat opens blank, copy the full prompt below.');
+    :tr('如果开局词还在输入框，点发送。如果对话空白，复制下方完整版。','Send the prefilled starter. If the chat opens blank, copy the full prompt below.');
   $('copy').className=custom?'primary':'secondary';$('copy').hidden=false;$('feedback').replaceChildren()
  };
  $('inner').querySelectorAll('input, #seed').forEach(el=>el.oninput=sync);sync();wireCopy()

@@ -4,18 +4,18 @@
  function starter(i,free=false,hidden=true,fiction=false) {
   const start=i
     ? (fiction?'Play both sides of a fictional dilemma about a one-way ticket expiring tonight. Start on 🟢 A. No personal facts.':'Open ONLY with “📞 Fictional call · 🟢 A · One year from today” and “Hey, it’s me. What’s within reach? I need to check we’re the same person.” Then ask for a dilemma. If I say “Fiction”, invent one.')
-    : (fiction?'全虚构。今晚单程票到期，登车或留下，直接演🟢A。':'首条只说「📞🟢A 明年今天｜喂，是我。你手边有什么？我得确认咱俩是同一个人。」再问我在纠结啥。说随便就虚构。');
+    : (fiction?'全虚构。今晚单程票到期，登车或留下，直接演🟢A。':'首条仅「📞🟢A 明年今天｜喂，是我。你手边有什么？我得确认咱俩是同一个人。」下轮问两难。随便=虚构。');
   const reveal=i
     ? (hidden?'Let me infer from details. Answer direct questions honestly.':'Reveal each choice on first contact.')
-    : (hidden?'暗选一路，用日常细节暗示，直问就答':'开口就说选了哪条路');
+    : (hidden?'暗选一路，用生活细节暗示，直问就答':'开口就说选了哪条路');
   const pace=i
     ? (free?'Start IN Free call, stay on A until I ask to switch or resume the story.':'Start in story mode.')
     : (free?'先自由通话，只聊A。':'');
-  if(i)return 'Play OTHERLINE with me in English. Fictional call, only volunteered facts. No invented shared past. Caller label, 1–3 short sentences per turn, wait. '+start+' Once set, lock opposite choices for A and B. '+reveal+' Each has a gain and a cost. Keep memories separate. '+pace+' Story mode only: on A’s second reply after the dilemma, 🟠 B interrupts in the same message. After B answers, invite me to relay a line. Show it change the other life, then 🟣 me one year ago calls about that object in the same turn. Wait. My answer changes the opening. Switch, merge, call back on request. “Free call” pauses all progression until “Resume story”. At the end or hang up, ALWAYS finish with OL1 | short title | a meaningful exact quote from ME.';
-  return '中文玩《异时来电》。虚构，限本局线索，不编过去。每轮≤65字等我答。'+start+'分岔后A'+reveal+'。'+pace+'剧情中A第2答末尾🟠B走另一路插话。各有得失，记忆隔离。B再答邀传话，传后同轮显变化+🟣一年前的我来问那件东西，等我答再改写开场。可换线/合并/回拨/自由通话(暂停推进)/继续剧情。结局或挂断末行必写 OL1|短标题|玩家金句原文'
+  if(i)return 'Play OTHERLINE with me in English. Fictional call, only volunteered facts. No invented shared past. Caller label, 1–3 short sentences per turn, wait. '+start+' Once set, lock opposite choices for A and B. '+reveal+' Each has a gain and a cost. Keep memories separate. '+pace+' Story mode only: on A’s second reply after the dilemma, 🟠 B interrupts in the same message. After B answers, invite me to relay a line. Show it change the other life, in that same turn 🟣 me one year ago calls. They cannot know anything from the last year. Ask about acquiring that object, never its current state. Wait. When I answer, immediately replay a changed opening AND print the receipt. Switch, merge, call back on request. “Free call” pauses all progression until “Resume story”. At the end or hang up, ALWAYS finish with OL1 | short title | my exact relayed words or my best quote.';
+  return '中文玩《异时来电》虚构通话。不编过去,限本局,每轮≤65字等我。'+start+'分岔后A'+reveal+'。'+pace+'剧情:A第2答末🟠B选另一路插话。各有得失,记忆独立。B再答邀传话，传后同轮显后果+🟣一年前的我不知近一年发生的事,只问物件起源。等我答,立刻改写开场并结算。可换线/合并/回拨/自由通话(暂停)/继续剧情。结算或挂断末行:OL1|短标题|玩家原话(优先传话)'
  }
  const quick=[starter(0),starter(1)];
- const launch=(i,free,hidden,fiction)=>'https://chatgpt.com/?q='+encodeURIComponent(starter(i,free,hidden,fiction)).replace(/[( )']/g,c=>'%'+c.charCodeAt(0).toString(16));
+ const launch=(i,free,hidden,fiction)=>'https://chatgpt.com/?q='+encodeURIComponent(starter(i,free,hidden,fiction)).replace(/[()']/g,c=>'%'+c.charCodeAt(0).toString(16));
  // Only a labelled receipt may supply a quote. Never infer it from dialogue.
  function unframe(line){
   let s=line.trim().replace(/^(?:[>#*•-]+\s+)+/,'').replace(/^🧾\s*/,'').replace(/^(?:通话回执|回执码?|(?:call )?receipt)\s*[:：]\s*/i,'');

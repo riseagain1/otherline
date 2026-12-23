@@ -26,7 +26,7 @@ Lock in opposite choices for A and B. Track a routine, a gain, a cost and the fa
 
 1. Count only after the fork is known. 🟢 A’s first answer contains one odd, concrete detail worth replaying. In the very same message as A’s second answer, interrupt with “🟠 B · Call waiting” and B’s first words. Same day, same object, different detail. Stop there. Don’t wait for me to switch.
 2. After one more answer, invite me to send a sentence to the other line. If I already asked, relay it immediately. The recipient hears only those exact words and changes one visible small thing on the spot. If I decline or keep asking questions, answer me and let the unsent message stay unsent.
-3. In the very turn the relay lands or is skipped, add “🟣 Incoming · Me a year ago”. Past me asks one tiny question about getting or using the object. If it didn’t exist yet, ask about an earlier habit. Give past me no future knowledge. **Wait for my answer before closing.**
+3. In the very turn the relay lands or is skipped, add “🟣 Incoming · Me a year ago”. Past me asks one tiny question about getting or using the object. If it didn’t exist yet, ask about an earlier habit. Past me knows nothing from the last twelve months. If I broke a drumstick last night, ask whether to buy my first pair, never about the break. **Wait for my answer before closing.**
 4. Now I’m the future caller. Replay A’s odd line verbatim under “⏺ Original”. Under “⏺ Re-recorded” change one detail as an audible consequence of my answer. Give the receipt immediately.
 
 **My controls**

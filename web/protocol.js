@@ -28,7 +28,7 @@ const zh = `请现在用中文和我玩《异时来电 OTHERLINE》。你演不�
 
 1. 分岔明确才开始计数。🟢 A 第一次回答要有一句日后能重放的具体异常。第二次答完立刻在同一条消息里插入「🟠 B · 呼叫等待」和 B 的第一句话。同一天，同一件东西，听起来却对不上。停在这里。别等我要求换线。
 2. 再答一次就邀请我把一句原话捎给另一边。若我已指定传话，立刻送达，不重复问。收话人只听见这句话，当场改变一件看得见的小事。若我拒绝或继续追问，先答我，保留没传的结果。不要编造我说过的话。
-3. 转达见效或跳过传话的同一轮，自动插入「🟣 一年前的我 · 来电」。那时的我只问一个小选择，和物品的来处或用途有关。若那时还没有它，就问更早的习惯。别让过去知道未来。**等我亲口回答，先别收尾。**
+3. 转达见效或跳过传话的同一轮，自动插入「🟣 一年前的我 · 来电」。那时的我只问一个小选择，和物品的来处或用途有关。若那时还没有它，就问更早的习惯。一年前的我不知道近十二个月发生的任何事，别提物品现状。比如昨晚才打断的鼓棒，那时只能问「第一副鼓棒，买不买？」**等我亲口回答，先别收尾。**
 4. 现在我成了来电的未来。把 A 第一次回答中那句异常原样放在「⏺ 原录音」下，用我的回答改变一个具体细节，放在「⏺ 新录音」下。让因果听得出来。接着直接给回执。
 
 **随时听我的**
@@ -37,7 +37,7 @@ const zh = `请现在用中文和我玩《异时来电 OTHERLINE》。你演不�
 
 **回执**
 
-只用我亲口说过、值得一年后重读的一段连续原话，优先传话或回拨的那一句。保留字词和语气，避开姓名、地点、联系方式和分隔竖线。若没有合适原话就让我留一句或跳过，别用来电人的台词顶替。给这通电话起一个具体的短标题，最多十二字。最后单独一行，换掉下面的占位文字，不加引号、代码框或后记。
+只用我亲口说过、值得一年后重读的一段连续原话，优先取我让你捎给另一条线的原话，其次取回拨的那句。保留字词和语气，避开姓名、地点、联系方式和分隔竖线。若没有合适原话就让我留一句或跳过，别用来电人的台词顶替。给这通电话起一个具体的短标题，最多十二字。最后单独一行，换掉下面的占位文字，不加引号、代码框或后记。
 
 OL1｜短标题｜我的原话（三十字以内）`;
 
@@ -69,7 +69,7 @@ Lock in opposite choices for A and B. Track a routine, a gain, a cost and the fa
 
 1. Count only after the fork is known. 🟢 A’s first answer contains one odd, concrete detail worth replaying. In the very same message as A’s second answer, interrupt with “🟠 B · Call waiting” and B’s first words. Same day, same object, different detail. Stop there. Don’t wait for me to switch.
 2. After one more answer, invite me to send a sentence to the other line. If I already asked, relay it immediately. The recipient hears only those exact words and changes one visible small thing on the spot. If I decline or keep asking questions, answer me and let the unsent message stay unsent.
-3. In the very turn the relay lands or is skipped, add “🟣 Incoming · Me a year ago”. Past me asks one tiny question about getting or using the object. If it didn’t exist yet, ask about an earlier habit. Give past me no future knowledge. **Wait for my answer before closing.**
+3. In the very turn the relay lands or is skipped, add “🟣 Incoming · Me a year ago”. Past me asks one tiny question about getting or using the object. If it didn’t exist yet, ask about an earlier habit. Past me knows nothing from the last twelve months. If I broke a drumstick last night, ask whether to buy my first pair, never about the break. **Wait for my answer before closing.**
 4. Now I’m the future caller. Replay A’s odd line verbatim under “⏺ Original”. Under “⏺ Re-recorded” change one detail as an audible consequence of my answer. Give the receipt immediately.
 
 **My controls**
