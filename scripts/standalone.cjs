@@ -1,4 +1,4 @@
-// Builds an offline edition without the 8 MB trailer. No npm install.
+// Builds an offline edition without the trailer. No npm install.
 const fs = require('node:fs');
 const path = require('node:path');
 const fromWeb = file => fs.readFileSync(path.join(__dirname, '..', 'web', file));

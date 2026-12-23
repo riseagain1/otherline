@@ -843,10 +843,10 @@ function shelf(){
  modal(tr('我的通话簿','My calls'),'<p>'+tr('接起电话，替现在的自己选一句回复。你可以随时回到上一句，听听另一种结果。','Answer as yourself. Undo any reply to hear another outcome.')+'</p>'+btn('personal2',icon('prism')+tr('用我的人生玩 · ChatGPT','Play my life in ChatGPT'),'primary')+btn('import',tr('导入 ChatGPT 回执','Import a ChatGPT receipt'))+list+'<p class="fine">'+tr('虚构互动故事。浏览器只在本机记住解锁编号和偏好。','Interactive fiction. Only preferences and ending IDs are kept in this browser.')+'</p>'+(found.length?btn('erase',tr('清除已收集的结局','Clear saved endings'),'mini danger'):''));
  bind('personal2',personal);bind('import',importer);
  if(showFilm){
-  $('import').insertAdjacentHTML('afterend',btn('preview',tr('观看预告片 · 45 秒','Watch trailer · 45 sec')));
+  $('import').insertAdjacentHTML('afterend',btn('preview',tr('观看《前六个字》· 55 秒','Watch trailer · 55 sec')));
   bind('preview',()=>{
    silence();
-   modal(tr('异时来电 · 预告片','OTHERLINE · Trailer'),'<video id="movie" playsinline autoplay controls preload="metadata" src="film.mp4"><track kind="subtitles" srclang="en" label="English" src="film.en.vtt" '+(lang?'default':'')+'><track kind="captions" srclang="zh" label="简体中文" src="film.zh.vtt"></video>');
+   modal(tr('异时来电 · 前六个字','OTHERLINE · The First Six Characters'),'<video id="movie" playsinline autoplay controls preload="metadata" src="film.mp4"><track kind="subtitles" srclang="en" label="English" src="film.en.vtt" '+(lang?'default':'')+'><track kind="captions" srclang="zh" label="简体中文" src="film.zh.vtt"></video>');
    const film=$('movie');film.muted=!sound;
    sheet.addEventListener('close',()=>{film.pause();film.removeAttribute('src');film.load()},{once:true})
   })

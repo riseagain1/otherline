@@ -10,9 +10,11 @@ fs.writeFileSync(dir+'README.md',`[![OTHERLINE · 异时来电 · Two futures. O
 
 **一年后的你打来电话。你还没来得及问结果，另一个你插了进来。**
 
-> 「等等。我根本没上那趟车。」
+> 「我拿到上海的 offer 了。但她不想走。我到底该不该去？」
 
-[接听 · 在 ChatGPT 里玩](${bridge.launch(0)})　／　[Answer in English](${bridge.launch(1)})　／　[看 45 秒预告片](web/film.mp4)
+[接听 · 在 ChatGPT 里玩](${bridge.launch(0)})　／　[Answer in English](${bridge.launch(1)})　／　[▶ 看《前六个字》· 55 秒](web/film.mp4)
+
+《前六个字》演示了一局虚构的 ChatGPT 通话。你可以换成自己的选择，随时打断、追问。
 
 **复制下面整行发给 ChatGPT，接起你自己的电话。**
 
