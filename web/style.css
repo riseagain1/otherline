@@ -141,3 +141,42 @@ dialog svg{width:18px;height:18px;vertical-align:middle}
 #calendar{font-size:15px;line-height:1.45}
 #movie{display:block;max-height:65svh;max-width:100%;aspect-ratio:9/16;border-radius:16px;justify-self:center;background:black}
 #movie::cue{font-size:82%;line-height:1.15;background:rgba(0,0,0,.79);color:white}
+
+/* Incoming call and personal call settings */
+a.primary{text-decoration:none}
+a.primary svg{width:20px;height:20px;flex:none}
+#pickup:hover{color:#002925;filter:brightness(1.08)}
+#pickup{letter-spacing:.02em;font-size:18px}
+.teaser{font-size:15px;line-height:1.6;color:#dce8f4;text-shadow:0 2px 6px #050910,0 2px 14px #050910;text-wrap:balance;margin-bottom:8px}
+.launch-options{display:flex;align-items:center;justify-content:space-evenly;gap:8px;width:min(100%,342px)}
+.launch-options button{font-size:14px;gap:6px;min-width:64px}
+.launch-options svg{width:16px;height:16px}
+.panel{grid-template-columns:minmax(0,1fr)}
+.modes{margin:0;padding:4px;background:#070d15;border-radius:16px;border:1px solid var(--edge);display:grid;grid-template-columns:repeat(3,1fr);min-width:0}
+.modes label{position:relative;cursor:pointer;min-width:0}
+.modes input{position:absolute;opacity:0;height:100%;left:0;top:0;cursor:pointer;margin:0}
+.modes span{display:grid;place-items:center;text-align:center;border-radius:12px;padding:4px;min-height:44px;font-weight:550;font-size:14px;color:var(--dim)}
+.modes input:checked+span{background:#183339;color:var(--ice)}
+.modes input:focus-visible+span{outline:2px solid var(--ice)}
+.switches{border-block:1px solid var(--edge)}
+.switch{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:12px 0}
+.switch+.switch{border-top:1px solid var(--edge)}
+.switch small{display:block;margin-top:2px;font-size:13px;color:var(--dim)}
+.switch input{appearance:none;flex:0 0 44px;width:44px;height:26px;border-radius:22px;margin:0;padding:3px;background:#374555;cursor:pointer;border:0}
+.switch input:before{display:block;content:"";width:20px;height:20px;border-radius:50%;background:#e3eef4;transition:transform .2s}
+.switch input:checked{background:var(--ice)}
+.switch input:checked:before{background:#092531;transform:translateX(18px)}
+#clues summary,#manual summary{display:flex;align-items:center;gap:10px;font-size:14px;color:#d7e7f2}
+#clues summary::-webkit-details-marker,#manual summary::-webkit-details-marker{display:none}
+#clues summary:before,#manual summary:before{content:"+";color:var(--tone);font:18px var(--mono)}
+#clues[open] summary:before,#manual[open] summary:before{content:"−"}
+#clues label{margin:10px 0}
+#clues textarea{font-size:16px;min-height:72px}
+#how,#handoff{margin-top:-5px}
+#instant{font-size:16px}
+@media(max-width:365px){
+ .launch-options svg{display:none}
+ .modes span{font-size:13px}
+ .teaser{font-size:14px}
+ html[lang=en] #pickup{font-size:16px;letter-spacing:0}
+}
