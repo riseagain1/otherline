@@ -24,8 +24,8 @@
   }
   return value
  }
- // Strict imports keep the last card. An unaddressed draft must be unambiguous.
- function card(text,single){
+ // Accept one clearly labelled note. Never choose among multiple calls.
+ function card(text){
   if(typeof text!=='string')return null;
   const lines=text.split(/\r\n?|\n/);
   let result=null;
@@ -39,18 +39,17 @@
    const tag=parts[1].trim(),note=clean(parts[2]);
    if(!note)return null;
    result={tag,note};
-   if(!single)break
   }
   return result
  }
  function parse(text){
-  const draft=card(text,false);
+  const draft=card(text);
   return draft&&contacts.has(draft.tag)?{id:draft.tag,note:draft.note}:null
  }
  // Some hosts invent a story title in the contact slot. Only surface the
  // draft for explicit review. Its tag is display text, never a storage key.
  function recover(text){
-  const draft=card(text,true);
+  const draft=card(text);
   if(!draft||contacts.has(draft.tag))return null;
   return /^[\p{L}\p{N}][\p{L}\p{N}_-]{0,47}$/u.test(draft.tag)?draft:null
  }

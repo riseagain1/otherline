@@ -14,25 +14,34 @@ function dialer(lang=0){
    nodes.set(id,this)
   }
   set innerHTML(html){
-   this.markup=html;
    this.replaceChildren();
+   this.markup=html;
+   this.addFields(html)
+  }
+  addFields(html){
    for(const [tag,id] of html.matchAll(/<[^>]+?\bid="([^"]+)"[^>]*>/g)){
     const child=new Field(id);
     child.isInput=tag.startsWith('<input ');
+    child.className=tag.match(/class="([^"]+)"/)?.[1]||'';
     child.hidden=/\shidden\b/.test(tag);
     child.placeholder=tag.match(/placeholder="([^"]+)"/)?.[1]||'';
     child.href=tag.match(/href="([^"]+)"/)?.[1];
     this.children.push(child)
    }
-   if(this.id==='feedback')this.firstChild={focus(){}}
+  }
+  insertAdjacentHTML(where,html){
+   assert.equal(this.id,'import');assert.equal(where,'afterend');
+   const inner=get('inner');
+   inner.markup+=html;inner.addFields(html)
   }
   querySelectorAll(selector){
+   if(selector==='[data-uid]:enabled')return [];
    assert.equal(selector,'input, #seed');
    return this.children.filter(child=>child.isInput||child.id==='seed')
   }
   replaceChildren(){
    for(const child of this.children)nodes.delete(child.id);
-   this.children=[]
+   this.children=[];this.textContent='';this.markup=''
   }
   showModal(){this.open=true}
   close(){this.open=false;get('inner').replaceChildren()}
@@ -41,6 +50,7 @@ function dialer(lang=0){
   getContext(){return {}}
   focus(){}
   select(){this.selected=true}
+  setSelectionRange(start,end){this.range=[start,end]}
   addEventListener(){}
  }
  for(const id of ['home','app','inner','sheet','audio','archive','lang','signal','notice'])new Field(id);
@@ -51,7 +61,7 @@ function dialer(lang=0){
   requestAnimationFrame(){},scrollTo(){},addEventListener(){}
  };
  env.window=env;vm.createContext(env);
- for(const name of ['contacts','protocol','bridge','memories','app']){
+ for(const name of ['episodes','contacts','protocol','bridge','memories','app']){
   const filename=require.resolve('../web/'+name+'.js');
   vm.runInContext(fs.readFileSync(filename,'utf8'),env,{filename})
  }
@@ -65,7 +75,15 @@ function dialer(lang=0){
  return {get,click,type,env,storage}
 }
 
-test('every contact dials with available memory by default and the guide offers a single-call exception',()=>{
+function checkPrivateCopy(feedback,lang){
+ const html=feedback.markup;
+ assert.match(html,lang?/^Copied.*AI chat.*<a class="link"/:/^已复制.*AI 对话.*粘贴并发送.*<a class="link"/);
+ assert.deepEqual([...html.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['https://chatgpt.com/']);
+ assert.match(html,/rel="noopener noreferrer" referrerpolicy="no-referrer"/);
+ assert.doesNotMatch(html,/ONE-OFF-NOTE|PRIVATE|Return to the platform/);
+}
+
+test('all contacts lead with the full prompt and keep both ChatGPT shortcuts secondary',()=>{
  for(const lang of [0,1]){
   const {get,click,env,storage}=dialer(lang);
   const {contacts,OTHERLINE}=env,initial=[...storage];
@@ -74,17 +92,28 @@ test('every contact dials with available memory by default and the guide offers 
    click('pick-'+id);
    const markup=get('app').markup;
    assert.doesNotMatch(markup,obsolete);
-   assert.match(markup,lang?/By default, ChatGPT is asked to use available memories/:/默认请 ChatGPT 参考可用的长期记忆/);
-   assert.ok(get('memoryInfo')&&markup.indexOf('id="memoryInfo"')<markup.indexOf('id="dial"'));
+   assert.match(markup,lang?/AI chat that knows you.*Asks to use memory if available/:/熟悉你的 AI 对话.*默认请 AI 参考可用记忆，没有也能聊/);
+   assert.ok(get('memoryInfo')&&markup.indexOf('id="memoryInfo"')<markup.indexOf('id="copyHere"'));
+   assert.ok(markup.indexOf('id="copyHere"')<markup.indexOf('id="dial"'));
+   assert.equal(get('copyHere')['aria-describedby'],'memoryInfo');
+   assert.match(get('copyHere').className,/\bprimary\b/);
+   assert.match(markup,lang?/Copy full prompt.*New ChatGPT chat/:/复制完整开局词.*ChatGPT 新对话/);
+   assert.equal(get('dial').className,'link');
    assert.equal(get('dial').href,contacts.launch(lang,id,true));
    assert.ok(!get('resumeSaved'));
    click('guide');
    assert.doesNotMatch(get('inner').markup,obsolete);
    assert.match(get('inner').markup,lang?/read or export/:/不会读取或导出/);
+   assert.match(get('inner').markup,lang?/chat back and forth by text.*No memory\?/:/能来回发文字的 AI.*没有记忆也能聊/);
+   assert.match(get('inner').markup,lang?/“Save” before hanging up.*just the OL2 line.*OL1 receipt/:/挂断前先说「存档」.*只把 OL2 那一行.*OL1 回执/);
+   assert.match(get('inner').markup,lang?/Copy prompt without memory.*New ChatGPT chat without memory/:/这通不用记忆 · 复制开局词.*ChatGPT 新对话 · 这通不用记忆/);
+   assert.equal(get('copyOnce').href,undefined);
+   assert.equal(get('copyOnce')['aria-describedby'],'onceInfo');
    assert.equal(get('dialOnce').href,contacts.launch(lang,id,false));
    assert.notEqual(get('dialOnce').href,get('dial').href);
    click('dialOnce');
    assert.equal(get('raw').value,OTHERLINE.book(lang,id,{familiar:false}));
+   assert.match(get('inner').markup,lang?/link fails.*any AI chat/:/链接打不开.*你选的 AI 对话/);
    click('close');
    assert.equal(get('dial').href,contacts.launch(lang,id,true));
    click('dial');
@@ -93,6 +122,22 @@ test('every contact dials with available memory by default and the guide offers 
    click('close')
   }
   assert.deepEqual([...storage],initial)
+ }
+});
+
+test('the archive keeps both languages independent of AI provider and opens the current film',()=>{
+ for(const lang of [0,1]){
+  const {click,get}=dialer(lang);
+  click('archive');
+  assert.match(get('inner').markup,lang?/Import a call receipt.*Watch Three Days Later/:/导入通话回执.*观看短片《三天后》/);
+  assert.doesNotMatch(get('inner').markup,/ChatGPT|前六个字|First Six Characters|55 秒|55 sec/);
+  click('preview');
+  const film=get('inner').markup;
+  assert.match(film,lang?/OTHERLINE · Three Days Later/:/异时来电 · 三天后/);
+  for(const source of ['film.mp4','film.en.vtt','film.zh.vtt'])assert.ok(film.includes('src="'+source+'"'));
+  click('close');click('archive');click('import');
+  assert.ok(get('token'));
+  assert.doesNotMatch(get('inner').markup,/ChatGPT/);
  }
 });
 
@@ -162,6 +207,8 @@ test('an OL1 line stays out of the poster until the player claims it or writes t
   };
   const title='</label><img src=x>',quote='PRIVATE </p><img src=x>',mine=lang?'Save my seat.':'留个座。';
   click('receipt');
+  assert.match(get('inner').markup,lang?/just the OL1 line/:/只需挂断时的 OL1 那一行/);
+  assert.doesNotMatch(get('inner').markup,/ChatGPT|whole ending|整段结局/);
   assert.ok(get('receiptOffer').hidden);
   type('token','A caller spoke.\n**OL1｜'+title+'｜'+quote+'**');
   assert.equal(get('receiptTitle').value,title);
@@ -263,28 +310,40 @@ test('notes stay out of links and unsaved drafts stay local until an explicit co
  assert.equal(saved,undefined);
  await click('copy');
  assert.equal(saved,env.OTHERLINE.book(0,'decade',{note:'ONE-OFF-NOTE'}));
- assert.match(get('feedback').markup,/href="https:\/\/chatgpt.com\/"/);
- assert.ok(!get('feedback').markup.includes('ONE-OFF-NOTE'));
+ checkPrivateCopy(get('feedback'),0);
+ assert.doesNotMatch(get('inner').markup,/href=|ChatGPT/);
  assert.equal(storage.size,0)
 });
 
-test('two futures defaults to memory, keeps private story details out of links and leaves contacts unchanged',()=>{
+test('two futures defaults to memory, keeps private story details out of links and leaves contacts unchanged',async()=>{
  for(const lang of [0,1]){
-  const {get,click,type,env}=dialer(lang);
+  const {get,click,type,env}=dialer(lang),writes=[];
+  env.navigator.clipboard={writeText:async text=>writes.push(text)};
   const choose=i=>{
    for(let j=0;j<3;j++)get('mode'+j).checked=i===j;
    get('mode'+i).oninput()
   };
   click('personal');
   assert.ok(get('mode2').checked);
+  assert.ok(get('inner').markup.indexOf('id="copy"')<get('inner').markup.indexOf('id="instant"'));
+  assert.equal(get('copy').className,'primary');
+  assert.equal(get('instant').className,'secondary');
+  assert.match(get('inner').markup,lang?/New ChatGPT chat/:/ChatGPT 新对话/);
   assert.equal(get('instant').href,env.bridge.launch(lang,false,true,false,true));
   assert.equal(get('raw').value,env.OTHERLINE.prompt(lang,'','',true,false,true,false));
+  assert.doesNotMatch(get('raw').value,/ChatGPT|https?:\/\//);
   for(const mode of [2,0,1])for(const free of [true,false])for(const hidden of [false,true]){
    get('free').checked=free;
    get('hiddenChoice').checked=hidden;
    choose(mode);
    assert.equal(get('instant').href,env.bridge.launch(lang,free,hidden,mode===0,mode===2));
-   assert.equal(get('raw').value,env.OTHERLINE.prompt(lang,'','',mode===2,free,hidden,mode===0))
+   assert.equal(get('raw').value,env.OTHERLINE.prompt(lang,'','',mode===2,free,hidden,mode===0));
+   assert.equal(get('feedback').textContent,'');
+   assert.equal(get('copy').className,'primary');
+   await click('copy');
+   assert.equal(writes.at(-1),get('raw').value);
+   assert.match(get('feedback').textContent,lang?/Copied.*AI chat/:/已复制.*AI 对话/);
+   assert.doesNotMatch(get('feedback').textContent,/ChatGPT/);
   }
   type('seed','PRIVATE-CHOICE');
   assert.equal(get('instant').href,undefined);
@@ -292,7 +351,14 @@ test('two futures defaults to memory, keeps private story details out of links a
   assert.ok(get('instant').hidden);
   assert.equal(get('instant').href,undefined);
   assert.ok(get('raw').value.includes('PRIVATE-CHOICE'));
+  assert.equal(get('copy').className,'primary');
+  assert.match(get('handoff').textContent,lang?/chosen AI.*out of links/:/你选的 AI.*不会放进链接/);
+  assert.equal(writes.length,12);
+  await click('copy');
+  assert.equal(writes.at(-1),get('raw').value);
+  checkPrivateCopy(get('feedback'),lang);
   choose(0);
+  assert.equal(get('feedback').markup,'');
   assert.equal(get('instant').href,env.bridge.launch(lang,false,true,true,false));
   assert.ok(!get('raw').value.includes('PRIVATE-CHOICE'));
   click('close');click('dial');
@@ -321,7 +387,24 @@ test('a correct-looking but misaddressed tag needs explicit correction and never
  }
 });
 
-test('copy into an existing chat is contact-specific and never copies saved notes',async()=>{
+test('deleting a local note leaves other contacts intact and has no external action',()=>{
+ for(const lang of [0,1]){
+  const {click,get,env}=dialer(lang);
+  env.callMemory.put('past','PRIVATE-PAST');
+  env.callMemory.put('other','PRIVATE-OTHER');
+  click('notes');click('forget');
+  assert.match(get('inner').markup,lang?/local note only.*AI chat stays intact/:/只删除本机.*AI 中的对话会保留/);
+  assert.doesNotMatch(get('inner').markup,/ChatGPT|href=|PRIVATE/);
+  click('cancel');
+  assert.equal(get('editNote').value,'PRIVATE-PAST');
+  click('forget');click('deleteNote');
+  assert.equal(env.callMemory.read('past'),null);
+  assert.equal(env.callMemory.read('other').note,'PRIVATE-OTHER');
+  assert.ok(!get('resumeSaved'));
+ }
+});
+
+test('both full prompts are contact-specific and never copy saved notes or change memory preferences',async()=>{
  for(const lang of [0,1]){
   const {get,click,env}=dialer(lang);
   const copied=[];
@@ -330,13 +413,23 @@ test('copy into an existing chat is contact-specific and never copies saved note
   for(const id of ['next','decade','other','past']){
    click('pick-'+id);
    assert.ok(get('resumeSaved'));
+   assert.match(get('app').markup,lang?/Copy full prompt<small>No note/:/复制完整开局词<small>不带便签/);
    assert.equal(get('copyHere').href,undefined);
    const before=copied.length;
-   await click('copyHere');
+   click('guide');
+   await click('copyOnce');
    assert.equal(copied.length,before+1);
+   assert.match(get('notice').textContent,lang?/Copied the memory-free prompt/:/已复制「这通不用记忆」开局词/);
+   assert.equal(copied.at(-1),env.OTHERLINE.book(lang,id,{familiar:false}));
+   assert.doesNotMatch(copied.at(-1),/PRIVATE-|ChatGPT|https?:\/\//);
+   assert.ok(!get('sheet').open);
+   await click('copyHere');
+   assert.equal(copied.length,before+2);
    assert.equal(copied.at(-1),env.OTHERLINE.book(lang,id));
-   assert.doesNotMatch(copied.at(-1),/PRIVATE-/);
-   assert.match(get('notice').textContent,/已复制|Copied/);
+   assert.doesNotMatch(copied.at(-1),/PRIVATE-|ChatGPT|https?:\/\//);
+   assert.match(get('notice').textContent,lang?/Copied.*AI chat/:/已复制.*AI 对话/);
+   assert.doesNotMatch(get('notice').textContent,/ChatGPT/);
+   assert.equal(env.callMemory.read(id).note,'PRIVATE-'+id);
    assert.ok(!get('sheet').open)
   }
  }
@@ -354,7 +447,65 @@ test('manual copy fallback keeps the right caller and ignores a late failure',as
  await click('copyHere');
  assert.ok(get('sheet').open&&get('manual').open&&get('raw').selected);
  assert.equal(get('raw').value,env.OTHERLINE.book(0,'next'));
+ assert.deepEqual(get('raw').range,[0,get('raw').value.length]);
  assert.equal(get('notice').textContent,undefined)
+});
+
+test('denied clipboard still selects the memory-free prompt and never reopens a dismissed guide',async()=>{
+ for(const lang of [0,1]){
+  const {click,get,env}=dialer(lang);
+  let reject;
+  env.navigator.clipboard={writeText:()=>new Promise((_,r)=>{reject=r})};
+  click('guide');
+  const pending=click('copyOnce');
+  click('close');click('pick-other');click('guide');
+  reject(new Error('clipboard denied'));await pending;
+  assert.ok(get('copyOnce')&&!get('raw'));
+  env.navigator.clipboard.writeText=async()=>{throw Error('clipboard denied')};
+  await click('copyOnce');
+  const text=env.OTHERLINE.book(lang,'other',{familiar:false});
+  assert.ok(get('sheet').open&&get('manual').open&&get('raw').selected);
+  assert.equal(get('raw').value,text);
+  assert.deepEqual(get('raw').range,[0,text.length]);
+  assert.doesNotMatch(get('inner').markup,/ChatGPT|href=/);
+  assert.match(get('inner').markup,lang?/No memory/:/这通不用记忆/);
+  assert.match(get('feedback').textContent,lang?/Copy the full text below/:/手动复制下方全文/);
+  await click('copy');
+  assert.match(get('feedback').textContent,lang?/Copy the full text below/:/手动复制下方全文/);
+  assert.deepEqual(get('raw').range,[0,text.length])
+ }
+});
+
+test('switching AIs carries only the reviewed OL2 note even without storage or long-term memory',async()=>{
+ for(const lang of [0,1]){
+  const {click,get,type,env,storage}=dialer(lang),before=[...storage],writes=[];
+  env.localStorage.setItem=()=>{throw Error('storage denied')};
+  env.navigator.clipboard={writeText:async text=>writes.push(text)};
+  const note='[2026-04-14] Return to the platform.';
+  click('notes');
+  assert.doesNotMatch(get('inner').markup,/ChatGPT/);
+  type('inNote','PRIVATE-HISTORY\nOL2|past|'+note+'\nOL1|Private|PRIVATE-QUOTE');
+  click('keep');
+  assert.match(get('noteHint').textContent,lang?/Storage unavailable/:/本机禁止存储/);
+  click('resume');
+  assert.equal(get('skipMemory').checked,false);
+  assert.equal(get('raw').value,env.OTHERLINE.book(lang,'past',{note}));
+  assert.match(get('inner').markup,lang?/only this note.*without the chat history/:/只带上面这张便签，不带聊天记录/);
+  assert.doesNotMatch(get('inner').markup,/href=|ChatGPT|PRIVATE/);
+  get('skipMemory').checked=true;get('skipMemory').oninput();
+  assert.equal(writes.length,0);
+  for(const later of [false,true]){
+   get('laterCall').checked=later;get('laterCall').oninput();
+   assert.equal(get('feedback').markup,'');
+   await click('copy');
+   assert.equal(writes.at(-1),env.OTHERLINE.book(lang,'past',{note,later,familiar:false}));
+   assert.doesNotMatch(writes.at(-1),/PRIVATE/);
+   checkPrivateCopy(get('feedback'),lang);
+  }
+  click('close');await click('copyHere');
+  assert.equal(writes.at(-1),env.OTHERLINE.book(lang,'past'));
+  assert.deepEqual([...storage],before)
+ }
 });
 
 test('past note can advance three days once, without putting it in a link or changing stored progress',async()=>{
@@ -416,5 +567,22 @@ test('the redial date shown in the editor matches the copied day and never chang
   assert.doesNotMatch(get('resumeHint').textContent,/202[34]/);
   assert.doesNotMatch(get('raw').value,/202[34]/);
   assert.equal(env.callMemory.read('past').note,note)
+ }
+});
+
+test('a paste with two valid notes cannot silently change the active branch or be saved',()=>{
+ for(const language of [0,1]){
+  const {get,type,click,storage}=dialer(language);
+  click('notes');
+  const before=[...storage];
+  for(const id of ['past','other']){
+   type('inNote','OL2|next|A\nOL2|'+id+'|B');
+   assert.ok(get('keep').disabled&&get('resume').disabled&&get('routing').hidden);
+   assert.equal(get('editNote').value,'');
+   assert.deepEqual([...storage],before)
+  }
+  type('inNote','OL2|past|one day');
+  assert.equal(get('editNote').value,'one day');
+  assert.equal(get('resume').disabled,false)
  }
 });

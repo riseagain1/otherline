@@ -44,8 +44,9 @@ test('README, copyable rules and offline build match source',()=>{
   assert.equal(invitation,OTHERLINE.invitation(lang)+'\n');
   assert.ok(invitation.startsWith(lang?'I’d like to call myself a year ago':'我想和一年前的自己打个电话'));
   assert.ok(invitation.includes(contacts.list.past.line[lang]));
-  assert.ok(invitation.includes(lang?'available ChatGPT long-term memory':'当前能用的长期记忆'));
+  assert.ok(invitation.includes(lang?'available long-term memory':'当前能用的长期记忆'));
   assert.match(invitation,lang?/Later discoveries and undated facts/:/后来才听说的事、时间不明/);
+  assert.doesNotMatch(invitation,/ChatGPT|Claude|Gemini|OpenAI/i);
   assert.match(invitation,/OL2\|past\|.*next.*decade.*other.*OL1\|/s);
   assert.doesNotMatch(invitation,/联系人名|^#|^\*\*|^\d+\./m);
   assert.ok(invitation.length<(lang?1800:780));
@@ -97,7 +98,7 @@ test('the browser and bundled builds install contact presets before the full scr
 test('the short share link keeps the player in the present and the receiver in the past',()=>{
  const scene=file('call/past.md'),readme=file('README.md');
  const {contacts}=require('../web/contacts.js');
- assert.match(scene,/玩家在今天，ChatGPT 只扮演一年前的玩家/);
+ assert.match(scene,/玩家在今天，你只扮演一年前的玩家/);
  assert.match(scene,/可见的长期记忆.*时间不明的事连猜也别偷用/);
  assert.ok(scene.includes(contacts.limits[0])&&scene.includes(contacts.list.past.line[0]));
  assert.match(scene,/OL2\|past\|.*next.*decade.*other.*OL1\|/);
@@ -106,4 +107,19 @@ test('the short share link keeps the player in the present and the receiver in t
  assert.ok(readme.includes('你是一年前的我，直接问我一句。 '+url));
  assert.ok(readme.includes(']('+url+')'));
  assert.doesNotMatch(scene,/只使用本局|熟人模式|不像我|更像我|联系人名|^#|^\d+\./m)
+});
+
+test('the first two GitHub copy blocks in each language offer real text without external access',()=>{
+ const readme=file('README.md');
+ const extracts=Array.from(readme.matchAll(/\x60{3}text\n([\s\S]*?)\n\x60{3}/g),m=>m[1]);
+ assert.equal(extracts[0],file('call/past.md').trim());
+ assert.equal(extracts.at(-1),file('CALL.en.md').trim());
+ for(const src of [extracts[0],extracts.at(-1),file('CONTACTS.zh.md'),file('CONTACTS.en.md'),file('PLAY.en.md'),file('PLAY.zh.md')]){
+  assert.doesNotMatch(src,/https?:\/\/|ChatGPT|Gemini|Claude|OpenAI/i);
+  assert.match(src,/OL1/)
+ }
+ assert.match(readme,/最懂你的对话 AI.*不用它打开链接/);
+ assert.match(readme,/ChatGPT 新对话.*快捷入口/);
+ assert.match(readme,/media\/three-days.jpg.*web\/film.mp4/);
+ assert.match(readme,/OL2.*新对话/);
 });

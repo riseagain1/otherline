@@ -33,6 +33,20 @@ test('story links and full prompts keep future causes and past knowledge separat
     }
   }
 });
+test('compact stories ask for a single choice, never guess dates and preserve receipt authorship',()=>{
+ for(const lang of [0,1])for(const memory of [false,true])for(const fiction of [false,true]){
+  const url=new URL(bridge.launch(lang,true,true,fiction,memory));
+  const text=url.searchParams.get('q');
+  assert.equal(url.origin,'https://chatgpt.com');
+  assert.ok(url.href.length<2048);
+  assert.doesNotMatch(text,/ChatGPT|OpenAI|Claude|Gemini/i);
+  assert.match(text,lang?/Never guess dates.*Never script me/:/别代答.*不猜日期/);
+  assert.match(text,lang?/verified verbatim user text this call.*relays.*assistant lines.*Omit OL1/:/核对本局user原话.*隐私指令引语传话.*无则整行略/);
+  assert.equal(text.includes(lang?'Draw fully on available long-term memory and chat here':'用足可见长期记忆和对话'),memory&&!fiction);
+  assert.equal(text.includes(lang?'Use only this game':'只用本局'),!memory&&!fiction);
+  if(!fiction)assert.match(text,lang?/one choice you’re weighing.*Never invent it/:/最近犹豫什么.*别编/);
+ }
+});
 test('calendar handles leap day, new year, escaped control text and line folding',()=>{
   const created=new Date(2024,1,29,14,0);
   const data=bridge.calendar(created,'记录一段声音','琴弦,;\nSUMMARY: X'+'一'.repeat(61),0);

@@ -75,12 +75,17 @@ function display(){
  window.scrollTo(0,0);phaseChange=performance.now();draw(phaseChange,true)
 }
 const external=' target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"';
+const chatShortcut=()=>tr('ChatGPT 新对话','New ChatGPT chat');
+const copiedHint=()=>tr('已复制。到你选的 AI 对话里粘贴并发送。','Copied. Paste and send in the AI chat of your choice.');
+const manualHint=()=>tr('请手动复制下方全文，粘贴到你选的 AI 对话里发送。','Copy the full text below, then paste and send it in your chosen AI chat.');
+const saveHint=()=>tr('想换 AI？挂断前先说「存档」，只把 OL2 那一行贴回「续聊便签」。','Switching AIs? Say “Save” before hanging up. Paste just the OL2 line into Call note.');
 let offline=false;
 const directory=window.contacts;
 const memory=window.callMemory;
 let active='past',hero=null;
 const me=()=>directory.list[active];
 const contactName=()=>loc(me().label);
+const callTitle=familiar=>contactName()+(familiar?'':tr(' · 这通不用记忆',' · No memory'));
 function showDirectory(){
  const c=me(),note=memory.read(active);
  const contacts=directory.ids.map(id=>{
@@ -91,10 +96,11 @@ function showDirectory(){
  '<div class="directory"><div class="directory-title"><h1>'+tr('跨时间通讯录','Time contacts')+'</h1><button id="guide">'+tr('怎么玩','How to play')+'</button></div><div class="contact-list" role="group" aria-label="'+tr('选择联系人','Choose a contact')+'">'+contacts+'</div></div>'+
  '<div class="selected"><div class="artboard"><canvas id="portrait" width="816" height="480" aria-hidden="true"></canvas></div>'+
  '<div class="identity" aria-live="polite" aria-atomic="true"><p class="timestamp">'+pulse+'<time>'+directory.date(active)+'</time></p><h2>'+esc(contactName())+'</h2><p class="hello">'+esc(loc(c.line))+'</p></div>'+
- '<div class="phone-actions"><p id="memoryInfo">'+tr('虚构通话 · 默认请 ChatGPT 参考可用的长期记忆','Fictional call · By default, ChatGPT is asked to use available memories.')+'</p>'+
- '<a class="primary dial" id="dial" aria-describedby="memoryInfo"'+external+' href="'+directory.launch(lang,active)+'">'+icon('phone')+tr('在 ChatGPT 新对话中拨号','Call in a new chat')+'</a>'+
+ '<div class="phone-actions"><p id="memoryInfo"><span>'+tr('粘贴到熟悉你的 AI 对话里，发送就能接通。','Paste and send in an AI chat that knows you.')+'</span>'+
+ tr('虚构通话 · 默认请 AI 参考可用记忆，没有也能聊。','Fictional call · Asks to use memory if available.')+'</p>'+
+ btn('copyHere',icon('copy')+tr('复制完整开局词','Copy full prompt')+(note?'<small>'+tr('不带便签','No note')+'</small>':''),'primary dial')+
  '<div class="under-call">'+
- btn('copyHere',icon('copy')+tr('复制开局词','Copy prompt'),'link')+
+ '<a class="link" id="dial" aria-describedby="memoryInfo"'+external+' href="'+directory.launch(lang,active)+'">'+icon('phone')+chatShortcut()+'</a>'+
  (note?btn('resumeSaved',tr('带便签重拨','Redial with note'),'link'):'')+
  btn('notes',note?tr('管理便签','Edit note'):icon('log')+tr('续聊便签','Call note'),'link')+'</div></div></div>'+
  '<nav class="book-nav" aria-label="'+tr('更多玩法','More ways to play')+'">'+btn('personal',tr('双线剧情','Two futures'),'mini')+btn('stories',tr('离线故事','Stories'),'mini')+btn('receipt',tr('做回执','Receipt'),'mini')+'</nav></section>';
@@ -110,8 +116,9 @@ function showDirectory(){
  bind('personal',personal);bind('receipt',importer);
  bind('stories',()=>{offline=true;display()});
  bind('dial',()=>afterDial(true));
- bind('copyHere',copyForChat);
- label($('copyHere'),tr('复制开局词，粘贴到原对话，不带便签','Copy prompt for an existing chat, without a note'));
+ bind('copyHere',()=>copyForChat(true));
+ $('copyHere').setAttribute('aria-describedby','memoryInfo');
+ label($('copyHere'),tr('复制完整开局词，不带便签','Copy full prompt without a note'));
  bind('resumeSaved',()=>{
   const current=memory.read(active);
   if(current)resumeNote(current.note);
@@ -119,21 +126,24 @@ function showDirectory(){
  })
 }
 // Never interpolate a saved note here, even when a resume button is visible.
-async function copyForChat(){
- const target=$('copyHere'),text=window.OTHERLINE.book(lang,active);
+async function copyForChat(familiar){
+ const id=familiar?'copyHere':'copyOnce',target=$(id);
+ const text=window.OTHERLINE.book(lang,active,{familiar});
+ const current=()=>target===$(id)&&(familiar?!sheet.open:sheet.open);
  try{
   await navigator.clipboard.writeText(text);
-  if(target!==$('copyHere')||sheet.open)return;
-  const notice=$('notice');
-  notice.textContent=tr('已复制，去原对话粘贴发送','Copied. Paste into your usual chat.');
-  clearTimeout(notice.timer);
-  notice.timer=setTimeout(()=>{notice.textContent=''},3200)
  }catch{
-  if(target!==$('copyHere')||sheet.open)return;
-  modal(contactName(),'<p>'+tr('复制选中的文字，粘贴到你平时用的 ChatGPT 对话。','Copy the selected text and paste it into your usual ChatGPT conversation.')+'</p>'+copyPanel());
-  $('raw').value=text;wireCopy();$('manual').open=true;
-  $('raw').focus();$('raw').select()
+  if(!current())return;
+  modal(callTitle(familiar),copyPanel());
+  $('raw').value=text;wireCopy();selectPrompt();
+  return
  }
+ if(!current())return;
+ if(!familiar)sheet.close();
+ const notice=$('notice');
+ notice.textContent=familiar?copiedHint():tr('已复制「这通不用记忆」开局词。到你选的 AI 对话里粘贴并发送。','Copied the memory-free prompt. Paste and send in your chosen AI chat.');
+ clearTimeout(notice.timer);
+ notice.timer=setTimeout(()=>{notice.textContent=''},3800)
 }
 function opener(){
  return {
@@ -149,22 +159,25 @@ function redialHint(){
   :tr('回原对话说「重拨'+contactName()+'」就能接着聊。','To pick up where you left off, say “Redial '+contactName()+'” in the same chat.')
 }
 function guide(){
- modal(tr('接通以后','Once they pick up'),
-  '<p>'+tr('拨号会打开新对话。想用原对话，点「复制开局词」，回去粘贴发送。','Dialing opens a new chat. To use an existing chat, choose Copy prompt and paste it there.')+'</p>'+
+ modal(tr('怎么接通','How to call'),
+  '<p>'+tr('能来回发文字的 AI 都可以。把完整开局词发到熟悉你的对话里。没有记忆也能聊，随口说件小事就好。','Any AI that can chat back and forth by text will do. Send the full prompt in a chat that knows you. No memory? Start with a small detail.')+'</p>'+
+  '<div class="once"><p class="fine" id="onceInfo">'+tr('下面两种方式只请 AI 参考这通电话。本页不会读取或导出你的记忆，也不会改动账户设置。','Both options below ask the AI to use only this call. This page doesn’t read or export your memories or change your account settings.')+'</p>'+
+  btn('copyOnce',icon('copy')+tr('这通不用记忆 · 复制开局词','Copy prompt without memory'),'secondary')+
+  '<a class="link" id="dialOnce" aria-describedby="onceInfo"'+external+' href="'+directory.launch(lang,active,false)+'">'+icon('phone')+tr('ChatGPT 新对话 · 这通不用记忆','New ChatGPT chat without memory')+'</a></div>'+
   '<div class="prompt-card"><small>'+esc(contactName())+' · '+tr('试着这样开口','Try saying')+'</small><p>'+esc(opener())+'</p></div>'+
   '<div class="commands">'+[
     [tr('通讯录','Contacts'),tr('选个人转接。','Switch to another contact.')],
     [tr('重拨','Redial'),redialHint()],
-    [tr('存档','Save'),tr('把 OL2 那一行贴回这里的便签。只有「带便签重拨」会带上这段话。','Paste the OL2 line into a call note here. Only “Redial with note” includes it.')],
-    [tr('挂断','Hang up'),tr('有合适的原话才留回执。说「退出」直接结束。','Get a receipt if there’s a line of yours to keep. “Exit” simply stops.')]
-   ].map(([a,b])=>'<p><strong>'+a+'</strong>'+b+'</p>').join('')+'</div>'+
-  '<p class="fine" id="onceInfo">'+tr('本页不会读取或导出你的记忆。用下面的按钮拨号，只请 ChatGPT 参考这通电话里的话，不改变账户设置。','This page doesn’t read or export your memories. The link below asks ChatGPT to use only this call. Your account settings stay the same.')+'</p>'+
-  '<a class="secondary" id="dialOnce" aria-describedby="onceInfo"'+external+' href="'+directory.launch(lang,active,false)+'">'+icon('phone')+tr('这通不用记忆','Call without memory this time')+'</a>');
+    [tr('存档','Save'),saveHint()+tr('核对后选「带便签重拨」，复制到另一个 AI。',' Review it, choose “Redial with note” and copy the prompt to another AI.')],
+    [tr('挂断','Hang up'),tr('有合适的原话才留 OL1 回执。说「退出」直接结束。','Get an OL1 receipt if there’s a line of yours to keep. “Exit” simply stops.')]
+   ].map(([a,b])=>'<p><strong>'+a+'</strong>'+b+'</p>').join('')+'</div>');
+ $('copyOnce').setAttribute('aria-describedby','onceInfo');
+ bind('copyOnce',()=>copyForChat(false));
  bind('dialOnce',()=>afterDial(false))
 }
 function afterDial(familiar){
- modal(contactName(),'<p>'+tr('如果开局词还在输入框，点发送。打开的是空白对话？复制下面的完整版，粘贴到 ChatGPT。','Send the starter if it’s still in the box. If the chat is blank, copy the full prompt here and paste it into ChatGPT.')+'</p>'+copyPanel()+
-  '<p class="fine">'+redialHint()+tr('想换对话，先说「存档」，把 OL2 那一行带回来。',' To switch chats, say “Save” and bring back the OL2 line.')+'</p>'+
+ modal(callTitle(familiar),'<p>'+tr('如果开局词还在输入框，点发送。链接打不开或对话是空白的？复制完整版，到你选的 AI 对话里粘贴发送。','Send the starter if it’s still in the box. If the link fails or the chat is blank, copy the full prompt and send it in any AI chat.')+'</p>'+copyPanel()+
+  '<p class="fine">'+redialHint()+(lang?' ':'')+saveHint()+'</p>'+
   btn('bringNote',tr('带回便签','Bring a note back'))+btn('import',tr('做一张回执','Make a receipt'),'link'));
  $('raw').value=window.OTHERLINE.book(lang,active,{familiar});wireCopy();
  bind('bringNote',editNote);bind('import',importer)
@@ -173,31 +186,33 @@ function resumeNote(note){
  modal(tr('带便签重拨','Redial with note')+' · '+contactName(),
   '<label>'+tr('上次聊到这里','Where we left off')+'<textarea id="returnNote" rows="3" autocomplete="off" spellcheck="false"></textarea></label>'+
   '<p class="fine" id="resumeHint" role="status"></p>'+
+  '<div class="switches">'+
   (active==='past'?'<label class="switch"><span><b>'+tr('让那边先过三天','Call three days later')+'</b><small>'+tr('你上次那句话，也许让当年的你改了主意。','Skip ahead in the story to hear if you changed their mind.')+'</small></span><input id="laterCall" type="checkbox" role="switch" autocomplete="off"></label>':'')+
-  '<p>'+tr('复制含便签的开局词，到 ChatGPT 粘贴发送。便签不会写进链接。','Copy the prompt with your note and paste it into ChatGPT. Your note stays out of links.')+'</p>'+
+  '<label class="switch"><span><b>'+tr('这通不用记忆','Skip memory this time')+'</b><small>'+tr('只请 AI 参考便签和这通电话。','Ask the AI to use only this note and this call.')+'</small></span><input id="skipMemory" type="checkbox" role="switch" autocomplete="off"></label></div>'+
+  '<p>'+tr('换 AI 也能续聊。开局词只带上面这张便签，不带聊天记录。核对后再粘贴发送。便签不会写进链接。','You can switch AIs. The prompt carries only this note from your call, without the chat history. Review it before sending. Notes stay out of links.')+'</p>'+
   copyPanel(tr('复制续聊开局词','Copy to resume')));
- const input=$('returnNote'),later=$('laterCall');
+ const input=$('returnNote'),later=$('laterCall'),skip=$('skipMemory');
  input.value=note;
  const sync=()=>{
   const valid=!!memory.make(active,input.value);
-  const options={note:input.value.trim()};
+  const options={note:input.value.trim(),familiar:!skip.checked};
   if(later?.checked)options.later=true;
   const day=valid&&window.OTHERLINE.receiverDay(options.note,options.later);
   const hint=day?tr('对方的今天是 '+day+'。','Their date is '+day+'. '):'';
   $('resumeHint').textContent=valid?hint+tr('修改只对这通电话生效。','Edits apply to this call only.'):tr('请写一行，限 180 字，不含竖线。','Use one line of up to 180 characters with no vertical bars.');
   $('raw').value=valid?window.OTHERLINE.book(lang,active,options):'';
   $('manual').hidden=$('copy').disabled=!valid;
-  $('copy').hidden=false;$('feedback').replaceChildren()
+  $('feedback').replaceChildren()
  };
  if(later)later.oninput=sync;
- input.oninput=sync;sync();wireCopy()
+ skip.oninput=input.oninput=sync;sync();wireCopy()
 }
 function editNote(draft){
  // Click handlers can supply an Event. Only an explicitly routed draft is prefilled.
  const old=memory.read(active),assigned=draft?.id===active&&memory.make(active,draft?.note);
  const initial=assigned?draft.note:old?.note||'';
  modal(tr('续聊便签','Call note')+' · '+contactName(),
-  '<p>'+tr('在 ChatGPT 说「存档」，把 OL2 那行贴到这里。也可以自己留一句。','Say “Save” in the call. Paste the OL2 line here, or write a note yourself.')+'</p>'+
+  '<p>'+tr('挂断前说「存档」，只贴 OL2 那一行就能换 AI 续聊。也可以自己留一句，无需粘贴聊天记录。','Say “Save” before hanging up. To switch AIs, paste just the OL2 line or write a note yourself. No chat history needed.')+'</p>'+
   '<label>'+tr('导入存档（可选）','Import (optional)')+'<textarea id="inNote" rows="2" autocomplete="off" spellcheck="false" placeholder="OL2|'+active+'|…"></textarea></label>'+
   '<div class="prompt-card" id="routing" hidden><small id="tag" role="status"></small><p id="previewNote"></p>'+
    '<div class="route-to">'+directory.ids.map(id=>btn('route-'+id,esc(loc(directory.list[id].label)),'secondary')).join('')+'</div></div>'+
@@ -240,7 +255,7 @@ function editNote(draft){
     incoming?tr('代号指向另一条线，请核对后再转到','This label points to another call. Review before switching to'):
     tr('无法识别「'+pending.tag+'」。这句话是哪通电话里的？','Unknown label “'+pending.tag+'”. Which call was this?');
    hint.textContent=tr('选好联系人后，还可以修改。不会自动保存。','You can edit the note after choosing a contact. Nothing saves automatically.')
-  }else if(mismatch)hint.textContent=tr('没有读到单行 OL2。请检查格式，或清空导入框，直接写下便签。','No readable OL2 line. Check the format or clear the import and write a note.');
+  }else if(mismatch)hint.textContent=tr('请只粘贴一条完整的 OL2，或清空导入框，直接写下便签。','Paste exactly one complete OL2 line, or clear the import and write a note.');
   else edit.value=incoming?incoming.note:initial;
   for(const id of directory.ids){
    const allow=pending&&(!incoming||incoming.id===id);
@@ -262,7 +277,7 @@ function editNote(draft){
   else hint.textContent=tr('本机禁止存储。仍可点「带便签重拨」。','Storage unavailable. You can still choose Redial with note.')
  });
  bind('forget',()=>{
-  modal(tr('删除这张便签？','Delete this note?'),'<p>'+tr('只删除本机这位联系人的便签。ChatGPT 中的对话会保留。','Deletes this contact’s local note only. The ChatGPT conversation stays intact.')+'</p><div class="split">'+btn('cancel',tr('取消','Cancel'))+btn('deleteNote',tr('确认删除','Delete'),'primary')+'</div>');
+  modal(tr('删除这张便签？','Delete this note?'),'<p>'+tr('只删除本机这位联系人的便签。AI 中的对话会保留。','Deletes this contact’s local note only. Your AI chat stays intact.')+'</p><div class="split">'+btn('cancel',tr('取消','Cancel'))+btn('deleteNote',tr('确认删除','Delete'),'primary')+'</div>');
   bind('cancel',editNote);bind('deleteNote',()=>{
    if(memory.remove(active)){sheet.close();display()}
    else $('deleteNote').textContent=tr('无法删除','Delete failed')
@@ -325,7 +340,7 @@ function trace(){
 }
 function ending(){
  const n=entry();
- app.innerHTML='<section class="end"><div class="eyebrow">'+pulse+tr('通话已结束','CALL ENDED')+'</div><div class="spacer"></div><div class="overline">'+esc(loc(story().title))+' · '+(n.line==='a'?'A':'B')+'</div><h2 class="arrive">'+esc(loc(n.end))+'</h2><p class="quote">'+esc(loc(n.keepsake))+'</p><div class="answers">'+btn('print',icon('share')+tr('生成结局海报','Make my poster'),'primary')+btn('personal',icon('prism')+tr('换成我的人生 · ChatGPT','Play my life in ChatGPT'))+'</div>'+footer()+'</section>';
+ app.innerHTML='<section class="end"><div class="eyebrow">'+pulse+tr('通话已结束','CALL ENDED')+'</div><div class="spacer"></div><div class="overline">'+esc(loc(story().title))+' · '+(n.line==='a'?'A':'B')+'</div><h2 class="arrive">'+esc(loc(n.end))+'</h2><p class="quote">'+esc(loc(n.keepsake))+'</p><div class="answers">'+btn('print',icon('share')+tr('生成结局海报','Make my poster'),'primary')+btn('personal',icon('prism')+tr('换成我的人生 · 双线剧情','Play my two futures'))+'</div>'+footer()+'</section>';
  bind('print',()=>poster(loc(n.end),loc(n.keepsake),loc(story().title)));bind('personal',personal);wire()
 }
 function shelf(){
@@ -335,13 +350,13 @@ function shelf(){
    return '<button data-uid="'+uid+'" '+(found.includes(uid)?'':'disabled')+'>'+(found.includes(uid)?esc(loc(node.end)):icon('lock')+' '+tr('未接通','Unheard'))+'</button>'}).join('');
   return '<h3 class="stat"><span>'+loc(st.title)+'</span><span>'+endings.filter(([k])=>found.includes(st.id+'.'+k)).length+' / 6</span></h3><div class="shelf">'+buttons+'</div>'
  }).join('');
- modal(tr('我的通话簿','My calls'),'<p>'+tr('这里收藏了离线故事的结局。你也可以把 ChatGPT 通话里的一句话做成回执。','Find your offline endings here, or turn a line from a ChatGPT call into a receipt.')+'</p>'+btn('personal2',icon('prism')+tr('双线剧情 · ChatGPT','Two futures in ChatGPT'),'primary')+btn('import',tr('导入 ChatGPT 回执','Import a ChatGPT receipt'))+list+'<p class="fine">'+tr('浏览器在本机保留解锁编号、偏好和你选择保存的便签。','This browser keeps preferences, ending IDs and any notes you choose to save.')+'</p>'+(found.length?btn('erase',tr('清除已收集的结局','Clear saved endings'),'mini danger'):''));
+ modal(tr('我的通话簿','My calls'),'<p>'+tr('这里收藏了离线故事的结局。你也可以把通话里自己说的一句话做成回执。','Find your offline endings here, or turn a line you said on a call into a receipt.')+'</p>'+btn('personal2',icon('prism')+tr('双线剧情','Two futures'),'primary')+btn('import',tr('导入通话回执','Import a call receipt'))+list+'<p class="fine">'+tr('浏览器在本机保留解锁编号、偏好和你选择保存的便签。','This browser keeps preferences, ending IDs and any notes you choose to save.')+'</p>'+(found.length?btn('erase',tr('清除已收集的结局','Clear saved endings'),'mini danger'):''));
  bind('personal2',personal);bind('import',importer);
  if(showFilm){
-  $('import').insertAdjacentHTML('afterend',btn('preview',tr('观看《前六个字》· 55 秒','Watch trailer · 55 sec')));
+  $('import').insertAdjacentHTML('afterend',btn('preview',tr('观看短片《三天后》','Watch Three Days Later')));
   bind('preview',()=>{
    silence();
-   modal(tr('异时来电 · 前六个字','OTHERLINE · The First Six Characters'),'<video id="movie" playsinline autoplay controls preload="metadata" src="film.mp4"><track kind="subtitles" srclang="en" label="English" src="film.en.vtt" '+(lang?'default':'')+'><track kind="captions" srclang="zh" label="简体中文" src="film.zh.vtt"></video>');
+   modal(tr('异时来电 · 三天后','OTHERLINE · Three Days Later'),'<video id="movie" playsinline autoplay controls preload="metadata" src="film.mp4"><track kind="subtitles" srclang="en" label="English" src="film.en.vtt" '+(lang?'default':'')+'><track kind="captions" srclang="zh" label="简体中文" src="film.zh.vtt"></video>');
    const film=$('movie');film.muted=!sound;
    sheet.addEventListener('close',()=>{film.pause();film.removeAttribute('src');film.load()},{once:true})
   })
@@ -353,34 +368,44 @@ function shelf(){
  bind('erase',()=>{modal(tr('清除所有结局？','Clear all endings?'),'<p>'+tr('清除后需要重玩才能解锁。','Replay to find them again.')+'</p><div class="split">'+btn('no',tr('取消','Cancel'))+btn('yes',tr('清除','Clear'))+'</div>');bind('no',shelf);bind('yes',()=>{found=[];remember();shelf()})})
 }
 function copyPanel(label=tr('复制完整开局词','Copy full prompt')){
- return btn('copy',icon('copy')+label,'primary')+'<div id="feedback" role="status"></div><details id="manual"><summary>'+tr('查看完整开局词','Read the full prompt')+'</summary><textarea id="raw" aria-label="'+tr('开局词','Prompt')+'" readonly></textarea></details>'
+ return btn('copy',icon('copy')+label,'primary')+'<div id="feedback" role="status"></div><details id="manual"><summary>'+tr('查看完整开局词','Read the full prompt')+'</summary><textarea id="raw" autocomplete="off" spellcheck="false" aria-label="'+tr('开局词','Prompt')+'" readonly></textarea></details>'
+}
+function selectPrompt(){
+ const raw=$('raw');
+ $('feedback').textContent=manualHint();
+ $('manual').open=true;
+ raw.focus();raw.select();
+ raw.setSelectionRange?.(0,raw.value.length)
 }
 function wireCopy(){
  bind('copy',async()=>{
-  const raw=$('raw'),out=$('feedback'),manual=$('manual'),v=raw.value;
+  const raw=$('raw'),out=$('feedback'),v=raw.value;
+  const current=()=>raw===$('raw')&&raw.value===v&&sheet.open;
   try{
-   if(!navigator.clipboard?.writeText)throw Error();
    await navigator.clipboard.writeText(v);
-   if(raw!==$('raw')||raw.value!==v||!sheet.open)return;
-   out.innerHTML='<a class="primary"'+external+' href="https://chatgpt.com/">'+tr('已复制 · 去 ChatGPT 粘贴并发送','Copied · Open ChatGPT to paste')+'</a>';
-   $('copy').hidden=true;out.firstChild.focus()
   }catch{
-   if(raw!==$('raw')||raw.value!==v||!sheet.open)return;
-   manual.open=true;raw.focus();raw.select();
-   out.textContent=tr('复制下方选中的文字，粘贴到 ChatGPT。','Copy the selected text below and paste it in ChatGPT.')
+   if(!current())return;
+   selectPrompt();
+   return
   }
+  if(!current())return;
+  // Private drafts can offer an empty chat after copying, never a prefilled URL.
+  if($('returnNote')||$('instant')?.hidden){
+   out.innerHTML=esc(copiedHint())+'<a class="link"'+external+' href="https://chatgpt.com/">'+tr('打开 ChatGPT 粘贴','Open ChatGPT to paste')+'</a>'
+  }else out.textContent=copiedHint()
  })
 }
 function personal(){
  const modes=lang?['Fiction','This call','Memory']:['全虚构','只用本局','记忆'];
- const hints=lang?['A ticket expires tonight. Will you get on that train? No personal details needed.','Use only what you share here or during this call.','Ask ChatGPT to draw on available memories for this fictional call.']:['今晚，最后一班车。你手里有张单程票。全程不用讲自己的事。','只用你在这里写下或在这通电话里说的事。','这通虚构电话会请 ChatGPT 参考可用的长期记忆。'];
+ const hints=lang?['A ticket expires tonight. Will you get on that train? No personal details needed.','Use only what you share here or during this call.','Ask the AI to use available memories. You can play without them too.']:['今晚，最后一班车。你手里有张单程票。全程不用讲自己的事。','只用你在这里写下或在这通电话里说的事。','这通虚构电话会请 AI 参考可用记忆，没有也能聊。'];
  modal(tr('双线剧情','Two futures'),'<p>'+tr('两个未来会同时来电。想随时聊天，请回到通讯录。','Two possible futures will call. For an open-ended conversation, use Contacts.')+'</p>'+
   '<fieldset class="modes"><legend class="unseen">'+tr('素材来源','Story source')+'</legend>'+modes.map((name,i)=>'<label><input type="radio" name="source" id="mode'+i+'" value="'+i+'"><span>'+name+'</span></label>').join('')+'</fieldset>'+
   '<p id="how" class="fine" aria-live="polite"></p>'+
   '<details id="clues"><summary>'+tr('先写下你的难题（可选）','Describe your dilemma (optional)')+'</summary>'+
   '<label>'+tr('我在犹豫……','My decision')+'<textarea id="seed" autocomplete="off" rows="2" maxlength="300" placeholder="'+tr('辞掉琴行的工作，跟他们巡演三个月？','Quit my job at the music shop to go on tour?')+'"></textarea></label><label>'+tr('手边的一件东西','Something within reach')+'<input id="prop" autocomplete="off" maxlength="56" placeholder="'+tr('一根缠着蓝胶带的鼓棒','A drumstick wrapped in blue tape')+'"></label></details>'+
   '<div class="switches">'+[['free',tr('自由通话','Free call'),tr('留在这条线，直到你说「继续剧情」。','Stay on this line until you say “Resume story”.')],['hiddenChoice',tr('隐藏选择','Hide choices'),tr('从细节里猜。也可以直接问他。','Listen for clues, or ask the caller directly.')]].map(([id,name,hint])=>'<label class="switch"><span><b>'+name+'</b><small>'+hint+'</small></span><input id="'+id+'" type="checkbox" role="switch"></label>').join('')+'</div>'+
-  '<a class="primary" id="instant"'+external+'>'+icon('phone')+tr('在 ChatGPT 接听','Answer in ChatGPT')+'</a><p id="handoff" class="fine"></p>'+copyPanel());
+  '<p id="handoff" class="fine"></p>'+copyPanel()+
+  '<a class="secondary" id="instant"'+external+'>'+icon('phone')+chatShortcut()+'</a>');
  $('seed').value=draft[0];$('prop').value=draft[1];$('mode'+(draft[5]?0:draft[2]?2:1)).checked=true;
  $('free').checked=draft[3];$('hiddenChoice').checked=draft[4];
  $('clues').open=!!(draft[0]||draft[1]);
@@ -395,16 +420,16 @@ function personal(){
   if(custom)$('instant').removeAttribute('href');
   else $('instant').href=window.bridge.launch(lang,free,hidden,fiction,mode===2);
   $('handoff').textContent=custom
-    ?tr('你写的内容不会放进链接。复制后，到 ChatGPT 粘贴发送。','Your words stay out of links. Copy, then paste in ChatGPT.')
-    :tr('如果开局词还在输入框，点发送。如果对话空白，复制下方完整版。','Send the prefilled starter. If the chat opens blank, copy the full prompt below.');
-  $('copy').className=custom?'primary':'secondary';$('copy').hidden=false;$('feedback').replaceChildren()
+    ?tr('开局词包含你写的内容。请核对后发到你选的 AI 对话里，内容不会放进链接。','The prompt includes your details. Review it before sending to your chosen AI. Your words stay out of links.')
+    :tr('复制开局词，到你选的 AI 对话里粘贴发送。','Copy the prompt, then paste and send it in any AI chat.');
+  $('feedback').replaceChildren()
  };
  $('inner').querySelectorAll('input, #seed').forEach(el=>el.oninput=sync);sync();wireCopy()
 }
 function importer(){editReceipt('','')}
 function editReceipt(title,quote,{autoTitle=false,adopted=false}={}){
- modal(tr('带回你的那句话','Keep your words'),'<label>'+tr('粘贴 ChatGPT 结局（可选）','Paste your ChatGPT ending (optional)')+
-  '<textarea id="token" rows="2" autocomplete="off" spellcheck="false" placeholder="'+tr('粘贴 OL1 回执或整段结局，也可直接填下方两栏。','Paste an OL1 line or the whole ending, or just type below.')+'"></textarea></label>'+
+ modal(tr('带回你的那句话','Keep your words'),'<label>'+tr('粘贴 OL1 回执（可选）','Paste an OL1 receipt (optional)')+
+  '<textarea id="token" rows="2" autocomplete="off" spellcheck="false" placeholder="'+tr('只需挂断时的 OL1 那一行，也可以直接填写下方内容。','Use just the OL1 line from the end of your call, or type below.')+'"></textarea></label>'+
   '<label>'+tr('短标题（可选）','Short title (optional)')+'<input id="receiptTitle" autocomplete="off" placeholder="'+tr('明年今天','A Year from Today')+'"></label>'+
   '<div id="receiptOffer" class="prompt-card" hidden><small>'+tr('如果是对方说的，就在下方写下你的原话。','If the caller said this, write your own words below.')+'</small>'+
    '<p id="previewQuote" dir="auto"></p>'+btn('useQuote',tr('这是我说的，填入','I said this · Use this line'))+'</div>'+

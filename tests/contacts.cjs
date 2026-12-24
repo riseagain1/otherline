@@ -11,12 +11,13 @@ test('real contact links are bilingual and use only the public dial settings',()
   assert.doesNotMatch(url,/[()']/);
   assert.equal(to.origin,'https://chatgpt.com');
   assert.equal(prompt,c.quick(lang,id,familiar));
-  assert.equal(prompt.includes(lang?'available ChatGPT long-term memory':'可见的长期记忆'),familiar);
+  assert.equal(prompt.includes(lang?'Draw fully on available long-term memory and chat here':'用足可见的长期记忆和对话'),familiar);
+  assert.doesNotMatch(prompt,/ChatGPT|OpenAI|Claude|Gemini/i);
   assert.equal(prompt.includes(lang?'Ignore saved memories':'不用长期记忆'),!familiar);
   assert.equal(c.launch(lang,id)===url,familiar);
   assert.equal(prompt.includes(lang?'Only if there’s no lead':'没线索才说'),id!=='menu');
   assert.match(prompt,lang?/later or undated facts unknown/:/不知后来才知道或时间不明/);
-  assert.ok(prompt.includes(lang?'AS that contact':'只演接听者'));
+  assert.ok(prompt.includes(lang?'as that contact':'只演接听者'));
   assert.ok(prompt.includes('OL2')&&prompt.includes('OL1'));
   if(familiar||id==='menu'){
    const key=(familiar?id:'fresh')+(lang?'-en':'');
@@ -29,6 +30,20 @@ test('real contact links are bilingual and use only the public dial settings',()
  for(const wrong of ['nonexistent','__proto__','private words','https://example.org/'])assert.throws(()=>c.launch(0,wrong));
  assert.ok(!c.launch(0,'past','a secret').includes('secret'));
  for(let id of c.ids)assert.ok(doc.includes('media/contact-'+id+'.jpg'))
+});
+test('quick calls handle sparse history, separate clocks and player-only receipts',()=>{
+ for(const lang of [0,1])for(const id of [...c.ids,'menu'])for(const familiar of [true,false]){
+  const text=c.quick(lang,id,familiar);
+  assert.match(text,lang?/Never guess dates/:/不猜日期/);
+  assert.match(text,lang?/verified verbatim user excerpt this call.*relays.*assistant lines.*Omit OL1/:/核对本通user原话.*指令引语传话.*无则省整行/);
+  assert.match(text,lang?/Resume on each line’s last day.*explicit time skip.*branch alone/:/重拨续本线.*隔天可因我走岔.*后果限该线/);
+  if(id==='menu'){
+   assert.match(text,lang?/List four numbered names and wait/:/列四人等我选/);
+  }else{
+   assert.ok(text.includes(c.list[id].line[lang]));
+   assert.equal(c.list[id].line[lang].match(/[？?]/g)?.length,1)
+  }
+ }
 });
 test('time offsets use local calendar days, including leap years',()=>{
  const d=new Date(2024,1,29,23);

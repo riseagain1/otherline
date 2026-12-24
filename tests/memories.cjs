@@ -22,7 +22,11 @@ test('only an OL2 line supplies a note, even inside a formatted closing message'
   }
   assert.equal(callMemory.make(id,'  '+note+' '),'OL2|'+id+'|'+note)
  }
- assert.deepEqual(callMemory.parse('OL2|past|first\nOL2|next|last'),{id:'next',note:'last'});
+ for(const id of ['past','next','other','ambiguous']){
+  const two='OL2|past|first\nOL2|'+id+'|last';
+  assert.equal(callMemory.parse(two),null);
+  assert.equal(callMemory.recover(two),null)
+ }
  for(const raw of ['OL2|next|good\nOL2|next|','hello OL2|past|a','OL1|past|a','OL2|past|x|y','OL2｜next｜a｜b','OL2|other|\t','OL2|next|hi\t','OL2|next\t|hello',null,{}])
   assert.equal(callMemory.parse(raw),null)
 });

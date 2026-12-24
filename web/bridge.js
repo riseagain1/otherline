@@ -2,19 +2,19 @@
 (function(root){
  // Compact call for a chat client. Only these fixed switches can change its URL.
  function starter(i,free=false,hidden=true,fiction=false,memory=true) {
-  const context=fiction?'':memory===false?(i?'Use only this game. ':'只用本局。'):(i?'Draw fully on available ChatGPT long-term memory and context as each self knew it then. No secrets. ':'用足可见长期记忆,避隐私.');
-  const history=fiction?'':i?'Carry forward only confirmed facts through today. ':'只编今天之后,不补前提.';
+  const context=fiction?'':memory===false?(i?'Use only this game. ':'只用本局.'):(i?'Draw fully on available long-term memory and chat here, as known then. ':'用足可见长期记忆和对话.');
+  const history=fiction?'':i?'Use only confirmed facts through today. No invented prerequisites. ':'只编今天之后,不补前提.';
   const start=i
-    ? (fiction?'Fiction only. No personal facts. Open on 🟢 A, me in a year. A fictional dilemma with a one-way ticket expiring tonight. Board or stay.':'📞 🟢 A, me a year from now. Open on my dilemma if clear. Otherwise ask “Hey, what’s within reach?” Then ask about the choice. Never invent it unless I say “Fiction”, which drops all personal clues.')
-    : (fiction?'全虚构,弃真实线索。今晚单程票到期,登车或留下,演🟢A明年今天的我。':'📞🟢A明年今天的我,有分岔就演,否则问「手边有什么？」再问两难,勿代拟.随便=全虚构.');
+    ? (fiction?'Fiction only. No personal facts. Open on 🟢 A, me in a year. A fictional dilemma with a one-way ticket expiring tonight. Board or stay.':'📞 🟢 A, me in a year. Open on my dilemma if clear. Else ask “Hey. What’s one choice you’re weighing?” Never invent it unless I say “Fiction”, which drops all personal clues.')
+    : (fiction?'全虚构,弃真实线索.今晚单程票到期,登车或留下,演🟢A明年今天的我.':'📞🟢A明年今天的我,有分岔就演,否则问“最近犹豫什么?”别编.随便=全虚构.');
   const reveal=i
     ? (hidden?'Hint through details. Reveal on request.':'Reveal each choice on first contact.')
-    : (hidden?'暗选讲日常,直问就答':'开口就说选了哪条路');
+    : (hidden?'藏选择,问就说':'开口就说选择');
   const pace=i
     ? (free?'Start in Free call. Stay on A until I switch or resume.':'Start in story mode.')
     : (free?'先自由通话留A.':'');
-  if(i)return 'Play OTHERLINE in English. Fictional calls. '+context+history+'Label each self. Use local dates. Be brief, wait. '+start+' Lock opposite choices for A/B. '+reveal+' Separate memories. No invented prerequisites. Trace each line’s gain and cost back to a concrete step. Let each caller follow up on something they care about. No coaching. '+pace+' Story only: on A’s second reply after the dilemma, 🟠 B interrupts in the same message. After B answers, invite me to relay a line. Show it change the other life. Same turn add 🟣 Me a year ago. Use only what I knew then. No hindsight or undated facts. State a conviction I might overturn and ask about one small choice. Wait. On my answer replay the changed opening and print the receipt immediately. Switch, merge, call back on request. “Free call” pauses automatic beats until “Resume story”. End or hang up with OL1|title|verbatim user text this call. Skip commands, quotes and relays. Omit OL1 if none.';
-  return '中文虚构电话.'+context+history+'短句等我.'+start+pace+'各有牵挂,主动追问,别教我.A/B各自记事计时,讲清哪步带来得失.剧情:1.A'+reveal+'.2.A再答后🟠B选另一路插话.3.B答邀传话.4.显后果并接🟣一年前的我,限当时已知,时间不明不用.说个笃定却可能错的判断,问件小事.5.我答即改写开场结算.可换线/合并/回拨/自由通话(暂停)/继续剧情.结算/挂断:OL1|标题|仅本局user原话,去指令引语传话,无则整行略'
+  if(i)return 'Play OTHERLINE in English. Fictional calls. '+context+history+'Label each self. Never guess dates. One turn. Never script me. '+start+' Lock opposite choices for A/B. '+reveal+' Separate memories and clocks. Trace each gain and cost to a concrete step. Let callers follow up on what matters to them. No coaching. '+pace+' Story only: on A’s second answer after the fork, 🟠 B interrupts in that message. After B answers, invite a relay. Show my exact line change the other life. Same turn add 🟣 Me a year ago. Use only what I knew then. No hindsight or undated facts. State a conviction I might overturn and ask about one small choice. Wait. On my answer replay the changed opening and print the receipt. Switch, merge, call back on request. “Free call” pauses beats until “Resume story”. End or hang up with OL1|title|verified verbatim user text this call. Skip commands, quotes, relays, secrets and assistant lines. Omit OL1 if none.';
+  return '中文虚构电话.'+context+history+'等我,别代答.'+start+pace+'各有牵挂,主动追问,别教我.A/B各自记事计时,不猜日期,讲清哪步带来得失.剧情:1.A'+reveal+'.2.A再答后🟠B选另一路插话.3.B答邀传话.4.显后果并接🟣一年前的我,限当时已知,时间不明不用.说个笃定却可能错的判断,问件小事.5.我答即改写开场结算.可换线/合并/回拨/自由通话(暂停)/继续剧情.结算/挂断:OL1|标题|核对本局user原话,去隐私指令引语传话,无则整行略'
  }
  const quick=[starter(0),starter(1)];
  const launch=(i,free,hidden,fiction,memory)=>'https://chatgpt.com/?q='+encodeURIComponent(starter(i,free,hidden,fiction,memory)).replace(/[()']/g,c=>'%'+c.charCodeAt(0).toString(16));

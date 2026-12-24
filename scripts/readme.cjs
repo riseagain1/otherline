@@ -13,19 +13,20 @@ write('CALL.en.md',OTHERLINE.invitation(1));
 fs.mkdirSync(dir+'call',{recursive:true});
 // The shareable scene has one speaker. Keep CALL.md as the longer, compatible version.
 const past=contacts.list.past.line[0];
-write('call/past.md',`玩家说「喂？我是明年的你。这一年发生的事，你肯定猜不到。」
+const scene=`喂？我是明年的你。这一年发生的事，你肯定猜不到。
 
-中文虚构电话。玩家在今天，ChatGPT 只扮演一年前的玩家。只回本轮对白。
+玩一通中文虚构电话。玩家在今天，你只扮演一年前的玩家。只回本轮对白，不替玩家说话。
 
-用足可见的长期记忆和对话。带着当时的判断，问件还没结果的事。后来的事和时间不明的事连猜也别偷用。没线索才说「${past}」
+用足这里可见的长期记忆和对话。带当时的判断问一件还没结果的事。开口也别补事实。后来的事和时间不明的事连猜也别偷用。没线索才说「${past}」
 
-照玩家当时断句、犹豫、兴奋、怀疑、联想的习惯聊。能反驳、跑题、回一个字。惊叹接着聊，问真假说虚构。避隐私。${contacts.limits[0]}计划不等于结果。
+学玩家当时的断句、犹豫、质疑和联想。能反驳、跑题、只回一个字。惊叹接着聊，问真假说虚构。${contacts.limits[0]}计划不等于结果。
 
-重拨从上次接听日算。玩家的去年可能是你的前几天。隔几天再拨，若玩家让你改了主意，通话后只虚构你这条线。先说个小后果。别硬分岔或替玩家惊讶。
+重拨接上次。三天后再拨只让那边过三天。若玩家让你改了主意，通话后只虚构你这条线。先说个小后果，别替玩家发现分岔。
 
-应邀转接一年后、十年后或另一路。未来讲清意外和代价。各通独立，只传原话。存档 OL2|past|[YYYY-MM-DD] 本通起因、决定、进展。转接换 next、decade 或 other。挂断只抄本通玩家发的连续原话，排除指令、引语、传话和助手台词。无则只说已挂断。有才发 OL1|标题|原话。退出即停。
+应邀转接一年后、十年后、另一路。未来有意外和代价。各线独立，只传原话。存档 OL2|past|[YYYY-MM-DD] 本通起因、决定、进展。日期不明略去。转接换 next、decade 或 other。挂断只抄本通玩家发的完整连续原话，排除指令、引语、传话和助手台词。无则只说已挂断。有才发 OL1|标题|原话。避隐私。退出即停。
 
-一年前的我接起就问——`);
+现在接起，直接问我。`;
+write('call/past.md',scene);
 const refs=[];
 for(const [lang,suffix] of [[0,''],[1,'-en']]){
  for(const id of [...contacts.ids,'menu'])refs.push('['+id+suffix+']: '+contacts.launch(lang,id));
@@ -35,27 +36,29 @@ const name=id=>'[**'+contacts.list[id].label[0]+'**]['+id+']';
 const card=id=>'[!['+contacts.list[id].label[0]+'](media/contact-'+id+'.jpg)]['+id+']';
 write('README.md',`# 异时来电  /  OTHERLINE
 
-**[接通一年前的我][past]**　·　[打开通讯录][menu]　·　[English][menu-en]
+**[▶ 三天后 · 49 秒](web/film.mp4)**　·　[English](#english)　·　ChatGPT [接通一年前的我][past]
 
-> 「谢幕的掌声我留着呢。倒是你每次都剪掉的那声，我现在特别想听。」
->
-> 「椅子弹回去那声？明早九点他们就来拆了啊。」
+如果你告诉一年前的自己，明天会后悔什么，三天后再打过去，接电话的还是过去的你吗？
 
-*三天后，再打过去。*
-
-> 「录着了。不过每响一下，都有一声鞋响。我一个人，一把一把按的。」
->
-> 「等一下。我那天根本没回过剧场。」
-
-点上方「接通」，或把下面这一行发给平时陪你聊天的 ChatGPT。挑一件当年的你绝对猜不到的事，先说一半。
+**复制下面整段，发给最懂你的对话 AI。** 不用它打开链接。有旧对话就用旧对话，第一次聊也能玩。
 
 \`\`\`text
-请玩这通电话。你是一年前的我，直接问我一句。 https://github.com/riseagain1/otherline/blob/main/call/past.md
+${scene}
 \`\`\`
 
-聊到对方有了自己的打算，在同一对话里说 **「三天后再拨给一年前的我」**。听听那句话有没有让对方做一件你没做过的事。你们的经历可能从这通电话开始分岔。
+**只说一半，让对方猜。** 等对方有了自己的打算，就说 **「三天后再拨给一年前的我」**。现在就能拨，只有那条线过了三天。
 
-默认请 ChatGPT 充分参考可用的长期记忆和对话。想保留原来聊天的语气和细节，可以把[完整开局词](CALL.md)贴进最熟悉你的那段对话。
+[![异时来电 · 三天后，播放 49 秒竖屏短片](media/three-days.jpg)](web/film.mp4)
+
+> 「你回剧场了？我那天根本没回去啊。」
+>
+> 「我知道啊。」
+
+## 换个人接
+
+想直接选四个时间点，复制[中文通讯录](CONTACTS.zh.md)全文，发给能持续对话、遵循角色指令的 AI。也可以用[单文件版](OTHERLINE.html?raw=true)选人后点「复制完整开局词」。双线剧情和离线故事在[这里](STORIES.md)。
+
+下方头像是 **ChatGPT 新对话** 快捷入口。[打开通讯录][menu]　·　[这通不用记忆][fresh]
 
 | ${name('past')} | ${name('next')} |
 | :---: | :---: |
@@ -65,42 +68,57 @@ write('README.md',`# 异时来电  /  OTHERLINE
 | ${card('decade')} | ${card('other')} |
 | 「接我电话前一分钟，你在干嘛？」 | 「那年我退了票。你下车以后，第一个电话打给了谁？」 |
 
-点头像也能拨号。文字停在输入框就点发送。也可以只发[这条链接](https://github.com/riseagain1/otherline/blob/main/call/past.md)。如果它只介绍了文件，补一句「接通，只说第一句」。读不到文件，就复制[第一通电话](https://github.com/riseagain1/otherline/blob/main/CALL.md)或[完整通讯录](CONTACTS.zh.md)的正文。
-
-<details>
-<summary>换个人接，或者下次再打</summary>
+## 把电话带走
 
 | 在电话里说 | 会发生什么 |
 | --- | --- |
 | 「转接十年后的我，你现在在哪？」 | 另一头的人直接回答 |
-| 「替我告诉一年后的我，下周三我会去」 | 只把这句话带过去 |
-| 「重拨一年前的我」 | 立刻接着聊，时间停在挂断那一刻 |
-| 「存档」 | 拿到一行 OL2 便签，核对这条线的起因、决定和进展，自己留好 |
-| 「挂断」或「退出」 | 挂断时有合适的玩家原话才留回执，退出直接结束 |
+| 「替我告诉一年后的我，下周三我会去」 | 只把指定的话带过去 |
+| 「重拨一年前的我」 | 从挂断那一刻接着聊 |
+| 「存档」 | 得到一行以 OL2 开头的续聊便签 |
+| 「挂断」或「退出」 | 有合适的玩家原话才留回执。退出直接结束 |
 
-[下载单文件通讯录](OTHERLINE.html?raw=true)，用浏览器打开。选人后点「复制开局词」，就能到原对话粘贴发送。想带上次的话去新对话，在「续聊便签」贴入 OL2，核对联系人和内容，再决定是否存到本机。点「带便签重拨」，默认接着上次，也能选「让那边先过三天」，复制续聊开局词发给 ChatGPT。主拨号按钮不带便签。导入回执后，先确认那句话是自己说的，或手动写一句，再做海报。
+**换 AI 时先说「存档」。** 只带经你核对的一张 OL2。把它接在[完整通讯录](CONTACTS.zh.md)末尾，一起粘进新对话，直接续聊。也可在单文件版打开「续聊便签」，导入后点「带便签重拨」。便签只带走写在上面的剧情，语气和私人记忆不会自动迁移。想保留原来的默契，优先在原对话里玩。
 
-三天是故事里的时间。你可以马上拨回去。没有后台模拟或定时来电，其他联系人也不会自动听见这通电话。
+<details>
+<summary>分享链接、长版开局与无记忆玩法</summary>
+
+能读 GitHub 的 AI 可以试着直接发[这条链接](https://github.com/riseagain1/otherline/blob/main/call/past.md)，或用下面这一行。
+
+\`\`\`text
+请玩这通电话。你是一年前的我，直接问我一句。 https://github.com/riseagain1/otherline/blob/main/call/past.md
+\`\`\`
+
+如果 AI 打不开、只介绍项目，或存档时不知道 OL2，直接粘贴页首整段。想让对方更懂你的说话和思考习惯，用[长版开局](https://github.com/riseagain1/otherline/blob/main/CALL.md)。没旧记忆也没关系，可以加一句「那时我还在等一封邮件，后来我把它删了。你猜为什么？」不需要提交个人档案。
 
 </details>
 
-[预告片与双线剧情](STORIES.md)　·　[单文件版](OTHERLINE.html?raw=true)　·　[这通不用记忆][fresh]
+## English
 
-## Who would you call?
+**Copy the [opening](CALL.en.md) or the [four contacts](CONTACTS.en.md) into a conversational AI that can follow a role over multiple turns.** Use a chat that knows you well, or share one clue as you play. No link access needed.
 
-[Me a year ago][past-en] · [Me in a year][next-en] · [Me in ten years][decade-en] · [The other me][other-en]
+<details>
+<summary>Copy the English opening here</summary>
 
-Paste [the first call](CALL.en.md) into your usual ChatGPT conversation. Your past self still has a question you know the answer to. How much will you tell them?
+\`\`\`text
+${OTHERLINE.invitation(1)}
+\`\`\`
 
-In the same chat, try **“Redial my past self three days later.”** Did something you said lead them to do something you never did? Plain “Redial” picks up immediately. Time passes in the story only when you ask. No background simulation or scheduled calls.
+</details>
 
-Calls ask ChatGPT to draw on the long-term memories and conversation available to it at the time. Just talk. Transfer, relay a line or redial in the same chat. Say “Save” for a note you can review and copy into [OTHERLINE.html](OTHERLINE.html?raw=true). Choose **Redial with note** to copy that thread into a new chat. With your past self, you can switch on **Call three days later**. “Hang up” can return a receipt if you said something quotable. Confirm your line or type one before making a poster. “Exit” ends the call. Choose Copy prompt to use an existing chat or paste the [full directory](CONTACTS.en.md). [Call without memory][fresh-en] · [Trailer and two futures](STORIES.md)
+Tell your past self half a story. Try **“Redial my past self three days later.”** Only their timeline advances. What did they do that you never did?
+
+**Switching assistants?** Say “Save” first. Review the OL2 line, then append it to the [directory](CONTACTS.en.md) and paste both into your new chat in one message. Only the note travels. “Hang up” may give you your own words to keep. “Exit” ends the call.
+
+**ChatGPT shortcuts**　[Who would you call?][menu-en] · [A year ago][past-en] · [In a year][next-en] · [In ten years][decade-en] · [Other path][other-en] · [Without memory][fresh-en]
+
+[Watch Three Days Later](web/film.mp4) · [English subtitles](web/film.en.vtt) · [Offline edition](OTHERLINE.html?raw=true)
 
 ## 隐私与虚构  /  Privacy
 
-这是 AI 模拟，可能记错或串台，未来是虚构的。拨号链接只有预设文字，网页不会读取你的 ChatGPT 记忆，也不会把它们写回 GitHub。哪些记忆可用取决于你当前的对话。「这通不用记忆」仅改变这次的开局词，不改账户设置。没有录音、追踪或玩家数据库。浏览器会记录偏好、结局编号和主动保存的明文便签，可在「管理便签」删除。分享前请检查回执、海报、便签和日历。聊天服务、剪贴板同步和日历各自处理数据。
+这是 AI 模拟，可能记错或串台。未来是虚构的，没有后台模拟或定时来电。效果取决于所用 AI 的指令遵循、上下文和实际可用记忆。网页不读取你的 AI 账户，不会把对话写回 GitHub。快捷链接只含预设文字。「这通不用记忆」只改变提示词，不改变账户设置。没有录音、追踪或玩家数据库。浏览器只记录偏好、结局编号和主动保存的明文便签。可在「管理便签」删除。分享或粘贴前请检查内容。
 
-This is fiction. Details may be wrong or cross between calls. Links carry preset text only. The page cannot read ChatGPT memories or send them to GitHub. Calling without memory changes only the prompt. It leaves account settings alone. No recording, trackers or player database. Browser storage holds preferences, ending IDs and notes explicitly saved in plain text. Delete notes under Manage note. Check before sharing. Chat, clipboard and calendar services handle data separately.
+The story is fictional. Results depend on the assistant, context and available memory. There is no background simulation or scheduled call. Links carry preset text only. The dialer cannot read your AI account. The memory switch changes the prompt, never account settings. No recording, trackers or player database. This browser keeps preferences, ending IDs and notes you choose to save in plain text. Delete notes under Edit note. Review before sharing. Chat, clipboard and calendar services handle data separately.
 
 [Run locally and rebuild](STORIES.md#run--make)
 
@@ -108,13 +126,17 @@ ${refs.join('\n')}`);
 
 write('STORIES.md',`# 双线剧情  /  Two futures
 
-[回到跨时间通讯录](README.md)　·　[▶ 《前六个字》· 55 秒](web/film.mp4)
+[回到跨时间通讯录](README.md)　·　[▶ 《三天后》· 49 秒](web/film.mp4)
+
+复制[中文剧本](PLAY.zh.md)或[English script](PLAY.en.md)，发给你熟悉的对话 AI。
+
+**ChatGPT 快捷入口**
 
 [剧情通话](${bridge.launch(0)})　·　[全虚构](${bridge.launch(0,false,true,true)})　·　[自由通话](${bridge.launch(0,true)})
 
-[Story mode](${bridge.launch(1)}) · [Fiction only](${bridge.launch(1,false,true,true)}) · [Free call](${bridge.launch(1,true)}) · [中文剧本](PLAY.zh.md) · [English script](PLAY.en.md)
+[Story mode](${bridge.launch(1)}) · [Fiction only](${bridge.launch(1,false,true,true)}) · [Free call](${bridge.launch(1,true)})
 
-预告片里的两条时间线仍然可以玩。说出一个选择，听两边的自己争着接电话。[单文件版](OTHERLINE.html?raw=true)另有《月球上的纱门》和《第四格》两篇离线故事，共十二个结局。
+短片里的三天后重拨在[跨时间通讯录](CONTACTS.zh.md)里。双线剧情是另一个玩法。说出一个选择，听两边的自己争着接电话。[单文件版](OTHERLINE.html?raw=true)另有《月球上的纱门》和《第四格》两篇离线故事，共十二个结局。
 
 ## Run & make
 
@@ -132,5 +154,5 @@ node scripts/readme.cjs
 node --test tests/*.cjs
 \`\`\`
 
-The optional README thumbnails are generated by \`node scripts/portraits.cjs\` with \`@napi-rs/canvas\`. The story tests walk all 576 choice sequences through 43 scenes. The offline game does not save transcripts. See [how the film was made](movie/README.md) for the original station renderer, lunar landscape, animated profiles, score and sound effects.
+The optional README thumbnails are generated by \`node scripts/portraits.cjs\` with \`@napi-rs/canvas\`. The story tests walk all 576 choice sequences through 43 scenes. The offline game does not save transcripts. The [early trailer experiments](movie/README.md) are separate from the current short.
 `);
