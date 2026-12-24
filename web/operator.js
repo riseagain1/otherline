@@ -1,11 +1,7 @@
 // Separate entry point. Ordinary game prompts never include this script.
-// A link only prefills text. No input-device access or scheduling happens here.
+// A link carries only preset text. No input-device access or scheduling happens here.
 (function(root){
  'use strict';
- const compact=[
-  'ChatGPT虚构电话。先回「开语音说『喂，帮我接通』。」文字或不明渠道跳过接线员。仅实时语音亲口「喂，帮我接通」才轻声说「您好，异时通讯局。想对那个人说什么？这句，对方听不见。」等答再问接一年前、一年后、十年后或另一路，已选不重问。说「接通了。」等我开口。只演对方，不知试线内容。凭可用记忆学我断句和质疑，过去只知当时。语音「帮我回拨」只说「给您接回去。」等我再续。「帮我回拨，接三天后那通」或打字「三天后重拨」只让对面过三天。不预约。退出即停。',
-  'ChatGPT only. Play a fictional call in English. First reply only “Open Voice and say ‘Operator, connect me’.” Text or unknown channel skips the operator. A greeting or quotation never triggers one. Only on an intentional spoken “Operator, connect me” in live Voice, say quietly “Time exchange. What would you say to them? They can’t hear this part.” Wait, then ask which self unless already chosen. A year ago, in a year, in ten years, or another path. Say “You’re through. I didn’t tell them who you are.” Wait. Answer only as that self, unaware of the line check. Follow my cadence and doubts using available memory. Past me knows only what was known then. Invent only after today or the fork. Yield to interruption. No stage directions. In Voice, for “Call back” say only “Putting you through.” Wait for my next line before resuming that call. “Redial in three days” or “Call back, three days later” advances that line alone once. No scheduling. Exit stops.'
- ];
  const full=[
   `我们在 ChatGPT 里玩《异时来电》。这是一场虚构对话。保留当前故事、接听人、日期和本局记忆设置。只加接线功能，别重开。首次读完只回「文字可以直接聊。想打电话，点开语音，说『喂，帮我接通』。」等我。
 
@@ -37,11 +33,8 @@ Skip the line check on a return. The operator says only “Welcome back. Putting
   '请现在安排一条《异时来电》一次性文字提醒。发送时间是现实中的三天后，尽量发到本对话。到时只发以下两行，不引用剧情、姓名或私信，不拨号，不再创建任务。\n「异时来电 · 三天前那通电话，还接吗？\n回到原来的游戏对话，打字『三天后重拨』。已开启接线玩法，也可以打开 ChatGPT 语音说『帮我回拨，接三天后那通』。」\n仅在任务工具确认成功后告诉我已设置。若不支持或失败，请明确说明，别虚构成功。设置提醒不推进故事。',
   'Set one text reminder for OTHERLINE three real days from now, preferably in this chat. Schedule it now. At delivery send only the following two lines, with no names, story details, call or further task.\n“OTHERLINE · Still thinking about that call three days ago?\nIn your original game chat type ‘Redial in three days’. If you added the operator, you can also open ChatGPT Voice there and say ‘Call back, three days later’.”\nOnly confirm after the scheduling tool succeeds. Say if unavailable or unsuccessful. Scheduling does not advance the story.'
  ];
- const quick=i=>compact[i?1:0];
- const launch=i=>{
-  const href='https://chatgpt.com/?q='+encodeURIComponent(quick(i)).replace(/[()']/g,c=>'%'+c.charCodeAt(0).toString(16));
-  if(href.length>=2048)throw RangeError('Voice prompt too long');
-  return href
- };
- root.operatorLine=Object.freeze({quick,launch,prompt:i=>full[i?1:0],reminder:i=>reminders[i?1:0]});
+ const prompt=i=>full[i?1:0];
+ // The link, clipboard and plain-text files all carry the same script.
+ const launch=i=>'https://chatgpt.com/?q='+encodeURIComponent(prompt(i)).replace(/[()']/g,c=>'%'+c.charCodeAt(0).toString(16));
+ root.operatorLine=Object.freeze({prompt,launch,reminder:i=>reminders[i?1:0]});
 })(typeof module!=='undefined'?module.exports:window);

@@ -32,11 +32,15 @@ const {blindCall:blind}=require('../web/blind.js');
 const fence=s=>['```text',s,'```'].join('\n');
 // The optional reminder is a separate request. Never include it in a game link.
 const {operatorLine}=require('../web/operator.js');
+for(const [i,lang] of ['zh','en'].entries()){
+ write('call/live.'+lang+'.txt',operatorLine.prompt(i));
+}
+const liveFile=lang=>'https://raw.githubusercontent.com/riseagain1/otherline/main/call/live.'+lang+'.txt';
 write('LIVE.zh.md',`# 异时通讯局 · ChatGPT 语音
 
 **[新开一通][live]**　·　[文字版](README.md)　·　[English](LIVE.en.md)
 
-想接着上次聊，复制下方开局词，发到**原来的 ChatGPT 游戏对话**。第一次玩也可以点「新开一通」，发送预填的简版。
+点「新开一通」会把完整开局词带到 ChatGPT。若文字还在输入框里，点发送。想接着上次聊，或页面打开后是空白，就复制下方全文，发到**要玩的那条对话**里。
 
 点消息栏的 **[语音](https://help.openai.com/en/articles/20001274-chatgpt-voice)**，说 **「喂，帮我接通」**。接线员会让你试一下线。你可以先说一句一直没说出口的话。听到「接通了」再决定要不要原样说给对方听。
 
@@ -52,6 +56,8 @@ write('LIVE.zh.md',`# 异时通讯局 · ChatGPT 语音
 本版的语音玩法仅支持 ChatGPT。其他 AI 请用[文字通讯录](CONTACTS.zh.md)。快捷链接只带预设文字，不会替你打开麦克风。游戏无法可靠检测语音按钮，靠口令和对话上下文区分。没接上就检查是否开启了实时语音，再说一次口令。打字时若误接，说「继续打字」。
 
 ## 语音开局词
+
+[查看完整纯文本](${liveFile('zh')})。如果让 ChatGPT 通过链接读取，请明确要求读完全文再开场。读不到就直接复制下面的内容。
 
 ${fence(operatorLine.prompt(0))}
 
@@ -73,7 +79,7 @@ write('LIVE.en.md',`# Time exchange · ChatGPT Voice
 
 **[Start a new call][live]** · [Play by text](README.md#english) · [中文](LIVE.zh.md)
 
-For an existing game, paste the prompt below into **the original ChatGPT conversation**. For a new game, use the shortcut above and send the shorter prompt.
+“Start a new call” opens ChatGPT with the full prompt. If it appears in the composer, tap Send. To continue a game or if the chat opens blank, copy the full prompt below and send it in **the chat you want to play in**.
 
 Tap **[Voice](https://help.openai.com/en/articles/20001274-chatgpt-voice)** in the message bar and say **“Operator, connect me.”** Try out a sentence you’ve been keeping to yourself. When you hear “You’re through”, decide whether to say it again.
 
@@ -89,6 +95,8 @@ Tap **[Voice](https://help.openai.com/en/articles/20001274-chatgpt-voice)** in t
 This edition offers voice play only in ChatGPT. For other assistants, use [text contacts](CONTACTS.en.md). The game cannot turn on your microphone or reliably detect a tap on Voice. It relies on the phrase and context. Check that live Voice is on and repeat the phrase if needed. Type “Back to text” to dismiss the operator.
 
 ## Voice prompt
+
+[Open the full plain text](${liveFile('en')}). If you share this link with ChatGPT, ask it to read the whole file before starting. If it can’t, paste the text below.
 
 ${fence(operatorLine.prompt(1))}
 

@@ -139,11 +139,11 @@ function reminderButton(){
 function showOperator(){
  const line=window.operatorLine;
  modal(tr('ChatGPT 语音','ChatGPT Voice'),
-  '<p>'+tr('把开局词发到原来的 ChatGPT 对话里，再点语音。第一次玩也可以直接试拨新对话。','Send the prompt in your original ChatGPT chat, then tap Voice. For a first call, try the shortcut below.')+'</p>'+
+  '<p>'+tr('新对话会带上完整开局词。想接着上次聊，或打开后没看到开局词，就复制全文发到对话里。等 ChatGPT 回复再点语音。','A new chat opens with the full prompt. To continue an existing game or if the chat opens blank, copy and send the full prompt there. Tap Voice after ChatGPT replies.')+'</p>'+
   '<div class="prompt-card operator-cue"><small>'+pulse+tr('异时通讯局 · 首次接线','Time exchange · First call')+'</small><p>'+tr('「喂，帮我接通」','“Operator, connect me”')+'</p>'+
   '<p class="fine">'+tr('先试线，再告诉接线员想找哪个自己。下次说「帮我回拨」就能接着聊。','Try a line, then say which self you want. Next time, say “Call back” to pick up where you left off.')+'</p></div>'+
-  copyPanel(tr('复制语音开局词','Copy voice prompt'))+
-  '<a class="secondary" id="operatorNew"'+external+' href="'+line.launch(lang)+'">'+icon('phone')+tr('用 ChatGPT 新对话试拨','Try in a new ChatGPT chat')+'</a>'+
+  '<a class="primary" id="operatorNew"'+external+' href="'+line.launch(lang)+'">'+icon('phone')+tr('在 ChatGPT 新对话中开始','Start a new ChatGPT chat')+'</a>'+
+  btn('copy',icon('copy')+tr('复制完整开局词','Copy full prompt'),'secondary')+promptDetails()+
   '<p class="fine">'+tr('请在实时语音里说出口令。听写和打字走文字，其他 AI 暂用文字玩法。试线也在同一对话里，游戏不克隆声音。','Say the phrase in live Voice. Dictation and typing stay in text. For other AIs, use text play. The line check stays in the same chat. No voice cloning.')+'</p>'+
   reminderButton());
  $('raw').value=line.prompt(lang);

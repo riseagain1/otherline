@@ -18,16 +18,19 @@ test('both language editions have an isolated ChatGPT Voice page and opt-in remi
   assert.match(guide,i?/only in ChatGPT.*other assistants.*text/i:/仅支持 ChatGPT.*其他 AI.*文字/);
   assert.deepEqual(blocks(guide),[op.prompt(i),op.reminder(i)]);
   assert.ok(guide.includes('[live]: '+op.launch(i)));
-  assert.ok(op.launch(i).length<2048);
+  const raw=i?'call/live.en.txt':'call/live.zh.txt';
+  assert.equal(file(raw),op.prompt(i)+'\n');
+  assert.ok(guide.includes('(https://raw.githubusercontent.com/riseagain1/otherline/main/'+raw+')'));
+  assert.doesNotMatch(guide,/简版|shorter prompt/);
+  assert.equal(op.quick,undefined);
   const url=new URL(op.launch(i));
   assert.equal(url.origin,'https://chatgpt.com');
-  assert.deepEqual([...url.searchParams],[['q',op.quick(i)]]);
+  assert.deepEqual([...url.searchParams],[['q',op.prompt(i)]]);
   assert.equal(op.launch(i,'PRIVATE NOTE'),op.launch(i));
-  for(const s of [op.quick(i),op.prompt(i)]){
-   assert.match(s,i?/ChatGPT.*Operator, connect me.*Call back, three days later/s:/ChatGPT.*喂，帮我接通.*帮我回拨，接三天后那通/s);
-   assert.match(s,i?/unknown channel|channel is unclear/:/不明渠道|渠道不明/);
-   assert.doesNotMatch(s,/创建一次性文字提醒|Set one text reminder/);
-  }
+  const s=op.prompt(i);
+  assert.match(s,i?/ChatGPT.*Operator, connect me.*Call back, three days later/s:/ChatGPT.*喂，帮我接通.*帮我回拨，接三天后那通/s);
+  assert.match(s,i?/channel is unclear/:/渠道不明/);
+  assert.doesNotMatch(s,/一次性文字提醒|Set one text reminder/);
   assert.match(op.prompt(i),i?/Text messages always bypass the operator.*Stop. Wait for my next line/s:/文字里永远不演接线员.*立即停住，等我下一句/s);
   assert.match(op.reminder(i),i?/one text reminder.*three real days.*no names.*succeeds/s:/一次性文字提醒.*现实中的三天后.*不引用剧情.*确认成功/s);
   assert.doesNotMatch(op.reminder(i),/https?:|OL2\||PRIVATE NOTE/);
@@ -71,7 +74,7 @@ test('the full voice instructions keep the rehearsal private in fiction and a ca
   assert.match(s,i?/memory setting.*No hindsight.*clocks separate/s:/本局的记忆范围.*过去只知当时.*各线分别记事、计时/s);
   assert.match(s,i?/Ordinary redial skips no time.*reminder alone changes nothing.*never adds another three days/s:/普通回拨不跳时间.*不重复加天.*提醒本身不推进剧情/s);
   assert.match(s,i?/No catchphrase mimicry, voice samples, voiceprints or cloning/:/不做声纹识别或音色克隆/);
-  for(const t of [s,op.quick(i)])assert.match(t,i?/No scheduling|Never initiate a task/:/不预约|不主动建任务/);
+  assert.match(s,i?/Never initiate a task/:/不主动建任务/);
  }
 });
 

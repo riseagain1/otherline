@@ -137,6 +137,7 @@ test('voice stays on the ChatGPT path and an optional text reminder is a separat
   assert.equal(get('operator').href,undefined);
   click('operator');
   assert.equal(get('operatorNew').href,line.launch(lang));
+  assert.equal(new URL(get('operatorNew').href).searchParams.get('q'),get('raw').value);
   assert.notEqual(get('operatorNew').href,textHref);
   assert.match(get('inner').markup,lang?/Operator, connect me.*Call back.*other AIs, use text/:/喂，帮我接通.*帮我回拨.*其他 AI 暂用文字玩法/);
   assert.doesNotMatch(get('inner').markup,/PRIVATE-CALL/);
