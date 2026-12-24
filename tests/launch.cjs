@@ -22,11 +22,18 @@ test('compact mode links use only public presets and fit within 2048 characters'
 });
 test('README, copyable rules and offline build match source',()=>{
  const readme=file('README.md'), html=file('OTHERLINE.html');
- assert.ok(readme.indexOf(bridge.launch(0))<120);
+ const dial=require('../web/contacts.js').contacts.launch;
+ const first=readme.indexOf(dial(0,'past'));
+ assert.ok(first>=0&&first<120);
+ for(const asset of ['contacts','memories','portraits'])assert.ok(html.includes(file('web/'+asset+'.js')));
  for(const lang of [0,1]){
   const spec=lang?OTHERLINE.en:OTHERLINE.zh;
   assert.equal(file('PLAY.'+(lang?'en':'zh')+'.md'),spec+'\n');
-  for(const actual of [readme,html])assert.ok(actual.includes(spec));
+  const directory=OTHERLINE.book(lang,'menu');
+  assert.equal(file('CONTACTS.'+(lang?'en':'zh')+'.md'),directory+'\n');
+  assert.ok(readme.includes(directory));
+  assert.ok(html.includes(spec));
+  assert.ok(html.includes(file('web/protocol.js')));
   for(const variant of [[false,true,false],[true,true,false],[false,true,true]])
     assert.ok(readme.includes(']('+bridge.launch(lang,...variant)+')'));
  }

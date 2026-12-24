@@ -4,91 +4,103 @@ const {OTHERLINE}=require('../web/protocol.js');
 const dir=__dirname+'/../';
 fs.writeFileSync(dir+'PLAY.zh.md',OTHERLINE.zh+'\n');
 fs.writeFileSync(dir+'PLAY.en.md',OTHERLINE.en+'\n');
+const {contacts}=require('../web/contacts.js');
+const dial=(id,en=false,known=false)=>contacts.launch(+en,id,known);
+const card=id=>'[!['+contacts.list[id].label[0]+'](media/contact-'+id+'.jpg)]('+dial(id)+')';
+const name=id=>'[**'+contacts.list[id].label[0]+'**]('+dial(id)+')';
+for(const [lang,script] of [['zh',OTHERLINE.directoryZh],['en',OTHERLINE.directoryEn]])
+ fs.writeFileSync(dir+'CONTACTS.'+lang+'.md',script+'\n');
 fs.writeFileSync(dir+'README.md',`# 异时来电  /  OTHERLINE
 
-**[📞 在 ChatGPT 接听](${bridge.launch(0)})**　·　[Answer in English](${bridge.launch(1)})　·　[▶ 前六个字 · 55 秒](web/film.mp4)
+**[📞 打给一年前的我](${dial('past')})**　·　[在 ChatGPT 打开通讯录](${dial('menu')})　·　[English](${dial('menu',true)})
 
-> 🟢 **明年今天**<br>
-> 喂，是我。你手边有什么？我得确认咱俩是同一个人。
+> 「等下，你是明年的我？那说件我绝对猜不到的事。」
 
-一年后的你打来电话。先别问最后选了哪条路。听听他那边的声音，问问他今天怎么回的家。**你能猜出来吗？**
+这一年发生的事，你知道，他还不知道。先挑一件最离谱的，只说一半。**让他猜。**
 
-点「在 ChatGPT 接听」。如果开局词停在输入框里，点发送。只拿到这个仓库网址？把它发给 ChatGPT，若看到项目介绍，补一句 **「接听，按 README 用中文和我玩」**。也可以直接复制下面这行。
+点头像就能拨号。通话在 ChatGPT 里进行，开局词如果停在输入框里，点发送。
+
+| ${name('past')} | ${name('next')} |
+| :---: | :---: |
+| ${card('past')} | ${card('next')} |
+| 把后来发生的事，亲口告诉他。 | 「你刚才在哪儿？我猜三次。」 |
+| ${name('decade')} | ${name('other')} |
+| ${card('decade')} | ${card('other')} |
+| 「我现在天天做的事，你还在做吗？」 | 「我退了那张车票。你上车之后呢？」 |
+
+**第一次玩，直接说人话。** 不用给履历，不用带着人生难题。可以聊到一半突然问「你觉得我现在还在干这个吗？」也可以只跟一个人聊一晚上。没有倒计时。
+
+如果是把 GitHub 网址发给 ChatGPT，可能会先看到项目介绍。补一句「打开通讯录」，或者复制整行。
 
 \`\`\`text
-https://github.com/riseagain1/otherline 接听。用中文按 README 和我玩《异时来电》，只发第一通来电，等我回答。
+https://github.com/riseagain1/otherline 按 README 和我玩跨时间通讯录。接通一年前的我，我来剧透，只说第一句。
 \`\`\`
 
-[![异时来电 · 一年后的我正在呼叫 · OTHERLINE](media/cover.jpg)](${bridge.launch(0)})
+## 让他更像你
 
-## 想接哪一通？
+- **给他一句原话。** 「我听到这种事，一般会说『等等，这俩事怎么连起来的？』」他会学习你先质疑什么、怎么开玩笑。
+- **当场纠正。** 「不像我，我会先问你怎么认识他的。」让他按这个反应重说。
+- **[同意熟人模式，打给一年前的我](${dial('past',false,true)})**。只借用 ChatGPT 已能看到、符合那个时间点的日常线索。默认只用这局。如果新对话没有背景，把[完整版](CONTACTS.zh.md)贴到熟悉你的对话，末尾写「开启熟人模式，接通一年前的我」。
 
-[**用我这局说的事**](${bridge.launch(0)})　说出手边的一件东西，再告诉他一个还拿不准的选择。只想试试？「一根缠着蓝胶带的鼓棒。我该辞掉琴行的工作，跟他们跑三个月巡演吗？」
+## 你控制这通电话
 
-[**全虚构**](${bridge.launch(0,false,true,true)})　今晚最后一班车，你有一张单程票。不用说自己的事。
+| 想做什么 | 在同一个对话里说 |
+| --- | --- |
+| 换联系人 | 「通讯录」或「转接十年后的我」 |
+| 跨时间传话 | 「替我告诉一年后的我，下周三我会去。」 |
+| 找回刚才那个人 | 「重拨一年前的我」 |
+| 换个对话接着聊 | 「存档」得到一行 \`OL2\`，自己检查、保存。再贴给下次的联系人 |
+| 留一句话 | 「挂断」得到一行 \`OL1\` 回执。只想停止就说「退出」 |
 
-[**自由通话**](${bridge.launch(0,true)})　想和眼前的他多聊一会儿，就一直聊下去。说「继续剧情」让时间往前走。
-
-想试 **熟人模式**？在有相关背景的对话里，贴入[完整开局词](PLAY.zh.md)，末尾加「我同意熟人模式」。这允许借用一处当前可见的普通生活细节。默认关闭，也可能没有可用的线索。
-
-你可以直接问「所以你到底去了没？」，也能说「换线」「合并」「传话」「回拨」「挂断」。说「退出」停止扮演。如果聊久了没人打断，直接说「换线」。想收回执就说「挂断」。如果对话是空白的，展开下面的备用开局词。
+**想留住这通电话？** [下载单文件通讯录](OTHERLINE.html?raw=true)，保存后用支持 JavaScript 的浏览器打开。点联系人和「续聊便签」，贴入 OL2 或自己写一句。确认后可选择只存在本机。下次点「接着聊」，检查开局词，复制到 ChatGPT 发送。回执可做成海报或存进明年的日历。GitHub 文件预览不能运行游戏。
 
 <details>
-<summary>复制到 ChatGPT · 内含剧情规则</summary>
+<summary>入口打开后是空白的？复制这里的开局词</summary>
 
 \`\`\`text
-${bridge.quick[0]}
+${contacts.quick(0,'past')}
 \`\`\`
 
-[中文版完整规则](PLAY.zh.md)
+[完整通讯录规则](CONTACTS.zh.md)
 
 </details>
 
-## Take the call
+## Who would you call?
 
-[Answer in ChatGPT](${bridge.launch(1)}) · [Fiction only](${bridge.launch(1,false,true,true)}) · [Free call](${bridge.launch(1,true)})
+[Me a year ago](${dial('past',true)}) · [Me in a year](${dial('next',true)}) · [Me in ten years](${dial('decade',true)}) · [The other me](${dial('other',true)})
 
-You pick up. It’s you, a year from today. Can you work out which choice you made? Send the prefilled text, name something within reach, then tell the caller what you're torn about. Try “Switch”, “Merge”, “Relay”, “Call back” or “Hang up”. Say “Free call” to stay with one voice and “Resume story” to move on. “Exit” stops the roleplay.
+You get to be the caller from the future. Tell your past self half of something that happened this year. Let them guess the rest. Try “Not like me” to correct a reaction, “Contacts” to switch, “Relay” to pass a sentence or “Redial” to pick up where you left off. “Hang up” gives you a receipt. “Exit” ends the roleplay.
+
+By default, the caller uses what you offer this time. To allow ordinary, time-appropriate details already visible in a conversation, paste the [full directory](CONTACTS.en.md) into that chat and add “Familiar mode. Call me a year ago.” If the links open blank, use that file without the extra line.
+
+Say “Save” for a short OL2 note. Download [OTHERLINE.html](OTHERLINE.html?raw=true), open it in a browser, choose EN and select the matching contact. Use Call note to review or store the note on this device. Use Resume to prepare a new prompt, then paste it into ChatGPT yourself. Receipt turns an OL1 line into a poster or calendar event.
+
+## 双线剧情  /  Two futures
+
+[▶ 《前六个字》· 55 秒](web/film.mp4)　·　[剧情通话](${bridge.launch(0)})　·　[全虚构](${bridge.launch(0,false,true,true)})　·　[自由通话](${bridge.launch(0,true)})
+
+[Story mode](${bridge.launch(1)}) · [Fiction only](${bridge.launch(1,false,true,true)}) · [Free call](${bridge.launch(1,true)}) · [中文剧本](PLAY.zh.md) · [English script](PLAY.en.md)
+
+预告片里的两条时间线仍然可以玩。说出一个选择，听两边的自己争着接电话。单文件版另有《月球上的纱门》和《第四格》两篇离线故事，共十二个结局。
 
 <details>
-<summary>If the chat opens blank, copy this starter · spoilers</summary>
+<summary>在对话中主持游戏 / For chat hosts</summary>
 
-\`\`\`text
-${bridge.quick[1]}
-\`\`\`
+玩家说「接听」时默认接通一年前的我。玩家说「通讯录」时让他选。明确要求双线剧情时使用 [PLAY.zh.md](PLAY.zh.md)。遵循玩家选的语言和联系人。When asked to play, use the selected contact and language. An unspecified “Answer” connects past me. Only show the directory on request. Use [PLAY.en.md](PLAY.en.md) for the original two-future story.
 
-For opt-in familiar mode, paste the [full English prompt](PLAY.en.md) in a chat with context and add “I choose Familiar mode”.
-
-</details>
-
-## 带回一句话  /  Make a keepsake
-
-[下载单文件版](OTHERLINE.html?raw=true)，保存后用支持 JavaScript 的浏览器打开。GitHub 文件预览不能直接运行游戏。点「做回执」，粘贴最后一条回复或 \`OL1｜短标题｜原话\`。没有回执码也能自己写。检查后可保存海报或下载一年后的日历提醒。它不会真的给你打电话。
-
-点「自选玩法」切换素材、通话节奏和是否隐藏选择。点「离线故事」可玩《月球上的纱门》和《第四格》，共十二个结局。
-
-Download [OTHERLINE.html](OTHERLINE.html?raw=true), open the saved file in a browser and choose **EN**. **Receipt** turns a pasted ending or a title and your own words into a poster or calendar event. **Customize** controls how much you share, how long you stay on one line and whether the caller reveals their choice. **Stories** gives you two offline stories and twelve endings.
+${OTHERLINE.directoryZh}
 
 ---
 
-<details>
-<summary>主持规则 / Rules for playing in chat · 剧透 / Spoilers</summary>
-
-When the player asks to play, give only the opening in the player's language, then wait. No software, integrations or tools are required to host a call.
-
-${OTHERLINE.zh}
-
----
-
-${OTHERLINE.en}
+${OTHERLINE.directoryEn}
 
 </details>
 
 ## Privacy  /  隐私
 
-这是互动虚构作品，不能预测未来。聊天模型可能偏离规则。熟人模式默认关闭。静态游戏仅在浏览器本地保存语言、音效、选集和解锁编号。快速链接只包含固定的游戏文字。自填的选择和物品由玩家自行复制到聊天中。发给聊天服务的内容、日历同步和分享的海报各自由你所选的服务处理。请在分享前检查内容。
+这是虚构通话，AI 可能记错细节，也无法预知未来。快速链接仅含预设文字。自填信息通过手动复制带进聊天。游戏没有分析追踪、麦克风录音或玩家数据库。浏览器在本机记住偏好和解锁编号，只有主动保存的便签会以明文留在本机，随时可删。不同联系人由同一聊天模型分角色模拟，不提供安全隔离。分享前请检查便签、海报和日历里的文字。聊天服务、剪贴板同步与日历有各自的数据处理方式。
 
-Interactive fiction. The browser game stores settings and ending IDs locally. No analytics, backend or API key. Quick links contain a fixed starter only. Personal prompts, receipts, images and calendar events leave the game when you choose to copy, import or share them. ChatGPT, your calendar and your sharing destination have their own data practices.
+Interactive fiction. The model may mix up details. The roles are simulated within the same conversation. Links contain preset text only. This app records no audio and runs no analytics. Your browser stores settings, ending IDs and any notes you explicitly save in plain text. Delete notes under each contact. Review personal details before copying or sharing. ChatGPT, clipboard sync and calendar services handle data separately.
 
 ## Run & make
 
@@ -101,10 +113,10 @@ python3 -m http.server 8080 --directory web
 Node 20+ runs the tests and rebuilds the offline file. No package install is needed for gameplay or tests.
 
 \`\`\`sh
-node --test tests/*.cjs
 node scripts/standalone.cjs
 node scripts/readme.cjs
+node --test tests/*.cjs
 \`\`\`
 
-The story tests walk all 576 choice sequences through 43 scenes. The offline game does not save transcripts. See [how the film was made](movie/README.md) for the original station renderer, lunar landscape, animated profiles, score and sound effects.
+The optional README thumbnails are generated by \`node scripts/portraits.cjs\` with \`@napi-rs/canvas\`. The story tests walk all 576 choice sequences through 43 scenes. The offline game does not save transcripts. See [how the film was made](movie/README.md) for the original station renderer, lunar landscape, animated profiles, score and sound effects.
 `);

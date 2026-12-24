@@ -180,3 +180,100 @@ a.primary svg{width:20px;height:20px;flex:none}
  .teaser{font-size:14px}
  html[lang=en] #pickup{font-size:16px;letter-spacing:0}
 }
+
+/* Time contacts */
+body[data-book=on] #signal{display:none}
+body[data-book=on] #field{background:radial-gradient(ellipse at 70% 32%,#1021378c,transparent 54%),radial-gradient(ellipse at 0% 80%,#251d343b,transparent 62%),#06090f}
+.book{max-width:1100px;flex:1;display:grid;grid-template-columns:minmax(300px,4fr) minmax(0,5fr);grid-template-rows:1fr auto;align-items:center;text-align:left;column-gap:clamp(40px,7vw,112px);padding:20px 5% max(22px,env(safe-area-inset-bottom));box-sizing:border-box}
+.directory{width:100%}
+.directory-title,.under-call,.book-nav,.contact{display:flex;align-items:center}
+.directory-title{justify-content:space-between;gap:8px;margin-bottom:17px}
+.directory-title h1{font-size:clamp(1.45rem,2.5vw,2.1rem);font-weight:590;line-height:1.25;letter-spacing:.02em}
+#guide{font-size:14px;color:#b8c7d8;min-height:44px;padding:0 4px}
+#guide:hover{color:white}
+.contact-list{display:grid;gap:7px}
+.contact{width:100%;gap:15px;position:relative;padding:14px 15px;border:1px solid transparent;border-radius:20px;text-align:left;min-height:77px}
+.contact:hover{background:#ffffff08}
+.contact[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 8.5%,transparent);border-color:color-mix(in srgb,var(--accent) 29%,transparent);color:var(--accent)}
+.contact-word{display:grid;gap:4px}
+.contact-word b{font-size:18px;font-weight:590}
+.contact-word small{font-size:14px;color:#a6b4c6}
+.bars{color:var(--accent);margin-left:auto;visibility:hidden;display:flex}
+.bars .pulse{gap:2px}
+.contact[aria-pressed=true] .bars{visibility:visible}
+.avatar{position:relative;display:block;flex:none;width:54px;height:54px;border-radius:50%;background:color-mix(in srgb,var(--accent) 7%,#080c14)}
+.avatar canvas{width:100%;height:100%;display:block}
+.avatar i{height:9px;width:9px;display:block;border-radius:50%;background:var(--accent);border:2px solid #080c14;position:absolute;right:0;bottom:1px}
+.selected{width:100%;text-align:center;display:flex;align-items:center;flex-direction:column}
+.artboard{position:relative;width:min(120%,61svh,620px);aspect-ratio:1.7;isolation:isolate;pointer-events:none}
+.artboard:before{content:"";position:absolute;inset:-14% 0;z-index:-1;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--tone) 8%,transparent),transparent 69%)}
+#portrait{width:100%;height:100%;display:block}
+.identity{position:relative;width:100%;animation:enter .38s both}
+.timestamp{display:flex;align-items:center;justify-content:center;gap:11px;letter-spacing:.1em;color:var(--tone);font:500 14px/1.45 var(--mono)}
+.identity h2{margin:8px 0;font-size:clamp(2rem,4.5vw,3.25rem);letter-spacing:.014em;font-weight:560;line-height:1.25}
+html[lang=en] .identity h2{letter-spacing:-.04em}
+.hello{font-size:17px;color:#c8d3e2;line-height:1.52;text-wrap:balance;min-height:3.04em}
+.phone-actions{width:min(100%,355px);margin-top:16px}
+.dial{border-radius:32px;min-height:58px;font-size:18px;box-shadow:0 0 0 6px color-mix(in srgb,var(--tone) 5%,transparent),0 3px 32px color-mix(in srgb,var(--tone) 9%,transparent)}
+.dial svg{animation:ring 4.3s infinite}
+.under-call{margin-top:15px;justify-content:space-evenly;gap:8px}
+.under-call .link{color:#d1dae6;font-size:15px;gap:6px}
+.under-call .link:hover{color:var(--tone)}
+.book-nav{grid-column:1/-1;justify-content:center;width:100%;gap:15px;margin-top:22px}
+.book-nav .mini{color:#a6b8ca;padding:0 14px}
+.book-nav .mini:hover{color:#fff}
+.book-nav button+button{position:relative}
+.book-nav button+button:before{position:absolute;content:"";height:12px;width:1px;top:calc(50% - 6px);left:-8px;background:var(--edge)}
+.commands{display:grid;gap:11px;border-block:1px solid var(--edge);padding:18px 0}
+.commands strong{color:var(--tone);padding-right:12px}
+.panel p:not(.fine){font-size:16px}
+.panel a.secondary{text-decoration:none;color:#ecf6ff}
+.familiar{border-block:1px solid var(--edge)}
+@media(max-width:799px){
+ .book{display:flex;flex-direction:column;justify-content:space-evenly;max-width:535px;padding:0 max(16px,4.2vw) max(10px,env(safe-area-inset-bottom));text-align:center}
+ .directory-title{margin-bottom:7px}
+ .directory-title h1{font-size:clamp(21px,5.6vw,26px)}
+ .contact-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .contact{flex-direction:column;gap:5px;padding:8px 0 10px;border-radius:17px;justify-content:center;text-align:center}
+ .avatar{width:clamp(42px,12vw,56px);height:clamp(42px,12vw,56px)}
+ .contact-word small,.bars{display:none}
+ .contact-word b{font-size:14px}
+ .artboard{width:min(100%,48svh,453px);margin:1svh auto}
+ .identity h2{font-size:clamp(30px,8.6vw,41px)}
+ .hello{font-size:16px;min-height:auto}
+ .phone-actions{margin-top:clamp(17px,3.5svh,32px);width:min(96%,360px)}
+ .under-call{margin-top:12px}
+ .book-nav{margin-top:6px;flex-wrap:wrap;gap:10px}
+ .book-nav .mini{padding:0 9px}
+ .book-nav button+button:before{left:-5px}
+ .under-call .link{font-size:14px}
+}
+@media(max-width:799px) and (max-height:745px){
+ body[data-book=on] header{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:0}
+ .directory-title{margin-bottom:0}
+ .avatar{height:40px;width:40px}.contact{padding:5px 0;min-height:68px;gap:3px}
+ .artboard{width:min(100%,43svh);margin:0}
+ .identity h2{margin:5px 0;font-size:30px}
+ .dial{min-height:50px;font-size:16px;padding:12px}
+ .phone-actions{margin-top:18px}.under-call{margin-top:7px}
+ .book-nav{margin-top:0}
+}
+@media(max-width:380px){
+ .under-call svg{display:none}.contact-list{gap:2px}
+ .book-nav .mini{padding:0 6px}
+ .hello{max-width:96%;margin:auto}
+}
+@media(min-width:800px) and (max-width:1050px){
+ .artboard{width:min(110%,61svh)}
+ .contact{gap:11px;padding:11px}
+ .book{column-gap:4vw;padding-inline:4vw}
+ .contact-word small{font-size:13px}
+}
+@media(min-width:800px) and (max-height:700px){
+ .artboard{width:min(112%,48svh)}
+ .book{padding-block:4px 10px}.book-nav{margin-top:0}
+ .contact{padding-block:8px;min-height:68px}.directory-title{margin-bottom:8px}
+ .identity h2{font-size:34px}
+ .phone-actions{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){.identity,.dial svg{animation:none}}

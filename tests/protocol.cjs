@@ -37,3 +37,42 @@ test('line breaks and quotes in player details stay inside the same field',()=>{
   assert.ok(!p.includes(raw));
  }
 });
+
+test('directory prompts wait for a choice and direct dial does not take a detour',()=>{
+ const ids=['past','next','decade','other'];
+ for(const lang of [0,1]){
+  const menu=OTHERLINE.book(lang,'menu');
+  assert.equal(menu,lang?OTHERLINE.directoryEn:OTHERLINE.directoryZh);
+  assert.equal(OTHERLINE.book(lang),OTHERLINE.book(lang,'past'));
+  assert.equal(OTHERLINE.book(lang,'unknown'),menu);
+  assert.equal(OTHERLINE.book(lang,'menu',{note:'PRIVATE'}),menu);
+  const names=lang?['Me a year ago','Me in a year','Me in ten years','Me on the other path']:['一年前的我','一年后的我','十年后的我','走了另一条路的我'];
+  for(const [i,id] of ids.entries()){
+   assert.ok(menu.includes((i+1)+'. '+names[i]));
+   const call=OTHERLINE.book(lang,id);
+   assert.ok(call.split('\n').at(-1).includes(names[i]));
+   assert.ok(call.includes(names[i]+(lang?' · This game only':' · 只用本局')));
+   assert.ok(!call.includes('🟢 A'));
+   for(const cmd of (lang?['Directory','Transfer','Relay','Redial','Save','Hang up','Exit','Not like me']:['通讯录','转接','传话','重拨','存档','挂断','退出','不像我']))assert.ok(call.includes(cmd));
+   assert.ok(call.includes('OL1|'));
+   assert.ok(call.includes('OL2|id|'))
+  }
+ }
+});
+
+test('personal clues, speech samples and reminders are optional, quoted and contact-scoped',()=>{
+ for(const lang of [0,1]){
+  const sample={anchor:'paper "lantern"\nnext line',voice:'One more?\u2028No.',note:'five / seven\r\nnew line'};
+  const original=OTHERLINE.book(lang,'decade');
+  const custom=OTHERLINE.book(lang,'decade',{...sample,familiar:true});
+  const details=custom.split(lang?'**Dial settings**':'**拨号设置**').at(-1);
+  assert.ok(details.includes(lang?'Familiar mode':'熟人模式'));
+  const supplied=details.split('\n').filter(s=>s.includes(' = ')).map(s=>JSON.parse(s.slice(s.indexOf(' = ')+3)));
+  assert.deepEqual(supplied,Object.values(sample));
+  assert.equal(OTHERLINE.book(lang,'decade',{familiar:'false'}),original);
+  assert.equal(OTHERLINE.book(lang,'decade',{anchor:'  ',voice:null,note:42}),original);
+  assert.equal(OTHERLINE.book(lang,'decade'),original);
+  assert.ok(!OTHERLINE.book(lang,'next').includes('five / seven'));
+  assert.ok(!OTHERLINE.book(lang,'menu').includes('lantern'))
+ }
+});
