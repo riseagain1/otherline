@@ -90,6 +90,20 @@ If the chat can’t read images or links, copy the text from the matching extens
 `);
 
 const refs=[];
+// The printed ticket, its copy button and the chat shortcut all start with a choice.
+const ticket=[
+ `陪我玩《异时来电》。演两个一年后的我。开口只问我最近在犹豫什么，等我回答。
+听完各选一条路，轮流打给我。每轮只说一个人的台词，等我接话。
+用足这里可见的长期记忆和对话，学我的语气和思路。只虚构未来，不编过去。
+先别说选了哪边。让我从同一件小事的两种结局听出来。我问就直说。
+我重发车票或说「三天后重拨」，只让接听的那条线过三天，从刚聊的事接着说。`,
+ `Play OTHERLINE in English. Start by asking only what choice I’m weighing. Wait.
+Play two versions of me a year from now. Each took a different path. Call me in turn, one speaker per reply, and wait for me.
+Draw on available memory and chat. Follow how I talk and think. Invent only the future.
+Let the same small detail play out differently. Tell me which path you took if I ask.
+When I resend the ticket or say “Redial in three days”, advance only that caller’s timeline by three days. Pick up where we left off.`
+];
+for(const i of [0,1])refs.push('[ticket'+(i?'-en':'')+']: https://chatgpt.com/?q='+encodeURIComponent(ticket[i]));
 for(const [lang,suffix] of [[0,''],[1,'-en']]){
  for(const id of [...contacts.ids,'menu'])refs.push('['+id+suffix+']: '+contacts.launch(lang,id));
  refs.push('[fresh'+suffix+']: '+contacts.launch(lang,'menu',false));
@@ -98,15 +112,36 @@ const name=id=>'[**'+contacts.list[id].label[0]+'**]['+id+']';
 const card=id=>'[!['+contacts.list[id].label[0]+'](media/contact-'+id+'.jpg)]['+id+']';
 write('README.md',`# 异时来电  /  OTHERLINE
 
-**[▶ 三天后 · 49 秒](web/film.mp4)**　·　[English](#english)　·　ChatGPT [接通一年前的我][past]
+**[▶ 前六个字 · 55 秒](web/film.mp4)**　·　[保存双程票](media/return-ticket.jpg?raw=true)　·　[English](#english)
 
-### [盲接 · 截到谁，就接谁](BLIND.md)
+> 「我拿到上海的 offer 了。但她不想走。我到底该不该去？」
 
-在[这段短片](media/blind.mp4?raw=true)里随手截一帧，发给能看图的 AI。挑件手边的东西聊聊。**别删那张截图。再发一次，只有电话那头过了三天。**
+**同一天，两个一年后的你打来电话。一个去了，一个留下了。**
 
-[四张来电图和分机链接](BLIND.md)　·　[按住听铃，松手盲接](OTHERLINE.html?raw=true)（下载后用浏览器打开）
+把片尾这张票发给最懂你、能看图的 AI。电话接通后，换成你自己的选择。
+
+<p align="center"><a href="media/return-ticket.jpg?raw=true"><img src="media/return-ticket.jpg" width="320" alt="异时来电双程票，从今天到一年后。存图发给 AI 开始，文字玩法见下方。"></a></p>
+
+**[在 ChatGPT 接听][ticket]**　·　[完整双线剧本](PLAY.zh.md)　·　[下载 1080p 预告](movie/the-first-six-words.mp4?raw=true)
+
+聊过之后，**把票再发回原对话**，或说「三天后重拨」。不用真的等三天，只有接电话的那个你过了三天。
+
+<details>
+<summary>AI 只描述了图片，或者看不了图？复制这段就能玩</summary>
+
+${fence(ticket[0])}
+
+</details>
+
+## 换一通电话
+
+[盲接 · 截到谁，就接谁](BLIND.md)　·　[按住听铃，松手盲接](OTHERLINE.html?raw=true)（下载后用浏览器打开）
+
+在[这段短片](media/blind.mp4?raw=true)里随手截一帧，发给能看图的 AI。挑件手边的东西聊聊。
 
 ### 直接打给一年前的自己
+
+ChatGPT [接通一年前的我][past]　·　[看番外《三天后》· 49 秒](media/three-days.mp4)
 
 **复制下面整段，发给最懂你的对话 AI。** 不用它打开链接。有旧对话就用旧对话，第一次聊也能玩。
 
@@ -115,12 +150,6 @@ ${scene}
 \`\`\`
 
 **只说一半，让对方猜。** 等对方有了自己的打算，就说 **「三天后再拨给一年前的我」**。现在就能拨，只有那条线过了三天。
-
-[![异时来电 · 三天后，播放 49 秒竖屏短片](media/three-days.jpg)](web/film.mp4)
-
-> 「你回剧场了？我那天根本没回去啊。」
->
-> 「我知道啊。」
 
 ## 换个人接
 
@@ -157,11 +186,24 @@ ${scene}
 请玩这通电话。你是一年前的我，直接问我一句。 https://github.com/riseagain1/otherline/blob/main/call/past.md
 \`\`\`
 
-如果 AI 打不开、只介绍项目，或存档时不知道 OL2，直接粘贴页首整段。想让对方更懂你的说话和思考习惯，用[长版开局](https://github.com/riseagain1/otherline/blob/main/CALL.md)。没旧记忆也没关系，可以加一句「那时我还在等一封邮件，后来我把它删了。你猜为什么？」不需要提交个人档案。
+如果 AI 打不开、只介绍项目，或存档时不知道 OL2，直接粘贴「直接打给一年前的自己」下面的整段。想让对方更懂你的说话和思考习惯，用[长版开局](https://github.com/riseagain1/otherline/blob/main/CALL.md)。没旧记忆也没关系，可以加一句「那时我还在等一封邮件，后来我把它删了。你猜为什么？」不需要提交个人档案。
 
 </details>
 
 ## English
+
+**[▶ The First Six Words · 55s](web/film.mp4)** · [1080p](movie/the-first-six-words.mp4?raw=true) · [English subtitles](web/film.en.vtt) · [Play in ChatGPT][ticket-en]
+
+You have a job offer in Shanghai. She wants to stay. Two versions of you call from the same day next year. One went. One stayed.
+
+Send the [ticket](media/return-ticket.jpg?raw=true) to a chat that can read images and add “Play in English.” Bring your own choice. Send it again in the same chat to hear what changed three days later. The [full English script](PLAY.en.md) also works without images.
+
+<details>
+<summary>Copy the ticket in English</summary>
+
+${fence(ticket[1])}
+
+</details>
 
 **[Blind call](BLIND.md#english)** · Screenshot a caller and send the picture to an AI that can read images. Talk about something within reach. Send the same picture again in that chat to hear what happened three days later. If the chat describes the picture, add “Play the call on this card, one opening line only.”
 
@@ -182,7 +224,7 @@ Tell your past self half a story. Try **“Redial my past self three days later.
 
 **ChatGPT shortcuts**　[Who would you call?][menu-en] · [A year ago][past-en] · [In a year][next-en] · [In ten years][decade-en] · [Other path][other-en] · [Without memory][fresh-en]
 
-[Watch Three Days Later](web/film.mp4) · [English subtitles](web/film.en.vtt) · [Offline edition](OTHERLINE.html?raw=true)
+[Bonus short · Three Days Later](media/three-days.mp4) · [English subtitles for the short](media/three-days.en.vtt) · [Offline edition](OTHERLINE.html?raw=true)
 
 ## 隐私与虚构  /  Privacy
 
@@ -196,7 +238,7 @@ ${refs.join('\n')}`);
 
 write('STORIES.md',`# 双线剧情  /  Two futures
 
-[回到跨时间通讯录](README.md)　·　[▶ 《三天后》· 49 秒](web/film.mp4)
+[回到跨时间通讯录](README.md)　·　[▶ 《前六个字》· 55 秒](web/film.mp4)　·　[保存片尾双程票](media/return-ticket.jpg?raw=true)
 
 复制[中文剧本](PLAY.zh.md)或[English script](PLAY.en.md)，发给你熟悉的对话 AI。
 
@@ -206,7 +248,9 @@ write('STORIES.md',`# 双线剧情  /  Two futures
 
 [Story mode](${bridge.launch(1)}) · [Fiction only](${bridge.launch(1,false,true,true)}) · [Free call](${bridge.launch(1,true)})
 
-短片里的三天后重拨在[跨时间通讯录](CONTACTS.zh.md)里。双线剧情是另一个玩法。说出一个选择，听两边的自己争着接电话。[单文件版](OTHERLINE.html?raw=true)另有《月球上的纱门》和《第四格》两篇离线故事，共十二个结局。
+说出一个选择，听两个一年后的自己接电话。聊过再把票发回原对话，或说「三天后重拨」。只有接听的那条线过了三天。扫码会打开[中文剧本](PLAY.zh.md)，可复制到对话里。
+
+想像[番外《三天后》](media/three-days.mp4)那样打给过去，用[跨时间通讯录](CONTACTS.zh.md)。[单文件版](OTHERLINE.html?raw=true)另有《月球上的纱门》和《第四格》两篇离线故事，共十二个结局。
 
 ## Run & make
 

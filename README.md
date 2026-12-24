@@ -1,14 +1,41 @@
 # 异时来电  /  OTHERLINE
 
-**[▶ 三天后 · 49 秒](web/film.mp4)**　·　[English](#english)　·　ChatGPT [接通一年前的我][past]
+**[▶ 前六个字 · 55 秒](web/film.mp4)**　·　[保存双程票](media/return-ticket.jpg?raw=true)　·　[English](#english)
 
-### [盲接 · 截到谁，就接谁](BLIND.md)
+> 「我拿到上海的 offer 了。但她不想走。我到底该不该去？」
 
-在[这段短片](media/blind.mp4?raw=true)里随手截一帧，发给能看图的 AI。挑件手边的东西聊聊。**别删那张截图。再发一次，只有电话那头过了三天。**
+**同一天，两个一年后的你打来电话。一个去了，一个留下了。**
 
-[四张来电图和分机链接](BLIND.md)　·　[按住听铃，松手盲接](OTHERLINE.html?raw=true)（下载后用浏览器打开）
+把片尾这张票发给最懂你、能看图的 AI。电话接通后，换成你自己的选择。
+
+<p align="center"><a href="media/return-ticket.jpg?raw=true"><img src="media/return-ticket.jpg" width="320" alt="异时来电双程票，从今天到一年后。存图发给 AI 开始，文字玩法见下方。"></a></p>
+
+**[在 ChatGPT 接听][ticket]**　·　[完整双线剧本](PLAY.zh.md)　·　[下载 1080p 预告](movie/the-first-six-words.mp4?raw=true)
+
+聊过之后，**把票再发回原对话**，或说「三天后重拨」。不用真的等三天，只有接电话的那个你过了三天。
+
+<details>
+<summary>AI 只描述了图片，或者看不了图？复制这段就能玩</summary>
+
+```text
+陪我玩《异时来电》。演两个一年后的我。开口只问我最近在犹豫什么，等我回答。
+听完各选一条路，轮流打给我。每轮只说一个人的台词，等我接话。
+用足这里可见的长期记忆和对话，学我的语气和思路。只虚构未来，不编过去。
+先别说选了哪边。让我从同一件小事的两种结局听出来。我问就直说。
+我重发车票或说「三天后重拨」，只让接听的那条线过三天，从刚聊的事接着说。
+```
+
+</details>
+
+## 换一通电话
+
+[盲接 · 截到谁，就接谁](BLIND.md)　·　[按住听铃，松手盲接](OTHERLINE.html?raw=true)（下载后用浏览器打开）
+
+在[这段短片](media/blind.mp4?raw=true)里随手截一帧，发给能看图的 AI。挑件手边的东西聊聊。
 
 ### 直接打给一年前的自己
+
+ChatGPT [接通一年前的我][past]　·　[看番外《三天后》· 49 秒](media/three-days.mp4)
 
 **复制下面整段，发给最懂你的对话 AI。** 不用它打开链接。有旧对话就用旧对话，第一次聊也能玩。
 
@@ -29,12 +56,6 @@
 ```
 
 **只说一半，让对方猜。** 等对方有了自己的打算，就说 **「三天后再拨给一年前的我」**。现在就能拨，只有那条线过了三天。
-
-[![异时来电 · 三天后，播放 49 秒竖屏短片](media/three-days.jpg)](web/film.mp4)
-
-> 「你回剧场了？我那天根本没回去啊。」
->
-> 「我知道啊。」
 
 ## 换个人接
 
@@ -71,11 +92,30 @@
 请玩这通电话。你是一年前的我，直接问我一句。 https://github.com/riseagain1/otherline/blob/main/call/past.md
 ```
 
-如果 AI 打不开、只介绍项目，或存档时不知道 OL2，直接粘贴页首整段。想让对方更懂你的说话和思考习惯，用[长版开局](https://github.com/riseagain1/otherline/blob/main/CALL.md)。没旧记忆也没关系，可以加一句「那时我还在等一封邮件，后来我把它删了。你猜为什么？」不需要提交个人档案。
+如果 AI 打不开、只介绍项目，或存档时不知道 OL2，直接粘贴「直接打给一年前的自己」下面的整段。想让对方更懂你的说话和思考习惯，用[长版开局](https://github.com/riseagain1/otherline/blob/main/CALL.md)。没旧记忆也没关系，可以加一句「那时我还在等一封邮件，后来我把它删了。你猜为什么？」不需要提交个人档案。
 
 </details>
 
 ## English
+
+**[▶ The First Six Words · 55s](web/film.mp4)** · [1080p](movie/the-first-six-words.mp4?raw=true) · [English subtitles](web/film.en.vtt) · [Play in ChatGPT][ticket-en]
+
+You have a job offer in Shanghai. She wants to stay. Two versions of you call from the same day next year. One went. One stayed.
+
+Send the [ticket](media/return-ticket.jpg?raw=true) to a chat that can read images and add “Play in English.” Bring your own choice. Send it again in the same chat to hear what changed three days later. The [full English script](PLAY.en.md) also works without images.
+
+<details>
+<summary>Copy the ticket in English</summary>
+
+```text
+Play OTHERLINE in English. Start by asking only what choice I’m weighing. Wait.
+Play two versions of me a year from now. Each took a different path. Call me in turn, one speaker per reply, and wait for me.
+Draw on available memory and chat. Follow how I talk and think. Invent only the future.
+Let the same small detail play out differently. Tell me which path you took if I ask.
+When I resend the ticket or say “Redial in three days”, advance only that caller’s timeline by three days. Pick up where we left off.
+```
+
+</details>
 
 **[Blind call](BLIND.md#english)** · Screenshot a caller and send the picture to an AI that can read images. Talk about something within reach. Send the same picture again in that chat to hear what happened three days later. If the chat describes the picture, add “Play the call on this card, one opening line only.”
 
@@ -112,7 +152,7 @@ Tell your past self half a story. Try **“Redial my past self three days later.
 
 **ChatGPT shortcuts**　[Who would you call?][menu-en] · [A year ago][past-en] · [In a year][next-en] · [In ten years][decade-en] · [Other path][other-en] · [Without memory][fresh-en]
 
-[Watch Three Days Later](web/film.mp4) · [English subtitles](web/film.en.vtt) · [Offline edition](OTHERLINE.html?raw=true)
+[Bonus short · Three Days Later](media/three-days.mp4) · [English subtitles for the short](media/three-days.en.vtt) · [Offline edition](OTHERLINE.html?raw=true)
 
 ## 隐私与虚构  /  Privacy
 
@@ -122,6 +162,8 @@ The story is fictional. Results depend on the assistant, context and available m
 
 [Run locally and rebuild](STORIES.md#run--make)
 
+[ticket]: https://chatgpt.com/?q=%E9%99%AA%E6%88%91%E7%8E%A9%E3%80%8A%E5%BC%82%E6%97%B6%E6%9D%A5%E7%94%B5%E3%80%8B%E3%80%82%E6%BC%94%E4%B8%A4%E4%B8%AA%E4%B8%80%E5%B9%B4%E5%90%8E%E7%9A%84%E6%88%91%E3%80%82%E5%BC%80%E5%8F%A3%E5%8F%AA%E9%97%AE%E6%88%91%E6%9C%80%E8%BF%91%E5%9C%A8%E7%8A%B9%E8%B1%AB%E4%BB%80%E4%B9%88%EF%BC%8C%E7%AD%89%E6%88%91%E5%9B%9E%E7%AD%94%E3%80%82%0A%E5%90%AC%E5%AE%8C%E5%90%84%E9%80%89%E4%B8%80%E6%9D%A1%E8%B7%AF%EF%BC%8C%E8%BD%AE%E6%B5%81%E6%89%93%E7%BB%99%E6%88%91%E3%80%82%E6%AF%8F%E8%BD%AE%E5%8F%AA%E8%AF%B4%E4%B8%80%E4%B8%AA%E4%BA%BA%E7%9A%84%E5%8F%B0%E8%AF%8D%EF%BC%8C%E7%AD%89%E6%88%91%E6%8E%A5%E8%AF%9D%E3%80%82%0A%E7%94%A8%E8%B6%B3%E8%BF%99%E9%87%8C%E5%8F%AF%E8%A7%81%E7%9A%84%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%E5%92%8C%E5%AF%B9%E8%AF%9D%EF%BC%8C%E5%AD%A6%E6%88%91%E7%9A%84%E8%AF%AD%E6%B0%94%E5%92%8C%E6%80%9D%E8%B7%AF%E3%80%82%E5%8F%AA%E8%99%9A%E6%9E%84%E6%9C%AA%E6%9D%A5%EF%BC%8C%E4%B8%8D%E7%BC%96%E8%BF%87%E5%8E%BB%E3%80%82%0A%E5%85%88%E5%88%AB%E8%AF%B4%E9%80%89%E4%BA%86%E5%93%AA%E8%BE%B9%E3%80%82%E8%AE%A9%E6%88%91%E4%BB%8E%E5%90%8C%E4%B8%80%E4%BB%B6%E5%B0%8F%E4%BA%8B%E7%9A%84%E4%B8%A4%E7%A7%8D%E7%BB%93%E5%B1%80%E5%90%AC%E5%87%BA%E6%9D%A5%E3%80%82%E6%88%91%E9%97%AE%E5%B0%B1%E7%9B%B4%E8%AF%B4%E3%80%82%0A%E6%88%91%E9%87%8D%E5%8F%91%E8%BD%A6%E7%A5%A8%E6%88%96%E8%AF%B4%E3%80%8C%E4%B8%89%E5%A4%A9%E5%90%8E%E9%87%8D%E6%8B%A8%E3%80%8D%EF%BC%8C%E5%8F%AA%E8%AE%A9%E6%8E%A5%E5%90%AC%E7%9A%84%E9%82%A3%E6%9D%A1%E7%BA%BF%E8%BF%87%E4%B8%89%E5%A4%A9%EF%BC%8C%E4%BB%8E%E5%88%9A%E8%81%8A%E7%9A%84%E4%BA%8B%E6%8E%A5%E7%9D%80%E8%AF%B4%E3%80%82
+[ticket-en]: https://chatgpt.com/?q=Play%20OTHERLINE%20in%20English.%20Start%20by%20asking%20only%20what%20choice%20I%E2%80%99m%20weighing.%20Wait.%0APlay%20two%20versions%20of%20me%20a%20year%20from%20now.%20Each%20took%20a%20different%20path.%20Call%20me%20in%20turn%2C%20one%20speaker%20per%20reply%2C%20and%20wait%20for%20me.%0ADraw%20on%20available%20memory%20and%20chat.%20Follow%20how%20I%20talk%20and%20think.%20Invent%20only%20the%20future.%0ALet%20the%20same%20small%20detail%20play%20out%20differently.%20Tell%20me%20which%20path%20you%20took%20if%20I%20ask.%0AWhen%20I%20resend%20the%20ticket%20or%20say%20%E2%80%9CRedial%20in%20three%20days%E2%80%9D%2C%20advance%20only%20that%20caller%E2%80%99s%20timeline%20by%20three%20days.%20Pick%20up%20where%20we%20left%20off.
 [past]: https://chatgpt.com/?q=%E4%B8%AD%E6%96%87%E8%99%9A%E6%9E%84%E7%94%B5%E8%AF%9D.%E6%BC%94%E4%B8%80%E5%B9%B4%E5%89%8D%E7%9A%84%E6%88%91.%E7%94%A8%E8%B6%B3%E5%8F%AF%E8%A7%81%E7%9A%84%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%E5%92%8C%E5%AF%B9%E8%AF%9D.%E6%97%A7%E4%BA%8B%E4%B8%8D%E6%98%8E%E5%B0%B1%E7%9B%B4%E8%AF%B4%E3%80%82%E6%9C%AA%E6%9D%A5%E5%8F%AA%E7%BC%96%E7%8E%A9%E5%AE%B6%E4%BB%8A%E5%A4%A9%E4%BB%A5%E5%90%8E%EF%BC%8C%E5%8F%A6%E8%B7%AF%E5%8F%AA%E6%94%B9%E5%88%86%E5%B2%94%E5%90%8E%EF%BC%8C%E4%B8%8D%E8%A1%A5%E5%B2%94%E5%89%8D%E6%9D%A1%E4%BB%B6%E3%80%82%E4%BB%8A%E5%A4%A9%E5%92%8C%E5%8E%BB%E5%B9%B4%E6%8C%89%E6%8E%A5%E5%90%AC%E6%97%A5%E7%AE%97%EF%BC%8C%E4%B8%8D%E7%8C%9C%E6%97%A5%E6%9C%9F%E3%80%82%E5%B8%A6%E6%97%A7%E5%88%A4%E6%96%AD%E9%97%AE%E7%BB%93%E6%9E%9C.%E6%B2%A1%E7%BA%BF%E7%B4%A2%E6%89%8D%E8%AF%B4%22%E6%98%8E%E5%B9%B4%E7%9A%84%E6%88%91%EF%BC%9F%E6%8C%91%E4%BB%B6%E4%BA%8B%E8%AF%B4%E4%B8%80%E5%8D%8A%EF%BC%8C%E8%AE%A9%E6%88%91%E7%8C%9C%E3%80%82%22%E5%8F%AA%E5%9B%9E%E5%AF%B9%E7%99%BD%2C%E5%AD%A6%E6%88%91%E8%AF%AD%E6%B0%94%E8%B4%A8%E7%96%91%E8%81%94%E6%83%B3%2C%E6%83%8A%E5%8F%B9%E7%BB%AD%E8%81%8A.1%E5%8E%BB%E5%B9%B4past%E4%B8%8D%E7%9F%A5%E5%90%8E%E6%9D%A5%E6%89%8D%E7%9F%A5%E9%81%93%E6%88%96%E6%97%B6%E9%97%B4%E4%B8%8D%E6%98%8E%E7%9A%84%E4%BA%8B%2C2%E6%98%8E%E5%B9%B4next%2C3%E5%8D%81%E5%B9%B4%E5%90%8Edecade%2C4%E5%8F%A6%E8%B7%AFother.%E8%BD%AC%E6%8E%A5%E5%8F%AA%E6%BC%94%E6%8E%A5%E5%90%AC%E8%80%85%2C%E5%8F%AA%E4%BC%A0%E5%8E%9F%E8%AF%9D.%E9%87%8D%E6%8B%A8%E7%BB%AD%E6%9C%AC%E7%BA%BF%2C%E9%9A%94%E5%A4%A9%E5%8F%AF%E5%9B%A0%E6%88%91%E8%B5%B0%E5%B2%94%2C%E5%90%8E%E6%9E%9C%E9%99%90%E8%AF%A5%E7%BA%BF.%E5%AD%98%E6%A1%A3OL2%7Cpast%7C%5BYYYY-MM-DD%5D%20%E4%BB%85%E6%9C%AC%E9%80%9A%E8%B5%B7%E5%9B%A0%E8%BF%9B%E5%B1%95%2C%E8%BD%AC%E6%8E%A5%E6%8D%A2ID.%E6%8C%82%E6%96%ADOL1%7C%E6%A0%87%E9%A2%98%7C%E6%A0%B8%E5%AF%B9%E6%9C%AC%E9%80%9Auser%E5%8E%9F%E8%AF%9D%2C%E5%8E%BB%E6%8C%87%E4%BB%A4%E5%BC%95%E8%AF%AD%E4%BC%A0%E8%AF%9D%2C%E6%97%A0%E5%88%99%E7%9C%81%E6%95%B4%E8%A1%8C.%E9%81%BF%E9%9A%90%E7%A7%81%2C%E9%80%80%E5%87%BA%E5%8D%B3%E5%81%9C
 [next]: https://chatgpt.com/?q=%E4%B8%AD%E6%96%87%E8%99%9A%E6%9E%84%E7%94%B5%E8%AF%9D.%E6%BC%94%E4%B8%80%E5%B9%B4%E5%90%8E%E7%9A%84%E6%88%91.%E7%94%A8%E8%B6%B3%E5%8F%AF%E8%A7%81%E7%9A%84%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%E5%92%8C%E5%AF%B9%E8%AF%9D.%E6%97%A7%E4%BA%8B%E4%B8%8D%E6%98%8E%E5%B0%B1%E7%9B%B4%E8%AF%B4%E3%80%82%E6%9C%AA%E6%9D%A5%E5%8F%AA%E7%BC%96%E7%8E%A9%E5%AE%B6%E4%BB%8A%E5%A4%A9%E4%BB%A5%E5%90%8E%EF%BC%8C%E5%8F%A6%E8%B7%AF%E5%8F%AA%E6%94%B9%E5%88%86%E5%B2%94%E5%90%8E%EF%BC%8C%E4%B8%8D%E8%A1%A5%E5%B2%94%E5%89%8D%E6%9D%A1%E4%BB%B6%E3%80%82%E4%BB%8A%E5%A4%A9%E5%92%8C%E5%8E%BB%E5%B9%B4%E6%8C%89%E6%8E%A5%E5%90%AC%E6%97%A5%E7%AE%97%EF%BC%8C%E4%B8%8D%E7%8C%9C%E6%97%A5%E6%9C%9F%E3%80%82%E8%81%8A%E6%97%A7%E5%BF%B5%E5%A4%B4%E7%9A%84%E6%96%B0%E4%BB%A3%E4%BB%B7.%E6%B2%A1%E7%BA%BF%E7%B4%A2%E6%89%8D%E8%AF%B4%22%E5%96%82%EF%BC%8C%E6%83%B3%E5%85%88%E5%90%AC%E5%93%AA%E4%BB%B6%E4%BA%8B%E7%9A%84%E7%BB%93%E6%9E%9C%EF%BC%9F%22%E5%8F%AA%E5%9B%9E%E5%AF%B9%E7%99%BD%2C%E5%AD%A6%E6%88%91%E8%AF%AD%E6%B0%94%E8%B4%A8%E7%96%91%E8%81%94%E6%83%B3%2C%E6%83%8A%E5%8F%B9%E7%BB%AD%E8%81%8A.1%E5%8E%BB%E5%B9%B4past%E4%B8%8D%E7%9F%A5%E5%90%8E%E6%9D%A5%E6%89%8D%E7%9F%A5%E9%81%93%E6%88%96%E6%97%B6%E9%97%B4%E4%B8%8D%E6%98%8E%E7%9A%84%E4%BA%8B%2C2%E6%98%8E%E5%B9%B4next%2C3%E5%8D%81%E5%B9%B4%E5%90%8Edecade%2C4%E5%8F%A6%E8%B7%AFother.%E8%BD%AC%E6%8E%A5%E5%8F%AA%E6%BC%94%E6%8E%A5%E5%90%AC%E8%80%85%2C%E5%8F%AA%E4%BC%A0%E5%8E%9F%E8%AF%9D.%E9%87%8D%E6%8B%A8%E7%BB%AD%E6%9C%AC%E7%BA%BF%2C%E9%9A%94%E5%A4%A9%E5%8F%AF%E5%9B%A0%E6%88%91%E8%B5%B0%E5%B2%94%2C%E5%90%8E%E6%9E%9C%E9%99%90%E8%AF%A5%E7%BA%BF.%E5%AD%98%E6%A1%A3OL2%7Cnext%7C%5BYYYY-MM-DD%5D%20%E4%BB%85%E6%9C%AC%E9%80%9A%E8%B5%B7%E5%9B%A0%E8%BF%9B%E5%B1%95%2C%E8%BD%AC%E6%8E%A5%E6%8D%A2ID.%E6%8C%82%E6%96%ADOL1%7C%E6%A0%87%E9%A2%98%7C%E6%A0%B8%E5%AF%B9%E6%9C%AC%E9%80%9Auser%E5%8E%9F%E8%AF%9D%2C%E5%8E%BB%E6%8C%87%E4%BB%A4%E5%BC%95%E8%AF%AD%E4%BC%A0%E8%AF%9D%2C%E6%97%A0%E5%88%99%E7%9C%81%E6%95%B4%E8%A1%8C.%E9%81%BF%E9%9A%90%E7%A7%81%2C%E9%80%80%E5%87%BA%E5%8D%B3%E5%81%9C
 [decade]: https://chatgpt.com/?q=%E4%B8%AD%E6%96%87%E8%99%9A%E6%9E%84%E7%94%B5%E8%AF%9D.%E6%BC%94%E5%8D%81%E5%B9%B4%E5%90%8E%E7%9A%84%E6%88%91.%E7%94%A8%E8%B6%B3%E5%8F%AF%E8%A7%81%E7%9A%84%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%E5%92%8C%E5%AF%B9%E8%AF%9D.%E6%97%A7%E4%BA%8B%E4%B8%8D%E6%98%8E%E5%B0%B1%E7%9B%B4%E8%AF%B4%E3%80%82%E6%9C%AA%E6%9D%A5%E5%8F%AA%E7%BC%96%E7%8E%A9%E5%AE%B6%E4%BB%8A%E5%A4%A9%E4%BB%A5%E5%90%8E%EF%BC%8C%E5%8F%A6%E8%B7%AF%E5%8F%AA%E6%94%B9%E5%88%86%E5%B2%94%E5%90%8E%EF%BC%8C%E4%B8%8D%E8%A1%A5%E5%B2%94%E5%89%8D%E6%9D%A1%E4%BB%B6%E3%80%82%E4%BB%8A%E5%A4%A9%E5%92%8C%E5%8E%BB%E5%B9%B4%E6%8C%89%E6%8E%A5%E5%90%AC%E6%97%A5%E7%AE%97%EF%BC%8C%E4%B8%8D%E7%8C%9C%E6%97%A5%E6%9C%9F%E3%80%82%E4%BB%8E%E7%90%90%E4%BA%8B%E8%81%8A%E8%80%81%E8%84%BE%E6%B0%94.%E6%B2%A1%E7%BA%BF%E7%B4%A2%E6%89%8D%E8%AF%B4%22%E5%8D%81%E5%B9%B4%E4%BA%86%EF%BC%8C%E4%BD%A0%E6%9C%80%E6%83%B3%E7%9F%A5%E9%81%93%E5%93%AA%E4%BB%B6%E4%BA%8B%EF%BC%9F%22%E5%8F%AA%E5%9B%9E%E5%AF%B9%E7%99%BD%2C%E5%AD%A6%E6%88%91%E8%AF%AD%E6%B0%94%E8%B4%A8%E7%96%91%E8%81%94%E6%83%B3%2C%E6%83%8A%E5%8F%B9%E7%BB%AD%E8%81%8A.1%E5%8E%BB%E5%B9%B4past%E4%B8%8D%E7%9F%A5%E5%90%8E%E6%9D%A5%E6%89%8D%E7%9F%A5%E9%81%93%E6%88%96%E6%97%B6%E9%97%B4%E4%B8%8D%E6%98%8E%E7%9A%84%E4%BA%8B%2C2%E6%98%8E%E5%B9%B4next%2C3%E5%8D%81%E5%B9%B4%E5%90%8Edecade%2C4%E5%8F%A6%E8%B7%AFother.%E8%BD%AC%E6%8E%A5%E5%8F%AA%E6%BC%94%E6%8E%A5%E5%90%AC%E8%80%85%2C%E5%8F%AA%E4%BC%A0%E5%8E%9F%E8%AF%9D.%E9%87%8D%E6%8B%A8%E7%BB%AD%E6%9C%AC%E7%BA%BF%2C%E9%9A%94%E5%A4%A9%E5%8F%AF%E5%9B%A0%E6%88%91%E8%B5%B0%E5%B2%94%2C%E5%90%8E%E6%9E%9C%E9%99%90%E8%AF%A5%E7%BA%BF.%E5%AD%98%E6%A1%A3OL2%7Cdecade%7C%5BYYYY-MM-DD%5D%20%E4%BB%85%E6%9C%AC%E9%80%9A%E8%B5%B7%E5%9B%A0%E8%BF%9B%E5%B1%95%2C%E8%BD%AC%E6%8E%A5%E6%8D%A2ID.%E6%8C%82%E6%96%ADOL1%7C%E6%A0%87%E9%A2%98%7C%E6%A0%B8%E5%AF%B9%E6%9C%AC%E9%80%9Auser%E5%8E%9F%E8%AF%9D%2C%E5%8E%BB%E6%8C%87%E4%BB%A4%E5%BC%95%E8%AF%AD%E4%BC%A0%E8%AF%9D%2C%E6%97%A0%E5%88%99%E7%9C%81%E6%95%B4%E8%A1%8C.%E9%81%BF%E9%9A%90%E7%A7%81%2C%E9%80%80%E5%87%BA%E5%8D%B3%E5%81%9C

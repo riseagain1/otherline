@@ -26,8 +26,9 @@ test('compact mode links use only public presets and fit within 2048 characters'
 test('README, copyable rules and offline build match source',()=>{
  const readme=file('README.md'), html=file('OTHERLINE.html');
  const dial=require('../web/contacts.js').contacts.launch;
- const first=readme.indexOf('[接通一年前的我][past]');
+ const first=readme.indexOf('[▶ 前六个字 · 55 秒](web/film.mp4)');
  assert.ok(first>=0&&first<120);
+ assert.ok(readme.indexOf('[接通一年前的我][past]')>first);
  assert.ok(readme.includes('[past]: '+dial(0,'past')));
  const stories=file('STORIES.md');
  const past=file('CALL.md');
@@ -111,17 +112,50 @@ test('the short share link keeps the player in the present and the receiver in t
  assert.doesNotMatch(scene,/只使用本局|熟人模式|不像我|更像我|联系人名|^#|^\d+\./m)
 });
 
-test('the first two GitHub copy blocks in each language offer real text without external access',()=>{
+test('both ticket shortcuts carry the exact copyable dialogue and support a three-day return',()=>{
+ const readme=file('README.md');
+ for(const [i,key] of ['ticket','ticket-en'].entries()){
+  const ref=readme.split('\n').find(l=>l.startsWith('['+key+']: ')).split(' ')[1];
+  const url=new URL(ref);
+  assert.equal(url.origin,'https://chatgpt.com');
+  assert.ok(ref.length<2048);
+  const words=url.searchParams.get('q');
+  assert.ok(readme.includes(']['+key+']'));
+  assert.ok(readme.includes('```text\n'+words+'\n```'));
+  assert.match(words,i?/two versions.*available memory.*Redial in three days.*only that caller/s:/两个一年后的我.*可见的长期记忆.*三天后重拨.*只让接听的那条线/s);
+  assert.match(i?OTHERLINE.en:OTHERLINE.zh,i?/resend the ticket.*Redial in three days.*skips no time/:/双程票发回本对话.*三天后重拨.*重拨」不跳时间/);
+ }
+});
+
+test('the current trailer, its return ticket and the bonus short stay separate',()=>{
+ const home=file('README.md'),stories=file('STORIES.md');
+ for(const page of [home,stories]){
+  assert.match(page,/前六个字.*55 秒.*web\/film.mp4/);
+  assert.match(page,/三天后》.*media\/three-days.mp4/);
+  assert.ok(page.includes('media/return-ticket.jpg?raw=true'));
+  assert.ok(page.includes('(PLAY.zh.md)'));
+ }
+ for(const dest of ['web/film','media/three-days']){
+  assert.ok(fs.statSync(__dirname+'/../'+dest+'.mp4').size>100000);
+  for(const lang of ['zh','en']){
+   const vtt=file(dest+'.'+lang+'.vtt');
+   assert.ok(vtt.startsWith('WEBVTT'));
+   assert.match(vtt,dest==='web/film'?/Shanghai|上海/:/theater|剧场/);
+  }
+ }
+ assert.ok(fs.statSync(__dirname+'/../media/return-ticket.jpg').size>50000);
+});
+
+test('the original past call and both longer openings still work without external access',()=>{
  const readme=file('README.md');
  const extracts=Array.from(readme.matchAll(/\x60{3}text\n([\s\S]*?)\n\x60{3}/g),m=>m[1]);
- assert.equal(extracts[0],file('call/past.md').trim());
+ assert.equal(extracts[1],file('call/past.md').trim());
  assert.equal(extracts.at(-1),file('CALL.en.md').trim());
- for(const src of [extracts[0],extracts.at(-1),file('CONTACTS.zh.md'),file('CONTACTS.en.md'),file('PLAY.en.md'),file('PLAY.zh.md')]){
+ for(const src of [extracts[1],extracts.at(-1),file('CONTACTS.zh.md'),file('CONTACTS.en.md'),file('PLAY.en.md'),file('PLAY.zh.md')]){
   assert.doesNotMatch(src,/https?:\/\/|ChatGPT|Gemini|Claude|OpenAI/i);
   assert.match(src,/OL1/)
  }
  assert.match(readme,/最懂你的对话 AI.*不用它打开链接/);
  assert.match(readme,/ChatGPT 新对话.*快捷入口/);
- assert.match(readme,/media\/three-days.jpg.*web\/film.mp4/);
  assert.match(readme,/OL2.*新对话/);
 });

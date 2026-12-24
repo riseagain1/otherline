@@ -1,10 +1,16 @@
 # OTHERLINE · film notes
 
-## [前六个字 · The First Six Characters](../web/film.mp4)
+## [前六个字 · The First Six Words](../web/film.mp4)
 
-The 55-second trailer follows one fictional ChatGPT game. A player gets a job offer in Shanghai and calls two possible future selves. The mobile cut runs at 30 fps in 720 × 1280, with Mandarin dialogue, an original score and a QR code that opens the public game repository. The film uses AI-generated voices and imagery. The animated call interface illustrates the conversation.
+He has a job offer in Shanghai. She wants to stay. Two calls come in from the same day next year. This 55-second trailer shows a fictional game with Mandarin dialogue, an original score, AI-generated voices and imagery, and an illustrative call interface.
 
-Play the MP4 directly, or serve the repository over HTTP, open `web/index.html` and choose **My calls → Watch trailer** for optional [English subtitles](../web/film.en.vtt) and [Chinese sound captions](../web/film.zh.vtt). The offline HTML game omits the film.
+Choose the [mobile cut](../web/film.mp4) (720 × 1280) or the [HD cut](the-first-six-words.mp4?raw=true) (1080 × 1920). Both run at 30 fps with the same audio. To see optional [English subtitles](../web/film.en.vtt) or [Chinese captions](../web/film.zh.vtt), serve the repository over HTTP, open `web/index.html` and choose **My calls → Watch The First Six Words**. The offline HTML game omits the film.
+
+At 00:49.2, screenshot the [return ticket](../media/return-ticket.jpg) and send it to a chat that can read images. Ask for English if needed. After you’ve talked, send it again in the same chat to skip three days on the other end. The QR code opens the [Chinese script](../PLAY.zh.md). There is also an [English script](../PLAY.en.md).
+
+## [三天后 · Three Days Later](../media/three-days.mp4)
+
+The 49-second theater story is a bonus short. [English subtitles](../media/three-days.en.vtt) · [Chinese captions](../media/three-days.zh.vtt) · [Call your past self](../call/past.md)
 
 ## Original episode teaser · 月球上的纱门
 

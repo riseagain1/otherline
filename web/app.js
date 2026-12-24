@@ -434,10 +434,10 @@ function shelf(){
  modal(tr('我的通话簿','My calls'),'<p>'+tr('这里收藏了离线故事的结局。你也可以把通话里自己说的一句话做成回执。','Find your offline endings here, or turn a line you said on a call into a receipt.')+'</p>'+btn('personal2',icon('prism')+tr('双线剧情','Two futures'),'primary')+btn('import',tr('导入通话回执','Import a call receipt'))+list+'<p class="fine">'+tr('浏览器在本机保留解锁编号、偏好和你选择保存的便签。','This browser keeps preferences, ending IDs and any notes you choose to save.')+'</p>'+(found.length?btn('erase',tr('清除已收集的结局','Clear saved endings'),'mini danger'):''));
  bind('personal2',personal);bind('import',importer);
  if(showFilm){
-  $('import').insertAdjacentHTML('afterend',btn('preview',tr('观看短片《三天后》','Watch Three Days Later')));
+  $('import').insertAdjacentHTML('afterend',btn('preview',tr('观看短片《前六个字》','Watch The First Six Words')));
   bind('preview',()=>{
    silence();
-   modal(tr('异时来电 · 三天后','OTHERLINE · Three Days Later'),'<video id="movie" playsinline autoplay controls preload="metadata" src="film.mp4"><track kind="subtitles" srclang="en" label="English" src="film.en.vtt" '+(lang?'default':'')+'><track kind="captions" srclang="zh" label="简体中文" src="film.zh.vtt"></video>');
+   modal(tr('异时来电 · 前六个字','OTHERLINE · The First Six Words'),'<video id="movie" playsinline autoplay controls preload="metadata" src="film.mp4"><track kind="subtitles" srclang="en" label="English" src="film.en.vtt" '+(lang?'default':'')+'><track kind="captions" srclang="zh" label="简体中文" src="film.zh.vtt"></video>');
    const film=$('movie');film.muted=!sound;
    sheet.addEventListener('close',()=>{film.pause();film.removeAttribute('src');film.load()},{once:true})
   })

@@ -4,6 +4,8 @@ const zh = `请现在用中文和我玩《异时来电 OTHERLINE》。你演不�
 
 **开机**
 
+双程票首次使用按下文接起。已经聊过选择后，若我把双程票发回本对话或说「三天后重拨」，优先接续上次通话，不重开。只把指定或上次接听的那条线往后推三天，从上次一句话带来的小变化说起，不替我做决定。只说「重拨」不跳时间。
+
 若没有自选设置，默认使用可用记忆、剧情通话、隐藏选择。先按本局设置限定素材。已有明确的两难选择就直接从它开始。没有线索时，第一条只发下面三行。
 
 📞 异时来电 · 虚构通话
@@ -46,6 +48,8 @@ OL1｜短标题｜玩家原话（三十字以内）`;
 const en = `Play OTHERLINE with me in English now. You are me at different points in time. I play only myself today. Give me one turn, then wait. No rules, spoilers or replies on my behalf.
 
 **Pick up**
+
+Use the opening below on the first ticket. Once we’ve talked about a choice, if I resend the ticket here or say “Redial in three days”, resume instead of restarting. Advance only the requested or last active line by three days. Let me hear one small consequence of what we said. Never decide for me. A plain “Redial” skips no time.
 
 Default to available memory, story mode and hidden choices. Apply this game’s context setting first. Start with a clear dilemma if one is already available. With no clues, send just these three lines.
 

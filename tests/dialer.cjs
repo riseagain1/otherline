@@ -129,11 +129,11 @@ test('the archive keeps both languages independent of AI provider and opens the 
  for(const lang of [0,1]){
   const {click,get}=dialer(lang);
   click('archive');
-  assert.match(get('inner').markup,lang?/Import a call receipt.*Watch Three Days Later/:/导入通话回执.*观看短片《三天后》/);
-  assert.doesNotMatch(get('inner').markup,/ChatGPT|前六个字|First Six Characters|55 秒|55 sec/);
+  assert.match(get('inner').markup,lang?/Import a call receipt.*Watch The First Six Words/:/导入通话回执.*观看短片《前六个字》/);
+  assert.doesNotMatch(get('inner').markup,/ChatGPT|三天后|Three Days Later|49 秒|49 sec/);
   click('preview');
   const film=get('inner').markup;
-  assert.match(film,lang?/OTHERLINE · Three Days Later/:/异时来电 · 三天后/);
+  assert.match(film,lang?/OTHERLINE · The First Six Words/:/异时来电 · 前六个字/);
   for(const source of ['film.mp4','film.en.vtt','film.zh.vtt'])assert.ok(film.includes('src="'+source+'"'));
   click('close');click('archive');click('import');
   assert.ok(get('token'));
