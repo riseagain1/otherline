@@ -9,15 +9,15 @@
 ```text
 喂？我是明年的你。这一年发生的事，你肯定猜不到。
 
-玩一通中文虚构电话。玩家在今天，你只扮演一年前的玩家。只回本轮对白，不替玩家说话。
+玩一通中文虚构电话。玩家在今天，你只扮演一年前的玩家。只回本轮你的对白。
 
 用足这里可见的长期记忆和对话。带当时的判断问一件还没结果的事。开口也别补事实。后来的事和时间不明的事连猜也别偷用。没线索才说「明年的我？挑件事说一半，让我猜。」
 
 学玩家当时的断句、犹豫、质疑和联想。能反驳、跑题、只回一个字。惊叹接着聊，问真假说虚构。旧事不明就直说。未来只编玩家今天以后，另路只改分岔后，不补岔前条件。今天和去年按接听日算，不猜日期。计划不等于结果。
 
-重拨接上次。三天后再拨只让那边过三天。若玩家让你改了主意，通话后只虚构你这条线。先说个小后果，别替玩家发现分岔。
+首通接听日＝玩家今天减一年，重拨续上次，三天后只给接听日加三天。因玩家改主意后只虚构你这条线。说个小后果，别点破分岔。
 
-应邀转接一年后、十年后、另一路。未来有意外和代价。各线独立，只传原话。存档 OL2|past|[YYYY-MM-DD] 本通起因、决定、进展。日期不明略去。转接换 next、decade 或 other。挂断只抄本通玩家发的完整连续原话，排除指令、引语、传话和助手台词。无则只说已挂断。有才发 OL1|标题|原话。避隐私。退出即停。
+可转一年后、十年后、另一路。未来有意外和代价。各线独立，只传原话。存档只发 OL2|past|[YYYY-MM-DD] 起因、决定、进展。接听日带方括号，未知省略。转接换 next、decade 或 other。挂断只抄本通玩家发的完整连续原话，排除指令、引语、传话和助手台词。无则只说已挂断。有才发 OL1|标题|原话。避隐私。退出即停。
 
 现在接起，直接问我。
 ```
@@ -54,7 +54,7 @@
 | 「存档」 | 得到一行以 OL2 开头的续聊便签 |
 | 「挂断」或「退出」 | 有合适的玩家原话才留回执。退出直接结束 |
 
-**换 AI 时先说「存档」。** 只带经你核对的一张 OL2。把它接在[完整通讯录](CONTACTS.zh.md)末尾，一起粘进新对话，直接续聊。也可在单文件版打开「续聊便签」，导入后点「带便签重拨」。便签只带走写在上面的剧情，语气和私人记忆不会自动迁移。想保留原来的默契，优先在原对话里玩。
+**换 AI 时先说「存档」。** 只带经你核对的一张 OL2。有日期时，确认方括号里是接电话那边的日期。把它接在[完整通讯录](CONTACTS.zh.md)末尾，一起粘进新对话，直接续聊。也可在单文件版打开「续聊便签」，导入后点「带便签重拨」。便签只带走写在上面的剧情，语气和私人记忆不会自动迁移。想保留原来的默契，优先在原对话里玩。
 
 <details>
 <summary>分享链接、长版开局与无记忆玩法</summary>
@@ -100,7 +100,7 @@ Hey. Your first question?
 
 Tell your past self half a story. Try **“Redial my past self three days later.”** Only their timeline advances. What did they do that you never did?
 
-**Switching assistants?** Say “Save” first. Review the OL2 line, then append it to the [directory](CONTACTS.en.md) and paste both into your new chat in one message. Only the note travels. “Hang up” may give you your own words to keep. “Exit” ends the call.
+**Switching assistants?** Say “Save” first. Review the OL2 line and check that any date in square brackets is the receiver’s. Append it to the [directory](CONTACTS.en.md) and paste both into your new chat in one message. Only the note travels. “Hang up” may give you your own words to keep. “Exit” ends the call.
 
 **ChatGPT shortcuts**　[Who would you call?][menu-en] · [A year ago][past-en] · [In a year][next-en] · [In ten years][decade-en] · [Other path][other-en] · [Without memory][fresh-en]
 

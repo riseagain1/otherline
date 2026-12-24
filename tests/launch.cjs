@@ -102,6 +102,8 @@ test('the short share link keeps the player in the present and the receiver in t
  assert.match(scene,/可见的长期记忆.*时间不明的事连猜也别偷用/);
  assert.ok(scene.includes(contacts.limits[0])&&scene.includes(contacts.list.past.line[0]));
  assert.match(scene,/OL2\|past\|.*next.*decade.*other.*OL1\|/);
+ assert.match(scene,/首通接听日＝玩家今天减一年.*只给接听日加三天/);
+ assert.match(scene,/存档只发 OL2.*接听日带方括号，未知省略/);
  assert.ok(scene.length<500);
  const url='https://github.com/riseagain1/otherline/blob/main/call/past.md';
  assert.ok(readme.includes('你是一年前的我，直接问我一句。 '+url));
