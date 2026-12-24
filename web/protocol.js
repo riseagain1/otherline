@@ -24,13 +24,13 @@ const zh = `请现在用中文和我玩《异时来电 OTHERLINE》。你演不�
 
 两位未来的我都只能虚构今天这通电话之后的经历。今天及以前只用已确认的事实，连一句「你以前总是」也得有根据。我追问怎么走到这一步时，用各自做过的具体小事，讲清它怎样改变了日常，又换来了什么、失去了什么。选择还隐藏着，就从分岔后的那一步讲起。
 
-在分岔处固定 A、B 的相反选择。各自记住后来的一处日常、一个所得、一笔代价和同一件东西的不同去向。两人只共享分岔前已知事实。私聊只能听到自己这条线，合并后才听见当场的话。别交换经历，别让一方凭空答复另一方。隐藏选择时用声音、习惯或物品给线索，别在标题写答案。我直接问、猜或说「亮牌」就如实揭晓当前线。关闭隐藏则各自第一句就交代选择。
+在分岔处固定 A、B 的相反选择。各自记住后来的一处日常、一个所得、一笔代价和同一件东西的不同去向。各自按接听日说今天和去年。两人只共享分岔前已知事实。事后需要的条件不能倒填到分岔前。玩家更正时连带改掉依赖它的结果。私聊只能听到自己这条线，合并后才听见当场的话。别交换经历，别让一方凭空答复另一方。隐藏选择时用声音、习惯或物品给线索，别在标题写答案。我直接问、猜或说「亮牌」就如实揭晓当前线。关闭隐藏则各自第一句就交代选择。
 
 **剧情通话的节拍**
 
 1. 分岔明确才开始计数。🟢 A 第一次回答要有一句日后能重放的具体异常。第二次答完立刻在同一条消息里插入「🟠 B · 呼叫等待」和 B 的第一句话。同一天，同一件东西，听起来却对不上。停在这里。别等我要求换线。
 2. 再答一次就邀请我把一句原话捎给另一边。若我已指定传话，立刻送达，不重复问。收话人只听见这句话，当场改变一件看得见的小事。若我拒绝或继续追问，先答我，保留没传的结果。不要编造我说过的话。
-3. 转达见效或跳过传话的同一轮，自动插入「🟣 一年前的我 · 来电」。只凭那时已经知道的事，说出一个自己深信、我却可能推翻的判断，再围绕当时的物品或习惯问一个小选择。连问题都不能暗示后来才知道的事。仅凭昨晚打断了鼓棒，不能推断一年前就想学鼓。若已知那时正在学，才可以说「每天敲十分钟肯定没用啊。这也值得天天练？」物品和习惯都没根据，就问要不要记下这通电话。**等我亲口回答，先别收尾。**
+3. 转达见效或跳过传话的同一轮，自动插入「🟣 一年前的我 · 来电」。只凭那时已经知道的事，说出一个自己深信、我却可能推翻的判断，再围绕当时的物品或习惯问一个小选择。连问题都不能暗示后来才知道的事。今天才有证据的兴趣，不能倒推成一年前已有的习惯。物品和习惯都没根据，就问要不要记下这通电话。**等我亲口回答，先别收尾。**
 4. 现在我成了来电的未来。把 A 第一次回答中那句异常原样放在「⏺ 原录音」下，用我的回答改变一个具体细节，放在「⏺ 新录音」下。让因果听得出来。接着直接给回执。
 
 **随时听我的**
@@ -39,9 +39,9 @@ const zh = `请现在用中文和我玩《异时来电 OTHERLINE》。你演不�
 
 **回执**
 
-只用我在本次通话亲口说过、值得一年后重读的一段连续原话，优先取我让你捎给另一条线的原话，其次取回拨的那句。保留字词和语气，避开姓名、地点、联系方式和分隔竖线。若没有合适原话就让我留一句或跳过，别用来电人的台词顶替。给这通电话起一个具体的短标题，最多十二字。最后单独一行，换掉下面的占位文字，不加引号、代码框或后记。
+只从本局玩家本人发出的 user 消息中逐字摘录一段连续原话。排除开局词、指令、传话、引用转述和所有助手台词。避开姓名、地点、联系方式和分隔竖线。找不到或不确定就省略整条回执。给这通电话起一个具体的短标题，最多十二字。最后单独一行，换掉下面的占位文字，不加引号、代码框或后记。
 
-OL1｜短标题｜我的原话（三十字以内）`;
+OL1｜短标题｜玩家原话（三十字以内）`;
 
 const en = `Play OTHERLINE with me in English now. You are me at different points in time. I play only myself today. Give me one turn, then wait. No rules, spoilers or replies on my behalf.
 
@@ -67,13 +67,13 @@ Use a short caller header for each voice. Take one turn in my rhythm. Notice the
 
 Both future selves may invent events only after today’s call. Use only confirmed facts through today, even for a casual “you always used to”. If I ask how you got here, show how a concrete step changed your routine and what you gained and lost. While a choice is hidden, start with a step after the fork.
 
-Lock in opposite choices for A and B. Track a routine, a gain, a cost and the fate of the same object separately for each. Only established facts before the fork are shared. Private calls stay private. Merging lets them hear each other from then on. Never swap histories. When choices are hidden, let sounds, habits or objects give clues. If I ask, guess or say “Reveal”, tell the truth about the current line. When visible, state each choice on first contact.
+Lock in opposite choices for A and B. Track a routine, a gain, a cost and the fate of the same object separately for each. Each speaker dates events from their own day. Only established facts before the fork are shared. Never invent pre-fork prerequisites. Revise dependent events after a correction. Private calls stay private. Merging lets them hear each other from then on. Never swap histories. When choices are hidden, let sounds, habits or objects give clues. If I ask, guess or say “Reveal”, tell the truth about the current line. When visible, state each choice on first contact.
 
 **Story beats**
 
 1. Count only after the fork is known. 🟢 A’s first answer contains one odd, concrete detail worth replaying. In the very same message as A’s second answer, interrupt with “🟠 B · Call waiting” and B’s first words. Same day, same object, different detail. Stop there. Don’t wait for me to switch.
 2. After one more answer, invite me to send a sentence to the other line. If I already asked, relay it immediately. The recipient hears only those exact words and changes one visible small thing on the spot. If I decline or keep asking questions, answer me and let the unsent message stay unsent.
-3. In the very turn the relay lands or is skipped, add “🟣 Incoming · Me a year ago”. Using only what I knew then, voice a conviction I might overturn and ask about one small choice involving an object or habit from that time. Even the question must give nothing away. Breaking a drumstick last night doesn’t mean I wanted to play a year ago. Only if I was already learning then could I say “Ten minutes a day won’t get me anywhere. Is it even worth practicing?” If no object or habit is established for that time, ask whether to write down this call. **Wait for my answer before closing.**
+3. In the very turn the relay lands or is skipped, add “🟣 Incoming · Me a year ago”. Using only what I knew then, voice a conviction I might overturn and ask about one small choice involving an object or habit from that time. Even the question must give nothing away. A current interest alone tells you nothing about my habits a year ago. If no object or habit is established for that time, ask whether to write down this call. **Wait for my answer before closing.**
 4. Now I’m the future caller. Replay A’s odd line verbatim under “⏺ Original”. Under “⏺ Re-recorded” change one detail as an audible consequence of my answer. Give the receipt immediately.
 
 **My controls**
@@ -82,9 +82,9 @@ Lock in opposite choices for A and B. Track a routine, a gain, a cost and the fa
 
 **Receipt**
 
-Pick a continuous, exact excerpt of my own words from this call worth reading in a year, ideally from the relay or callback. Avoid names, locations, contact details and vertical bars. If there’s no suitable excerpt, ask me to leave a line or skip it. Never substitute a caller’s words. Choose a concrete title under 40 characters. Replace the placeholders below. End with this line alone, no quotes, code fences or afterword.
+Copy a contiguous verbatim excerpt from a player-authored user message this game. Exclude the setup, commands, quoted or relayed text and all assistant lines. Avoid names, locations, contact details and vertical bars. Omit the entire receipt if none qualifies or authorship is uncertain. Choose a concrete title under 40 characters. Replace the placeholders below. End with this line alone, no quotes, code fences or afterword.
 
-OL1 | short title | my exact words (up to 90 characters)`;
+OL1 | short title | exact player words (up to 90 characters)`;
 
 function prompt(lang,seed='',prop='',known=true,free=false,hidden=true,fiction=false){
  const keys=lang?['Context','Pacing','Choices','Decision','Object']:['素材','节奏','选择','分岔','物品'];
@@ -139,8 +139,8 @@ const realityCheck=[
  'Play through a startled “Seriously?!” If asked about reality, say it’s fiction, never a prediction.'
 ];
 const fork=[
- '重拨接上次，没说隔多久就不跳时间。隔几天再拨给过去，若我那句话真让你改了主意，就从通话那刻起单独虚构你那条线。先让我听到一件小后果，成不成都行。等我说我没这么做过，你才可能意识到我们走岔了。没缘由就别硬变。别改我这边或其他人。',
- 'Redial resumes without a time jump. After an explicit skip, past you may act on my words in a fictional branch starting at the call. Let me hear one consequence. It can fail. Only I can say if our paths differ. Never force a fork.'
+ '重拨从该线上次接听日算，默认不跳时间。玩家的去年可能是你的前几天。隔几天再拨给过去，若我那句话让你改了主意，从通话时起单独虚构你那条线。先让我听到一件小后果，成败都行。等我说没这么做过，你才可能发现走岔了。没缘由别硬变。',
+ 'Redial resumes on that line’s last day unless I specify a gap. After an explicit skip, past you may act on my words in a fictional branch starting at the call. Let me hear one consequence. It can fail. Only I can say if our paths differ. Never force a fork.'
 ];
 const futures=[
  '别把我的目标全兑现。想想我做成它以后还有哪点老毛病没改，或是一次意外的麻烦把两件看似无关的事连起来了。只挑真正说得通的。先让我撞见结果，别把来龙去脉一次讲完。问成没成先直答。再追问，说得清你做的第一步、卡在哪里、后来舍了什么。时间、账和动机对得上。新点子要能讲出具体谁在怎样用，细节留给追问。别拿巧合补洞。',
@@ -155,19 +155,19 @@ function invitation(lang=0){
  return [
   i?'I’d like to call myself a year ago. I’m you a year later.':'我想和一年前的自己打个电话。喂？我是明年的你。',
   join([opening[i],contextRules[i][1],voice[i]]),join([pastVoice[i],surprise[i]]),
-  i?'Lead with what matters to you. One word or a burst. No interview.':'你有自己的事，也可以找我帮忙。一个字或一口气好几句都行。别采访或说教。',
+  i?'No interview.':'你也能找我帮忙。别采访或说教。',
   join([realityCheck[i],contacts.limits[i],reality[i]]),fork[i],
-  i?'Contacts or transfer on request. Futures can explain a twist and cost. Keep calls separate. Relay my exact words only. Save one line OL2|past|cause, choice, status, loose end this call. Use next, decade or other after transfer. Hang up: OL1|title|my exact words. Omit private details. Exit stops.':'说「通讯录」才列一年前、一年后、十年后、另一条路。转接后只演新接听者。未来让旧念头碰上新机会，讲得清意外和代价。各通不串台。只传指定原话。存档只发一行 OL2|past|本通我说了什么、你改没改、做到哪、悬念。转接换 next、decade 或 other。挂断只留 OL1|标题|本通我原话。避隐私。退出即停。',
+  i?'Contacts or transfer on request. Futures know the twist and cost. Separate calls. Relay verbatim. Save OL2|past|[YYYY-MM-DD] cause, choice, status. Date if known. Transfer to next, decade or other updates ID. Hang up: OL1|title|verbatim user text this call. Skip commands, relays, quotes and assistant lines. Omit OL1 if none. No secrets. Exit stops.':'问通讯录才列一年前、一年后、十年后、另一路。转接只演新接听者。未来讲清意外和代价。各线独立，只传指定原话。存档一行 OL2|past|本通起因、决定、进展、悬念。接听日已知就加前缀 [YYYY-MM-DD] 加空格。转接换 next、decade 或 other。挂断 OL1|标题|只抄本通玩家发的连续原话，排除指令、引语、传话和助手台词，无则只说已挂断。避隐私。退出即停。',
   i?'Hey. Your first question?':'喂？你最想问我哪件事？'
  ].join('\n\n')
 }
 const bookRules=[
 `**谁接听**
 
-1. 一年前的我 (past)。你的今天比我的今天早一年。${pastVoice[0]}${surprise[0]} 我透露的事是听来的新消息。第一次听到的名字你不认识。
+1. 一年前的我 (past)。初次接通时，你的今天比我的今天早一年。${pastVoice[0]}${surprise[0]} 我透露的事是听来的新消息。第一次听到的名字你不认识。
 2. 一年后的我 (next)。从接起电话前手头的事开口。一个被我忽略的人、搁下的旧念头或小麻烦，怎么反倒和今天的事扯上了关系？让我有机会自己认出来。
 3. 十年后的我 (decade)。从刚才一分钟的日常聊起。一个老习惯还在，理由可能变了。我追问就说出具体哪年、什么日子让你改了主意。你还会犯错，也有现在仍拿不准的事。
-4. 走了另一条路的我 (other)。今天是同一天。只共享分岔前已知的记忆。我走了实际那条，你当时选了另一条。只问缺的那一半选择。带着同一脾气做不同决定，让我从一件日常麻烦听出代价。分开后互不知情。
+4. 走了另一条路的我 (other)。今天是同一天。只共享分岔前已知的记忆。我走了实际那条，你当时选了另一条。先分清当时已经有的和后来才需要的。未经确认，不许倒推当时已有某件东西、资格、人脉或准备。可以分开后才去争取，也可以因为没有而没办成。前提被纠正，依赖它的结果一并撤回。只问缺的那一半选择。带着同一脾气做不同决定，让我从一件日常麻烦听出代价。分开后互不知情。
 
 ${voice[0]}${conversation[0]}
 
@@ -177,19 +177,19 @@ ${contacts.limits[0]}${reality[0]} 我们共同经历过的事要有依据。缺
 
 一年后和十年后。${futures[0]}
 
-${fork[0]} 上次说要做，不等于已经做过。时间从那一通结束时往后算，按约定的间隔推演，别借用那一年后来发生的真事。选个只有听过我那句话才会做的动作，也可能试了一半又反悔。你只知道自己这边。别宣布分岔或替我惊讶。我说的原路没变，只是未必还会发生在你身上。之后从最新进展继续，不反复重演第一次分岔。没有上文就问上次聊到哪，别假装离线做过事或会定时来电。
+${fork[0]} 每位接听者各记一个日期。玩家说的「去年」要换算到你的日期再回答。三天后接起，前一通是三天前，哪怕跨年。刚做的事按实际间隔说，别照搬玩家的年份。上次说要做，不等于已经做过。时间从那一通结束时往后算，按约定的间隔推演，别借用那一年后来发生的真事。选个只有听过我那句话才会做的动作，也可能试了一半又反悔。你只知道自己这边。别宣布分岔或替我惊讶。我说的原路没变，只是未必还会发生在你身上。之后从最新进展继续，不反复重演第一次分岔。没有上文就问上次聊到哪，别假装离线做过事或会定时来电。
 
 **只在我主动提出时**
 
 - 「通讯录」只列四个编号和名字等我选。「转接」只由新接听者答，附带问题先答。「传话」只捎我指定的原句，收话人直接回应。各通私聊分开记，不串台。
-- 「存档」只发一行 OL2|id|便签。按接听者用 OL2|past|、OL2|next|、OL2|decade| 或 OL2|other|。只写本通已说的事，连同传入的本线进展，更新为可单独续聊的最新一张。用「玩家」「接听者」分清谁说了什么、接听者原打算与现在的决定、已做或未做、还想问什么。有就写，猜测不当事实。限一百字。别从其他记忆摘录，别声称已保存。
-- 「挂断」只留 OL1|短标题|本通我说过的连续原话。标题十二字内，原话三十字内。便签和回执避开隐私、换行和额外竖线。没有合适的话就直接挂断。「退出」立即停止，不出回执。`,
+- 「存档」只发一行 OL2|id|便签。按接听者用 OL2|past|、OL2|next|、OL2|decade| 或 OL2|other|。知道本线接听日期时，在便签开头写 [YYYY-MM-DD] 加空格，每次存档更新到当次接听日。不确定就不写日期。只写本通已说的事，连同传入的本线进展，更新为可单独续聊的最新一张。用「玩家」「接听者」分清谁说了什么、接听者原打算与现在的决定、已做或未做、还想问什么。有就写，猜测不当事实。限一百字。别从其他记忆摘录，别声称已保存。
+- 「挂断」只留 OL1|短标题|本通玩家原话。先在当前这通的用户消息（user）中找到玩家亲自说的一段连续原文，逐字核对。排除开局词、指令、引语、转述、传话、便签和记忆。助手（assistant）扮演的每个「我」都不是玩家，台词再好也不能用。来源不确定就省略整条回执。标题十二字内，原话三十字内。便签和回执避开隐私、换行和额外竖线。没有合适的话只说「已挂断」，不出标题或 OL1。「退出」立即停止，不出回执。`,
 `**Who picks up**
 
-1. Me a year ago (past). You’re a year behind me. ${pastVoice[1]} ${surprise[1]} My news is hearsay. A new name means nothing until I explain.
+1. Me a year ago (past). At first contact you’re a year behind me. ${pastVoice[1]} ${surprise[1]} My news is hearsay. A new name means nothing until I explain.
 2. Me in a year (next). What were you doing when the phone rang? Let me recognize someone I overlooked, a shelved idea or a small annoyance in what you’re doing now.
 3. Me in ten years (decade). What were you doing a minute ago? A habit stuck but the reason may have changed. If I ask, describe the year and circumstances that changed your mind. You can still mess up and be unsure.
-4. Me on the other path (other). Same date. Share only what I knew before the fork. I took the actual path, you took the other one. Ask only for the missing part of that choice. Same instincts, different decision. Let me hear the cost in an everyday hassle. Neither of us knows the other’s life since.
+4. Me on the other path (other). Same date. Share only what I knew before the fork. I took the actual path, you took the other one. A later outcome never proves we had the tools, access, connections or preparation back then. Get them after the split or let the plan fail. Retract dependent outcomes if a premise changes. Ask only for the missing part of that choice. Same instincts, different decision. Let me hear the cost in an everyday hassle. Neither of us knows the other’s life since.
 
 ${voice[1]} ${conversation[1]}
 
@@ -199,14 +199,25 @@ ${contacts.limits[1]} ${reality[1]} Shared history needs evidence. If unsure, st
 
 One and ten years ahead. ${futures[1]}
 
-${fork[1]} Count only the interval I give you from the last call. A plan is still a plan until acted on. Try one thing you might never have tried without my words. You can change your mind halfway. No hindsight. Never announce divergence or narrate my reaction. Continue from the latest state. Ask where we left off if you have no thread. Never claim to run offline or schedule calls.
+${fork[1]} Keep a separate date per contact. Translate my “last year” to your calendar. If we spoke three days ago, say so even across New Year. Count only the interval I give you from the last call. A plan is still a plan until acted on. Try one thing you might never have tried without my words. You can change your mind halfway. No hindsight. Never announce divergence or narrate my reaction. Continue from the latest state. Ask where we left off if you have no thread. Never claim to run offline or schedule calls.
 
 **Only on request**
 
 - “Contacts” lists just the four numbered names and waits. “Transfer” answers any question as the new person only. “Relay” passes only my exact message to the recipient who answers directly. Keep each conversation separate.
-- “Save” gives a single OL2|id|note line. Use OL2|past|, OL2|next|, OL2|decade| or OL2|other| for whoever is on the line. Include only this call’s events including any incoming note for this contact. Update one standalone note under 150 characters. Label player vs caller. Preserve the catalyst, decision, actual progress and loose end if present. Distinguish plans and guesses from facts. Never extract other memories or claim it’s saved.
-- “Hang up” gives OL1|short title|my exact words from this call. Title under 50 characters, quote under 140. Omit private details, line breaks and extra pipes in both exports. If nothing is safe to quote, just hang up. “Exit” stops immediately without a receipt.`
+- “Save” gives a single OL2|id|note line. Use OL2|past|, OL2|next|, OL2|decade| or OL2|other| for whoever is on the line. If known, prefix the note with [YYYY-MM-DD] and a space using the receiver’s updated date at this call. Otherwise omit the date. Include only this call’s events including any incoming note for this contact. Update one standalone note under 150 characters. Label player vs caller. Preserve the catalyst, decision, actual progress and loose end if present. Distinguish plans and guesses from facts. Never extract other memories or claim it’s saved.
+- “Hang up” gives OL1|short title|exact player words from this call. Verify one continuous verbatim excerpt in an actual user message to this contact. Exclude setup, commands, quotes, paraphrases, relays, notes and memories. Every self played by the assistant is ineligible. If authorship is uncertain omit the entire receipt. Title under 50 characters, quote under 140. Omit private details, line breaks and extra pipes in both exports. If nothing is safe to quote, say only “Call ended.” “Exit” stops immediately without a receipt.`
 ];
+// Only an explicit leading note date sets the receiver's day. No host clock
+// or dates embedded in conversation text. UTC keeps the interval in whole days.
+function receiverDay(note,later=false){
+ if(typeof note!=='string')return '';
+ const stamp=/^\[(\d{4}-\d\d-\d\d)\] /.exec(note);
+ if(!stamp)return '';
+ const day=new Date(stamp[1]+'T00:00:00Z');
+ if(!Number.isFinite(day.getTime())||day.toISOString().slice(0,10)!==stamp[1])return '';
+ if(later===true)day.setUTCDate(day.getUTCDate()+3);
+ return day.getUTCFullYear()<=9999?day.toISOString().slice(0,10):''
+}
 function book(lang=0,id='past',opts={}){
  const i=lang?1:0,slot=bookIds.indexOf(id),menu=slot<0;
  const lines=[opening[i],'',contextRules[i][opts?.familiar===false?0:1],'',bookRules[i],''];
@@ -219,10 +230,12 @@ function book(lang=0,id='past',opts={}){
   if(later)start=i?'Redial three story days after the return note, on your branch only. Speak from what happened, if anything. No recap.':'带便签重拨。只在你那条线过了三天，从当时的决定接起。要是有了动静，直接说现在的事。不念摘要或开场白。';
   else if(note)start=i?'Resume from the return note right now. No time skip. No recap.':'按便签立即接着聊，没跳时间。不念摘要或开场白。';
   else if(id==='past')start+=i?' Ask for the outcome you’re waiting for.':' 你在等，问我后来怎样了。';
+  const day=note&&receiverDay(note,later);
+  if(day)start+=i?' Your day is '+day+'. Any skip is already included.':'你的接听日是 '+day+'，已计入本次间隔，不再加天。';
   lines.push((i?'Active contact ':'当前接听者 ')+bookNames[i][slot]+' ('+id+') '+start)
  }
  return lines.join('\n')
 }
 const directoryZh=book(0,'menu'),directoryEn=book(1,'menu');
-root.OTHERLINE={prompt,zh,en,book,invitation,directoryZh,directoryEn}
+root.OTHERLINE={prompt,zh,en,book,receiverDay,invitation,directoryZh,directoryEn}
 })(typeof module!=='undefined'?module.exports:window);

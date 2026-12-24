@@ -85,7 +85,7 @@ test('only a deliberately passed note is inserted and it stays in one quoted fie
 });
 test('every handoff distinguishes learned dates, reality, alternate choices and per-call exports',()=>{
  for(const lang of [0,1]){
-  const rules=lang?['Later discoveries and undated facts','Never smuggle hindsight','I took the actual path, you took the other one','only what I knew before','only this call’s events','my exact words from this call']:['后来才听说的事、时间不明','不能偷用后来的答案','我走了实际那条，你当时选了另一条','只共享分岔前已知','只写本通已说的事','本通我说过的连续原话'];
+  const rules=lang?['Later discoveries and undated facts','Never smuggle hindsight','I took the actual path, you took the other one','only what I knew before','only this call’s events','exact player words from this call']:['后来才听说的事、时间不明','不能偷用后来的答案','我走了实际那条，你当时选了另一条','只共享分岔前已知','只写本通已说的事','本通玩家原话'];
   for(const id of ['past','next','decade','other','menu'])for(const familiar of [true,false]){
    const text=OTHERLINE.book(lang,id,{familiar});
    for(const rule of rules)assert.ok(text.includes(rule),rule)
@@ -174,5 +174,49 @@ test('contact calls allow different rhythms, respect the fiction boundary and ke
    assert.match(call,lang?/branch/:/只虚构你这条线|单独虚构你那条线|后果限该线/);
    assert.doesNotMatch(call,/四十字内|under twenty words|通常一两句|One short spoken line|问真假就直说/);
   }
+ }
+});
+
+test('a dated OL2 uses receiver days, once per explicit past redial, even across leap day and New Year',()=>{
+ const {callMemory}=require('../web/memories.js');
+ for(const lang of [0,1]){
+  for(const [last,after] of [['2023-12-30','2024-01-02'],['2024-02-26','2024-02-29'],['2024-02-29','2024-03-03'],['2024-03-09','2024-03-12']]){
+   for(const id of ['past','next','decade','other']){
+    const {note}=callMemory.parse('OL2|'+id+'|['+last+'] Still waiting.');
+    const cue=later=>OTHERLINE.book(lang,id,{note,later}).split('\n').at(-1);
+    const before=cue(false);
+    assert.ok(before.includes(last));
+    assert.ok(cue(true).includes(id==='past'?after:last));
+    assert.equal(cue(false),before);
+    assert.equal(cue('true'),cue(false))
+   }
+  }
+  for(const note of ['[2023-02-29] No','[2024-02-31] No','[2023-13-05] No','On [2023-03-04] it rained.','[YYYY-MM-DD] Unknown','An older note']){
+   const last=OTHERLINE.book(lang,'past',{note,later:true}).split('\n').at(-1);
+   assert.doesNotMatch(last,/\d{4}-\d\d-\d\d|Invalid Date/);
+   assert.match(last,lang?/three story days/:/过了三天/)
+  }
+ }
+});
+
+test('the contact prompts keep local time, forbid invented prerequisites and check the speaker before quoting',()=>{
+ const {contacts}=require('../web/contacts.js');
+ for(const lang of [0,1]){
+  const calls=[OTHERLINE.invitation(lang),OTHERLINE.book(lang,'other')];
+  if(!lang)calls.push(require('node:fs').readFileSync(__dirname+'/../call/past.md','utf8'));
+  for(const id of [...contacts.ids,'menu'])for(const memory of [true,false])calls.push(contacts.quick(lang,id,memory));
+  for(const text of calls){
+   assert.match(text,lang?/last year use the receiver’s clock/:/今天和去年按接听日算/);
+   assert.match(text,lang?/Never invent pre-fork prerequisites/:/不补岔前条件/);
+   assert.match(text,/OL1\|/);
+   assert.match(text,lang?/(?:user|player).*relays.*(?:omit the entire receipt|Omit OL1)/:/(?:user|玩家).*传话.*(?:无则省整行|省略整条|无则只说已挂断)/);
+   assert.match(text,/\[YYYY-MM-DD\]/)
+  }
+  const full=OTHERLINE.book(lang,'other');
+  assert.match(full,lang?/Retract dependent outcomes/:/依赖它的结果一并撤回/);
+  assert.match(full,lang?/actual user message.*assistant/:/用户消息.*助手/);
+  const story=lang?OTHERLINE.en:OTHERLINE.zh;
+  assert.match(story,lang?/player-authored user message.*assistant lines/:/玩家本人发出的 user 消息.*所有助手台词/);
+  assert.doesNotMatch(story,/ideally from the relay|优先取我让你捎/)
  }
 });

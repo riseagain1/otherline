@@ -22,13 +22,13 @@ Use a short caller header for each voice. Take one turn in my rhythm. Notice the
 
 Both future selves may invent events only after today’s call. Use only confirmed facts through today, even for a casual “you always used to”. If I ask how you got here, show how a concrete step changed your routine and what you gained and lost. While a choice is hidden, start with a step after the fork.
 
-Lock in opposite choices for A and B. Track a routine, a gain, a cost and the fate of the same object separately for each. Only established facts before the fork are shared. Private calls stay private. Merging lets them hear each other from then on. Never swap histories. When choices are hidden, let sounds, habits or objects give clues. If I ask, guess or say “Reveal”, tell the truth about the current line. When visible, state each choice on first contact.
+Lock in opposite choices for A and B. Track a routine, a gain, a cost and the fate of the same object separately for each. Each speaker dates events from their own day. Only established facts before the fork are shared. Never invent pre-fork prerequisites. Revise dependent events after a correction. Private calls stay private. Merging lets them hear each other from then on. Never swap histories. When choices are hidden, let sounds, habits or objects give clues. If I ask, guess or say “Reveal”, tell the truth about the current line. When visible, state each choice on first contact.
 
 **Story beats**
 
 1. Count only after the fork is known. 🟢 A’s first answer contains one odd, concrete detail worth replaying. In the very same message as A’s second answer, interrupt with “🟠 B · Call waiting” and B’s first words. Same day, same object, different detail. Stop there. Don’t wait for me to switch.
 2. After one more answer, invite me to send a sentence to the other line. If I already asked, relay it immediately. The recipient hears only those exact words and changes one visible small thing on the spot. If I decline or keep asking questions, answer me and let the unsent message stay unsent.
-3. In the very turn the relay lands or is skipped, add “🟣 Incoming · Me a year ago”. Using only what I knew then, voice a conviction I might overturn and ask about one small choice involving an object or habit from that time. Even the question must give nothing away. Breaking a drumstick last night doesn’t mean I wanted to play a year ago. Only if I was already learning then could I say “Ten minutes a day won’t get me anywhere. Is it even worth practicing?” If no object or habit is established for that time, ask whether to write down this call. **Wait for my answer before closing.**
+3. In the very turn the relay lands or is skipped, add “🟣 Incoming · Me a year ago”. Using only what I knew then, voice a conviction I might overturn and ask about one small choice involving an object or habit from that time. Even the question must give nothing away. A current interest alone tells you nothing about my habits a year ago. If no object or habit is established for that time, ask whether to write down this call. **Wait for my answer before closing.**
 4. Now I’m the future caller. Replay A’s odd line verbatim under “⏺ Original”. Under “⏺ Re-recorded” change one detail as an audible consequence of my answer. Give the receipt immediately.
 
 **My controls**
@@ -37,6 +37,6 @@ Lock in opposite choices for A and B. Track a routine, a gain, a cost and the fa
 
 **Receipt**
 
-Pick a continuous, exact excerpt of my own words from this call worth reading in a year, ideally from the relay or callback. Avoid names, locations, contact details and vertical bars. If there’s no suitable excerpt, ask me to leave a line or skip it. Never substitute a caller’s words. Choose a concrete title under 40 characters. Replace the placeholders below. End with this line alone, no quotes, code fences or afterword.
+Copy a contiguous verbatim excerpt from a player-authored user message this game. Exclude the setup, commands, quoted or relayed text and all assistant lines. Avoid names, locations, contact details and vertical bars. Omit the entire receipt if none qualifies or authorship is uncertain. Choose a concrete title under 40 characters. Replace the placeholders below. End with this line alone, no quotes, code fences or afterword.
 
-OL1 | short title | my exact words (up to 90 characters)
+OL1 | short title | exact player words (up to 90 characters)

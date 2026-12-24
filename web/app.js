@@ -156,7 +156,7 @@ function guide(){
     [tr('通讯录','Contacts'),tr('选个人转接。','Switch to another contact.')],
     [tr('重拨','Redial'),redialHint()],
     [tr('存档','Save'),tr('把 OL2 那一行贴回这里的便签。只有「带便签重拨」会带上这段话。','Paste the OL2 line into a call note here. Only “Redial with note” includes it.')],
-    [tr('挂断','Hang up'),tr('留一句回执。说「退出」直接结束。','Get a receipt. Say “Exit” to simply stop.')]
+    [tr('挂断','Hang up'),tr('有合适的原话才留回执。说「退出」直接结束。','Get a receipt if there’s a line of yours to keep. “Exit” simply stops.')]
    ].map(([a,b])=>'<p><strong>'+a+'</strong>'+b+'</p>').join('')+'</div>'+
   '<p class="fine" id="onceInfo">'+tr('本页不会读取或导出你的记忆。用下面的按钮拨号，只请 ChatGPT 参考这通电话里的话，不改变账户设置。','This page doesn’t read or export your memories. The link below asks ChatGPT to use only this call. Your account settings stay the same.')+'</p>'+
   '<a class="secondary" id="dialOnce" aria-describedby="onceInfo"'+external+' href="'+directory.launch(lang,active,false)+'">'+icon('phone')+tr('这通不用记忆','Call without memory this time')+'</a>');
@@ -180,9 +180,11 @@ function resumeNote(note){
  input.value=note;
  const sync=()=>{
   const valid=!!memory.make(active,input.value);
-  $('resumeHint').textContent=valid?tr('修改只对这通电话生效。','Edits apply to this call only.'):tr('请写一行，限 180 字，不含竖线。','Use one line of up to 180 characters with no vertical bars.');
   const options={note:input.value.trim()};
   if(later?.checked)options.later=true;
+  const day=valid&&window.OTHERLINE.receiverDay(options.note,options.later);
+  const hint=day?tr('对方的今天是 '+day+'。','Their date is '+day+'. '):'';
+  $('resumeHint').textContent=valid?hint+tr('修改只对这通电话生效。','Edits apply to this call only.'):tr('请写一行，限 180 字，不含竖线。','Use one line of up to 180 characters with no vertical bars.');
   $('raw').value=valid?window.OTHERLINE.book(lang,active,options):'';
   $('manual').hidden=$('copy').disabled=!valid;
   $('copy').hidden=false;$('feedback').replaceChildren()
@@ -400,31 +402,45 @@ function personal(){
  $('inner').querySelectorAll('input, #seed').forEach(el=>el.oninput=sync);sync();wireCopy()
 }
 function importer(){editReceipt('','')}
-function editReceipt(title,quote){
+function editReceipt(title,quote,{autoTitle=false,adopted=false}={}){
  modal(tr('带回你的那句话','Keep your words'),'<label>'+tr('粘贴 ChatGPT 结局（可选）','Paste your ChatGPT ending (optional)')+
   '<textarea id="token" rows="2" autocomplete="off" spellcheck="false" placeholder="'+tr('粘贴 OL1 回执或整段结局，也可直接填下方两栏。','Paste an OL1 line or the whole ending, or just type below.')+'"></textarea></label>'+
   '<label>'+tr('短标题（可选）','Short title (optional)')+'<input id="receiptTitle" autocomplete="off" placeholder="'+tr('明年今天','A Year from Today')+'"></label>'+
+  '<div id="receiptOffer" class="prompt-card" hidden><small>'+tr('如果是对方说的，就在下方写下你的原话。','If the caller said this, write your own words below.')+'</small>'+
+   '<p id="previewQuote" dir="auto"></p>'+btn('useQuote',tr('这是我说的，填入','I said this · Use this line'))+'</div>'+
   '<label>'+tr('你亲口说的那句话','Your exact words')+'<textarea id="receiptQuote" autocomplete="off" rows="3" placeholder="'+tr('下个星期三，我还来排练。','Save my seat for next Wednesday.')+'"></textarea></label>'+
   '<p id="problem" class="fine" role="status"></p>'+btn('make',tr('预览我的海报','Preview poster'),'primary'));
  const token=$('token'),name=$('receiptTitle'),line=$('receiptQuote'),note=$('problem');
  const hint=tr('文字只在本页处理。分享前可以删掉姓名和地点。','Processed on this page. Remove private details before sharing.');
  name.value=title;line.value=quote;note.textContent=hint;
+ const offer=$('receiptOffer'),preview=$('previewQuote'),use=$('useQuote');
+ use.setAttribute('aria-describedby','previewQuote');
  let imported=null;
+ // OL1 cannot identify the speaker. Only the editable field feeds the poster.
+ function suggest(){
+  const pending=!line.value&&imported?.[1]?imported:null;
+  offer.hidden=!pending;
+  preview.textContent=pending?pending[1]:'';
+  use.onclick=pending?()=>{
+   if(imported!==pending||line.value)return;
+   line.value=pending[1];adopted=true;
+   suggest();note.textContent=hint;line.focus()
+  }:null
+ }
  token.oninput=()=>{
-  if(imported){
-   if(name.value===imported[0])name.value='';
-   if(line.value===imported[1])line.value='';
-  }
+  if(adopted)line.value='';
+  adopted=false;
   imported=window.bridge.receiptDraft(token.value);
-  if(!imported){
-   note.textContent=token.value.trim()?tr('没找到可用回执。直接在上面写下你想留下的那句话。','No receipt found. Type the line you want to remember above.'):hint;
-   return
+  if(autoTitle||!name.value){
+   name.value=imported?.[0]||'';
+   autoTitle=!!imported
   }
-  name.value=imported[0];
-  if(imported[1])line.value=imported[1];
-  note.textContent=imported[1]?tr('已读入回执。确认是你的原话，再预览海报。','Receipt found. Check your exact words before previewing.'):tr('已找到标题。请补上你在通话里说的那句话。','Title found. Add the words you said on the call.')
+  suggest();note.textContent=hint;
+  if(!imported&&token.value.trim())note.textContent=tr('没找到可用回执。直接在上面写下你想留下的那句话。','No receipt found. Type the line you want to remember above.');
+  if(imported&&!imported[1]&&!line.value)note.textContent=tr('已找到标题。请补上你在通话里说的那句话。','Title found. Add the words you said on the call.')
  };
- name.oninput=line.oninput=()=>{note.textContent=hint};
+ name.oninput=()=>{autoTitle=false;note.textContent=hint};
+ line.oninput=()=>{adopted=false;suggest();note.textContent=hint};
  bind('make',()=>{
   const t=name.value.trim()||name.placeholder,q=line.value.trim();
   if(t.length>52){note.textContent=tr('标题请写在 52 字以内。','Use up to 52 characters for the title.');name.focus();return}
@@ -432,12 +448,12 @@ function editReceipt(title,quote){
    note.textContent=q?tr('请选一段 150 字以内的原话。','Choose up to 150 characters from your reply.'):tr('先写下一句你自己的话。','Add your own words first.');
    line.focus();return
   }
-  poster(t,q,tr('我的时间线','My timeline'),true)
+  poster(t,q,tr('我的时间线','My timeline'),{autoTitle:autoTitle||!name.value.trim(),adopted})
  })
 }
 function poster(title,quote,source,editable=false){
  modal(tr('通话回执','Call receipt'),'<img id="poster" alt=""><p class="fine">'+tr('长按图片也可以保存。分享前，请确认画面中没有私密信息。','You can also press and hold the image. Check it for private information first.')+'</p><div class="split">'+(editable?btn('editReceipt',tr('修改','Edit')):'')+btn('download',tr('保存','Save'))+btn('send',icon('share')+tr('分享','Share'),'primary')+'</div>'+btn('calendar',icon('log')+tr('预约一年后回拨 · 保存到日历','Call back in a year · Save to calendar'),'link')+'<p class="fine">'+tr('日历文件含标题与寄语。导入后由你的日历提醒，实际提醒以日历设置为准。','This event includes the title and quote. Import it to your own calendar. Alerts depend on your calendar settings.')+'</p>');
- if(editable)bind('editReceipt',()=>editReceipt(title,quote));
+ if(editable)bind('editReceipt',()=>editReceipt(title,quote,editable));
  $('send').hidden=true;
  bind('calendar',()=>{
   const url=URL.createObjectURL(new Blob([window.bridge.calendar(new Date(),title,quote,lang)],{type:'text/calendar;charset=utf-8'}));

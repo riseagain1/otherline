@@ -20,6 +20,7 @@ function dialer(lang=0){
     const child=new Field(id);
     child.isInput=tag.startsWith('<input ');
     child.hidden=/\shidden\b/.test(tag);
+    child.placeholder=tag.match(/placeholder="([^"]+)"/)?.[1]||'';
     child.href=tag.match(/href="([^"]+)"/)?.[1];
     this.children.push(child)
    }
@@ -148,6 +149,90 @@ test('unrecognized labels need preview, routing and a separate action to persist
   assert.ok(get('raw').value.includes('just for the past'));
   assert.ok(!get('raw').value.includes(note));
   assert.equal(env.callMemory.read('past'),null)
+ }
+});
+
+test('an OL1 line stays out of the poster until the player claims it or writes their own',()=>{
+ for(const lang of [0,1]){
+  const {get,click,type,env,storage}=dialer(lang),before=[...storage],posters=[];
+  let edit;
+  env.poster=(title,quote,source,fields)=>{
+   posters.push([title,quote]);
+   edit=()=>env.editReceipt(title,quote,fields)
+  };
+  const title='</label><img src=x>',quote='PRIVATE </p><img src=x>',mine=lang?'Save my seat.':'留个座。';
+  click('receipt');
+  assert.ok(get('receiptOffer').hidden);
+  type('token','A caller spoke.\n**OL1｜'+title+'｜'+quote+'**');
+  assert.equal(get('receiptTitle').value,title);
+  assert.equal(get('receiptQuote').value,'');
+  assert.equal(get('previewQuote').textContent,quote);
+  assert.ok(!get('receiptOffer').hidden);
+  assert.match(get('inner').markup,lang?/I said this/:/这是我说的/);
+  assert.doesNotMatch(get('inner').markup,/PRIVATE|<img|href=/);
+  click('make');
+  assert.deepEqual(posters,[]);
+  click('useQuote');
+  assert.equal(get('receiptQuote').value,quote);
+  assert.ok(get('receiptOffer').hidden);
+  click('make');
+  assert.deepEqual(posters,[[title,quote]]);
+  edit();
+  assert.equal(get('token').value,'');
+  assert.equal(get('receiptQuote').value,quote);
+  type('token','OL1|New|Someone else');
+  assert.equal(get('receiptQuote').value,'');
+  type('receiptQuote',mine);click('make');
+  assert.deepEqual(posters.at(-1),['New',mine]);
+  edit();type('token','OL1|Last|Caller');
+  assert.equal(get('receiptQuote').value,mine);
+  click('close');click('receipt');
+  type('receiptQuote',mine);click('make');
+  assert.deepEqual(posters.at(-1),[lang?'A Year from Today':'明年今天',mine]);
+  assert.deepEqual([...storage],before)
+ }
+});
+
+test('replacing or clearing a receipt drops old suggestions and adopted lines but keeps player edits',()=>{
+ for(const lang of [0,1]){
+  const {get,click,type,env}=dialer(lang),posters=[];
+  env.poster=(title,quote)=>posters.push([title,quote]);
+  click('receipt');
+  const first='OL1|First|Old line',second='OL1|Second|New line';
+  type('token',first);
+  const stale=get('useQuote').onclick;
+  type('token',second);stale();
+  assert.equal(get('receiptQuote').value,'');
+  assert.equal(get('previewQuote').textContent,'New line');
+  click('useQuote');type('token',first);
+  assert.equal(get('receiptQuote').value,'');
+  assert.equal(get('previewQuote').textContent,'Old line');
+  for(const invalid of ['',first+'|extra','OL1|Missing|','OL1|Long|'+'x'.repeat(151)]){
+   type('token',first);click('useQuote');type('token',invalid);
+   assert.equal(get('receiptTitle').value,'');
+   assert.equal(get('receiptQuote').value,'');
+   assert.equal(get('previewQuote').textContent,'');
+   assert.ok(get('receiptOffer').hidden);
+   assert.equal(get('useQuote').onclick,null);
+   click('make')
+  }
+  assert.deepEqual(posters,[]);
+  type('token','END 03 · Legacy\n“Caller text.”');
+  assert.equal(get('receiptTitle').value,'Legacy');
+  assert.equal(get('receiptQuote').value,'');
+  assert.ok(get('receiptOffer').hidden);
+  type('token',first);
+  const pending=get('useQuote').onclick;
+  type('receiptTitle','Second');type('receiptQuote','New line');pending();
+  assert.equal(get('receiptQuote').value,'New line');
+  for(const value of [second,'',first]){
+   type('token',value);
+   assert.ok(get('receiptOffer').hidden);
+   assert.equal(get('receiptTitle').value,'Second');
+   assert.equal(get('receiptQuote').value,'New line')
+  }
+  click('make');
+  assert.deepEqual(posters,[['Second','New line']])
  }
 });
 
@@ -313,5 +398,23 @@ test('past note can advance three days once, without putting it in a link or cha
    assert.doesNotMatch(get('raw').value,/PLAYER-NOTE/);
    click('close')
   }
+ }
+});
+
+test('the redial date shown in the editor matches the copied day and never changes the saved note',()=>{
+ for(const lang of [0,1]){
+  const {click,get,type,env}=dialer(lang);
+  const note='[2023-12-30] Print a copy.';
+  click('notes');type('inNote','OL2|past|'+note);click('keep');click('resumeSaved');
+  for(const [skip,day] of [[false,'2023-12-30'],[true,'2024-01-02'],[false,'2023-12-30'],[true,'2024-01-02']]){
+   get('laterCall').checked=skip;get('laterCall').oninput();
+   assert.ok(get('resumeHint').textContent.includes(day));
+   assert.ok(get('raw').value.split('\n').at(-1).includes(day));
+   assert.equal(env.callMemory.read('past').note,note)
+  }
+  type('returnNote','Date unknown.');
+  assert.doesNotMatch(get('resumeHint').textContent,/202[34]/);
+  assert.doesNotMatch(get('raw').value,/202[34]/);
+  assert.equal(env.callMemory.read('past').note,note)
  }
 });

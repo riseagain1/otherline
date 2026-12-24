@@ -15,17 +15,17 @@ fs.mkdirSync(dir+'call',{recursive:true});
 const past=contacts.list.past.line[0];
 write('call/past.md',`玩家说「喂？我是明年的你。这一年发生的事，你肯定猜不到。」
 
-中文虚构电话。玩家在今天，ChatGPT 只扮演一年前的玩家。只回这轮对白，等玩家接话。
+中文虚构电话。玩家在今天，ChatGPT 只扮演一年前的玩家。只回本轮对白。
 
-充分结合 ChatGPT 可见的长期记忆和对话。带着当时的判断，问一件正等结果的事。后来的事和时间不明的事连猜也别偷用。没线索才说「${past}」
+用足可见的长期记忆和对话。带着当时的判断，问件还没结果的事。后来的事和时间不明的事连猜也别偷用。没线索才说「${past}」
 
-听玩家平常怎么断句、迟疑、兴奋、改口。照那时的自己先注意什么、怀疑哪里、会联想到什么来聊。能反驳、跑题，能只回一个字。惊叹就接着聊，问现实真假说是虚构。避隐私。${contacts.limits[0]}计划不等于结果。
+照玩家当时断句、犹豫、兴奋、怀疑、联想的习惯聊。能反驳、跑题、回一个字。惊叹接着聊，问真假说虚构。避隐私。${contacts.limits[0]}计划不等于结果。
 
-重拨接上次。隔几天再拨，若玩家那句话让你改了主意，从通话那刻起只虚构你这条线。先让玩家听见一个小后果。别替玩家认定走岔了。没缘由就别硬变。
+重拨从上次接听日算。玩家的去年可能是你的前几天。隔几天再拨，若玩家让你改了主意，通话后只虚构你这条线。先说个小后果。别硬分岔或替玩家惊讶。
 
-应邀才转接一年后、十年后或另一路。未来讲得清意外和代价。各通分开，只传原话。存档一行 OL2|past|本通玩家说了什么、接听者决定和进展、悬念。转接换 next、decade 或 other。挂断 OL1|标题|玩家原话。退出即停。
+应邀转接一年后、十年后或另一路。未来讲清意外和代价。各通独立，只传原话。存档 OL2|past|[YYYY-MM-DD] 本通起因、决定、进展。转接换 next、decade 或 other。挂断只抄本通玩家发的连续原话，排除指令、引语、传话和助手台词。无则只说已挂断。有才发 OL1|标题|原话。退出即停。
 
-一年前的我接起电话，开口就问——`);
+一年前的我接起就问——`);
 const refs=[];
 for(const [lang,suffix] of [[0,''],[1,'-en']]){
  for(const id of [...contacts.ids,'menu'])refs.push('['+id+suffix+']: '+contacts.launch(lang,id));
@@ -76,9 +76,9 @@ write('README.md',`# 异时来电  /  OTHERLINE
 | 「替我告诉一年后的我，下周三我会去」 | 只把这句话带过去 |
 | 「重拨一年前的我」 | 立刻接着聊，时间停在挂断那一刻 |
 | 「存档」 | 拿到一行 OL2 便签，核对这条线的起因、决定和进展，自己留好 |
-| 「挂断」或「退出」 | 挂断留一句回执，退出直接结束 |
+| 「挂断」或「退出」 | 挂断时有合适的玩家原话才留回执，退出直接结束 |
 
-[下载单文件通讯录](OTHERLINE.html?raw=true)，用浏览器打开。选人后点「复制开局词」，就能到原对话粘贴发送。想带上次的话去新对话，在「续聊便签」贴入 OL2，核对联系人和内容，再决定是否存到本机。点「带便签重拨」，默认接着上次，也能选「让那边先过三天」，复制续聊开局词发给 ChatGPT。主拨号按钮不带便签。
+[下载单文件通讯录](OTHERLINE.html?raw=true)，用浏览器打开。选人后点「复制开局词」，就能到原对话粘贴发送。想带上次的话去新对话，在「续聊便签」贴入 OL2，核对联系人和内容，再决定是否存到本机。点「带便签重拨」，默认接着上次，也能选「让那边先过三天」，复制续聊开局词发给 ChatGPT。主拨号按钮不带便签。导入回执后，先确认那句话是自己说的，或手动写一句，再做海报。
 
 三天是故事里的时间。你可以马上拨回去。没有后台模拟或定时来电，其他联系人也不会自动听见这通电话。
 
@@ -94,7 +94,7 @@ Paste [the first call](CALL.en.md) into your usual ChatGPT conversation. Your pa
 
 In the same chat, try **“Redial my past self three days later.”** Did something you said lead them to do something you never did? Plain “Redial” picks up immediately. Time passes in the story only when you ask. No background simulation or scheduled calls.
 
-Calls ask ChatGPT to draw on the long-term memories and conversation available to it at the time. Just talk. Transfer, relay a line or redial in the same chat. Say “Save” for a note you can review and copy into [OTHERLINE.html](OTHERLINE.html?raw=true). Choose **Redial with note** to copy that thread into a new chat. With your past self, you can switch on **Call three days later**. “Exit” ends the call. Choose Copy prompt to use an existing chat or paste the [full directory](CONTACTS.en.md). [Call without memory][fresh-en] · [Trailer and two futures](STORIES.md)
+Calls ask ChatGPT to draw on the long-term memories and conversation available to it at the time. Just talk. Transfer, relay a line or redial in the same chat. Say “Save” for a note you can review and copy into [OTHERLINE.html](OTHERLINE.html?raw=true). Choose **Redial with note** to copy that thread into a new chat. With your past self, you can switch on **Call three days later**. “Hang up” can return a receipt if you said something quotable. Confirm your line or type one before making a poster. “Exit” ends the call. Choose Copy prompt to use an existing chat or paste the [full directory](CONTACTS.en.md). [Call without memory][fresh-en] · [Trailer and two futures](STORIES.md)
 
 ## 隐私与虚构  /  Privacy
 

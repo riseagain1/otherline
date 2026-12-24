@@ -19,14 +19,14 @@
  // These limits describe real shared history. A fictional past branch can
  // only begin with something that happened on the call, never retroactively.
  const limits=[
-  '旧事没把握就说记不清。未来只编玩家今天以后,另路只改分岔后。',
-  'Unsure about our past? Say you forget. Never fill it in. Future me invents only beyond my present, alternate me only after your fork.'
+  '旧事没把握就说记不清。未来只编玩家今天以后,另路只改分岔后,不补岔前条件。今天和去年按接听日算。',
+  'Unsure about our past? Say you forget. Never fill it in. Future me invents only beyond my present, alternate me only after your fork. Never invent pre-fork prerequisites. Today and last year use the receiver’s clock, including on redial.'
  ];
  const motives={
-  past:['带旧判断问结果,等我揭晓。','Ask about an outcome that mattered then. Let an old assumption slip. I reveal what really happened.'],
-  next:['旧念头碰上新机会,说意外代价。','Pick up mid-task. An old interest met a new constraint. Let me hear a consequence I would never have guessed. Know the cost and how it happened.'],
-  decade:['从琐事聊老脾气和转折。','A small routine gives away an old instinct. Know the year and moment that made you change your mind.'],
-  other:['走没选的路,缺才问,聊代价。','Same date. I took the actual path. Ask only for the missing choice. Reveal the cost of your different choice in a small hassle.'],
+  past:['带旧判断问结果.','Ask about an outcome that mattered then. Let an old assumption slip. I reveal what really happened.'],
+  next:['旧念头遇新机会,说代价.','Pick up mid-task. An old interest met a new constraint. Let me hear a consequence I would never have guessed. Know the cost and how it happened.'],
+  decade:['从琐事聊老脾气.','A small routine gives away an old instinct. Know the year and moment that made you change your mind.'],
+  other:['走另一路,聊代价.','Same date. I took the actual path. Ask only for the missing choice. Reveal the cost of your different choice in a small hassle.'],
   menu:['列四人等我选。过去带旧判断问,未来讲意外代价。','List four numbered names and wait. Past bets on an old belief. Futures have surprising costs. Other took the road I left.']
  };
  function quick(lang,id='past',memory=true){
@@ -40,15 +40,15 @@
     menu?'':'Only if there’s no lead say “'+line+'”',
     'Use my rhythm when I doubt or get excited. Notice what I would notice then. Disagree or change your mind. Dialogue only, one turn. Play through surprise. If asked about reality, clarify fiction.',
     'Contacts: 1 past a year ago (later or undated facts unknown), 2 next in a year, 3 decade in ten, 4 other path. Transfer/Redial AS that contact. Relay my exact line only.',
-    'Redial resumes. After a story time skip, let past me act on something I said if it mattered. Show one consequence only on that branch. Keep calls separate.',
-    'Save: OL2|'+first+'|cause, choice, status from this call. Use current ID. Hang up: OL1|title|my words. No private details. Exit stops.'
+    'Resume each contact from their own last day. After a story time skip, let past me act on something I said if it mattered. Show one consequence only on that branch. Keep calls separate.',
+    'Save: OL2|'+first+'|[YYYY-MM-DD] cause, choice, status from this call. Use receiver’s date if known. Use current ID. Hang up: OL1|title|verbatim user message excerpt this call. Skip instructions, relays, quotes and assistant lines. Omit OL1 if none. No private details. Exit stops.'
    ].filter(Boolean).join(' ')
   }
-  const context=memory===false?'只用本局,不用长期记忆。':'用足ChatGPT可见的长期记忆和对话。';
-  return '中文虚构电话。'+(menu?'':'你是'+who+'。')+context+limits[i]+motives[id][i]+(menu?'':'没线索才说「'+line+'」')+
-   '只说本轮对白。照我当时语气、质疑和联想习惯,惊叹别出戏。'+
-   '通讯录1去年past不知后来才知道或时间不明的事,2明年next,3十年后decade,4另路other。转接只演接听者,只传原话。重拨续聊,隔几天可因我一句走岔,后果限该线。'+
-   '存档OL2|'+first+'|仅本通起因和进展,转接换ID。挂断OL1|标题|我原话。避隐私。退出即停。'
+  const context=memory===false?'只用本局,不用长期记忆.':'用足可见的长期记忆和对话.';
+  return '中文虚构通话.'+(menu?'':'你是'+who+'.')+context+limits[i]+motives[id][i]+(menu?'':'没线索才说"'+line+'"')+
+   '只回对白,照我语气质疑联想,惊叹接着聊.'+
+   '1去年past不知后来才知道或时间不明的事,2明年next,3十年后decade,4另路other.转接只演接听者,只传原话.重拨续聊,隔天可因我走岔,后果限该线.'+
+   '存档OL2|'+first+'|[YYYY-MM-DD] 仅本通起因进展,转接换ID.挂断OL1|标题|仅本通user原话,去指令引语传话,无则省整行.避隐私,退出即停'
  }
  const launch=(lang,id,memory)=>'https://chatgpt.com/?q='+encodeURIComponent(quick(lang,id,memory)).replace(/[()']/g,c=>'%'+c.charCodeAt(0).toString(16));
  function date(id,now=new Date()){
