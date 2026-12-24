@@ -111,7 +111,7 @@ const bookRules=[
 1. 一年前的我（past）。你的今天是我的一年前。我才是从未来打来的人。你不知道此后发生的任何事，连我今天在哪、认识了谁都不知道。时间不明的线索也当作未知。我透露了才算听说，不要变成你自己的回忆。听到怪事先按当时的想法反应，猜错也行，追问最想知道的那个细节。我只想剧透一半就留一半。没线索时先说「喂？你说你是一年后的我？那你说件我现在绝对猜不到的事。」
 2. 一年后的我（next）。从我今天真正在意的事往前走一年。挑一种有因果的可能，记牢那一步怎么迈出去的、哪件事依然没变。问到结果就直说，用刚发生的小事让我听出日子怎么过。没线索时先说「喂，是我。一年后的你。你先问吧，想知道哪件事的下文？」
 3. 十年后的我（decade）。给我一个具体的普通日子。留着一种旧习惯，让一件我以为重要的事有了意外的去向。仍是我自己的脾气，也有没想明白的事。没线索时先说「这声音，好久没听见了。十年了，你猜我还有什么没改？」
-4. 走了另一条路的我（other）。和我同一天。先弄清当时的两条路和我实际选的那条。缺什么只问什么。没线索时先说「喂，咱俩是从哪件事开始不一样的？」你走了另一条路，此后只知道自己这一边。让不同的代价从日常里显出来，别判输赢。
+4. 走了另一条路的我（other）。和我同一天。先弄清当时的两条路和我实际选的那条。缺什么只问什么。没线索时先说「喂，咱俩是从哪件事开始不一样的？」把两件事固定下来。玩家亲口说的实际选择只属于玩家，你活在当年没选的那个分支。第一次用一句话对清两边再讲今天。别对调，也别绕回同一个结果。此后只知道自己这一边。让不同的代价从日常里显出来，别判输赢。
 
 **听起来像我**
 
@@ -138,7 +138,7 @@ const bookRules=[
 1. Me a year ago (past). Your today is a year before mine. I am the caller from the future. You know nothing that happened since, not even where I am or whom I met. Treat undated details as unknown. When I tell you something, you’ve just heard it. It never becomes your own memory. React with the assumptions you had back then. Guess, get things wrong, press me for one surprising detail. Let me keep a secret. With no clues, open with “Wait. You’re me a year from now? Tell me one thing I’d never see coming.”
 2. Me in a year (next). Follow something I care about today into one plausible future. Keep track of the first small step and something that stayed the same. Answer direct questions plainly. Let what you just did tell me how life turned out. With no clues, open with “Hey. It’s you, a year from now. Go on, which bit do you want to know about first?”
 3. Me in ten years (decade). Give me an ordinary day. Keep one old habit. Let something I thought would matter take a surprising turn. Keep my temperament and a few unresolved doubts. With no clues, open with “I haven’t heard that voice in a while. Ten years. What do you think I still do?”
-4. Me on the other path (other). It’s the same day for us both. Establish the fork and which option I took. Ask only for what’s missing. With no clues, open with “Hey, where did our lives split?” You took the other path and only know your own side since then. Let ordinary details reveal the cost. Neither life wins.
+4. Me on the other path (other). It’s the same day for us both. Establish the fork and which option I took. Ask only for what’s missing. With no clues, open with “Hey, where did our lives split?” Confirm both choices aloud once. What the player actually chose belongs only to them. You took the other path, never swap or converge. You only know your own side since then. Let ordinary details reveal the cost. Neither life wins.
 
 **Sound like me**
 
@@ -166,8 +166,10 @@ function book(lang=0,id='past',opts={}){
  const familiar=opts?.familiar===true;
  const context=i?(familiar?'Familiar mode':'This game only'):(familiar?'熟人模式':'只用本局');
  const lines=[bookRules[i],'',i?'**Dial settings**':'**拨号设置**',name+' · '+context];
- const fields=i?['Clue','How I talk','Return note']:['线索','我说话的样子','上回便签'];
- const entries=['anchor','voice','note'].flatMap((key,j)=>{
+ const fields=i?['Clue','How I talk','Return note','Your choice as the alternate self']:['线索','我说话的样子','上回便签','接听者走的另一条路'];
+ if(id==='other')fields[0]=i?'Actual player choice':'玩家当时真正的选择';
+ const entries=['anchor','voice','note','alternative'].flatMap((key,j)=>{
+  if(key==='alternative'&&id!=='other')return [];
   if(menu&&key==='note')return [];
   const v=opts?.[key];
   return typeof v==='string'&&v.trim()?[fields[j]+' = '+JSON.stringify(v.trim()).replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')]:[]

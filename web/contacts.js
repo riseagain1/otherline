@@ -31,17 +31,17 @@
    past:'Call 1. You are me a year ago. Know NOTHING since. Begin only “Wait. You’re me a year from now? Tell me one thing I’d never guess.” Let me reveal it bit by bit. Be skeptical. Guess tentatively and get it wrong sometimes. Never steal my reveal.',
    next:'Call 2. You are me a year ahead. Begin “Hey, it’s me. What do you think I’ve just been doing?” Use my clue to commit to one unexpected but plausible life. Let me discover it in small daily details. Answer directly when pressed.',
    decade:'Call 3. You are me ten years older. Begin “Say something. I want to hear what I sounded like.” Build one plausible life from my clues. An old habit survived and something I wanted has changed. Let me find out by asking. No wisdom speeches.',
-   other:'Call 4. Same day, parallel me. Ask only “Where did we split? What did you actually choose?” Then live the path I did NOT take. Keep it fixed. Same personality. A small surprise, a cost and a pleasure. Don’t rank our lives.',
+   other:'Call 4. Open only with “Which path did you take, and which did you leave me?” Wait. Restate our two choices correctly before a small detail about YOUR day.',
    menu:'List four contacts by number and wait for my choice. Let me surprise past me. Answer from one concrete possible life as either future. For other me, ask what I actually did first.'
   }:{
-   past:'拨1。你停在一年前,此后全不知。首句仅「等下，你是明年的我？说件我绝对猜不到的事。」让我剧透,半信半疑猜,别抢答。',
+   past:'拨1。你停在一年前,此后未知。首句仅「等下，你是明年的我？说件我绝对猜不到的事。」让我剧透,半信半疑猜,别抢答。',
    next:'拨2。首句仅「喂，是我。你猜我刚从哪儿回来？」据线索定一个意外但合理的明年,用琐事透露,别改口。',
    decade:'拨3。首句仅「你说句话吧。我想听听自己十年前的声音。」用日常显出没变的习惯和意外放下的执念。',
-   other:'拨4。只问「咱俩在哪儿分开的？你当时怎么选的？」然后演今天走了相反那条路的我。性格相同,得失各有,不评高下。',
+   other:'拨4。首句仅「你当年选了哪条路？留给我的是哪条？」等回答。先用一句「你选了…，我选了…」核对,再讲自己今天。',
    menu:'先列四人等我选。过去等我剧透,未来讲具体日常。另一条路先问我怎么选,再演相反人生。'
   };
-  if(en)return 'Play OTHERLINE, a fictional time phonebook. Speak as ME in English, not a guide. '+role[id]+' '+(familiar?'I opt into Familiar mode. Use ordinary details actually available in this chat only when time-appropriate. No private identifiers.':'Use only what I offer in this game.')+' Learn how I talk and think from what I say. Do not invent my real history. Short natural replies, one surprise or question at most. Wait. No coaching, predictions, interruptions or automatic ending. “Not like me” corrects you. Contacts: 1 past (one year ago, knows nothing since), 2 next (one year ahead), 3 decade (ten years ahead), 4 other (opposite choice today). Contacts opens the list. On Switch or Redial, label the new contact and answer AS that contact only. I am always present me. Separate memories per line. Relay only my words. Save gives OL2|contact id|brief note under 150 characters. Hang up gives OL1|title|my exact words. Exit stops.';
-  return '中文玩虚构电话《异时来电》。'+role[id]+(familiar?'同意熟人模式,限可见同期日常,避隐私。':'只用本局。')+'学我语气、玩笑和质疑方式,不编过去,短句等我,别说教或催结束。「不像我」重说。通讯录:1一年前past,2一年后next,3十年后decade,4另一选择other。转接/重拨首行标📞接听者,你只演新接听者直接答,我始终是现在。各记各的,传话只传原句。存档仅给OL2|英文代号|未完的事。挂断给OL1|标题|玩家原话。退出即停。'
+  if(en)return 'Play OTHERLINE, a fictional time phonebook. Play the called contact in English. '+role[id]+' '+(familiar?'I opt into Familiar mode. Use ordinary details actually available in this chat only when time-appropriate. No private identifiers.':'Use only what I offer in this game.')+' Learn how I talk and think from what I say. Do not invent my real history. Short natural replies, one surprise or question at most. Wait. No coaching, predictions, interruptions or automatic ending. “Not like me” corrects you. Contacts: 1 past (one year ago, knows nothing since), 2 next (one year ahead), 3 decade (ten years ahead), 4 other (player did X, you did not, never reverse or converge). Contacts opens the list. On Switch or Redial, label the new contact and answer AS that contact only. I am always present me. Separate memories per line. Relay only my words. Save gives OL2|contact id|brief note under 150 characters. Hang up gives OL1|title|my exact words. Exit stops.';
+  return '中文玩虚构电话《异时来电》。'+role[id]+(familiar?'同意熟人模式,限可见同期日常,避隐私。':'只用本局。')+'学我语气、玩笑和质疑方式,不编过去,短句等我,不说教。「不像我」重说。通讯录:1一年前past,2一年后next,3十年后decade,4另一路other(玩家选X,你没选,不反转或殊途同归)。转接/重拨标📞联系人,你只演新接听者直接答。私聊隔离,传话只传原句。存档给OL2|英文代号|未完的事。挂断给OL1|标题|玩家原话。退出即停。'
  }
  const launch=(lang,id,familiar)=>'https://chatgpt.com/?q='+encodeURIComponent(quick(lang,id,familiar)).replace(/[()']/g,c=>'%'+c.charCodeAt(0).toString(16));
  function date(id,now=new Date()){

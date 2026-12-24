@@ -134,21 +134,22 @@ function setupContact(note=''){
  modal(contactName(),'<p>'+tr('写一句你平时真会说的话。比如听到离谱的消息，你第一反应是什么？','How would you actually react to something unbelievable? Give this voice a line of your own.')+'</p>'+
  '<label>'+tr('我会这么说','In my words')+'<textarea id="voice" rows="2" maxlength="220" autocomplete="off" placeholder="'+tr('等会儿，你先让我猜。别一下全说完。','Hang on, let me guess. Don’t give it all away.')+'"></textarea></label>'+
  '<label>'+esc(loc(c.cue))+'<input id="anchor" autocomplete="off" maxlength="240" placeholder="'+esc(loc(c.example))+'"></label>'+
+ (active==='other'?'<label>'+tr('另一个我当时怎么选','The other me chose')+'<input id="alternative" autocomplete="off" maxlength="240" placeholder="'+tr('他没退票，上了那趟车。','They kept the ticket and boarded the train.')+'"></label>':'')+
  (note?'<label>'+tr('这次带上的便签','Note for this call')+'<textarea id="returnNote" rows="3" autocomplete="off"></textarea></label>':'')+
  '<label class="switch familiar"><span><b>'+tr('熟人模式','Familiar mode')+'</b><small>'+tr('允许借用 ChatGPT 已能看到、符合当时时间的日常细节。建议粘贴到熟悉你的对话。','Allow ordinary details visible to ChatGPT at this point in the story. Paste into a chat that knows you.')+'</small></span><input type="checkbox" role="switch" id="familiar"></label>'+
  '<p class="fine">'+tr('线索只在本页拼成文字，不写进网址。检查后，复制到 ChatGPT 发送。','Your details stay out of URLs. Review the prompt, then copy and send in ChatGPT.')+'</p>'+copyPanel()+
  '<a class="secondary" id="preset"'+external+'>'+tr('直接拨通','Quick call')+'</a>');
  if(note)$('returnNote').value=note;
  const sync=()=>{
-  const opts={voice:$('voice').value,anchor:$('anchor').value,note:$('returnNote')?.value||'',familiar:$('familiar').checked};
+  const opts={voice:$('voice').value,anchor:$('anchor').value,alternative:active==='other'?$('alternative').value:'',note:note?$('returnNote').value:'',familiar:$('familiar').checked};
   $('raw').value=window.OTHERLINE.book(lang,active,opts);
   $('copy').hidden=false;$('feedback').replaceChildren();
-  const custom=!!(opts.voice.trim()||opts.anchor.trim()||opts.note.trim());
+  const custom=!!(opts.voice.trim()||opts.anchor.trim()||opts.alternative.trim()||opts.note.trim());
   $('preset').hidden=custom;
   if(custom)$('preset').removeAttribute('href');
   else $('preset').href=directory.launch(lang,active,opts.familiar)
  };
- for(let id of ['voice','anchor','familiar','returnNote'])if($(id))$(id).oninput=sync;
+ for(let id of ['voice','anchor','familiar','returnNote','alternative'])if($(id))$(id).oninput=sync;
  sync();wireCopy();bind('preset',()=>afterDial($('familiar').checked))
 }
 function editNote(){

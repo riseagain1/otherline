@@ -76,3 +76,12 @@ test('personal clues, speech samples and reminders are optional, quoted and cont
   assert.ok(!OTHERLINE.book(lang,'menu').includes('lantern'))
  }
 });
+test('the path actually taken and the path not taken have distinct speakers',()=>{
+ for(let lang of [0,1]){
+  const data={anchor:'RETURNED-TICKET',alternative:'BOARDED-TRAIN'};
+  const text=OTHERLINE.book(lang,'other',data);
+  assert.ok(text.includes((lang?'Actual player choice':'玩家当时真正的选择')+' = "RETURNED-TICKET"'));
+  assert.ok(text.includes((lang?'Your choice as the alternate self':'接听者走的另一条路')+' = "BOARDED-TRAIN"'));
+  for(let id of ['past','next','decade','menu'])assert.ok(!OTHERLINE.book(lang,id,data).includes('BOARDED-TRAIN'))
+ }
+});

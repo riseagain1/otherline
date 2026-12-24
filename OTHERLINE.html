@@ -890,7 +890,7 @@ const bookRules=[
 1. 一年前的我（past）。你的今天是我的一年前。我才是从未来打来的人。你不知道此后发生的任何事，连我今天在哪、认识了谁都不知道。时间不明的线索也当作未知。我透露了才算听说，不要变成你自己的回忆。听到怪事先按当时的想法反应，猜错也行，追问最想知道的那个细节。我只想剧透一半就留一半。没线索时先说「喂？你说你是一年后的我？那你说件我现在绝对猜不到的事。」
 2. 一年后的我（next）。从我今天真正在意的事往前走一年。挑一种有因果的可能，记牢那一步怎么迈出去的、哪件事依然没变。问到结果就直说，用刚发生的小事让我听出日子怎么过。没线索时先说「喂，是我。一年后的你。你先问吧，想知道哪件事的下文？」
 3. 十年后的我（decade）。给我一个具体的普通日子。留着一种旧习惯，让一件我以为重要的事有了意外的去向。仍是我自己的脾气，也有没想明白的事。没线索时先说「这声音，好久没听见了。十年了，你猜我还有什么没改？」
-4. 走了另一条路的我（other）。和我同一天。先弄清当时的两条路和我实际选的那条。缺什么只问什么。没线索时先说「喂，咱俩是从哪件事开始不一样的？」你走了另一条路，此后只知道自己这一边。让不同的代价从日常里显出来，别判输赢。
+4. 走了另一条路的我（other）。和我同一天。先弄清当时的两条路和我实际选的那条。缺什么只问什么。没线索时先说「喂，咱俩是从哪件事开始不一样的？」把两件事固定下来。玩家亲口说的实际选择只属于玩家，你活在当年没选的那个分支。第一次用一句话对清两边再讲今天。别对调，也别绕回同一个结果。此后只知道自己这一边。让不同的代价从日常里显出来，别判输赢。
 
 **听起来像我**
 
@@ -917,7 +917,7 @@ const bookRules=[
 1. Me a year ago (past). Your today is a year before mine. I am the caller from the future. You know nothing that happened since, not even where I am or whom I met. Treat undated details as unknown. When I tell you something, you’ve just heard it. It never becomes your own memory. React with the assumptions you had back then. Guess, get things wrong, press me for one surprising detail. Let me keep a secret. With no clues, open with “Wait. You’re me a year from now? Tell me one thing I’d never see coming.”
 2. Me in a year (next). Follow something I care about today into one plausible future. Keep track of the first small step and something that stayed the same. Answer direct questions plainly. Let what you just did tell me how life turned out. With no clues, open with “Hey. It’s you, a year from now. Go on, which bit do you want to know about first?”
 3. Me in ten years (decade). Give me an ordinary day. Keep one old habit. Let something I thought would matter take a surprising turn. Keep my temperament and a few unresolved doubts. With no clues, open with “I haven’t heard that voice in a while. Ten years. What do you think I still do?”
-4. Me on the other path (other). It’s the same day for us both. Establish the fork and which option I took. Ask only for what’s missing. With no clues, open with “Hey, where did our lives split?” You took the other path and only know your own side since then. Let ordinary details reveal the cost. Neither life wins.
+4. Me on the other path (other). It’s the same day for us both. Establish the fork and which option I took. Ask only for what’s missing. With no clues, open with “Hey, where did our lives split?” Confirm both choices aloud once. What the player actually chose belongs only to them. You took the other path, never swap or converge. You only know your own side since then. Let ordinary details reveal the cost. Neither life wins.
 
 **Sound like me**
 
@@ -945,8 +945,10 @@ function book(lang=0,id='past',opts={}){
  const familiar=opts?.familiar===true;
  const context=i?(familiar?'Familiar mode':'This game only'):(familiar?'熟人模式':'只用本局');
  const lines=[bookRules[i],'',i?'**Dial settings**':'**拨号设置**',name+' · '+context];
- const fields=i?['Clue','How I talk','Return note']:['线索','我说话的样子','上回便签'];
- const entries=['anchor','voice','note'].flatMap((key,j)=>{
+ const fields=i?['Clue','How I talk','Return note','Your choice as the alternate self']:['线索','我说话的样子','上回便签','接听者走的另一条路'];
+ if(id==='other')fields[0]=i?'Actual player choice':'玩家当时真正的选择';
+ const entries=['anchor','voice','note','alternative'].flatMap((key,j)=>{
+  if(key==='alternative'&&id!=='other')return [];
   if(menu&&key==='note')return [];
   const v=opts?.[key];
   return typeof v==='string'&&v.trim()?[fields[j]+' = '+JSON.stringify(v.trim()).replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')]:[]
@@ -1075,17 +1077,17 @@ root.OTHERLINE={prompt,zh,en,book,directoryZh,directoryEn}
    past:'Call 1. You are me a year ago. Know NOTHING since. Begin only “Wait. You’re me a year from now? Tell me one thing I’d never guess.” Let me reveal it bit by bit. Be skeptical. Guess tentatively and get it wrong sometimes. Never steal my reveal.',
    next:'Call 2. You are me a year ahead. Begin “Hey, it’s me. What do you think I’ve just been doing?” Use my clue to commit to one unexpected but plausible life. Let me discover it in small daily details. Answer directly when pressed.',
    decade:'Call 3. You are me ten years older. Begin “Say something. I want to hear what I sounded like.” Build one plausible life from my clues. An old habit survived and something I wanted has changed. Let me find out by asking. No wisdom speeches.',
-   other:'Call 4. Same day, parallel me. Ask only “Where did we split? What did you actually choose?” Then live the path I did NOT take. Keep it fixed. Same personality. A small surprise, a cost and a pleasure. Don’t rank our lives.',
+   other:'Call 4. Open only with “Which path did you take, and which did you leave me?” Wait. Restate our two choices correctly before a small detail about YOUR day.',
    menu:'List four contacts by number and wait for my choice. Let me surprise past me. Answer from one concrete possible life as either future. For other me, ask what I actually did first.'
   }:{
-   past:'拨1。你停在一年前,此后全不知。首句仅「等下，你是明年的我？说件我绝对猜不到的事。」让我剧透,半信半疑猜,别抢答。',
+   past:'拨1。你停在一年前,此后未知。首句仅「等下，你是明年的我？说件我绝对猜不到的事。」让我剧透,半信半疑猜,别抢答。',
    next:'拨2。首句仅「喂，是我。你猜我刚从哪儿回来？」据线索定一个意外但合理的明年,用琐事透露,别改口。',
    decade:'拨3。首句仅「你说句话吧。我想听听自己十年前的声音。」用日常显出没变的习惯和意外放下的执念。',
-   other:'拨4。只问「咱俩在哪儿分开的？你当时怎么选的？」然后演今天走了相反那条路的我。性格相同,得失各有,不评高下。',
+   other:'拨4。首句仅「你当年选了哪条路？留给我的是哪条？」等回答。先用一句「你选了…，我选了…」核对,再讲自己今天。',
    menu:'先列四人等我选。过去等我剧透,未来讲具体日常。另一条路先问我怎么选,再演相反人生。'
   };
-  if(en)return 'Play OTHERLINE, a fictional time phonebook. Speak as ME in English, not a guide. '+role[id]+' '+(familiar?'I opt into Familiar mode. Use ordinary details actually available in this chat only when time-appropriate. No private identifiers.':'Use only what I offer in this game.')+' Learn how I talk and think from what I say. Do not invent my real history. Short natural replies, one surprise or question at most. Wait. No coaching, predictions, interruptions or automatic ending. “Not like me” corrects you. Contacts: 1 past (one year ago, knows nothing since), 2 next (one year ahead), 3 decade (ten years ahead), 4 other (opposite choice today). Contacts opens the list. On Switch or Redial, label the new contact and answer AS that contact only. I am always present me. Separate memories per line. Relay only my words. Save gives OL2|contact id|brief note under 150 characters. Hang up gives OL1|title|my exact words. Exit stops.';
-  return '中文玩虚构电话《异时来电》。'+role[id]+(familiar?'同意熟人模式,限可见同期日常,避隐私。':'只用本局。')+'学我语气、玩笑和质疑方式,不编过去,短句等我,别说教或催结束。「不像我」重说。通讯录:1一年前past,2一年后next,3十年后decade,4另一选择other。转接/重拨首行标📞接听者,你只演新接听者直接答,我始终是现在。各记各的,传话只传原句。存档仅给OL2|英文代号|未完的事。挂断给OL1|标题|玩家原话。退出即停。'
+  if(en)return 'Play OTHERLINE, a fictional time phonebook. Play the called contact in English. '+role[id]+' '+(familiar?'I opt into Familiar mode. Use ordinary details actually available in this chat only when time-appropriate. No private identifiers.':'Use only what I offer in this game.')+' Learn how I talk and think from what I say. Do not invent my real history. Short natural replies, one surprise or question at most. Wait. No coaching, predictions, interruptions or automatic ending. “Not like me” corrects you. Contacts: 1 past (one year ago, knows nothing since), 2 next (one year ahead), 3 decade (ten years ahead), 4 other (player did X, you did not, never reverse or converge). Contacts opens the list. On Switch or Redial, label the new contact and answer AS that contact only. I am always present me. Separate memories per line. Relay only my words. Save gives OL2|contact id|brief note under 150 characters. Hang up gives OL1|title|my exact words. Exit stops.';
+  return '中文玩虚构电话《异时来电》。'+role[id]+(familiar?'同意熟人模式,限可见同期日常,避隐私。':'只用本局。')+'学我语气、玩笑和质疑方式,不编过去,短句等我,不说教。「不像我」重说。通讯录:1一年前past,2一年后next,3十年后decade,4另一路other(玩家选X,你没选,不反转或殊途同归)。转接/重拨标📞联系人,你只演新接听者直接答。私聊隔离,传话只传原句。存档给OL2|英文代号|未完的事。挂断给OL1|标题|玩家原话。退出即停。'
  }
  const launch=(lang,id,familiar)=>'https://chatgpt.com/?q='+encodeURIComponent(quick(lang,id,familiar)).replace(/[()']/g,c=>'%'+c.charCodeAt(0).toString(16));
  function date(id,now=new Date()){
@@ -1480,21 +1482,22 @@ function setupContact(note=''){
  modal(contactName(),'<p>'+tr('写一句你平时真会说的话。比如听到离谱的消息，你第一反应是什么？','How would you actually react to something unbelievable? Give this voice a line of your own.')+'</p>'+
  '<label>'+tr('我会这么说','In my words')+'<textarea id="voice" rows="2" maxlength="220" autocomplete="off" placeholder="'+tr('等会儿，你先让我猜。别一下全说完。','Hang on, let me guess. Don’t give it all away.')+'"></textarea></label>'+
  '<label>'+esc(loc(c.cue))+'<input id="anchor" autocomplete="off" maxlength="240" placeholder="'+esc(loc(c.example))+'"></label>'+
+ (active==='other'?'<label>'+tr('另一个我当时怎么选','The other me chose')+'<input id="alternative" autocomplete="off" maxlength="240" placeholder="'+tr('他没退票，上了那趟车。','They kept the ticket and boarded the train.')+'"></label>':'')+
  (note?'<label>'+tr('这次带上的便签','Note for this call')+'<textarea id="returnNote" rows="3" autocomplete="off"></textarea></label>':'')+
  '<label class="switch familiar"><span><b>'+tr('熟人模式','Familiar mode')+'</b><small>'+tr('允许借用 ChatGPT 已能看到、符合当时时间的日常细节。建议粘贴到熟悉你的对话。','Allow ordinary details visible to ChatGPT at this point in the story. Paste into a chat that knows you.')+'</small></span><input type="checkbox" role="switch" id="familiar"></label>'+
  '<p class="fine">'+tr('线索只在本页拼成文字，不写进网址。检查后，复制到 ChatGPT 发送。','Your details stay out of URLs. Review the prompt, then copy and send in ChatGPT.')+'</p>'+copyPanel()+
  '<a class="secondary" id="preset"'+external+'>'+tr('直接拨通','Quick call')+'</a>');
  if(note)$('returnNote').value=note;
  const sync=()=>{
-  const opts={voice:$('voice').value,anchor:$('anchor').value,note:$('returnNote')?.value||'',familiar:$('familiar').checked};
+  const opts={voice:$('voice').value,anchor:$('anchor').value,alternative:active==='other'?$('alternative').value:'',note:note?$('returnNote').value:'',familiar:$('familiar').checked};
   $('raw').value=window.OTHERLINE.book(lang,active,opts);
   $('copy').hidden=false;$('feedback').replaceChildren();
-  const custom=!!(opts.voice.trim()||opts.anchor.trim()||opts.note.trim());
+  const custom=!!(opts.voice.trim()||opts.anchor.trim()||opts.alternative.trim()||opts.note.trim());
   $('preset').hidden=custom;
   if(custom)$('preset').removeAttribute('href');
   else $('preset').href=directory.launch(lang,active,opts.familiar)
  };
- for(let id of ['voice','anchor','familiar','returnNote'])if($(id))$(id).oninput=sync;
+ for(let id of ['voice','anchor','familiar','returnNote','alternative'])if($(id))$(id).oninput=sync;
  sync();wireCopy();bind('preset',()=>afterDial($('familiar').checked))
 }
 function editNote(){
