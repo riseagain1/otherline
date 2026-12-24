@@ -39,8 +39,17 @@ test('README, copyable rules and offline build match source',()=>{
  assert.ok(readme.includes('https://github.com/riseagain1/otherline/blob/main/CALL.md'));
  assert.ok(readme.includes('(STORIES.md)'));
  assert.ok(!readme.includes('🟢 A')&&!readme.includes('手边有什么'));
- assert.equal(past,OTHERLINE.book(0,'past')+'\n');
- assert.equal(file('CALL.en.md'),OTHERLINE.book(1,'past')+'\n');
+ for(const lang of [0,1]){
+  const invitation=file(lang?'CALL.en.md':'CALL.md');
+  assert.ok(invitation.startsWith(lang?'I’d like to call myself a year ago':'我想和一年前的自己打个电话'));
+  assert.ok(invitation.includes(contacts.list.past.line[lang]));
+  assert.ok(invitation.includes(lang?'available ChatGPT long-term memory':'当前可用的长期记忆'));
+  assert.match(invitation,lang?/later or undated/:/后来才听说的、时间不明/);
+  assert.match(invitation,/OL2\|past\|.*next.*decade.*other.*OL1\|/s);
+  assert.doesNotMatch(invitation,/联系人名|^#|^\*\*|^\d+\./m);
+  assert.ok(invitation.length<(lang?1800:780));
+  for(const id of contacts.ids.slice(1))assert.ok(!invitation.includes(contacts.list[id].line[lang]))
+ }
  assert.match(past,/当时已经知道/);
  assert.match(past,/实在没线索才说/);
  for(const path of ['CALL.md','CALL.en.md','CONTACTS.zh.md','CONTACTS.en.md','PLAY.zh.md','PLAY.en.md','README.md','STORIES.md','OTHERLINE.html']){

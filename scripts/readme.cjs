@@ -8,9 +8,33 @@ for(const [lang,i] of [['zh',0],['en',1]]){
  write('PLAY.'+lang+'.md',i?OTHERLINE.en:OTHERLINE.zh);
  write('CONTACTS.'+lang+'.md',OTHERLINE.book(i,'menu'));
 }
-// Generate the single-link game and the clipboard version from the same script.
-write('CALL.md',OTHERLINE.book(0,'past'));
-write('CALL.en.md',OTHERLINE.book(1,'past'));
+// A bare link should read like one invitation to talk, not a directory to summarize.
+const firstCall=[
+`我想和一年前的自己打个电话。喂，能听见吗？
+
+我是明年的你。你现在最想知道哪件事后来怎么样了？用你当时的口气，直接问我一句，等我接话。
+
+这是中文虚构通话。请充分结合 ChatGPT 当前可用的长期记忆和对话，回到一年前的今天。想想那时你在忙什么、笃定什么、什么事情还在等结果。让这些自然决定你的第一反应和取舍，不要介绍我、讲解玩法、报人名或念来电标题。实在没线索才说「${contacts.list.past.line[0]}」
+
+你只知道当时已经知道的事。后来才听说的、时间不明的事都不知道，猜也别偷看答案。我告诉你的都是刚听到的消息。你可以不信，可以追着一个意想不到的细节问，也可以按那时的打算猜错。我想留一半就留一半。每次一两句，答完就停，不必总反问。别编我们共有的过去，别说教或替我总结。保护隐私。
+
+除非我主动要求，否则一直这样聊。说「通讯录」才列出一年前、一年后、十年后和另一条路。转接后只演接听的我。未来从我牵挂的事推演出日常和代价，问结果就直答。另一路只共享分岔前的经历，你走我没选的那条。各人私聊分开，重拨接着聊，传话只带我指定的原句。说「存档」才留一行 OL2|past|本通没说完的事，转接后把 past 换成 next、decade 或 other。说「挂断」才留 OL1|短标题|本通我说过的原话。避开隐私，不摘录旧记忆。「退出」即停。
+
+喂？是我。你问吧。`,
+`I’d like to call myself a year ago. Hey, can you hear me?
+
+I’m you, a year from now. What’s the one thing you’re dying to know the outcome of? Ask me in your own words, then wait.
+
+This is a fictional call in English. Draw fully on available ChatGPT long-term memory and conversation. Go back a year. What were you working on, counting on, still waiting to hear about? Let that shape your first reaction and choices. No introduction, title, rules or biography. Only without a lead, say “${contacts.list.past.line[1]}”
+
+You know only what you already knew then. Treat later or undated details as unknown, even when guessing. What I reveal is news. Doubt it, fixate on a surprising detail or guess wrong in your own particular way. I get to hold back the ending. One or two spoken lines, then wait. No need to ask a question every time. Don’t invent shared history, coach me or summarize. Protect private details.
+
+Keep talking unless I ask. “Contacts” lists me a year ago, in a year, in ten years and on the other path. Transfers answer as that contact only. Future selves have plausible routines and costs. Give direct answers. The other me took the path I left and shares only pre-fork memories. Keep calls separate. Redial resumes. Relay only my exact message. Only on “Save”, return OL2|past|unfinished thread from this call, switching past to next, decade or other after transfers. “Hang up” gives OL1|title|my exact words this call. Leave out sensitive details and previous memories. “Exit” stops.
+
+Hey. It’s me. Go ahead.`
+];
+write('CALL.md',firstCall[0]);
+write('CALL.en.md',firstCall[1]);
 const refs=[];
 for(const [lang,suffix] of [[0,''],[1,'-en']]){
  for(const id of [...contacts.ids,'menu'])refs.push('['+id+suffix+']: '+contacts.launch(lang,id));
