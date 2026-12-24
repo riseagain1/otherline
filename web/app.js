@@ -477,8 +477,11 @@ function shelf(){
   $('import').insertAdjacentHTML('afterend',btn('preview',tr('观看短片《前六个字》','Watch The First Six Words')));
   bind('preview',()=>{
    silence();
-   modal(tr('异时来电 · 前六个字','OTHERLINE · The First Six Words'),'<video id="movie" playsinline autoplay controls preload="metadata" src="film.mp4"><track kind="subtitles" srclang="en" label="English" src="film.en.vtt" '+(lang?'default':'')+'><track kind="captions" srclang="zh" label="简体中文" src="film.zh.vtt"></video>');
+   modal(tr('异时来电 · 前六个字','OTHERLINE · The First Six Words'),
+    '<video id="movie" playsinline autoplay controls preload="metadata" src="film.mp4"><track kind="subtitles" srclang="en" label="English" src="film.en.vtt" '+(lang?'default':'')+'><track kind="captions" srclang="zh" label="简体中文" src="film.zh.vtt"></video>'+
+    '<a class="primary" id="movieStart"'+external+' href="'+window.bridge.launch(lang)+'">'+icon('phone')+tr('在 ChatGPT 接听双程票','Start the story in ChatGPT')+'</a>');
    const film=$('movie');film.muted=!sound;
+   bind('movieStart',()=>film.pause());
    sheet.addEventListener('close',()=>{film.pause();film.removeAttribute('src');film.load()},{once:true})
   })
  }

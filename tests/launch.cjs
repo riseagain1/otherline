@@ -4,6 +4,7 @@ const fs=require('node:fs');
 const {bridge}=require('../web/bridge.js');
 const {OTHERLINE}=require('../web/protocol.js');
 const file=p=>fs.readFileSync(__dirname+'/../'+p,'utf8');
+const textBlocks=page=>Array.from(page.matchAll(/\x60{3}text\n([\s\S]*?)\n\x60{3}/g),m=>m[1]);
 test('all two-future links send only the complete story and its matching public settings',()=>{
  for(let lang=0;lang<=1;lang++){
   const unique=new Set();
@@ -61,7 +62,7 @@ test('README, copyable rules and offline build match source',()=>{
  for(const asset of ['contacts','memories','portraits'])assert.ok(html.includes(file('web/'+asset+'.js')));
  for(const lang of [0,1]){
   const spec=lang?OTHERLINE.en:OTHERLINE.zh;
-  assert.equal(file('PLAY.'+(lang?'en':'zh')+'.md'),OTHERLINE.prompt(lang)+'\n');
+  assert.deepEqual(textBlocks(file('PLAY.'+(lang?'en':'zh')+'.md')),[OTHERLINE.prompt(lang)]);
   const directory=OTHERLINE.book(lang,'menu');
   assert.equal(file('CONTACTS.'+(lang?'en':'zh')+'.md'),directory+'\n');
   assert.ok(readme.includes('(CONTACTS.'+(lang?'en':'zh')+'.md)'));
@@ -127,6 +128,39 @@ test('both ticket shortcuts carry the exact copyable dialogue and support a thre
  }
 });
 
+test('ticket scans keep the original PLAY address and lead with the complete text game',()=>{
+ const readme=file('README.md');
+ assert.match(readme,/只发图.*「接听，只问我最近在犹豫什么。」/);
+ assert.match(readme,/扫票上的二维码.*文字接听/);
+ for(const [i,lang] of ['zh','en'].entries()){
+  const path='PLAY.'+lang+'.md',page=file(path),header=page.split('\x60\x60\x60text')[0];
+  assert.ok(readme.includes(']('+path+')'));
+  assert.match(header,/^# .+\n\n\*\*\[[^\]]*ChatGPT[^\]]*\]\[play\]\*\*/);
+  assert.ok(header.includes(i?'[中文](PLAY.zh.md)':'[English](PLAY.en.md)'));
+  assert.match(header,i?/original chat.*resend the ticket.*Redial in three days/:/原对话.*重发双程票.*三天后重拨/);
+  const refs=page.split('\n').filter(l=>l.startsWith('[play]: '));
+  assert.deepEqual(refs,['[play]: '+bridge.launch(i)]);
+  const link=new URL(refs[0].slice('[play]: '.length));
+  assert.deepEqual([...link.searchParams],[['q',OTHERLINE.prompt(i)]]);
+  assert.deepEqual(textBlocks(page),[link.searchParams.get('q')]);
+ }
+});
+
+test('all 19 text launch controls on the homepage still point to full game presets',()=>{
+ const home=file('README.md');
+ const targets=new Map(Array.from(home.matchAll(/^\[([a-z-]+)\]: (https:\S+)$/gm),m=>[m[1],m[2]]));
+ const links=Array.from(home.matchAll(/\]\[([a-z-]+)\]/g),m=>targets.get(m[1]));
+ for(const [,url] of home.matchAll(/\]\((https:\/\/chatgpt\.com\/\?q=[^)]*)\)/g))links.push(url);
+ assert.equal(links.length,19);
+ assert.equal(new Set(links).size,14);
+ const {contacts}=require('../web/contacts.js');
+ for(const lang of [0,1]){
+  assert.ok(links.includes(bridge.launch(lang)));
+  for(const id of [...contacts.ids,'menu'])assert.ok(links.includes(contacts.launch(lang,id)));
+  assert.ok(links.includes(contacts.launch(lang,'menu',false)));
+ }
+});
+
 test('the current trailer, its return ticket and the bonus short stay separate',()=>{
  const home=file('README.md'),stories=file('STORIES.md');
  for(const page of [home,stories]){
@@ -148,10 +182,10 @@ test('the current trailer, its return ticket and the bonus short stay separate',
 
 test('both full past openings work without external access',()=>{
  const readme=file('README.md');
- const extracts=Array.from(readme.matchAll(/\x60{3}text\n([\s\S]*?)\n\x60{3}/g),m=>m[1]);
+ const extracts=textBlocks(readme);
  assert.equal(extracts[1],file('call/past.md').trim());
  assert.equal(extracts.at(-1),file('CALL.en.md').trim());
- for(const src of [extracts[1],extracts.at(-1),file('CONTACTS.zh.md'),file('CONTACTS.en.md'),file('PLAY.en.md'),file('PLAY.zh.md')]){
+ for(const src of [extracts[1],extracts.at(-1),file('CONTACTS.zh.md'),file('CONTACTS.en.md'),...textBlocks(file('PLAY.en.md')),...textBlocks(file('PLAY.zh.md'))]){
   assert.doesNotMatch(src,/https?:\/\/|ChatGPT|Gemini|Claude|OpenAI/i);
   assert.match(src,/OL1/)
  }

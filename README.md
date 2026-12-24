@@ -6,7 +6,9 @@
 
 **同一天，两个一年后的你打来电话。一个去了，一个留下了。**
 
-点「ChatGPT 文字接听」直接带入完整剧本。想用熟悉你的 AI，就把下方完整剧本复制到原对话里，聊你自己的选择。
+**把双程票发给能看图的 AI，只发图就行。** 如果它只介绍图片或开场跑偏，补一句「接听，只问我最近在犹豫什么。」
+
+想玩完整双线剧情，扫票上的二维码，再点「在 ChatGPT 新对话里文字接听」，也可以直接点下方「ChatGPT 文字接听」。
 
 <p align="center"><a href="media/return-ticket.jpg?raw=true"><img src="media/return-ticket.jpg" width="320" alt="异时来电双程票，从今天到一年后。存图发给 AI 开始，文字玩法见下方。"></a></p>
 
@@ -180,7 +182,9 @@ ChatGPT [接通一年前的我][past]　·　[看番外《三天后》· 49 秒]
 
 You have a job offer in Shanghai. She wants to stay. Two versions of you call from the same day next year. One went. One stayed.
 
-Choose “ChatGPT text” to start with the full story, or paste the [full English script](PLAY.en.md) into a chat you already use. Bring your own choice. Send the [ticket](media/return-ticket.jpg?raw=true) in that chat or say “Redial in three days” to hear what changed on the other end.
+Send just the [ticket](media/return-ticket.jpg?raw=true) to an AI that reads images. If it describes the image or starts in Chinese, say “Pick up in English. Only ask what choice I’m weighing.”
+
+For the full story, scan the ticket and choose [English](PLAY.en.md), or tap “ChatGPT text” below. To call back, resend the ticket in the same chat or say “Redial in three days”.
 
 **[ChatGPT text][ticket-en]** · **[ChatGPT Voice](LIVE.en.md)** · [Optional reminder in three days](LIVE.en.md#optional-reminder)
 

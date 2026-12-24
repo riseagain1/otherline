@@ -148,7 +148,8 @@ dialog svg{width:18px;height:18px;vertical-align:middle}
 }
 @media(max-height:520px){.call .spacer{min-height:36px}}
 #calendar{font-size:15px;line-height:1.45}
-#movie{display:block;max-height:65svh;max-width:100%;aspect-ratio:9/16;border-radius:16px;justify-self:center;background:black}
+#movie{display:block;max-height:clamp(210px,90svh - 200px,655px);max-width:100%;aspect-ratio:9/16;border-radius:16px;justify-self:center;background:black}
+#movieStart{text-align:center;text-wrap:balance}
 #movie::cue{font-size:82%;line-height:1.15;background:rgba(0,0,0,.79);color:white}
 
 /* Incoming call and personal call settings */
@@ -2204,8 +2205,11 @@ function shelf(){
   $('import').insertAdjacentHTML('afterend',btn('preview',tr('观看短片《前六个字》','Watch The First Six Words')));
   bind('preview',()=>{
    silence();
-   modal(tr('异时来电 · 前六个字','OTHERLINE · The First Six Words'),'<video id="movie" playsinline autoplay controls preload="metadata" src="film.mp4"><track kind="subtitles" srclang="en" label="English" src="film.en.vtt" '+(lang?'default':'')+'><track kind="captions" srclang="zh" label="简体中文" src="film.zh.vtt"></video>');
+   modal(tr('异时来电 · 前六个字','OTHERLINE · The First Six Words'),
+    '<video id="movie" playsinline autoplay controls preload="metadata" src="film.mp4"><track kind="subtitles" srclang="en" label="English" src="film.en.vtt" '+(lang?'default':'')+'><track kind="captions" srclang="zh" label="简体中文" src="film.zh.vtt"></video>'+
+    '<a class="primary" id="movieStart"'+external+' href="'+window.bridge.launch(lang)+'">'+icon('phone')+tr('在 ChatGPT 接听双程票','Start the story in ChatGPT')+'</a>');
    const film=$('movie');film.muted=!sound;
+   bind('movieStart',()=>film.pause());
    sheet.addEventListener('close',()=>{film.pause();film.removeAttribute('src');film.load()},{once:true})
   })
  }

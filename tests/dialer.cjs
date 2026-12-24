@@ -186,9 +186,9 @@ test('voice and reminder copy failures offer only the relevant ChatGPT text',asy
  }
 });
 
-test('the archive keeps both languages independent of AI provider and opens the current film',()=>{
+test('the archive opens the film with a direct full-story link in the selected language',()=>{
  for(const lang of [0,1]){
-  const {click,get}=dialer(lang);
+  const {click,get,env}=dialer(lang);
   click('archive');
   assert.match(get('inner').markup,lang?/Import a call receipt.*Watch The First Six Words/:/导入通话回执.*观看短片《前六个字》/);
   assert.doesNotMatch(get('inner').markup,/ChatGPT|三天后|Three Days Later|49 秒|49 sec/);
@@ -196,6 +196,11 @@ test('the archive keeps both languages independent of AI provider and opens the 
   const film=get('inner').markup;
   assert.match(film,lang?/OTHERLINE · The First Six Words/:/异时来电 · 前六个字/);
   for(const source of ['film.mp4','film.en.vtt','film.zh.vtt'])assert.ok(film.includes('src="'+source+'"'));
+  assert.deepEqual([...new URL(get('movieStart').href).searchParams],[['q',env.OTHERLINE.prompt(lang)]]);
+  let paused=false;
+  get('movie').pause=()=>{paused=true};
+  click('movieStart');
+  assert.equal(paused,true);
   click('close');click('archive');click('import');
   assert.ok(get('token'));
   assert.doesNotMatch(get('inner').markup,/ChatGPT/);

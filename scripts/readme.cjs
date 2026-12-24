@@ -4,8 +4,25 @@ const {OTHERLINE}=require('../web/protocol.js');
 const {contacts}=require('../web/contacts.js');
 const dir=__dirname+'/../';
 const write=(file,body)=>fs.writeFileSync(dir+file,body.trim()+'\n');
+const fence=s=>['```text',s,'```'].join('\n');
+// Printed tickets and trailer screenshots already point to PLAY.zh.md.
+// Keep that address stable and expose a single, complete script on both paths.
 for(const [lang,i] of [['zh',0],['en',1]]){
- write('PLAY.'+lang+'.md',OTHERLINE.prompt(i));
+ write('PLAY.'+lang+'.md',[
+  i?'# OTHERLINE · Two futures':'# 异时来电 · 双程票',
+  i?'**[Start a new ChatGPT call by text][play]** · [中文](PLAY.zh.md)':
+    '**[在 ChatGPT 新对话里文字接听][play]**　·　[English](PLAY.en.md)',
+  i?'If you see the script in the message box, tap Send. Tell the caller about a choice you’re weighing.':
+    '如果剧本还在输入框里，点发送。电话接通后，聊一件你最近拿不准的事。',
+  i?'**Calling back?** In the **original chat**, resend the ticket or type “Redial in three days”. Only the active caller moves forward three days.':
+    '**想重拨？** 回到**原对话**，重发双程票或说「三天后重拨」。只有接电话的那个你过了三天。',
+  i?'## Full script':'## 完整双线剧本',
+  i?'For another assistant or if the chat opens blank, send the text below in a chat you choose.':
+    '想用其他 AI，或链接打开后是空白，就把下方整段发到你选的对话里。',
+  fence(OTHERLINE.prompt(i)),
+  i?'[More ways to play](README.md#english)':'[更多玩法](README.md)',
+  '[play]: '+bridge.launch(i)
+ ].join('\n\n'));
  write('CONTACTS.'+lang+'.md',OTHERLINE.book(i,'menu'));
 }
 write('CALL.md',OTHERLINE.invitation(0));
@@ -16,7 +33,6 @@ const scene=OTHERLINE.invitation(0);
 write('call/past.md',scene);
 // Every still, QR destination and explicit text handoff selects the same line.
 const {blindCall:blind}=require('../web/blind.js');
-const fence=s=>['```text',s,'```'].join('\n');
 // The optional reminder is a separate request. Never include it in a game link.
 const {operatorLine}=require('../web/operator.js');
 for(const [i,lang] of ['zh','en'].entries()){
@@ -180,7 +196,9 @@ write('README.md',`# 异时来电  /  OTHERLINE
 
 **同一天，两个一年后的你打来电话。一个去了，一个留下了。**
 
-点「ChatGPT 文字接听」直接带入完整剧本。想用熟悉你的 AI，就把下方完整剧本复制到原对话里，聊你自己的选择。
+**把双程票发给能看图的 AI，只发图就行。** 如果它只介绍图片或开场跑偏，补一句「接听，只问我最近在犹豫什么。」
+
+想玩完整双线剧情，扫票上的二维码，再点「在 ChatGPT 新对话里文字接听」，也可以直接点下方「ChatGPT 文字接听」。
 
 <p align="center"><a href="media/return-ticket.jpg?raw=true"><img src="media/return-ticket.jpg" width="320" alt="异时来电双程票，从今天到一年后。存图发给 AI 开始，文字玩法见下方。"></a></p>
 
@@ -267,7 +285,9 @@ ${scene}
 
 You have a job offer in Shanghai. She wants to stay. Two versions of you call from the same day next year. One went. One stayed.
 
-Choose “ChatGPT text” to start with the full story, or paste the [full English script](PLAY.en.md) into a chat you already use. Bring your own choice. Send the [ticket](media/return-ticket.jpg?raw=true) in that chat or say “Redial in three days” to hear what changed on the other end.
+Send just the [ticket](media/return-ticket.jpg?raw=true) to an AI that reads images. If it describes the image or starts in Chinese, say “Pick up in English. Only ask what choice I’m weighing.”
+
+For the full story, scan the ticket and choose [English](PLAY.en.md), or tap “ChatGPT text” below. To call back, resend the ticket in the same chat or say “Redial in three days”.
 
 **[ChatGPT text][ticket-en]** · **[ChatGPT Voice](LIVE.en.md)** · [Optional reminder in three days](LIVE.en.md#optional-reminder)
 
@@ -323,7 +343,7 @@ write('STORIES.md',`# 双线剧情  /  Two futures
 
 [Story mode](${bridge.launch(1)}) · [Fiction only](${bridge.launch(1,false,true,true)}) · [Free call](${bridge.launch(1,true)})
 
-说出一个选择，听两个一年后的自己接电话。聊过再把票发回原对话，或说「三天后重拨」。只有接听的那条线过了三天。扫码会打开[中文剧本](PLAY.zh.md)，可复制到对话里。
+说出一个选择，听两个一年后的自己接电话。聊过再把票发回原对话，或说「三天后重拨」。只有接听的那条线过了三天。扫码会打开[双程票](PLAY.zh.md)，可直接点「在 ChatGPT 新对话里文字接听」。
 
 想像[番外《三天后》](media/three-days.mp4)那样打给过去，用[跨时间通讯录](CONTACTS.zh.md)。[单文件版](OTHERLINE.html?raw=true)另有《月球上的纱门》和《第四格》两篇离线故事，共十二个结局。
 
