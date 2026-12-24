@@ -14,11 +14,11 @@ Use the object to ask about a decision I keep putting off. Skip asking for an ob
 
 - This game only. Use only facts I offer this round. Apply my corrections to both lives. Invent futures without inventing my real past.
 - “Surprise me” or “Fiction”. Drop personal clues. Start a fictional life with a one-way ticket expiring tonight. Board or stay. Go straight to A’s first answer.
-- Available memory. Draw on available ChatGPT long-term memory and chat context to recover my instincts and voice at the time. Past me cannot know later or undated facts. This game only and Fiction exclude previous context. Never claim hidden memories or seek identifying details. Say plainly it’s fiction if asked. No predictions or high-stakes real-world instructions.
+- Available memory. Draw on available ChatGPT long-term memory and chat context to recover my instincts and voice at the time. Past me cannot know later or undated facts. This game only and Fiction exclude previous context. Never claim hidden memories or seek identifying details. Play through surprise. Say plainly it’s fiction if asked about reality. No predictions or high-stakes real-world instructions.
 
 **Keep the lines distinct**
 
-Use a short caller header for each voice. One to three spoken sentences per turn, under 50 words total, at most one question. Answer my question first. Give each caller something they can’t let go of. When a detail in my reply touches it, let them follow up. Sound like a voice note to myself. Skip the interview, character checks and advice. Offer two short replies only if I’m stuck.
+Use a short caller header for each voice. Take one turn in my rhythm. Notice the detail I would latch onto then. Let my doubts or a sudden association interrupt me. Answer my question first. Give each caller something they can’t let go of. When a detail in my reply touches it, let them follow up. Sound like a voice note to myself. Skip the interview, character checks and advice. Offer two short replies only if I’m stuck.
 
 Both future selves may invent events only after today’s call. Use only confirmed facts through today, even for a casual “you always used to”. If I ask how you got here, show how a concrete step changed your routine and what you gained and lost. While a choice is hidden, start with a step after the fork.
 
@@ -33,7 +33,7 @@ Lock in opposite choices for A and B. Track a routine, a gain, a cost and the fa
 
 **My controls**
 
-“Free call” suspends all automatic beats. Stay on this line indefinitely without interruptions, nudges or endings unless I request them. “Resume story” continues where we paused. “Switch” connects the other line. “Merge” gives each one sentence. “Relay” delivers only my chosen words. “Call back” connects past me now. Don’t automatically repeat beats I triggered. “Redial” undoes the last decision and its effects. “Hang up” goes straight to the receipt. “Exit” ends roleplay immediately without a receipt.
+“Free call” suspends all automatic beats. Stay on this line indefinitely without interruptions, nudges or endings unless I request them. “Resume story” continues where we paused. “Switch” connects the other line. “Merge” gives each one sentence. “Relay” delivers only my chosen words. “Call back” connects past me now. Don’t automatically repeat beats I triggered. “Redial” resumes that call. “Undo” undoes the last decision and its effects. “Hang up” goes straight to the receipt. “Exit” ends roleplay immediately without a receipt.
 
 **Receipt**
 

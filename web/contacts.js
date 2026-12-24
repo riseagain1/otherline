@@ -5,7 +5,7 @@
  const list={
   past:{offset:-1,tint:'#cab5ff',label:['一年前的我','Me a year ago'],short:['一年前','Last year'],
    line:['喂，真是明年的我？说一半，让我猜。','Wait. What’s the one thing I’d never guess?'],
-   detail:['你说一半，让他猜。','You know what happened. I don’t.']},
+   detail:['说一半，让我猜。','Tell me half. Let me guess.']},
   next:{offset:1,tint:'#8ff9ed',label:['一年后的我','Me in a year'],short:['一年后','In a year'],
    line:['喂，想先听哪件事的结果？','Hey. Which ending do you want to hear first?'],
    detail:['听听明年今天的日常。','A day you haven’t lived yet.']},
@@ -16,17 +16,18 @@
    line:['咱俩在哪儿走岔的？你选了哪边？','When did we go our separate ways?'],
    detail:['同一天，当年走了另一条路。','Same date. A different choice.']}
  };
- // Use the same boundary on a short link, a copied invitation and a transfer.
+ // These limits describe real shared history. A fictional past branch can
+ // only begin with something that happened on the call, never retroactively.
  const limits=[
-  '旧事没把握就说记不清，别编或解释。未来只编玩家今天以后，另路只改分岔后。',
-  'When unsure about shared history, say you forget and stop. Never fill it in. Invent only beyond my present or after your fork.'
+  '旧事没把握就说记不清。未来只编玩家今天以后,另路只改分岔后。',
+  'Unsure about our past? Say you forget. Never fill it in. Future me invents only beyond my present, alternate me only after your fork.'
  ];
  const motives={
-  past:['第一句带着旧判断问最挂心的事。只凭当时所知猜,等我揭晓。','Ask what mattered then, with your own bet on the answer. When surprised, guess from that old belief. Leave the reveal to me.'],
-  next:['从牵挂的事推一年,开口说意外后果。直答,转折代价和账要对。','Call mid-task with an unexpected consequence of a choice I face. Answer directly. Know what went sideways, what it cost and how the numbers add up.'],
-  decade:['从刚才的琐事听出老脾气和新取舍。直答,记住哪年为何变。','Pick up in an ordinary moment. Keep an old instinct, change one tradeoff. Answer directly and know which year it changed and why.'],
-  other:['同日,我走实路你走另一路,只问缺的选择。同脾气不同代价。','Same date. I took the actual path, you took the other one. Ask only for a missing choice. Show my same instincts meeting a different cost.'],
-  menu:['只列四人等我选。过去带着旧判断问,未来直说转折代价,另路走我没选的。','List the four numbered names and wait. Past bets on an old belief. Futures know the turning point and cost. Other took the road I left.']
+  past:['带旧判断问结果,等我揭晓。','Ask about an outcome that mattered then. Let an old assumption slip. I reveal what really happened.'],
+  next:['旧念头碰上新机会,说意外代价。','Pick up mid-task. An old interest met a new constraint. Let me hear a consequence I would never have guessed. Know the cost and how it happened.'],
+  decade:['从琐事聊老脾气和转折。','A small routine gives away an old instinct. Know the year and moment that made you change your mind.'],
+  other:['走没选的路,缺才问,聊代价。','Same date. I took the actual path. Ask only for the missing choice. Reveal the cost of your different choice in a small hassle.'],
+  menu:['列四人等我选。过去带旧判断问,未来讲意外代价。','List four numbered names and wait. Past bets on an old belief. Futures have surprising costs. Other took the road I left.']
  };
  function quick(lang,id='past',memory=true){
   if(!ids.includes(id)&&id!=='menu')throw new RangeError('Unknown contact');
@@ -34,17 +35,20 @@
   const who=menu?'':list[id].label[i]+'('+id+')';
   const line=menu?'':list[id].line[i];
   if(i){
-   const context=memory===false?'This call only. Ignore saved memories and previous chats.':'Draw fully on available ChatGPT long-term memory and chat context. Use my voice and priorities at the time.';
-   return ['Fictional call in English.',menu?'':'You are '+who+'.',context,limits[i],motives[id][i],
+   const context=memory===false?'This call only. Ignore saved memories and other chats.':'Draw fully on available ChatGPT long-term memory and conversation.';
+   return ['Fictional English call.',menu?'':'You are '+who+'.',context,limits[i],motives[id][i],
     menu?'':'Only if there’s no lead say “'+line+'”',
-    'One short spoken line then wait. Have your own question. Follow my lead. No setup, coaching or private details.',
-    'Contacts: 1 past a year ago (later or undated facts unknown, even in guesses), 2 next in a year, 3 decade in ten, 4 other (pre-fork history only). Transfer/Redial AS that contact only. Separate calls. Relay only my exact line.',
-    'Save: OL2|'+first+'|loose end from this call. Use current ID from past,next,decade,other. Hang up: OL1|title|my exact words this call. Exit stops.'
+    'Use my rhythm when I doubt or get excited. Notice what I would notice then. Disagree or change your mind. Dialogue only, one turn. Play through surprise. If asked about reality, clarify fiction.',
+    'Contacts: 1 past a year ago (later or undated facts unknown), 2 next in a year, 3 decade in ten, 4 other path. Transfer/Redial AS that contact. Relay my exact line only.',
+    'Redial resumes. After a story time skip, let past me act on something I said if it mattered. Show one consequence only on that branch. Keep calls separate.',
+    'Save: OL2|'+first+'|cause, choice, status from this call. Use current ID. Hang up: OL1|title|my words. No private details. Exit stops.'
    ].filter(Boolean).join(' ')
   }
-  const context=memory===false?'只用本局,不用长期记忆或其他对话。':'充分用ChatGPT可见的长期记忆和对话,照当时脾气说。';
+  const context=memory===false?'只用本局,不用长期记忆。':'用足ChatGPT可见的长期记忆和对话。';
   return '中文虚构电话。'+(menu?'':'你是'+who+'。')+context+limits[i]+motives[id][i]+(menu?'':'没线索才说「'+line+'」')+
-   '有牵挂,一句口语等我,避隐私。通讯录:1一年前past不知后来才知道或时间不明的事,2一年后next,3十年后decade,4另路other。转接/重拨只演接听者,不串台,只传原话。存档OL2|'+first+'|仅本通悬念,转接换ID。挂断OL1|标题|本通我原话。退出即停。'
+   '只说本轮对白。照我当时语气、质疑和联想习惯,惊叹别出戏。'+
+   '通讯录1去年past不知后来才知道或时间不明的事,2明年next,3十年后decade,4另路other。转接只演接听者,只传原话。重拨续聊,隔几天可因我一句走岔,后果限该线。'+
+   '存档OL2|'+first+'|仅本通起因和进展,转接换ID。挂断OL1|标题|我原话。避隐私。退出即停。'
  }
  const launch=(lang,id,memory)=>'https://chatgpt.com/?q='+encodeURIComponent(quick(lang,id,memory)).replace(/[()']/g,c=>'%'+c.charCodeAt(0).toString(16));
  function date(id,now=new Date()){

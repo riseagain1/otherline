@@ -215,6 +215,7 @@ html[lang=en] .identity h2{letter-spacing:-.04em}
 .under-call:has(#resumeSaved) svg{display:none}
 .under-call:has(#resumeSaved) .link{font-size:14px}
 .under-call .link{color:#d1dae6;font-size:15px;gap:6px}
+.under-call #resumeSaved{color:var(--tone);font-weight:600}
 .under-call .link:hover{color:var(--tone)}
 .book-nav{grid-column:1/-1;justify-content:center;width:100%;gap:15px;margin-top:22px}
 .book-nav .mini{color:#a6b8ca;padding:0 14px}
@@ -286,7 +287,8 @@ html[lang=en] .identity h2{letter-spacing:-.04em}
 #previewNote{font-size:15px;white-space:pre-wrap}
 @media(max-width:350px){
  :lang(en) .contact-word b{font-size:13px}
- .under-call .link{font-size:13px}
+ .under-call:has(#resumeSaved){column-gap:10px}
+ .under-call .link,.under-call:has(#resumeSaved) .link{font-size:13px}
  .prompt-card{padding:12px}
  .route-to{grid-template-columns:minmax(0,1fr)}
 }

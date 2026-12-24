@@ -111,7 +111,8 @@ test('all call surfaces put the same boundary between shared history and invente
  const {contacts}=require('../web/contacts.js');
  for(const lang of [0,1]){
   const invitation=OTHERLINE.invitation(lang);
-  assert.match(invitation.split('\n').at(-1),lang?/first short question/:/四十字内/);
+  assert.match(invitation.split('\n').at(-1),lang?/first question/:/最想问我哪件事/);
+  assert.doesNotMatch(invitation,/四十字内|under twenty words/);
   const calls=[invitation];
   for(const id of [...contacts.ids,'menu'])for(const familiar of [true,false]){
    const compact=contacts.quick(lang,id,familiar);
@@ -131,6 +132,47 @@ test('all call surfaces put the same boundary between shared history and invente
    assert.ok(text.includes(contacts.limits[lang]));
    assert.match(text,lang?/Never fill it in.*beyond my present/:/没把握就说记不清.*只编玩家今天以后/);
    assert.match(text,lang?/after your fork/:/另路只改分岔后/)
+  }
+ }
+});
+
+test('only past redial with a supplied note and explicit opt-in advances the story clock',()=>{
+ for(const lang of [0,1])for(const id of ['past','next','decade','other','menu']){
+  const b=opts=>OTHERLINE.book(lang,id,opts);
+  for(const note of [null,undefined,false,'','  ',123]){
+   assert.equal(b({note,later:true}),b({}))
+  }
+  const note='I might keep the seats. Tomorrow, not yet.';
+  const now=b({note}),later=b({note,later:true});
+  for(const flag of [false,0,1,'true','false',{}])assert.equal(b({note,later:flag}),now);
+  if(id!=='past'){assert.equal(now,later);continue}
+  assert.match(now.split('\n').at(-1),lang?/No time skip/:/没跳时间/);
+  assert.match(later.split('\n').at(-1),lang?/three story days.*your branch only/:/只在你那条线过了三天/);
+  assert.deepEqual(now.split('\n').slice(0,-1),later.split('\n').slice(0,-1));
+  assert.equal(later.split(note).length,2);
+  assert.equal(b({note}),now)
+ }
+});
+
+test('contact calls allow different rhythms, respect the fiction boundary and keep changes local',()=>{
+ const {contacts}=require('../web/contacts.js');
+ for(const lang of [0,1]){
+  const calls=[OTHERLINE.invitation(lang)];
+  if(!lang)calls.push(require('node:fs').readFileSync(__dirname+'/../call/past.md','utf8'));
+  for(const id of [...contacts.ids,'menu'])for(const familiar of [true,false]){
+   const full=OTHERLINE.book(lang,id,{familiar});
+   assert.match(full,lang?/never the assistant/:/不学助手/);
+   assert.match(full,lang?/player vs caller/:/玩家.*接听者原打算/);
+   assert.match(full,lang?/No hindsight/:/别借用那一年后来发生/);
+   assert.match(full,lang?/Never announce divergence/:/别宣布分岔/);
+   assert.match(full,lang?/offline or schedule/:/离线做过事或会定时来电/);
+   calls.push(full,contacts.quick(lang,id,familiar))
+  }
+  for(const call of calls){
+   assert.match(call,lang?/doubt/:/怀疑|质疑/);
+   assert.match(call,lang?/startled|surprise/:/惊叹/);
+   assert.match(call,lang?/branch/:/只虚构你这条线|单独虚构你那条线|后果限该线/);
+   assert.doesNotMatch(call,/四十字内|under twenty words|通常一两句|One short spoken line|问真假就直说/);
   }
  }
 });

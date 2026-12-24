@@ -92,11 +92,11 @@ function showDirectory(){
  '<div class="selected"><div class="artboard"><canvas id="portrait" width="816" height="480" aria-hidden="true"></canvas></div>'+
  '<div class="identity" aria-live="polite" aria-atomic="true"><p class="timestamp">'+pulse+'<time>'+directory.date(active)+'</time></p><h2>'+esc(contactName())+'</h2><p class="hello">'+esc(loc(c.line))+'</p></div>'+
  '<div class="phone-actions"><p id="memoryInfo">'+tr('虚构通话 · 默认请 ChatGPT 参考可用的长期记忆','Fictional call · By default, ChatGPT is asked to use available memories.')+'</p>'+
- '<a class="primary dial" id="dial" aria-describedby="memoryInfo"'+external+' href="'+directory.launch(lang,active)+'">'+icon('phone')+tr('在 ChatGPT 拨通','Call in ChatGPT')+'</a>'+
+ '<a class="primary dial" id="dial" aria-describedby="memoryInfo"'+external+' href="'+directory.launch(lang,active)+'">'+icon('phone')+tr('在 ChatGPT 新对话中拨号','Call in a new chat')+'</a>'+
  '<div class="under-call">'+
  btn('copyHere',icon('copy')+tr('复制开局词','Copy prompt'),'link')+
- (note?btn('resumeSaved',tr('接着聊','Resume'),'link'):'')+
- btn('notes',note?tr('管理便签','Manage note'):icon('log')+tr('续聊便签','Call note'),'link')+'</div></div></div>'+
+ (note?btn('resumeSaved',tr('带便签重拨','Redial with note'),'link'):'')+
+ btn('notes',note?tr('管理便签','Edit note'):icon('log')+tr('续聊便签','Call note'),'link')+'</div></div></div>'+
  '<nav class="book-nav" aria-label="'+tr('更多玩法','More ways to play')+'">'+btn('personal',tr('双线剧情','Two futures'),'mini')+btn('stories',tr('离线故事','Stories'),'mini')+btn('receipt',tr('做回执','Receipt'),'mini')+'</nav></section>';
  hero=$('portrait').getContext('2d');
  for(const id of directory.ids){
@@ -111,7 +111,7 @@ function showDirectory(){
  bind('stories',()=>{offline=true;display()});
  bind('dial',()=>afterDial(true));
  bind('copyHere',copyForChat);
- label($('copyHere'),tr('复制开局词，粘贴到熟悉你的原对话','Copy prompt to paste into an existing chat'));
+ label($('copyHere'),tr('复制开局词，粘贴到原对话，不带便签','Copy prompt for an existing chat, without a note'));
  bind('resumeSaved',()=>{
   const current=memory.read(active);
   if(current)resumeNote(current.note);
@@ -137,19 +137,25 @@ async function copyForChat(){
 }
 function opener(){
  return {
-  past:tr('「你以为最稳的那件事，后来最离谱。」','“That one thing you were sure about? You won’t believe what happened.”'),
+  past:tr('「那条消息我最后没发。你呢，还想发吗？」','“I never sent that text. Do you still want to?”'),
   next:tr('「等等，你怎么从我这儿走到那儿的？」','“Wait, how did you get from my life to yours?”'),
   decade:tr('「你刚才在干嘛？就接我电话前那一分钟。」','“What were you doing a minute ago, right before I called?”'),
   other:tr('「你有没有哪一刻，也想过我这边是什么样？」','“Do you ever wonder what it’s like on my side?”')
  }[active]
 }
+function redialHint(){
+ return active==='past'
+  ?tr('在原对话说「三天后再拨给一年前的我」。上次那句话，说不定让当年的你改了主意。','In the same chat, try “Redial my past self three days later.” Something you said may have changed their mind.')
+  :tr('回原对话说「重拨'+contactName()+'」就能接着聊。','To pick up where you left off, say “Redial '+contactName()+'” in the same chat.')
+}
 function guide(){
  modal(tr('接通以后','Once they pick up'),
-  '<p>'+tr('想在常聊的对话里接通？点「复制开局词」，回去粘贴发送。','To play in a familiar chat, choose Copy prompt and paste it there.')+'</p>'+
+  '<p>'+tr('拨号会打开新对话。想用原对话，点「复制开局词」，回去粘贴发送。','Dialing opens a new chat. To use an existing chat, choose Copy prompt and paste it there.')+'</p>'+
   '<div class="prompt-card"><small>'+esc(contactName())+' · '+tr('试着这样开口','Try saying')+'</small><p>'+esc(opener())+'</p></div>'+
   '<div class="commands">'+[
-    [tr('通讯录','Contacts'),tr('在同一对话里转接、重拨。','Switch or redial in the same chat.')],
-    [tr('存档','Save'),tr('拿到便签，回这里手动保存。','Bring the note back here to save.')],
+    [tr('通讯录','Contacts'),tr('选个人转接。','Switch to another contact.')],
+    [tr('重拨','Redial'),redialHint()],
+    [tr('存档','Save'),tr('把 OL2 那一行贴回这里的便签。只有「带便签重拨」会带上这段话。','Paste the OL2 line into a call note here. Only “Redial with note” includes it.')],
     [tr('挂断','Hang up'),tr('留一句回执。说「退出」直接结束。','Get a receipt. Say “Exit” to simply stop.')]
    ].map(([a,b])=>'<p><strong>'+a+'</strong>'+b+'</p>').join('')+'</div>'+
   '<p class="fine" id="onceInfo">'+tr('本页不会读取或导出你的记忆。用下面的按钮拨号，只请 ChatGPT 参考这通电话里的话，不改变账户设置。','This page doesn’t read or export your memories. The link below asks ChatGPT to use only this call. Your account settings stay the same.')+'</p>'+
@@ -158,26 +164,30 @@ function guide(){
 }
 function afterDial(familiar){
  modal(contactName(),'<p>'+tr('如果开局词还在输入框，点发送。打开的是空白对话？复制下面的完整版，粘贴到 ChatGPT。','Send the starter if it’s still in the box. If the chat is blank, copy the full prompt here and paste it into ChatGPT.')+'</p>'+copyPanel()+
-  '<p class="fine">'+tr('下次想接着聊，回原对话说「重拨'+contactName()+'」。想换对话就先说「存档」，把便签带回来。','To return, say “Redial '+contactName()+'” in that chat. To change chats, say “Save” and bring back a note.')+'</p>'+
+  '<p class="fine">'+redialHint()+tr('想换对话，先说「存档」，把 OL2 那一行带回来。',' To switch chats, say “Save” and bring back the OL2 line.')+'</p>'+
   btn('bringNote',tr('带回便签','Bring a note back'))+btn('import',tr('做一张回执','Make a receipt'),'link'));
  $('raw').value=window.OTHERLINE.book(lang,active,{familiar});wireCopy();
  bind('bringNote',editNote);bind('import',importer)
 }
 function resumeNote(note){
- modal(tr('用便签接着聊','Resume with note')+' · '+contactName(),
+ modal(tr('带便签重拨','Redial with note')+' · '+contactName(),
   '<label>'+tr('上次聊到这里','Where we left off')+'<textarea id="returnNote" rows="3" autocomplete="off" spellcheck="false"></textarea></label>'+
   '<p class="fine" id="resumeHint" role="status"></p>'+
-  '<p>'+tr('确认后复制，到 ChatGPT 粘贴发送。便签不会写进链接。','Review the note, then copy and paste the prompt into ChatGPT. The note stays out of links.')+'</p>'+
+  (active==='past'?'<label class="switch"><span><b>'+tr('让那边先过三天','Call three days later')+'</b><small>'+tr('你上次那句话，也许让当年的你改了主意。','Skip ahead in the story to hear if you changed their mind.')+'</small></span><input id="laterCall" type="checkbox" role="switch" autocomplete="off"></label>':'')+
+  '<p>'+tr('复制含便签的开局词，到 ChatGPT 粘贴发送。便签不会写进链接。','Copy the prompt with your note and paste it into ChatGPT. Your note stays out of links.')+'</p>'+
   copyPanel(tr('复制续聊开局词','Copy to resume')));
- const input=$('returnNote');
+ const input=$('returnNote'),later=$('laterCall');
  input.value=note;
  const sync=()=>{
   const valid=!!memory.make(active,input.value);
   $('resumeHint').textContent=valid?tr('修改只对这通电话生效。','Edits apply to this call only.'):tr('请写一行，限 180 字，不含竖线。','Use one line of up to 180 characters with no vertical bars.');
-  $('raw').value=valid?window.OTHERLINE.book(lang,active,{note:input.value.trim()}):'';
+  const options={note:input.value.trim()};
+  if(later?.checked)options.later=true;
+  $('raw').value=valid?window.OTHERLINE.book(lang,active,options):'';
   $('manual').hidden=$('copy').disabled=!valid;
   $('copy').hidden=false;$('feedback').replaceChildren()
  };
+ if(later)later.oninput=sync;
  input.oninput=sync;sync();wireCopy()
 }
 function editNote(draft){
@@ -192,7 +202,7 @@ function editNote(draft){
   btn('correctTag',tr('这行代号写错了，重新选人','Wrong label? Choose a contact'),'mini')+
   '<label id="noteField">'+tr('下次想接着聊什么？','Where did we leave off?')+'<textarea id="editNote" rows="3" autocomplete="off"></textarea></label>'+
   '<p class="fine" id="noteHint" role="status"></p>'+
-  btn('resume',tr('带这句话继续聊','Continue with this note'),'primary')+
+  btn('resume',tr('带便签重拨','Redial with note'),'primary')+
   btn('keep',old?tr('替换本机便签','Replace local note'):tr('仅保存在本机','Save on this device'))+
   '<p class="fine">'+tr('每人只留一张。本机浏览器明文保存，共用设备请勿留隐私。','One note per contact, stored unencrypted in this browser. Avoid private details on shared devices.')+'</p>'+
   (old?btn('forget',tr('删除这张便签','Delete note'),'mini danger'):''));
@@ -247,7 +257,7 @@ function editNote(draft){
  bind('keep',()=>{
   if(!check())return;
   if(memory.put(active,edit.value)){display();editNote()}
-  else hint.textContent=tr('本机禁止存储。仍可点「带这句话继续聊」。','Storage unavailable. You can still continue with the note.')
+  else hint.textContent=tr('本机禁止存储。仍可点「带便签重拨」。','Storage unavailable. You can still choose Redial with note.')
  });
  bind('forget',()=>{
   modal(tr('删除这张便签？','Delete this note?'),'<p>'+tr('只删除本机这位联系人的便签。ChatGPT 中的对话会保留。','Deletes this contact’s local note only. The ChatGPT conversation stays intact.')+'</p><div class="split">'+btn('cancel',tr('取消','Cancel'))+btn('deleteNote',tr('确认删除','Delete'),'primary')+'</div>');

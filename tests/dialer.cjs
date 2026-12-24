@@ -271,3 +271,47 @@ test('manual copy fallback keeps the right caller and ignores a late failure',as
  assert.equal(get('raw').value,env.OTHERLINE.book(0,'next'));
  assert.equal(get('notice').textContent,undefined)
 });
+
+test('past note can advance three days once, without putting it in a link or changing stored progress',async()=>{
+ for(const lang of [0,1]){
+  const {get,click,type,env,storage}=dialer(lang);
+  const writes=[];
+  env.navigator.clipboard={writeText:async v=>writes.push(v)};
+  const note='PLAYER-NOTE: might go back before the seats are removed.';
+  const now=env.OTHERLINE.book(lang,'past',{note});
+  const later=env.OTHERLINE.book(lang,'past',{note,later:true});
+  click('notes');type('inNote','OL2|past|'+note);click('keep');
+  const before=[...storage];
+  const href=get('dial').href;
+  assert.ok(!decodeURIComponent(href).includes(note));
+  click('resumeSaved');
+  assert.equal(get('raw').value,now);
+  assert.equal(get('laterCall').checked,false);
+  assert.equal(typeof get('laterCall').oninput,'function');
+  const skip=checked=>{get('laterCall').checked=checked;get('laterCall').oninput()};
+  skip(true);
+  assert.equal(get('raw').value,later);
+  assert.deepEqual(writes,[]);
+  assert.doesNotMatch(get('inner').markup,/PLAYER-NOTE|href=/);
+  type('returnNote','OL2|next|not for this call');
+  assert.ok(get('copy').disabled);
+  assert.equal(get('raw').value,'');
+  type('returnNote',note);
+  assert.equal(get('raw').value,later);
+  await click('copy');assert.deepEqual(writes,[later]);
+  skip(false);assert.equal(get('raw').value,now);
+  assert.equal(get('copy').hidden,false);
+  skip(true);click('close');click('resumeSaved');
+  assert.equal(get('raw').value,now);
+  assert.equal(get('laterCall').checked,false);
+  click('close');
+  assert.equal(get('dial').href,href);
+  assert.deepEqual([...storage],before);
+  for(const id of ['next','decade','other']){
+   click('pick-'+id);click('notes');type('inNote','OL2|'+id+'|one-off');
+   click('resume');assert.ok(!get('laterCall'));
+   assert.doesNotMatch(get('raw').value,/PLAYER-NOTE/);
+   click('close')
+  }
+ }
+});
