@@ -6,11 +6,11 @@
 
 **同一天，两个一年后的你打来电话。一个去了，一个留下了。**
 
-**把双程票发给能看图的 AI，只发图就行。** 如果它只介绍图片或开场跑偏，补一句「接听，只问我最近在犹豫什么。」
+**红色双程票上印着完整的中文双线剧本。** 点开下方的票，保存原图，发给能看图的 AI。
 
-想玩完整双线剧情，扫票上的二维码，再点「在 ChatGPT 新对话里文字接听」，也可以直接点下方「ChatGPT 文字接听」。
+如果图片被压缩，或 AI 没有接起电话，扫票上的二维码打开[双程票页](PLAY.zh.md)，把「完整双线剧本」整段复制到对话里发送。用 ChatGPT 也可以直接点下方「ChatGPT 文字接听」。
 
-<p align="center"><a href="media/return-ticket.jpg?raw=true"><img src="media/return-ticket.jpg" width="320" alt="异时来电双程票，从今天到一年后。存图发给 AI 开始，文字玩法见下方。"></a></p>
+<p align="center"><a href="media/return-ticket.jpg?raw=true"><img src="media/return-ticket.jpg" width="320" alt="异时来电红色双程票，印有完整中文双线剧本。点开保存原图。"></a></p>
 
 **[ChatGPT 文字接听][ticket]**　·　**[ChatGPT 语音接线](LIVE.zh.md)**　·　[完整文字剧本](PLAY.zh.md)
 
@@ -83,7 +83,7 @@ OL1｜短标题｜玩家原话（三十字以内）
 
 [盲接 · 截到谁，就接谁](BLIND.md)　·　[按住听铃，松手盲接](OTHERLINE.html?raw=true)（下载后用浏览器打开）
 
-在[这段短片](media/blind.mp4?raw=true)里随手截一帧，发给能看图的 AI。挑件手边的东西聊聊。
+在[这段短片](media/blind.mp4?raw=true)里随手截一张来电，发给能看图的 AI。挑件手边的东西聊聊。每张卡都印着对应分机的完整开局词。截图被压缩或 AI 没认出来，就按[分机号](BLIND.md)改发高清原图或复制完整开局词发送。
 
 ### 直接打给一年前的自己
 
@@ -164,15 +164,11 @@ ChatGPT [接通一年前的我][past]　·　[看番外《三天后》· 49 秒]
 **换 AI 时先说「存档」。** 只带经你核对的一张 OL2。有日期时，确认方括号里是接电话那边的日期。把它接在[完整通讯录](CONTACTS.zh.md)末尾，一起粘进新对话，直接续聊。也可在单文件版打开「续聊便签」，导入后点「带便签重拨」。便签只带走写在上面的剧情，语气和私人记忆不会自动迁移。想保留原来的默契，优先在原对话里玩。
 
 <details>
-<summary>分享链接与无记忆玩法</summary>
+<summary>分享完整开局词与无记忆玩法</summary>
 
-能读 GitHub 的 AI 可以试着直接发[这条链接](https://github.com/riseagain1/otherline/blob/main/call/past.md)，或用下面这一行。
+想分享给朋友，可以把[一年前的我](https://github.com/riseagain1/otherline/blob/main/call/past.md)这页发给对方。玩的时候，把页面全文复制到 AI 对话里发送。[CALL.md](CALL.md) 也有同一份完整开局词。
 
-```text
-请玩这通电话。你是一年前的我，直接问我一句。 https://github.com/riseagain1/otherline/blob/main/call/past.md
-```
-
-如果 AI 打不开、只介绍项目，或存档时不知道 OL2，直接粘贴「直接打给一年前的自己」下面的整段。也可以从[同一份完整开局词](CALL.md)复制。没旧记忆也没关系，可以加一句「那时我还在等一封邮件，后来我把它删了。你猜为什么？」不需要提交个人档案。
+没旧记忆也没关系。接通后可以给个线索，比如「那时我还在等一封邮件，后来我把它删了。你猜为什么？」不需要提交个人档案。
 
 </details>
 
@@ -182,9 +178,9 @@ ChatGPT [接通一年前的我][past]　·　[看番外《三天后》· 49 秒]
 
 You have a job offer in Shanghai. She wants to stay. Two versions of you call from the same day next year. One went. One stayed.
 
-Send just the [ticket](media/return-ticket.jpg?raw=true) to an AI that reads images. If it describes the image or starts in Chinese, say “Pick up in English. Only ask what choice I’m weighing.”
+The [red ticket](media/return-ticket.jpg?raw=true) carries the full Chinese script. For English, tap “ChatGPT text” below or scan the QR code and choose [English](PLAY.en.md).
 
-For the full story, scan the ticket and choose [English](PLAY.en.md), or tap “ChatGPT text” below. To call back, resend the ticket in the same chat or say “Redial in three days”.
+If the image is compressed or the call doesn’t start, copy the full script from that page and send it in your chat. To call back, resend the ticket in the same chat or say “Redial in three days”.
 
 **[ChatGPT text][ticket-en]** · **[ChatGPT Voice](LIVE.en.md)** · [Optional reminder in three days](LIVE.en.md#optional-reminder)
 
@@ -249,7 +245,7 @@ Send only the first call now.
 
 </details>
 
-**[Blind call](BLIND.md#english)** · Screenshot a caller and send the picture to an AI that can read images. Talk about something within reach. Send the same picture again in that chat to hear what happened three days later. If the chat describes the picture, add “Play the call on this card, one opening line only.”
+**[Blind call](BLIND.md#english)** · Send an English card to an AI that reads images. Talk about something within reach. If a screenshot is compressed or hard to read, send the original card or copy the full prompt for that extension. Resend the card in the same chat to hear what happened three days later.
 
 **Copy the [opening](CALL.en.md) or the [four contacts](CONTACTS.en.md) into a conversational AI that can follow a role over multiple turns.** Use a chat that knows you well, or share one clue as you play. No link access needed.
 

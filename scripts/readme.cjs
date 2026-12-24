@@ -124,21 +124,19 @@ for(const id of contacts.ids){
  const {stamp,hook}=blind.cards[id];
  for(const i of [0,1]){
   const name=contacts.list[id].label[i];
-  const help=i?'The button above opens ChatGPT with the full prompt. To continue an existing chat or if the new chat is blank, copy and send the text below.':'上面的按钮会带上完整开局词。想在旧对话里接听，或新对话里没看到文字，就复制下面的全文发送。';
+  const help=i?'The button above opens ChatGPT with the full prompt. If a screenshot is compressed or the AI can’t read it, send the original card or paste the full prompt below. You can also paste it into an existing chat or a new chat that opened blank.':
+   '上面的按钮会把完整开局词带到 ChatGPT。截图被压缩或 AI 读不清时，改发高清原图，或复制下方全文发送。想在旧对话里接听，或新对话没带上文字，也可以直接粘贴全文。';
   const again=i?'After you’ve talked, send the same image in the same chat. You can also say “Redial in three days”. Only the other side moves forward.':
    '聊过再把原图发回同一对话，或说「三天后重拨」。只有接听那边过了三天。';
   const otherLang='[ '+(i?'中文':'English')+' ]('+route(id,1-i).split('/').pop()+')';
   const launch='['+(i?'Answer in ChatGPT':'在 ChatGPT 接听')+'][go]';
-  const words=i?'Answer this fictional call using the English script. Say only your opening line.':
-    '请按链接里的中文剧本接这通虚构电话，只说开场那一句。';
   write(route(id,i),[
    '# '+stamp+'　/　'+name+'　·　OTHERLINE',
    '> '+hook[i],
-   launch+'　·　['+(i?'Save the image':'保存来电图')+'](../'+picture(id,i)+'?raw=true)　·　'+otherLang+'　·　[↩](../BLIND.md)',
+   launch+'　·　['+(i?'Save original card':'保存高清原图')+'](../'+picture(id,i)+'?raw=true)　·　'+otherLang+'　·　[↩](../BLIND.md'+(i?'#english':'')+')',
    help,
    fence(blind.prompt(i,id)),
    again,
-   '<details>\n<summary>'+(i?'Send a link to an AI with web access':'发给能打开 GitHub 的 AI')+'</summary>\n\n'+fence(words+' '+blind.url(id).replace('.md',i?'.en.md':'.md'))+'\n\n</details>',
    '[go]: '+blind.shortcut(i,id)
   ].join('\n\n'))
  }
@@ -149,31 +147,37 @@ const stops=i=>contacts.ids.map(id=>{
 }).join('\n');
 write('BLIND.md',`# 异时来电　/　盲接
 
-[▶ 14 秒来电](media/blind.mp4?raw=true)　·　[English](#english)　·　[回通讯录](README.md)
+[▶ 14.4 秒来电](media/blind.mp4?raw=true)　·　[English](#english)　·　[回通讯录](README.md)
 
-**挑一样伸手能碰到的东西。别想太久。** 看着下面的来电，随手截一张。把这一张发给能看图的对话 AI，最好是平时就跟你聊天的那个。
+**挑一样伸手能碰到的东西。别想太久。** 随手截一张来电，发给能看图的 AI。每张卡都印着这个分机的完整开局词。
 
 <p align="center"><img src="media/blind.gif" width="330" alt="四个你轮流来电，截一张发给能识图的 AI。静态图片与文字入口在下方。"></p>
 
-**先别删截图。** 等对面有了个小打算，把同一张图发回原对话。只有对面过了三天。听听你说的话改变了什么。想再往后听，继续重发。
+截图被压缩或 AI 没认出卡片时，按分机号在下表找一找。可以改发高清原图，也可以点开分机，把完整开局词复制到对话里发送。扫卡上的二维码也能打开对应分机。
 
-只收到图片介绍就补一句 **「接听。按图演，只说第一句。」** 重拨没接上就说 **「三天后重拨，接着上次的约定。」** 不方便截图就选下方分机，复制开局词也能玩。也可以保存[单文件版](OTHERLINE.html?raw=true)在浏览器里打开，点「盲接」，按住听铃，松手揭晓。
+**先别删图。** 等对面有了个小打算，把同一张图发回原对话，或说「三天后重拨」。只有对面过了三天。听听你说的话改变了什么。
 
-| 分机与开局词 | 对面想问的事 | 原图 |
+| 分机与完整开局词 | 对面想问的事 | 高清原图 |
 | --- | --- | --- |
 ${stops(0)}
 
-分机号只用来区分来电。二维码只指向本仓库对应的通用开局词。卡片不带任何玩家资料。发送前请裁掉平台通知等不想分享的内容。三天只在虚构故事里流逝。换对话前先说「存档」，再带上[续聊便签](README.md#把电话带走)。
+想听铃再选，保存[单文件版](OTHERLINE.html?raw=true)，在浏览器里打开，点「盲接」，按住听铃，松手揭晓。
+
+分机号只用来区分来电。卡片不带任何玩家资料。发送前请裁掉平台通知等不想分享的内容。三天只在虚构故事里流逝。换对话前先说「存档」，再带上[续聊便签](README.md#把电话带走)。
 
 ## English
 
-**Pick something within reach.** Save a card below and send it to an AI that understands images. If it describes the picture, say “Answer the call on this card. Just the opening line.” Once you’ve talked, send the same card in the same chat or say “Redial in three days”. Only their clock moves. Listen for one thing your call changed.
+**Pick something within reach.** Send an English card below to an AI that reads images. Each card carries the full prompt for its extension.
 
-| Extension & prompt | Your caller | Image |
+If the screenshot is compressed or the AI can’t read it, send the original card or open the extension and copy the full prompt into your chat. The QR code opens the matching extension. Select **English** at the top.
+
+Once you’ve talked, resend the same card in the same chat or say “Redial in three days”. Only their clock moves. Listen for one thing your call changed.
+
+| Extension & full prompt | Your caller | Original image |
 | --- | --- | --- |
 ${stops(1)}
 
-If the chat can’t read images or links, copy the text from the matching extension. The QR opens its bilingual page. No personal data is in the card. Crop unwanted notifications before sending a screenshot. This is a fictional text game. For a different chat, use the full prompt and a reviewed save note.
+No personal data is in the card. Crop unwanted notifications before sending a screenshot. This is a fictional text game. For a different chat, use the full prompt and a reviewed save note.
 `);
 
 const refs=[];
@@ -196,11 +200,11 @@ write('README.md',`# 异时来电  /  OTHERLINE
 
 **同一天，两个一年后的你打来电话。一个去了，一个留下了。**
 
-**把双程票发给能看图的 AI，只发图就行。** 如果它只介绍图片或开场跑偏，补一句「接听，只问我最近在犹豫什么。」
+**红色双程票上印着完整的中文双线剧本。** 点开下方的票，保存原图，发给能看图的 AI。
 
-想玩完整双线剧情，扫票上的二维码，再点「在 ChatGPT 新对话里文字接听」，也可以直接点下方「ChatGPT 文字接听」。
+如果图片被压缩，或 AI 没有接起电话，扫票上的二维码打开[双程票页](PLAY.zh.md)，把「完整双线剧本」整段复制到对话里发送。用 ChatGPT 也可以直接点下方「ChatGPT 文字接听」。
 
-<p align="center"><a href="media/return-ticket.jpg?raw=true"><img src="media/return-ticket.jpg" width="320" alt="异时来电双程票，从今天到一年后。存图发给 AI 开始，文字玩法见下方。"></a></p>
+<p align="center"><a href="media/return-ticket.jpg?raw=true"><img src="media/return-ticket.jpg" width="320" alt="异时来电红色双程票，印有完整中文双线剧本。点开保存原图。"></a></p>
 
 **[ChatGPT 文字接听][ticket]**　·　**[ChatGPT 语音接线](LIVE.zh.md)**　·　[完整文字剧本](PLAY.zh.md)
 
@@ -221,7 +225,7 @@ ${fence(ticket[0])}
 
 [盲接 · 截到谁，就接谁](BLIND.md)　·　[按住听铃，松手盲接](OTHERLINE.html?raw=true)（下载后用浏览器打开）
 
-在[这段短片](media/blind.mp4?raw=true)里随手截一帧，发给能看图的 AI。挑件手边的东西聊聊。
+在[这段短片](media/blind.mp4?raw=true)里随手截一张来电，发给能看图的 AI。挑件手边的东西聊聊。每张卡都印着对应分机的完整开局词。截图被压缩或 AI 没认出来，就按[分机号](BLIND.md)改发高清原图或复制完整开局词发送。
 
 ### 直接打给一年前的自己
 
@@ -267,15 +271,11 @@ ${scene}
 **换 AI 时先说「存档」。** 只带经你核对的一张 OL2。有日期时，确认方括号里是接电话那边的日期。把它接在[完整通讯录](CONTACTS.zh.md)末尾，一起粘进新对话，直接续聊。也可在单文件版打开「续聊便签」，导入后点「带便签重拨」。便签只带走写在上面的剧情，语气和私人记忆不会自动迁移。想保留原来的默契，优先在原对话里玩。
 
 <details>
-<summary>分享链接与无记忆玩法</summary>
+<summary>分享完整开局词与无记忆玩法</summary>
 
-能读 GitHub 的 AI 可以试着直接发[这条链接](https://github.com/riseagain1/otherline/blob/main/call/past.md)，或用下面这一行。
+想分享给朋友，可以把[一年前的我](https://github.com/riseagain1/otherline/blob/main/call/past.md)这页发给对方。玩的时候，把页面全文复制到 AI 对话里发送。[CALL.md](CALL.md) 也有同一份完整开局词。
 
-\`\`\`text
-请玩这通电话。你是一年前的我，直接问我一句。 https://github.com/riseagain1/otherline/blob/main/call/past.md
-\`\`\`
-
-如果 AI 打不开、只介绍项目，或存档时不知道 OL2，直接粘贴「直接打给一年前的自己」下面的整段。也可以从[同一份完整开局词](CALL.md)复制。没旧记忆也没关系，可以加一句「那时我还在等一封邮件，后来我把它删了。你猜为什么？」不需要提交个人档案。
+没旧记忆也没关系。接通后可以给个线索，比如「那时我还在等一封邮件，后来我把它删了。你猜为什么？」不需要提交个人档案。
 
 </details>
 
@@ -285,9 +285,9 @@ ${scene}
 
 You have a job offer in Shanghai. She wants to stay. Two versions of you call from the same day next year. One went. One stayed.
 
-Send just the [ticket](media/return-ticket.jpg?raw=true) to an AI that reads images. If it describes the image or starts in Chinese, say “Pick up in English. Only ask what choice I’m weighing.”
+The [red ticket](media/return-ticket.jpg?raw=true) carries the full Chinese script. For English, tap “ChatGPT text” below or scan the QR code and choose [English](PLAY.en.md).
 
-For the full story, scan the ticket and choose [English](PLAY.en.md), or tap “ChatGPT text” below. To call back, resend the ticket in the same chat or say “Redial in three days”.
+If the image is compressed or the call doesn’t start, copy the full script from that page and send it in your chat. To call back, resend the ticket in the same chat or say “Redial in three days”.
 
 **[ChatGPT text][ticket-en]** · **[ChatGPT Voice](LIVE.en.md)** · [Optional reminder in three days](LIVE.en.md#optional-reminder)
 
@@ -300,7 +300,7 @@ ${fence(ticket[1])}
 
 </details>
 
-**[Blind call](BLIND.md#english)** · Screenshot a caller and send the picture to an AI that can read images. Talk about something within reach. Send the same picture again in that chat to hear what happened three days later. If the chat describes the picture, add “Play the call on this card, one opening line only.”
+**[Blind call](BLIND.md#english)** · Send an English card to an AI that reads images. Talk about something within reach. If a screenshot is compressed or hard to read, send the original card or copy the full prompt for that extension. Resend the card in the same chat to hear what happened three days later.
 
 **Copy the [opening](CALL.en.md) or the [four contacts](CONTACTS.en.md) into a conversational AI that can follow a role over multiple turns.** Use a chat that knows you well, or share one clue as you play. No link access needed.
 
@@ -335,7 +335,7 @@ write('STORIES.md',`# 双线剧情  /  Two futures
 
 [回到跨时间通讯录](README.md)　·　[▶ 《前六个字》· 55 秒](web/film.mp4)　·　[保存片尾双程票](media/return-ticket.jpg?raw=true)
 
-复制[中文剧本](PLAY.zh.md)或[English script](PLAY.en.md)，发给你熟悉的对话 AI。
+红色双程票上印着完整的中文双线剧本。保存原图，发给能看图的 AI。如果图片被压缩或未能开局，扫票上的二维码打开[中文剧本](PLAY.zh.md)，复制全文发送。也可以选择 [English script](PLAY.en.md)。
 
 **ChatGPT 快捷入口 · 每个玩法都带完整剧本**
 
@@ -343,7 +343,7 @@ write('STORIES.md',`# 双线剧情  /  Two futures
 
 [Story mode](${bridge.launch(1)}) · [Fiction only](${bridge.launch(1,false,true,true)}) · [Free call](${bridge.launch(1,true)})
 
-说出一个选择，听两个一年后的自己接电话。聊过再把票发回原对话，或说「三天后重拨」。只有接听的那条线过了三天。扫码会打开[双程票](PLAY.zh.md)，可直接点「在 ChatGPT 新对话里文字接听」。
+说出一个选择，听两个一年后的自己接电话。聊过再把票发回原对话，或说「三天后重拨」。只有接听的那条线过了三天。
 
 想像[番外《三天后》](media/three-days.mp4)那样打给过去，用[跨时间通讯录](CONTACTS.zh.md)。[单文件版](OTHERLINE.html?raw=true)另有《月球上的纱门》和《第四格》两篇离线故事，共十二个结局。
 

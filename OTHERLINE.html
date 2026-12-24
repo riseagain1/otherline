@@ -148,8 +148,9 @@ dialog svg{width:18px;height:18px;vertical-align:middle}
 }
 @media(max-height:520px){.call .spacer{min-height:36px}}
 #calendar{font-size:15px;line-height:1.45}
-#movie{display:block;max-height:clamp(210px,90svh - 200px,655px);max-width:100%;aspect-ratio:9/16;border-radius:16px;justify-self:center;background:black}
-#movieStart{text-align:center;text-wrap:balance}
+#movie{display:block;max-height:clamp(210px,90svh - 242px,655px);max-width:100%;aspect-ratio:9/16;border-radius:16px;justify-self:center;background:black}
+#movieStart,#saveTicket{text-align:center;text-wrap:balance}
+#saveTicket{justify-content:center;font-size:14px}
 #movie::cue{font-size:82%;line-height:1.15;background:rgba(0,0,0,.79);color:white}
 
 /* Incoming call and personal call settings */
@@ -1565,22 +1566,7 @@ function prompt(lang,id){
  return [header,body,role+rules.join('\n')].join('\n\n')
 }
 function visible(lang,id){
- const c=checked(id),who=contacts.list[id].label[lang?1:0];
- return lang?[
-   'Play a fictional call as '+who.toLowerCase()+'.',
-   'Use available memory. Write like me.',
-   c.law[1],c.cue[1],
-   'One line of text. Wait for my reply.',
-   'Same card again? Skip three days.',
-   'Pick up our plan. Show a change on your side.'
- ]:[
-   '请用文字演来电。你是'+who+'。',
-   '用已有记忆，学我的语气和思路。',
-   c.law[0],c.cue[0],
-   '初接只说一句，等我回答。',
-   '重发此图，你那边过三天。',
-   '先接上次的约定，只说你那边的新变化。'
- ]
+ return prompt(lang,id).split('\n')
 }
 function shortcut(lang,id){
  return protocol.link(prompt(lang,id))
@@ -1593,90 +1579,114 @@ function drawQR(ctx,id,x,y,unit=6){
 }
 function paint(canvas,lang,id,options={}){
  const card=checked(id),v=contacts.list[id],i=lang?1:0,idx=contacts.ids.indexOf(id);
- canvas.width=1080;canvas.height=1920;
- const c=canvas.getContext('2d'),{cos,sin,PI}=Math,TAU=PI*2;
- const cycle=(options.t??.58)/3.6,phase=TAU*cycle,X=502,Y=630;
- const tint=v.tint,bright=['#9971FF','#34D9D4','#FF9654','#FA739A'][idx],base=['#20153C','#042534','#361911','#350E28'][idx];
- const ink='#FAFAFF',pale='#CFD6EC';
- function rect(x,y,w,h,col,r=0){c.fillStyle=col;if(!r){c.fillRect(x,y,w,h);return}
-  c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();c.fill()}
- function line(x,y,u,z,col,w=1){c.beginPath();c.moveTo(x,y);c.lineTo(u,z);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
- function ring(x,y,r,col,w=1,start=0,end=TAU){c.beginPath();c.arc(x,y,r,start,end);c.lineWidth=w;c.strokeStyle=col;c.stroke()}
- function spot(x,y,r,col){c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=col;c.fill()}
- function halo(x,y,r,col){let g=c.createRadialGradient(x,y,1,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g)}
- const sans='"PingFang SC","Noto Sans CJK SC",system-ui,sans-serif';
- const family={b:'"OSbold",'+sans,r:'"OSreg",'+sans,s:'"OTserif","Songti SC","Noto Serif CJK SC",serif',m:'"OTmono",ui-monospace,monospace'};
- function type(x,y,str,sz,clr=ink,font='b',align='center',max=870){
-  c.fillStyle=clr;c.textAlign=align;c.textBaseline='middle';c.font=(font==='r'||font==='m'?'400 ':'700 ')+sz+'px '+family[font];
-  const m=c.measureText(str);c.fillText(str,x,y,Math.min(max,Math.ceil(m.width)+2));
+ const W=2160,H=3840,L=80,R=W-L,top=442,start=480,bottom=H-72;
+ canvas.width=W;canvas.height=H;
+ const c=canvas.getContext('2d'),tint=v.tint;
+ const accent=['#4a257e','#005657','#843604','#901e46'][idx];
+ const dusk=['#302054','#073c43','#4a2114','#481531'][idx];
+ const sans=i?'Arial,"Liberation Sans",sans-serif':'"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif';
+ const serif=i?'Georgia,"Liberation Serif",serif':'"Songti SC","Noto Serif CJK SC",serif';
+ const font=(px,bold=false,family=sans)=>(bold?'700 ':'400 ')+px+'px '+family;
+ function rect(x,y,w,h,fill){c.fillStyle=fill;c.fillRect(x,y,w,h)}
+ function circle(x,y,r,color){
+  c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fill()
  }
- let seed=31592;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
- rect(0,0,1080,1920,'#050813');halo(X,Y,920,base+'FF');halo(195,1230,590,'#14254499');halo(704,-130,660,bright+'21');
- for(let j=0;j<570;j++){
-  const x=rand()*1080,y=rand()*1910,w=rand()**5*1.75+.42;
-  c.globalAlpha=.14+.34*rand()+.12*sin(phase*2+j);
-  spot(x,y,w,j%3?tint:ink)
- }
- c.globalAlpha=1;
- // Synchronized scanlines, time-of-call tick marks and mirrored waveforms.
- for(let half of [-1,1])for(let j=0;j<95;j++){
-  let s=j/94,x=X+half*(228+j*3.56),h=(4+44*sin(s*PI)**2)*(.6+.4*sin(phase*2-j*.45))*(.15+rand());
-  line(x,Y-h,x,Y+h,tint+(j%4?'90':'d8'),1.6)
- }
- for(let k=0;k<3;k++){
-  let a=(cycle*2+k/3)%1;
-  c.globalAlpha=.32*(1-a);ring(X,Y,218+148*a,tint,1.6)
- }
- c.globalAlpha=1;
- ring(X,Y,222,tint+'4e',1.5);
+ // A dark extension strip leaves a single, uninterrupted light column for OCR.
+ const night=c.createLinearGradient(0,0,1600,320);
+ night.addColorStop(0,dusk);night.addColorStop(.85,'#080d1a');
+ rect(0,0,W,H,'#080d1a');rect(0,0,W,top,night);
+ const X=244,Y=219;
+ circle(X,Y,173,'#090f20');
+ c.lineWidth=2;
  for(let j=0;j<120;j++){
-  const a=j*TAU/120,major=j%10===0,r=242,s=r-(major?19:6);
-  line(X+cos(a)*r,Y+sin(a)*r,X+cos(a)*s,Y+sin(a)*s,tint+(major?'f9':'77'),major?3:1.5)
+  const a=j*Math.PI/60,r=j%10?183:174;
+  c.strokeStyle=tint+(j%10?'77':'ff');
+  c.beginPath();c.moveTo(X+r*Math.cos(a),Y+r*Math.sin(a));
+  c.lineTo(X+191*Math.cos(a),Y+191*Math.sin(a));c.stroke()
  }
- for(const a of [phase-1.122,phase+PI-1.122]){
-  ring(X,Y,250,tint+'96',2.1,a-.5,a);let x=X+250*cos(a),y=Y+250*sin(a);halo(x,y,32,tint+'e6');spot(x,y,5,ink)
+ const layer=options.createCanvas?options.createCanvas(472,342):document.createElement('canvas');
+ layer.width=472;layer.height=342;
+ portraits.paint(layer.getContext('2d'),id,options.t??2.16,true);
+ c.drawImage(layer,X-236,Y-171);
+ function label(s,x,y,px,fill,max,family=sans){
+  c.font=font(px,true,family);
+  const w=c.measureText(s).width;
+  if(w>max)c.font=font(Math.floor(px*max/w),true,family);
+  c.fillStyle=fill;c.fillText(s,x,y)
  }
- halo(X,Y,305,bright+'3d');
- if(options.head){
-  c.save();c.globalCompositeOperation='screen';c.translate(X,Y);
-  if(id==='next')c.scale(-1,1);
-  if(id==='other'){
-    c.drawImage(options.head,-30,-143,286,286);c.scale(-1,1);c.drawImage(options.head,-30,-143,286,286);
-  }else c.drawImage(options.head,-208,-208,416,416);
-  c.restore()
- }else{
-  const layer=options.createCanvas?options.createCanvas(790,480):document.createElement('canvas');
-  layer.width=790;layer.height=480;portraits.paint(layer.getContext('2d'),id,2.16);
-  c.drawImage(layer,X-395,Y-240);
- }
- // Keep the role and all visible rules clear of reel buttons and the caption area.
- c.save();c.translate(101,192);c.rotate(.55);for(const x of [-12,12]){c.beginPath();c.ellipse(x,0,17,29,0,0,TAU);c.lineWidth=4;c.strokeStyle=x<0?'#96FFEC':'#FFBA80';c.stroke()}c.restore();
- type(156,189,'O T H E R L I N E',28,ink,'m','left');
- type(923,189,i?'MISSED CALL  /  '+card.stamp:'未接来电  /  '+card.stamp,30,tint,i?'m':'r','right');
- type(X,281,i?'Who will you catch?':'截到谁，就接谁。',i?60:76,ink,'b');
- type(X,359,i?'Send a screenshot to an AI that reads images.':'把截图发给能看图的 AI',i?33:40,tint,'r');
- // Tiny chronograph extension marks, deliberately not displayed as a calendar.
- type(X,926,v.label[i],i?81:90,ink,'s');
- type(X,1012,card.hook[i],i?33:41,tint,'b','center',843);
- // Folded edge of the receiving ticket.
- const left=63,right=927,w=right-left,top=1070,bot=1507;
- const paper=c.createLinearGradient(left,top,right,bot);paper.addColorStop(0,'#F3F5FF');paper.addColorStop(1,['#E6DDF8','#CDEBE8','#F7E6D2','#F4DCE5'][idx]);
- rect(left,top,w,bot-top,paper,24);
- const fg='#0C1021',fg2='#36455D';
- type(left+38,top+46,i?'FICTIONAL CALL  /  PLAY':'异时来电　·　接听单',i?28:31,fg,'b','left');
- type(right-37,top+46,'# '+card.code,30,fg,'m','right');
- line(left+40,top+90,right-38,top+90,'#10152533',2);
- for(const x of [left,right])spot(x,top+90,14,'#090c1c');
- for(let x=left+24;x<right-20;x+=15)spot(x,bot,3.5,'#080d19');
- const rows=visible(i,id);
- rows.forEach((s,j)=>{
-   const cut=j<6;
-   type(left+37,top+120+j*45,s,i?28:34,fg,j===0||j===3?'b':'r','left',cut?525:793)
+ const left=496,edge=1644;
+ label('O T H E R L I N E',left,105,48,tint,490);
+ label((i?'BLIND CALL    /    EXT. ':'盲接    /    分机  ')+card.stamp,1080,105,45,tint,edge-1080);
+ rect(left,135,edge-left,2,tint+'77');
+ label(v.label[i],left,283,138,'#ffffff',edge-left,serif);
+ label(i?'Send the full image to your AI or scan to copy the text.':'整张图发给 AI，或扫码复制全文',left,384,62,tint,edge-left);
+ drawQR(c,id,1719,36,9);
+ rect(28,top,W-56,H-top-28,'#fdfdfb');
+ rect(28,top,W-56,7,tint);
+ for(const x of [28,W-28])for(const y of [top,H-28])circle(x,y,27,'#080d1a');
+
+ // Each token retains its whitespace. Break only between words in English;
+ // keep Chinese closing punctuation, dates and save-note codes together.
+ const source=visible(i,id);
+ const blocks=source.map((s,j)=>{
+  const heading=s.startsWith('**'),lead=j===0,tail=j===source.length-1;
+  const tokens=s.match(i?/\S+\s*/gu:/[「《（“(]*(?:\[YYYY-MM-DD\]|[A-Za-z0-9|:*-]+|.)[，。！？、：」）》”)]*\s*/gu)||[];
+  return {tokens,heading,lead,tail}
  });
- drawQR(c,id,639,1167,6);
- type(762,1438,i?'FULL SCRIPT':'扫码看完整版',i?20:22,fg2,i?'m':'b','center',217);
- type(X,1568,i?'Same image. Same chat. Three days later.':'原图再发一次，那边就过了三天。',i?32:40,tint,'b','center',853);
- type(X,1643,i?'AI FICTION     /     SAME CHAT ONLY':'虚构文字通话    ·    请在同一对话内重发',i?22:26,pale,'r');
+ function layout(size){
+  const rows=[];
+  let y=0;
+  blocks.forEach(({tokens,heading,lead,tail},j)=>{
+   if(!tokens.length){y+=size*.24;return}
+   const x=L+(heading?24:0),px=size*(heading||lead?1.1:1);
+   c.font=font(px,heading||lead||tail);
+   if(heading)y+=size*.12;
+   for(let at=0;at<tokens.length;){
+    let lo=at,hi=tokens.length;
+    while(lo<hi){
+     const m=Math.ceil((lo+hi)/2);
+     if(c.measureText(tokens.slice(at,m).join('')).width<=R-x-4)lo=m;
+     else hi=m-1
+    }
+    if(lo===at)throw Error('A token does not fit on the call card');
+    const s=tokens.slice(at,lo).join(''),metrics=c.measureText(s);
+    const up=Math.max(metrics.actualBoundingBoxAscent,px*(i?.75:.88));
+    const down=Math.max(metrics.actualBoundingBoxDescent,px*(i?.21:.10));
+    const h=Math.max(px*(i?1.2:1.26),up+down+px*.12);
+    rows.push({j,s,x,y:y+(h+up-down)/2,px,heading,lead,tail,metrics});
+    y+=h;at=lo
+   }
+  });
+  return {rows,height:y}
+ }
+ // Fit to the fonts present on this device. Never truncate a paragraph or
+ // squeeze it horizontally. Blank lines become paragraph spacing.
+ let lo=48,hi=96,fit;
+ while(lo<=hi){
+  const mid=Math.floor((lo+hi)/2),trial=layout(mid/2);
+  if(trial.height<=bottom-start){fit=trial;lo=mid+1}else hi=mid-1
+ }
+ if(!fit)throw Error('Complete call script no longer fits the card');
+ const scale=(bottom-start)/fit.height,printed=source.map(()=>'');
+ let previous=top+7;
+ for(const {j,s,x,y,px,heading,lead,tail,metrics:m} of fit.rows){
+  const baseline=Math.round(start+y*scale);
+  if(x-m.actualBoundingBoxLeft<28||x+Math.max(m.width,m.actualBoundingBoxRight)>W-28||
+     baseline-m.actualBoundingBoxAscent<previous||baseline+m.actualBoundingBoxDescent>H-28){
+   throw Error('Overlapping or clipped call card text at paragraph '+j)
+  }
+  if(heading){
+   rect(L,baseline-.82*px,9,.93*px,accent);
+   const rule=Math.ceil(x+m.width+24);
+   if(rule<R)rect(rule,baseline-.37*px,R-rule,2,accent+'66')
+  }
+  c.font=font(px,heading||lead||tail);
+  c.fillStyle=heading||lead||tail?accent:'#101421';
+  c.fillText(s,x,baseline);
+  printed[j]+=s;
+  previous=baseline+m.actualBoundingBoxDescent
+ }
+ if(printed.join('\n')!==prompt(i,id))throw Error('Incomplete call card text')
 }
 root.blindCall={cards,prompt,paint,url,visible,shortcut}
 })(typeof module!=='undefined'?module.exports:window);
@@ -1955,15 +1965,15 @@ function blindReveal(id){
  const {cards,prompt,paint}=window.blindCall,card=cards[id],contact=directory.list[id];
  const name=loc(contact.label),hook=loc(card.hook);
  const canvas=document.createElement('canvas');
- canvas.width=1080;canvas.height=1920;paint(canvas,lang,id);
+ paint(canvas,lang,id);
  const image=canvas.toDataURL('image/jpeg',.96);
  modal('<span class="blind-stamp" style="color:'+contact.tint+'">'+esc(card.stamp)+'</span>'+esc(name),
   '<div class="blind-result" style="--tone:'+contact.tint+'">'+
   '<img id="blindCard" class="arrive" alt="'+esc(name+' · '+hook)+'">'+
   '<div class="blind-actions"><p class="blind-hook">'+esc(hook)+'</p>'+
-  '<p>'+tr('截图或存图，发给能看图的 AI。也可以把开局词粘贴到你选的 AI 对话里。','Send the image or a screenshot to an AI that can read it, or paste the prompt into your preferred AI chat.')+'</p>'+
-  '<div class="split"><a id="saveBlind" class="primary" download="OTHERLINE-'+card.code+'-'+tr('zh','en')+'.jpg">'+icon('download')+tr('保存来电图','Save image')+'</a>'+
-  btn('copy',icon('copy')+tr('复制开局词','Copy prompt'))+'</div>'+
+  '<p>'+tr('完整开局词已印在图上。保存原图，发给能看图的 AI。若图片被压缩或没有接通，就把同一份全文发到对话里。','Save the original card and send it to a chat that can read images. The full prompt is printed on it. If the image gets compressed or the call doesn’t start, send the same text in full.')+'</p>'+
+  '<div class="split"><a id="saveBlind" class="primary" download="OTHERLINE-'+card.code+'-'+tr('zh','en')+'.jpg">'+icon('download')+tr('保存原图','Save card')+'</a>'+
+  btn('copy',icon('copy')+tr('复制全文','Copy full text'))+'</div>'+
   '<p class="fine">'+tr('聊聊手边那件东西。聊完，在原对话再发一次这张图，或说「三天后重拨」。那边就过了三天。','Tell them about the object you picked. Then resend this image in the same chat or say “Redial in three days”. Three days will have passed for them.')+'</p>'+
   promptDetails()+btn('blindAgain',icon('rewind')+tr('再盲接一次','Try another call'),'mini')+'</div></div>');
  $('saveBlind').href=$('blindCard').src=image;
@@ -2207,9 +2217,11 @@ function shelf(){
    silence();
    modal(tr('异时来电 · 前六个字','OTHERLINE · The First Six Words'),
     '<video id="movie" playsinline autoplay controls preload="metadata" src="film.mp4"><track kind="subtitles" srclang="en" label="English" src="film.en.vtt" '+(lang?'default':'')+'><track kind="captions" srclang="zh" label="简体中文" src="film.zh.vtt"></video>'+
-    '<a class="primary" id="movieStart"'+external+' href="'+window.bridge.launch(lang)+'">'+icon('phone')+tr('在 ChatGPT 接听双程票','Start the story in ChatGPT')+'</a>');
+    '<a class="primary" id="movieStart"'+external+' href="'+window.bridge.launch(lang)+'">'+icon('phone')+tr('在 ChatGPT 接听双程票','Start the story in ChatGPT')+'</a>'+
+    '<a id="saveTicket" class="link" href="return-ticket.jpg" download="OTHERLINE-Return-Ticket.jpg">'+icon('download')+tr('保存双程票原图 · 完整中文剧本','Save the ticket · Full Chinese script')+'</a>');
    const film=$('movie');film.muted=!sound;
    bind('movieStart',()=>film.pause());
+   bind('saveTicket',()=>film.pause());
    sheet.addEventListener('close',()=>{film.pause();film.removeAttribute('src');film.load()},{once:true})
   })
  }

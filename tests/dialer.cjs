@@ -197,6 +197,8 @@ test('the archive opens the film with a direct full-story link in the selected l
   assert.match(film,lang?/OTHERLINE · The First Six Words/:/异时来电 · 前六个字/);
   for(const source of ['film.mp4','film.en.vtt','film.zh.vtt'])assert.ok(film.includes('src="'+source+'"'));
   assert.deepEqual([...new URL(get('movieStart').href).searchParams],[['q',env.OTHERLINE.prompt(lang)]]);
+  assert.equal(get('saveTicket').href,'return-ticket.jpg');
+  assert.match(film,/download="OTHERLINE-Return-Ticket.jpg"/);
   let paused=false;
   get('movie').pause=()=>{paused=true};
   click('movieStart');
@@ -666,6 +668,7 @@ function blindSetup(lang){
  env.document.createElement=tag=>{
   assert.equal(tag,'canvas');
   return {toDataURL(type){
+   assert.equal(this.width,2160);assert.equal(this.height,3840);
    assert.equal(type,'image/jpeg');
    return 'data:image/jpeg;base64,TEST'
   }}
@@ -673,7 +676,7 @@ function blindSetup(lang){
  env.blindCall={
   cards:Object.fromEntries(env.contacts.ids.map(id=>[id,{code:'2359',stamp:'23:59',hook:['线索'+id,'hook '+id]}])),
   paint(canvas,l,id){
-   assert.equal(l,lang);assert.equal(canvas.width,1080);assert.equal(canvas.height,1920);
+   assert.equal(l,lang);canvas.width=2160;canvas.height=3840;
    calls.push(id)
   },
   prompt:(l,id)=>'full text '+l+' '+id

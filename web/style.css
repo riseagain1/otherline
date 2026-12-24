@@ -139,8 +139,9 @@ dialog svg{width:18px;height:18px;vertical-align:middle}
 }
 @media(max-height:520px){.call .spacer{min-height:36px}}
 #calendar{font-size:15px;line-height:1.45}
-#movie{display:block;max-height:clamp(210px,90svh - 200px,655px);max-width:100%;aspect-ratio:9/16;border-radius:16px;justify-self:center;background:black}
-#movieStart{text-align:center;text-wrap:balance}
+#movie{display:block;max-height:clamp(210px,90svh - 242px,655px);max-width:100%;aspect-ratio:9/16;border-radius:16px;justify-self:center;background:black}
+#movieStart,#saveTicket{text-align:center;text-wrap:balance}
+#saveTicket{justify-content:center;font-size:14px}
 #movie::cue{font-size:82%;line-height:1.15;background:rgba(0,0,0,.79);color:white}
 
 /* Incoming call and personal call settings */

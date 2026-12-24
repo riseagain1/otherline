@@ -106,8 +106,8 @@ test('shared past links keep the full contact rules and address only the past se
  assert.match(scene,/初次接通时，你的今天比我的今天早一年.*重拨从本线上次接听日算/s);
  assert.match(scene,/接听日期时.*\[YYYY-MM-DD\].*不确定就不写日期/);
  const url='https://github.com/riseagain1/otherline/blob/main/call/past.md';
- assert.ok(readme.includes('你是一年前的我，直接问我一句。 '+url));
  assert.ok(readme.includes(']('+url+')'));
+ assert.deepEqual(textBlocks(readme),[OTHERLINE.prompt(0),scene.trim(),OTHERLINE.prompt(1),OTHERLINE.invitation(1)]);
  assert.doesNotMatch(scene,/只使用本局|熟人模式|不像我|更像我|联系人名/);
  assert.match(scene.trim().split('\n').at(-1),/当前接听者 一年前的我.*只说上面那句开场/)
 });
@@ -128,10 +128,27 @@ test('both ticket shortcuts carry the exact copyable dialogue and support a thre
  }
 });
 
+test('the red ticket and its recovery instructions use the full script in either language',()=>{
+ const readme=file('README.md');
+ const zh=readme.split('## 换一通电话')[0],en=readme.split('## English\n')[1].split('**[Blind call]')[0];
+ for(const section of [zh,file('STORIES.md')]){
+  assert.match(section,/红色双程票.*完整的中文双线剧本/);
+  assert.match(section,/压缩.*二维码.*\(PLAY\.zh\.md\).*复制/);
+  assert.doesNotMatch(section,/补一句|只问我最近|想玩完整双线剧情/);
+ }
+ for(const section of [en,file('movie/README.md')]){
+  assert.match(section,/red ticket.*full Chinese script/i);
+  assert.match(section,/compressed.*(?:copy|paste) the (?:full|entire)/i);
+  assert.ok(section.includes('PLAY.en.md)'));
+  assert.doesNotMatch(section,/Pick up in English|Ask for English|For the full story/i);
+ }
+ for(const [lang,section] of [zh,en].entries()){
+  assert.deepEqual(textBlocks(section),[OTHERLINE.prompt(lang)]);
+ }
+});
+
 test('ticket scans keep the original PLAY address and lead with the complete text game',()=>{
  const readme=file('README.md');
- assert.match(readme,/只发图.*「接听，只问我最近在犹豫什么。」/);
- assert.match(readme,/扫票上的二维码.*文字接听/);
  for(const [i,lang] of ['zh','en'].entries()){
   const path='PLAY.'+lang+'.md',page=file(path),header=page.split('\x60\x60\x60text')[0];
   assert.ok(readme.includes(']('+path+')'));

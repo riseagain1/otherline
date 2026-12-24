@@ -227,15 +227,15 @@ function blindReveal(id){
  const {cards,prompt,paint}=window.blindCall,card=cards[id],contact=directory.list[id];
  const name=loc(contact.label),hook=loc(card.hook);
  const canvas=document.createElement('canvas');
- canvas.width=1080;canvas.height=1920;paint(canvas,lang,id);
+ paint(canvas,lang,id);
  const image=canvas.toDataURL('image/jpeg',.96);
  modal('<span class="blind-stamp" style="color:'+contact.tint+'">'+esc(card.stamp)+'</span>'+esc(name),
   '<div class="blind-result" style="--tone:'+contact.tint+'">'+
   '<img id="blindCard" class="arrive" alt="'+esc(name+' · '+hook)+'">'+
   '<div class="blind-actions"><p class="blind-hook">'+esc(hook)+'</p>'+
-  '<p>'+tr('截图或存图，发给能看图的 AI。也可以把开局词粘贴到你选的 AI 对话里。','Send the image or a screenshot to an AI that can read it, or paste the prompt into your preferred AI chat.')+'</p>'+
-  '<div class="split"><a id="saveBlind" class="primary" download="OTHERLINE-'+card.code+'-'+tr('zh','en')+'.jpg">'+icon('download')+tr('保存来电图','Save image')+'</a>'+
-  btn('copy',icon('copy')+tr('复制开局词','Copy prompt'))+'</div>'+
+  '<p>'+tr('完整开局词已印在图上。保存原图，发给能看图的 AI。若图片被压缩或没有接通，就把同一份全文发到对话里。','Save the original card and send it to a chat that can read images. The full prompt is printed on it. If the image gets compressed or the call doesn’t start, send the same text in full.')+'</p>'+
+  '<div class="split"><a id="saveBlind" class="primary" download="OTHERLINE-'+card.code+'-'+tr('zh','en')+'.jpg">'+icon('download')+tr('保存原图','Save card')+'</a>'+
+  btn('copy',icon('copy')+tr('复制全文','Copy full text'))+'</div>'+
   '<p class="fine">'+tr('聊聊手边那件东西。聊完，在原对话再发一次这张图，或说「三天后重拨」。那边就过了三天。','Tell them about the object you picked. Then resend this image in the same chat or say “Redial in three days”. Three days will have passed for them.')+'</p>'+
   promptDetails()+btn('blindAgain',icon('rewind')+tr('再盲接一次','Try another call'),'mini')+'</div></div>');
  $('saveBlind').href=$('blindCard').src=image;
@@ -479,9 +479,11 @@ function shelf(){
    silence();
    modal(tr('异时来电 · 前六个字','OTHERLINE · The First Six Words'),
     '<video id="movie" playsinline autoplay controls preload="metadata" src="film.mp4"><track kind="subtitles" srclang="en" label="English" src="film.en.vtt" '+(lang?'default':'')+'><track kind="captions" srclang="zh" label="简体中文" src="film.zh.vtt"></video>'+
-    '<a class="primary" id="movieStart"'+external+' href="'+window.bridge.launch(lang)+'">'+icon('phone')+tr('在 ChatGPT 接听双程票','Start the story in ChatGPT')+'</a>');
+    '<a class="primary" id="movieStart"'+external+' href="'+window.bridge.launch(lang)+'">'+icon('phone')+tr('在 ChatGPT 接听双程票','Start the story in ChatGPT')+'</a>'+
+    '<a id="saveTicket" class="link" href="return-ticket.jpg" download="OTHERLINE-Return-Ticket.jpg">'+icon('download')+tr('保存双程票原图 · 完整中文剧本','Save the ticket · Full Chinese script')+'</a>');
    const film=$('movie');film.muted=!sound;
    bind('movieStart',()=>film.pause());
+   bind('saveTicket',()=>film.pause());
    sheet.addEventListener('close',()=>{film.pause();film.removeAttribute('src');film.load()},{once:true})
   })
  }
