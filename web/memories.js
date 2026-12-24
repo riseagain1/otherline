@@ -24,20 +24,35 @@
   }
   return value
  }
- function parse(text){
+ // Strict imports keep the last card. An unaddressed draft must be unambiguous.
+ function card(text,single){
   if(typeof text!=='string')return null;
   const lines=text.split(/\r\n?|\n/);
+  let result=null;
   for(let i=lines.length-1;i>=0;i--){
    if(!lines[i].includes('OL2'))continue;
    const line=unframe(lines[i]);
    if(!/^OL2 *[|｜]/.test(line))continue;
-   if(/[\p{Cc}\p{Cs}\p{Zl}\p{Zp}]/u.test(lines[i]))return null;
+   if(result||/[\p{Cc}\p{Cs}\p{Zl}\p{Zp}]/u.test(lines[i]))return null;
    const parts=line.split(/[|｜]/);
    if(parts.length!==3)return null;
-   const id=parts[1].trim(),note=clean(parts[2]);
-   return contacts.has(id)&&note?{id,note}:null
+   const tag=parts[1].trim(),note=clean(parts[2]);
+   if(!note)return null;
+   result={tag,note};
+   if(!single)break
   }
-  return null
+  return result
+ }
+ function parse(text){
+  const draft=card(text,false);
+  return draft&&contacts.has(draft.tag)?{id:draft.tag,note:draft.note}:null
+ }
+ // Some hosts invent a story title in the contact slot. Only surface the
+ // draft for explicit review. Its tag is display text, never a storage key.
+ function recover(text){
+  const draft=card(text,true);
+  if(!draft||contacts.has(draft.tag))return null;
+  return /^[\p{L}\p{N}][\p{L}\p{N}_-]{0,47}$/u.test(draft.tag)?draft:null
  }
  function read(id){
   if(!contacts.has(id))return null;
@@ -60,5 +75,5 @@
   if(!contacts.has(id))return false;
   try{localStorage.removeItem(key(id));return true}catch{return false}
  }
- root.callMemory={parse,make,read,put,remove}
+ root.callMemory={parse,recover,make,read,put,remove}
 })(typeof module!=='undefined'?module.exports:window);

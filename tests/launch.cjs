@@ -23,19 +23,26 @@ test('compact mode links use only public presets and fit within 2048 characters'
 test('README, copyable rules and offline build match source',()=>{
  const readme=file('README.md'), html=file('OTHERLINE.html');
  const dial=require('../web/contacts.js').contacts.launch;
- const first=readme.indexOf(dial(0,'past'));
+ const first=readme.indexOf('[接通一年前的我][past]');
  assert.ok(first>=0&&first<120);
+ assert.ok(readme.includes('[past]: '+dial(0,'past')));
+ const stories=file('STORIES.md');
+ assert.equal(file('CALL.md'),OTHERLINE.book(0,'past')+'\n');
+ assert.ok(readme.includes('https://github.com/riseagain1/otherline/blob/main/CALL.md'));
+ assert.ok(readme.includes('(STORIES.md)'));
+ assert.ok(!readme.includes('🟢 A')&&!readme.includes('手边有什么'));
+ assert.ok(file('CALL.md').endsWith('当前接听者 一年前的我 (past) 直接接听，不列通讯录。\n'));
  for(const asset of ['contacts','memories','portraits'])assert.ok(html.includes(file('web/'+asset+'.js')));
  for(const lang of [0,1]){
   const spec=lang?OTHERLINE.en:OTHERLINE.zh;
   assert.equal(file('PLAY.'+(lang?'en':'zh')+'.md'),spec+'\n');
   const directory=OTHERLINE.book(lang,'menu');
   assert.equal(file('CONTACTS.'+(lang?'en':'zh')+'.md'),directory+'\n');
-  assert.ok(readme.includes(directory));
+  assert.ok(readme.includes('(CONTACTS.'+(lang?'en':'zh')+'.md)'));
   assert.ok(html.includes(spec));
   assert.ok(html.includes(file('web/protocol.js')));
   for(const variant of [[false,true,false],[true,true,false],[false,true,true]])
-    assert.ok(readme.includes(']('+bridge.launch(lang,...variant)+')'));
+    assert.ok(stories.includes(']('+bridge.launch(lang,...variant)+')'));
  }
  assert.ok(html.includes('const showFilm=false;'));
  assert.doesNotMatch(html,/<script src=/);

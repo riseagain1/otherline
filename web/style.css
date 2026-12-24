@@ -277,3 +277,33 @@ html[lang=en] .identity h2{letter-spacing:-.04em}
  .phone-actions{margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){.identity,.dial svg{animation:none}}
+
+/* Bespoke prompts and call notes */
+.under-call a{text-decoration:none}
+.under-call:has(#fresh) .link{font-size:14px;gap:4px;min-width:0}
+.under-call:has(#fresh) svg{display:none}
+button.dial svg{animation:none}
+.prompt-card{display:grid;gap:7px;padding:13px 16px;background:linear-gradient(120deg,#8ff9ed0c,#cab5ff0a);border:1px solid #8ff9ed2b;border-radius:16px;overflow-wrap:anywhere}
+.prompt-card small{color:var(--ice);font-size:13px}
+.prompt-card>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#another{color:#cfdfed;margin:-8px -9px -8px 0;white-space:nowrap}
+#another:hover{color:var(--ice)}
+#scene{min-height:3.2em}
+#extras{border-block:1px solid var(--edge)}
+#extras>div{display:grid;gap:14px;padding-bottom:15px}
+#extras summary{font-size:15px;min-height:44px;line-height:44px;color:#dce8f5}
+#extras textarea,#raw{min-height:74px;font-size:16px}
+#raw{min-height:170px}
+#extras+.familiar{margin-top:-15px;border-top:0}
+#returnNote{border-color:#8ff9ed47;background:#8ff9ed07}
+#noteHint{margin-top:-5px;color:#b6c4d4}
+.route-to{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:6px}
+.route-to button{min-height:46px;padding:9px 5px;border-radius:13px;font-size:14px}
+#routing[data-single=true] .route-to{grid-template-columns:minmax(0,1fr)}
+#previewNote{font-size:15px;white-space:pre-wrap}
+@media(max-width:350px){
+ .under-call:has(#fresh){gap:5px}
+ .under-call:has(#fresh) .link{font-size:13px}
+ .prompt-card{padding:12px}
+ .route-to{grid-template-columns:minmax(0,1fr)}
+}

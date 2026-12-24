@@ -85,3 +85,17 @@ test('the path actually taken and the path not taken have distinct speakers',()=
   for(let id of ['past','next','decade','menu'])assert.ok(!OTHERLINE.book(lang,id,data).includes('BOARDED-TRAIN'))
  }
 });
+
+test('a return note takes priority over the stock greeting on every line',()=>{
+ for(const lang of [0,1])for(const id of ['past','next','decade','other']){
+  const note='SYNTHETIC-THREAD';
+  const start=OTHERLINE.book(lang,id);
+  const back=OTHERLINE.book(lang,id,{note});
+  assert.notEqual(start.split('\n').at(-1),back.split('\n').at(-1));
+  assert.ok(back.split('\n').at(-1).includes('('+id+')'));
+  assert.ok(back.includes('OL2|'+id+'|'));
+  assert.ok(back.includes(note)&&!start.includes(note));
+  assert.match(back.split('\n').at(-1),/便签|return note/);
+  assert.match(back,/猜我怎么回的|Guess my reply/);
+ }
+});

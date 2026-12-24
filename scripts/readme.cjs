@@ -1,108 +1,106 @@
 const fs=require('node:fs');
 const {bridge}=require('../web/bridge.js');
 const {OTHERLINE}=require('../web/protocol.js');
-const dir=__dirname+'/../';
-fs.writeFileSync(dir+'PLAY.zh.md',OTHERLINE.zh+'\n');
-fs.writeFileSync(dir+'PLAY.en.md',OTHERLINE.en+'\n');
 const {contacts}=require('../web/contacts.js');
-const dial=(id,en=false,known=false)=>contacts.launch(+en,id,known);
-const card=id=>'[!['+contacts.list[id].label[0]+'](media/contact-'+id+'.jpg)]('+dial(id)+')';
-const name=id=>'[**'+contacts.list[id].label[0]+'**]('+dial(id)+')';
-for(const [lang,script] of [['zh',OTHERLINE.directoryZh],['en',OTHERLINE.directoryEn]])
- fs.writeFileSync(dir+'CONTACTS.'+lang+'.md',script+'\n');
-fs.writeFileSync(dir+'README.md',`# 异时来电  /  OTHERLINE
+const dir=__dirname+'/../';
+const write=(file,body)=>fs.writeFileSync(dir+file,body.trim()+'\n');
+for(const [lang,i] of [['zh',0],['en',1]]){
+ write('PLAY.'+lang+'.md',i?OTHERLINE.en:OTHERLINE.zh);
+ write('CONTACTS.'+lang+'.md',OTHERLINE.book(i,'menu'));
+}
+// A single-purpose GitHub URL for a chat that can read a file. No menu,
+// competing story scripts, encoded links or example conversations here.
+write('CALL.md',OTHERLINE.book(0,'past'));
+const refs=[];
+for(const [lang,suffix] of [[0,''],[1,'-en']]){
+ for(const id of [...contacts.ids,'menu'])refs.push('['+id+suffix+']: '+contacts.launch(lang,id));
+}
+refs.push('[familiar]: '+contacts.launch(0,'past',true));
+const name=id=>'[**'+contacts.list[id].label[0]+'**]['+id+']';
+const card=id=>'[!['+contacts.list[id].label[0]+'](media/contact-'+id+'.jpg)]['+id+']';
+write('README.md',`# 异时来电  /  OTHERLINE
 
-**[📞 打给一年前的我](${dial('past')})**　·　[在 ChatGPT 打开通讯录](${dial('menu')})　·　[English](${dial('menu',true)})
+> 📞 一年前的我 · 虚构通话
+>
+> 等下，你是明年的我？说一半，剩下的我猜。
 
-> 「等下，你是明年的我？那说件我绝对猜不到的事。」
+**[接通一年前的我][past]**　·　[打开通讯录][menu]　·　[English][menu-en]
 
-这一年发生的事，你知道，他还不知道。先挑一件最离谱的，只说一半。**让他猜。**
-
-点头像就能拨号。通话在 ChatGPT 里进行，开局词如果停在输入框里，点发送。
+这是在 ChatGPT 里玩的跨时间通讯录。默认开局由一年前的我接听。用上面那句开场，停下来等玩家说话。玩家是从未来打来的人，只有玩家知道这一年发生了什么。[这通电话的完整演法](CALL.md)
 
 | ${name('past')} | ${name('next')} |
 | :---: | :---: |
 | ${card('past')} | ${card('next')} |
-| 把后来发生的事，亲口告诉他。 | 「你刚才在哪儿？我猜三次。」 |
+| 「你猜，我现在靠什么吃饭？」 | 「你还记得我没敢发的那条消息吗？后来呢？」 |
 | ${name('decade')} | ${name('other')} |
 | ${card('decade')} | ${card('other')} |
-| 「我现在天天做的事，你还在做吗？」 | 「我退了那张车票。你上车之后呢？」 |
+| 「星期三晚上，你还去那家店吗？」 | 「那年我退了票。你下车以后，第一个电话打给了谁？」 |
 
-**第一次玩，直接说人话。** 不用给履历，不用带着人生难题。可以聊到一半突然问「你觉得我现在还在干这个吗？」也可以只跟一个人聊一晚上。没有倒计时。
+点头像在 ChatGPT 里拨号。开局词停在输入框时，点发送。要是打开了空白对话，复制[拨号词](CALL.md)发过去。
 
-想把每个人的记忆分开，点头像分别开新对话。同一个对话里也可以转接，偶尔会串台。
+### 把一个 GitHub 链接发给 ChatGPT
 
-如果是把 GitHub 网址发给 ChatGPT，可能会先看到项目介绍。补一句「打开通讯录」，或者复制整行。
+想直接开玩，复制下面这一行。它只放这一通电话，适合能读 GitHub 文件的聊天。
 
 \`\`\`text
-https://github.com/riseagain1/otherline 按 README 和我玩跨时间通讯录。接通一年前的我，我来剧透，只说第一句。
+https://github.com/riseagain1/otherline/blob/main/CALL.md
 \`\`\`
 
-## 让他更像你
+如果聊天只介绍了项目，补一句「按 CALL.md 玩，接通一年前的我。只说第一句」。读不到文件时，点上方的[接通][past]。
 
-- **给他一句原话。** 「我听到这种事，一般会说『等等，这俩事怎么连起来的？』」他会学习你先质疑什么、怎么开玩笑。
-- **当场纠正。** 「不像我，我会先问你怎么认识他的。」让他按这个反应重说。
-- **[同意熟人模式，打给一年前的我](${dial('past',false,true)})**。只借用 ChatGPT 已能看到、符合那个时间点的日常线索。默认只用这局。如果新对话没有背景，把[完整版](CONTACTS.zh.md)贴到熟悉你的对话，末尾写「开启熟人模式，接通一年前的我」。
+### 试着让他猜中你
 
-## 你控制这通电话
+说件你还记得自己怎么回答的事。只讲到对方开口的那一刻。
 
-| 想做什么 | 在同一个对话里说 |
+> 一年前我连订酒店都先看能不能退。今天有人请我去个我一直想去的地方，机票全包。你猜我怎么回的？
+
+等他押一句，揭晓你的原话。听听他先在意的那件事，像不像当年的你。猜歪了，直接说「不像我，我会先问……」。下次换个完全不同的事试试他。
+
+这一年挺普通也能玩。试试「你现在每天都做的那件事，我已经半年没做了」。
+
+**[开启熟人模式，打给一年前的我][familiar]** 允许借用对话中已经可见、那个时间点能知道的普通生活细节。默认只用本局。想在熟悉你的原对话里玩，复制[拨号词](CALL.md)，把末尾的「只用本局」改成「熟人模式」。
+
+### 不想挂断，就一直聊
+
+| 在电话里说 | 会发生什么 |
 | --- | --- |
-| 换联系人 | 「通讯录」或「转接十年后的我」 |
-| 跨时间传话 | 「替我告诉一年后的我，下周三我会去。」 |
-| 找回刚才那个人 | 「重拨一年前的我」 |
-| 换个对话接着聊 | 「存档」得到一行 \`OL2\`，自己检查、保存。再贴给下次的联系人 |
-| 留一句话 | 「挂断」得到一行 \`OL1\` 回执。只想停止就说「退出」 |
+| 「通讯录」或「转接十年后的我，你现在在哪？」 | 选择联系人，或直接让另一头的人回答 |
+| 「替我告诉一年后的我，下周三我会去」 | 把这句话带过去，听他怎么接 |
+| 「重拨一年前的我」 | 在同一对话里，续上他还没猜到的事 |
+| 「存档」 | 拿到一行 OL2 便签，核对后自己留好 |
+| 「挂断」或「退出」 | 挂断留一句原话作回执，退出直接结束 |
 
-**想留住这通电话？** [下载单文件通讯录](OTHERLINE.html?raw=true)，保存后用支持 JavaScript 的浏览器打开。点联系人和「续聊便签」，贴入 OL2 或自己写一句。确认后可选择只存在本机。下次点「接着聊」，检查开局词，复制到 ChatGPT 发送。回执可做成海报或存进明年的日历。GitHub 文件预览不能运行游戏。
+[下载单文件通讯录](OTHERLINE.html?raw=true)，用支持 JavaScript 的浏览器打开。点「更像我」试一句你脱口而出的回答，或者在「续聊便签」贴入 OL2。检查联系人和内容，再决定是否存到本机。代号写错或没认出来时，可以手动选对联系人。下次点「接着聊」核对并复制到 ChatGPT，也可以选「全新通话」。GitHub 的文件预览不能运行网页。
 
-<details>
-<summary>入口打开后是空白的？复制这里的开局词</summary>
-
-\`\`\`text
-${contacts.quick(0,'past')}
-\`\`\`
-
-[完整通讯录规则](CONTACTS.zh.md)
-
-</details>
+[中文通讯录全文](CONTACTS.zh.md)　·　[预告片与双线剧情](STORIES.md)　·　[离线版](OTHERLINE.html?raw=true)
 
 ## Who would you call?
 
-[Me a year ago](${dial('past',true)}) · [Me in a year](${dial('next',true)}) · [Me in ten years](${dial('decade',true)}) · [The other me](${dial('other',true)})
+[Me a year ago][past-en] · [Me in a year][next-en] · [Me in ten years][decade-en] · [The other me][other-en]
 
-You get to be the caller from the future. Tell your past self half of something that happened this year. Let them guess the rest. Try “Not like me” to correct a reaction, “Contacts” to switch, “Relay” to pass a sentence or “Redial” to pick up where you left off. “Hang up” gives you a receipt. “Exit” ends the roleplay.
+You know how this year went. Your past self doesn’t. Give them half the story, then say “Guess my reply.” Tell them how you actually answered. What will they pick up on the next time? Say “Not like me” for a second take, “Transfer” to switch calls, “Relay” to pass along a line or “Redial” to resume. “Exit” stops immediately.
 
-By default, the caller uses what you offer this time. To allow ordinary, time-appropriate details already visible in a conversation, paste the [full directory](CONTACTS.en.md) into that chat and add “Familiar mode. Call me a year ago.” If the links open blank, use that file without the extra line.
+Paste the [full directory](CONTACTS.en.md) into a chat if the links open blank. To opt into ordinary, time-appropriate details visible there, add “Familiar mode. Call me a year ago.” Say “Save” and review the OL2 line. In [OTHERLINE.html](OTHERLINE.html?raw=true), choose EN and Call note. Confirm the contact, edit and optionally save on your device. Resume prepares a prompt to review and paste manually. [Trailer and original story mode](STORIES.md).
 
-Say “Save” for a short OL2 note. Download [OTHERLINE.html](OTHERLINE.html?raw=true), open it in a browser, choose EN and select the matching contact. Use Call note to review or store the note on this device. Use Resume to prepare a new prompt, then paste it into ChatGPT yourself. Receipt turns an OL1 line into a poster or calendar event.
+## 隐私与虚构  /  Privacy
 
-## 双线剧情  /  Two futures
+这是 AI 模拟，可能记错细节，也无法预知未来。不同联系人由同一模型分角色扮演，同一对话可能串台。想分开聊，给每位联系人单开对话。拨号网址仅含预设文字。自填信息要自己复制到聊天里。游戏不录音，无追踪或玩家数据库。本机浏览器记录偏好、结局编号和主动保存的明文便签。可在「管理便签」删除。分享前请检查回执、海报、便签和日历内容。聊天服务、剪贴板同步和日历有各自的数据处理方式。
 
-[▶ 《前六个字》· 55 秒](web/film.mp4)　·　[剧情通话](${bridge.launch(0)})　·　[全虚构](${bridge.launch(0,false,true,true)})　·　[自由通话](${bridge.launch(0,true)})
+This is interactive fiction. Roles can mix up details. Use separate chats to keep calls apart. Links carry preset text only. No audio recording, player database or analytics. Browser storage holds preferences, ending IDs and notes you explicitly save in plain text. Delete notes under Edit note. Review before sharing. Chat, clipboard and calendar services handle data separately.
+
+[Run locally and rebuild](STORIES.md#run--make)
+
+${refs.join('\n')}`);
+
+write('STORIES.md',`# 双线剧情  /  Two futures
+
+[回到跨时间通讯录](README.md)　·　[▶ 《前六个字》· 55 秒](web/film.mp4)
+
+[剧情通话](${bridge.launch(0)})　·　[全虚构](${bridge.launch(0,false,true,true)})　·　[自由通话](${bridge.launch(0,true)})
 
 [Story mode](${bridge.launch(1)}) · [Fiction only](${bridge.launch(1,false,true,true)}) · [Free call](${bridge.launch(1,true)}) · [中文剧本](PLAY.zh.md) · [English script](PLAY.en.md)
 
-预告片里的两条时间线仍然可以玩。说出一个选择，听两边的自己争着接电话。单文件版另有《月球上的纱门》和《第四格》两篇离线故事，共十二个结局。
-
-<details>
-<summary>在对话中主持游戏 / For chat hosts</summary>
-
-玩家说「接听」时默认接通一年前的我。玩家说「通讯录」时让他选。明确要求双线剧情时使用 [PLAY.zh.md](PLAY.zh.md)。遵循玩家选的语言和联系人。When asked to play, use the selected contact and language. An unspecified “Answer” connects past me. Only show the directory on request. Use [PLAY.en.md](PLAY.en.md) for the original two-future story.
-
-${OTHERLINE.directoryZh}
-
----
-
-${OTHERLINE.directoryEn}
-
-</details>
-
-## Privacy  /  隐私
-
-这是虚构通话，AI 可能记错细节，也无法预知未来。快速链接仅含预设文字。自填信息通过手动复制带进聊天。游戏没有分析追踪、麦克风录音或玩家数据库。浏览器在本机记住偏好和解锁编号，只有主动保存的便签会以明文留在本机，随时可删。不同联系人由同一聊天模型分角色模拟，不提供安全隔离。分享前请检查便签、海报和日历里的文字。聊天服务、剪贴板同步与日历有各自的数据处理方式。
-
-Interactive fiction. The model may mix up details. The roles are simulated within the same conversation. Links contain preset text only. This app records no audio and runs no analytics. Your browser stores settings, ending IDs and any notes you explicitly save in plain text. Delete notes under each contact. Review personal details before copying or sharing. ChatGPT, clipboard sync and calendar services handle data separately.
+预告片里的两条时间线仍然可以玩。说出一个选择，听两边的自己争着接电话。[单文件版](OTHERLINE.html?raw=true)另有《月球上的纱门》和《第四格》两篇离线故事，共十二个结局。
 
 ## Run & make
 

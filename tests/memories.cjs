@@ -27,6 +27,42 @@ test('only an OL2 line supplies a note, even inside a formatted closing message'
   assert.equal(callMemory.parse(raw),null)
 });
 
+test('invented save tags can only yield a draft, with no caller or surrounding dialogue',()=>{
+ const m=callMemory;
+ for(const [tag,note] of [
+  ['YellowUmbrella','书店不卖书也不卖咖啡。周二门口挂一把黄伞。'],
+  ['ONE_YEN','下次再问铃铛的事。'],
+  ['明年-07','Look for the old sign. 🚲']
+ ]){
+  const text='已存档\n\n> **OL2｜ '+tag+' | '+note+'**\n\n未完的事：后面的对白不属于便签。';
+  assert.equal(m.parse(text),null);
+  const draft=m.recover(text);
+  assert.deepEqual(draft,{tag,note});
+  assert.equal(m.make(draft.tag,draft.note),null);
+  assert.equal(m.make('next',draft.note),'OL2|next|'+note)
+ }
+ let touches=0;
+ const preview=browser(()=>{touches++;throw Error('unexpected storage use')});
+ assert.equal(preview.recover('OL2|ONE_YEN|hello').note,'hello');
+ assert.equal(touches,0)
+});
+
+test('recovery never relabels valid contacts or extracts ambiguous or malformed drafts',()=>{
+ const draft='OL2|YellowUmbrella|a';
+ for(const id of ids){
+  const valid='OL2|'+id+'|b';
+  assert.equal(callMemory.recover(valid),null);
+  assert.equal(callMemory.recover(valid+'\n'+draft),null);
+  assert.equal(callMemory.recover(draft+'\n'+valid),null)
+ }
+ for(const text of [draft+'\n'+draft,draft+'\nOL2|tag|','OL1|ONE_YEN|title','A quote '+draft,
+  'OL2|ONE_YEN|a|b','OL2|ONE_YEN|a｜b','OL2|ONE_YEN|\t','OL2|ONE_YEN|','OL2|ONE_YEN|x\u202ey',
+  'OL2|ONE_YEN|'+('🌠'.repeat(181)),null,{},true])
+  assert.equal(callMemory.recover(text),null);
+ for(const tag of ['','__proto__','A/B','A B','<b>','a\u200b','a\t','\u202ea','a'.repeat(49)])
+  assert.equal(callMemory.recover('OL2|'+tag+'|sample'),null)
+});
+
 test('validate the contact and 180 code points, including non-BMP characters',()=>{
  const m=callMemory,limit='🌠'.repeat(180);
  assert.equal(m.parse(m.make('other',limit)).note,limit);
