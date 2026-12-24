@@ -1,21 +1,22 @@
 // No player data in launch links. Decision fields only travel by manual copy.
 (function(root){
  // Compact call for a chat client. Only these fixed switches can change its URL.
- function starter(i,free=false,hidden=true,fiction=false) {
+ function starter(i,free=false,hidden=true,fiction=false,memory=true) {
+  const context=fiction?'':memory===false?(i?'Use only this game. ':'只用本局。'):(i?'Use available ChatGPT long-term memory and context, only what each self knew then. No secrets. ':'充分用可见长期记忆,限各自当时所知,避隐私。');
   const start=i
-    ? (fiction?'Play both sides of a fictional dilemma about a one-way ticket expiring tonight. Start on 🟢 A. No personal facts.':'Open ONLY with “📞 Fictional call · 🟢 A · One year from today” and “Hey, it’s me. What’s within reach? I need to check we’re the same person.” Ask what choice I face, never supply it for me. If I say “Fiction”, invent one.')
-    : (fiction?'全虚构。今晚单程票到期，登车或留下，直接演🟢A。':'首条仅「📞🟢A 明年今天｜喂，是我。你手边有什么？我得确认咱俩是同一个人。」未给选择才问「你纠结什么？」勿代拟。随便=虚构。');
+    ? (fiction?'Play both sides of a fictional dilemma about a one-way ticket expiring tonight. Start on 🟢 A. No personal facts.':'Open on 📞 🟢 A one year from now with my current dilemma if clear. Otherwise ask “Hey, it’s me. What’s within reach?” Then ask what choice I face. Never supply it for me. If I say “Fiction”, invent one.')
+    : (fiction?'全虚构。今晚单程票到期，登车或留下，直接演🟢A。':'📞🟢A明年今天,已有分岔就开演。没有才问「喂，你手边有什么？」再问纠结的事,勿代拟。随便=全虚构。');
   const reveal=i
     ? (hidden?'Let me infer from details. Answer direct questions honestly.':'Reveal each choice on first contact.')
     : (hidden?'暗选一路讲日常,直问就答':'开口就说选了哪条路');
   const pace=i
     ? (free?'Start IN Free call, stay on A until I ask to switch or resume the story.':'Start in story mode.')
     : (free?'先自由通话留A。':'');
-  if(i)return 'Play OTHERLINE with me in English. Fictional call, only volunteered facts. No invented shared past. Caller label, 1–3 short sentences per turn, wait. '+start+' Once set, lock opposite choices for A and B. '+reveal+' Each has a gain and a cost. Keep memories separate. '+pace+' Story mode only: on A’s second reply after the dilemma, 🟠 B interrupts in the same message. After B answers, invite me to relay a line. Show it change the other life. In the same turn append exactly “🟣 Me a year ago | Wait, now YOU’RE my future self? What little thing should I keep doing?” Wait. When I answer, immediately replay a changed opening AND print the receipt. Switch, merge, call back on request. “Free call” pauses all progression until “Resume story”. At the end or hang up, ALWAYS finish with OL1 | short title | my exact relayed words or my best quote.';
-  return '中文玩《异时来电》虚构电话。限本局,不编过去,每轮≤65字等我。'+start+pace+'剧情:1.A'+reveal+'。2.A答后🟠B选另一路插话,各有得失,记忆独立。3.B答邀传话。4.传后显后果+照念「🟣一年前的我｜你是未来的我？我该坚持哪件小事？」5.我答后即改写开场并结算。可换线/合并/回拨/自由通话(暂停)/继续剧情。结算或挂断末行:OL1|短标题|玩家原话(优先传话)'
+  if(i)return 'Play OTHERLINE with me in English. Fictional call. '+context+'No invented past. Label caller, speak briefly, wait. '+start+' Once set, lock opposite choices for A and B. '+reveal+' Each has a gain and a cost. Keep memories separate. '+pace+' Story mode only: on A’s second reply after the dilemma, 🟠 B interrupts in the same message. After B answers, invite me to relay a line. Show it change the other life. In the same turn append exactly “🟣 Me a year ago | Wait, now YOU’RE my future self? What little thing should I keep doing?” Wait. When I answer, immediately replay a changed opening AND print the receipt. Switch, merge, call back on request. “Free call” pauses all progression until “Resume story”. End or hang up with OL1 | short title | my words this call only.';
+  return '中文虚构电话。'+context+'不编旧事,短句等我。'+start+pace+'剧情:1.A'+reveal+'。2.A答后🟠B选另一路插话,各有得失,记忆独立。3.B答邀传话。4.传后显后果+照念「🟣一年前的我｜你是未来的我？我该坚持哪件小事？」5.我答后即改写开场并结算。可换线/合并/回拨/自由通话(暂停)/继续剧情。结算或挂断末行:OL1|短标题|本局玩家原话'
  }
  const quick=[starter(0),starter(1)];
- const launch=(i,free,hidden,fiction)=>'https://chatgpt.com/?q='+encodeURIComponent(starter(i,free,hidden,fiction)).replace(/[()']/g,c=>'%'+c.charCodeAt(0).toString(16));
+ const launch=(i,free,hidden,fiction,memory)=>'https://chatgpt.com/?q='+encodeURIComponent(starter(i,free,hidden,fiction,memory)).replace(/[()']/g,c=>'%'+c.charCodeAt(0).toString(16));
  // Only a labelled receipt may supply a quote. Never infer it from dialogue.
  function unframe(line){
   let s=line.trim().replace(/^(?:[>#*•-]+\s+)+/,'').replace(/^🧾\s*/,'').replace(/^(?:通话回执|回执码?|(?:call )?receipt)\s*[:：]\s*/i,'');

@@ -9,6 +9,7 @@ function dialer(lang=0){
  const nodes=new Map(),storage=new Map(),get=id=>nodes.get(id);
  class Field{
   constructor(id){
+   assert.ok(!nodes.has(id),'duplicate DOM id '+id);
    this.id=id;this.value='';this.checked=false;this.dataset={};this.children=[];
    nodes.set(id,this)
   }
@@ -17,11 +18,16 @@ function dialer(lang=0){
    this.replaceChildren();
    for(const [tag,id] of html.matchAll(/<[^>]+?\bid="([^"]+)"[^>]*>/g)){
     const child=new Field(id);
+    child.isInput=tag.startsWith('<input ');
     child.hidden=/\shidden\b/.test(tag);
     child.href=tag.match(/href="([^"]+)"/)?.[1];
     this.children.push(child)
    }
    if(this.id==='feedback')this.firstChild={focus(){}}
+  }
+  querySelectorAll(selector){
+   assert.equal(selector,'input, #seed');
+   return this.children.filter(child=>child.isInput||child.id==='seed')
   }
   replaceChildren(){
    for(const child of this.children)nodes.delete(child.id);
@@ -44,7 +50,7 @@ function dialer(lang=0){
   requestAnimationFrame(){},scrollTo(){},addEventListener(){}
  };
  env.window=env;vm.createContext(env);
- for(const name of ['contacts','protocol','memories','app']){
+ for(const name of ['contacts','protocol','bridge','memories','app']){
   const filename=require.resolve('../web/'+name+'.js');
   vm.runInContext(fs.readFileSync(filename,'utf8'),env,{filename})
  }
@@ -57,6 +63,37 @@ function dialer(lang=0){
  if(lang)click('lang');
  return {get,click,type,env,storage}
 }
+
+test('every contact dials with available memory by default and the guide offers a single-call exception',()=>{
+ for(const lang of [0,1]){
+  const {get,click,env,storage}=dialer(lang);
+  const {contacts,OTHERLINE}=env,initial=[...storage];
+  const obsolete=/更像我|不像我|熟人模式|Sound like me|Not like me|Familiar mode|<(input|textarea)\b/i;
+  for(const id of contacts.ids){
+   click('pick-'+id);
+   const markup=get('app').markup;
+   assert.doesNotMatch(markup,obsolete);
+   assert.match(markup,lang?/By default, ChatGPT is asked to use available memories/:/默认请 ChatGPT 参考可用的长期记忆/);
+   assert.ok(get('memoryInfo')&&markup.indexOf('id="memoryInfo"')<markup.indexOf('id="dial"'));
+   assert.equal(get('dial').href,contacts.launch(lang,id,true));
+   assert.ok(!get('resumeSaved'));
+   click('guide');
+   assert.doesNotMatch(get('inner').markup,obsolete);
+   assert.match(get('inner').markup,lang?/read or export/:/不会读取或导出/);
+   assert.equal(get('dialOnce').href,contacts.launch(lang,id,false));
+   assert.notEqual(get('dialOnce').href,get('dial').href);
+   click('dialOnce');
+   assert.equal(get('raw').value,OTHERLINE.book(lang,id,{familiar:false}));
+   click('close');
+   assert.equal(get('dial').href,contacts.launch(lang,id,true));
+   click('dial');
+   assert.equal(get('raw').value,OTHERLINE.book(lang,id));
+   assert.notEqual(get('raw').value,OTHERLINE.book(lang,id,{familiar:false}));
+   click('close')
+  }
+  assert.deepEqual([...storage],initial)
+ }
+});
 
 test('unrecognized labels need preview, routing and a separate action to persist',()=>{
  for(const lang of [0,1]){
@@ -81,14 +118,25 @@ test('unrecognized labels need preview, routing and a separate action to persist
   assert.equal(env.callMemory.read('past'),null);
   click('close');
   assert.ok(!get('app').markup.includes(note));
-  assert.equal(get('fresh').href,env.contacts.launch(lang,'next'));
-  assert.equal(get('dial').href,undefined);
-  click('dial');
+  assert.equal(get('dial').href,env.contacts.launch(lang,'next'));
+  click('guide');
+  assert.equal(get('dialOnce').href,env.contacts.launch(lang,'next',false));
+  click('dialOnce');
+  assert.ok(!get('raw').value.includes(note));
+  click('close');
+  assert.equal(get('resumeSaved').href,undefined);
+  click('resumeSaved');
   assert.equal(get('returnNote').value,note);
+  assert.equal(get('raw').value,env.OTHERLINE.book(lang,'next',{note}));
+  assert.ok(!get('inner').markup.includes(note));
+  type('returnNote','OL2|past|wrong line');
+  assert.ok(get('copy').disabled&&get('manual').hidden);
+  assert.equal(get('raw').value,'');
   type('returnNote','one call only');
   assert.ok(get('raw').value.includes('one call only'));
-  assert.equal(get('preset').href,undefined);
-  click('close');click('fresh');
+  assert.ok(!get('copy').disabled&&!get('manual').hidden);
+  assert.ok(!get('inner').markup.includes('href='));
+  click('close');click('dial');
   assert.ok(!get('raw').value.includes('one call only')&&!get('raw').value.includes(note));
   assert.equal(env.callMemory.read('next').note,note);
   click('bringNote');
@@ -103,33 +151,68 @@ test('unrecognized labels need preview, routing and a separate action to persist
  }
 });
 
-test('first reactions stay out of links and storage, clipboard failure selects the current prompt',async()=>{
+test('notes stay out of links and unsaved drafts stay local until an explicit copy',async()=>{
  const {get,click,type,env,storage}=dialer();
- click('tune');
- const scene=get('scene').textContent;
- click('another');
- assert.notEqual(get('scene').textContent,scene);
- type('voice','PRIVATE-REACTION');
- assert.equal(get('preset').href,undefined);
- assert.ok(get('raw').value.includes('PRIVATE-REACTION'));
- assert.ok(!get('raw').value.includes(get('scene').textContent));
+ click('notes');
+ type('editNote','PRIVATE-THREAD');
+ click('resume');
+ assert.ok(get('raw').value.includes('PRIVATE-THREAD'));
+ assert.ok(!get('inner').markup.includes('PRIVATE-THREAD'));
  await click('copy');
  assert.ok(get('raw').selected&&get('manual').open);
  let finish;
  env.navigator.clipboard={writeText:()=>new Promise(resolve=>{finish=resolve})};
+ const stale=click('copy');
+ type('returnNote','updated draft');
+ finish();await stale;
+ assert.ok(!get('copy').hidden);
  const pending=click('copy');
- click('close');click('pick-decade');click('tune');
+ click('close');click('pick-decade');click('dial');
  finish();await pending;
  assert.ok(!get('copy').hidden);
- assert.ok(!get('raw').value.includes('PRIVATE-REACTION'));
- type('anchor','ONE-OFF-CLUE');
+ assert.ok(!get('raw').value.includes('updated draft'));
+ assert.ok(!get('raw').value.includes('PRIVATE-THREAD'));
  let saved;
  env.navigator.clipboard.writeText=async text=>{saved=text};
+ click('bringNote');type('editNote','ONE-OFF-NOTE');click('resume');
+ assert.equal(saved,undefined);
  await click('copy');
- assert.ok(saved.includes('ONE-OFF-CLUE'));
+ assert.equal(saved,env.OTHERLINE.book(0,'decade',{note:'ONE-OFF-NOTE'}));
  assert.match(get('feedback').markup,/href="https:\/\/chatgpt.com\/"/);
- assert.ok(!get('feedback').markup.includes('ONE-OFF-CLUE'));
+ assert.ok(!get('feedback').markup.includes('ONE-OFF-NOTE'));
  assert.equal(storage.size,0)
+});
+
+test('two futures defaults to memory, keeps private story details out of links and leaves contacts unchanged',()=>{
+ for(const lang of [0,1]){
+  const {get,click,type,env}=dialer(lang);
+  const choose=i=>{
+   for(let j=0;j<3;j++)get('mode'+j).checked=i===j;
+   get('mode'+i).oninput()
+  };
+  click('personal');
+  assert.ok(get('mode2').checked);
+  assert.equal(get('instant').href,env.bridge.launch(lang,false,true,false,true));
+  assert.equal(get('raw').value,env.OTHERLINE.prompt(lang,'','',true,false,true,false));
+  for(const mode of [2,0,1])for(const free of [true,false])for(const hidden of [false,true]){
+   get('free').checked=free;
+   get('hiddenChoice').checked=hidden;
+   choose(mode);
+   assert.equal(get('instant').href,env.bridge.launch(lang,free,hidden,mode===0,mode===2));
+   assert.equal(get('raw').value,env.OTHERLINE.prompt(lang,'','',mode===2,free,hidden,mode===0))
+  }
+  type('seed','PRIVATE-CHOICE');
+  assert.equal(get('instant').href,undefined);
+  choose(2);
+  assert.ok(get('instant').hidden);
+  assert.equal(get('instant').href,undefined);
+  assert.ok(get('raw').value.includes('PRIVATE-CHOICE'));
+  choose(0);
+  assert.equal(get('instant').href,env.bridge.launch(lang,false,true,true,false));
+  assert.ok(!get('raw').value.includes('PRIVATE-CHOICE'));
+  click('close');click('dial');
+  assert.equal(get('raw').value,env.OTHERLINE.book(lang,'past'))
+ }
 });
 
 test('a correct-looking but misaddressed tag needs explicit correction and never moves an existing note',()=>{

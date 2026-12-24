@@ -106,7 +106,7 @@ details textarea{font-size:14px;min-height:140px}button.copy{color:var(--tone);f
 @media(max-height:520px){#signal{opacity:.35}body[data-state] #signal{opacity:.28}.call .spacer,.end .spacer,.spacer{min-height:32px}.incoming .top{padding-top:0}}
 @media(max-width:350px){header{padding-left:12px;padding-right:8px}.controls button{min-width:39px}.brand b{font-size:12px}main section{padding-left:15px;padding-right:15px}.row{gap:0}.mini{padding:0 8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-[hidden]{display:none!important}.consent{display:flex;gap:10px;align-items:center}.consent input{width:18px;height:18px;flex:none;accent-color:var(--ice)}
+[hidden]{display:none!important}
 #feedback:empty{display:none}#feedback a{text-decoration:none}
 dialog svg{width:18px;height:18px;vertical-align:middle}
 .log p{overflow-wrap:anywhere}
@@ -137,7 +137,6 @@ dialog svg{width:18px;height:18px;vertical-align:middle}
  body[data-state=call] #signal{top:28%;width:50svh;opacity:.67}
 }
 @media(max-height:520px){.call .spacer{min-height:36px}}
-#instant{text-align:center;font-size:15px}
 #calendar{font-size:15px;line-height:1.45}
 #movie{display:block;max-height:65svh;max-width:100%;aspect-ratio:9/16;border-radius:16px;justify-self:center;background:black}
 #movie::cue{font-size:82%;line-height:1.15;background:rgba(0,0,0,.79);color:white}
@@ -147,10 +146,6 @@ a.primary{text-decoration:none}
 a.primary svg{width:20px;height:20px;flex:none}
 #pickup:hover{color:#002925;filter:brightness(1.08)}
 #pickup{letter-spacing:.02em;font-size:18px}
-.teaser{font-size:15px;line-height:1.6;color:#dce8f4;text-shadow:0 2px 6px #050910,0 2px 14px #050910;text-wrap:balance;margin-bottom:8px}
-.launch-options{display:flex;align-items:center;justify-content:space-evenly;gap:8px;width:min(100%,342px)}
-.launch-options button{font-size:14px;gap:6px;min-width:64px}
-.launch-options svg{width:16px;height:16px}
 .panel{grid-template-columns:minmax(0,1fr)}
 .modes{margin:0;padding:4px;background:#070d15;border-radius:16px;border:1px solid var(--edge);display:grid;grid-template-columns:repeat(3,1fr);min-width:0}
 .modes label{position:relative;cursor:pointer;min-width:0}
@@ -175,9 +170,7 @@ a.primary svg{width:20px;height:20px;flex:none}
 #how,#handoff{margin-top:-5px}
 #instant{font-size:16px}
 @media(max-width:365px){
- .launch-options svg{display:none}
  .modes span{font-size:13px}
- .teaser{font-size:14px}
  html[lang=en] #pickup{font-size:16px;letter-spacing:0}
 }
 
@@ -213,10 +206,11 @@ body[data-book=on] #field{background:radial-gradient(ellipse at 70% 32%,#1021378
 .identity h2{margin:8px 0;font-size:clamp(2rem,4.5vw,3.25rem);letter-spacing:.014em;font-weight:560;line-height:1.25}
 html[lang=en] .identity h2{letter-spacing:-.04em}
 .hello{font-size:17px;color:#c8d3e2;line-height:1.52;text-wrap:balance;min-height:3.04em}
-.phone-actions{width:min(100%,355px);margin-top:16px}
+.phone-actions{width:min(100%,355px);margin-top:12px}
+#memoryInfo{font-size:13px;line-height:1.5;color:var(--dim);text-wrap:balance;margin-bottom:14px}
 .dial{border-radius:32px;min-height:58px;font-size:18px;box-shadow:0 0 0 6px color-mix(in srgb,var(--tone) 5%,transparent),0 3px 32px color-mix(in srgb,var(--tone) 9%,transparent)}
 .dial svg{animation:ring 4.3s infinite}
-.under-call{margin-top:15px;justify-content:space-evenly;gap:8px}
+.under-call{margin-top:12px;justify-content:center;gap:clamp(14px,5vw,32px)}
 .under-call .link{color:#d1dae6;font-size:15px;gap:6px}
 .under-call .link:hover{color:var(--tone)}
 .book-nav{grid-column:1/-1;justify-content:center;width:100%;gap:15px;margin-top:22px}
@@ -228,7 +222,6 @@ html[lang=en] .identity h2{letter-spacing:-.04em}
 .commands strong{color:var(--tone);padding-right:12px}
 .panel p:not(.fine){font-size:16px}
 .panel a.secondary{text-decoration:none;color:#ecf6ff}
-.familiar{border-block:1px solid var(--edge)}
 @media(max-width:799px){
  .book{display:flex;flex-direction:column;justify-content:space-evenly;max-width:535px;padding:0 max(16px,4.2vw) max(10px,env(safe-area-inset-bottom));text-align:center}
  .directory-title{margin-bottom:7px}
@@ -241,8 +234,7 @@ html[lang=en] .identity h2{letter-spacing:-.04em}
  .artboard{width:min(100%,48svh,453px);margin:1svh auto}
  .identity h2{font-size:clamp(30px,8.6vw,41px)}
  .hello{font-size:16px;min-height:auto}
- .phone-actions{margin-top:clamp(17px,3.5svh,32px);width:min(96%,360px)}
- .under-call{margin-top:12px}
+ .phone-actions{margin-top:clamp(12px,2svh,22px);width:min(100%,360px)}
  .book-nav{margin-top:6px;flex-wrap:wrap;gap:10px}
  .book-nav .mini{padding:0 9px}
  .book-nav button+button:before{left:-5px}
@@ -255,7 +247,8 @@ html[lang=en] .identity h2{letter-spacing:-.04em}
  .artboard{width:min(100%,43svh);margin:0}
  .identity h2{margin:5px 0;font-size:30px}
  .dial{min-height:50px;font-size:16px;padding:12px}
- .phone-actions{margin-top:18px}.under-call{margin-top:7px}
+ .phone-actions{margin-top:10px}.under-call{margin-top:7px}
+ #memoryInfo{margin-bottom:12px}
  .book-nav{margin-top:0}
 }
 @media(max-width:380px){
@@ -278,38 +271,26 @@ html[lang=en] .identity h2{letter-spacing:-.04em}
 }
 @media(prefers-reduced-motion:reduce){.identity,.dial svg{animation:none}}
 
-/* Bespoke prompts and call notes */
-.under-call a{text-decoration:none}
-.under-call:has(#fresh) .link{font-size:14px;gap:4px;min-width:0}
-.under-call:has(#fresh) svg{display:none}
-button.dial svg{animation:none}
+/* Call guide and notes */
 .prompt-card{display:grid;gap:7px;padding:13px 16px;background:linear-gradient(120deg,#8ff9ed0c,#cab5ff0a);border:1px solid #8ff9ed2b;border-radius:16px;overflow-wrap:anywhere}
 .prompt-card small{color:var(--ice);font-size:13px}
-.prompt-card>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:6px}
-#another{color:#cfdfed;margin:-8px -9px -8px 0;white-space:nowrap}
-#another:hover{color:var(--ice)}
-#scene{min-height:3.2em}
-#extras{border-block:1px solid var(--edge)}
-#extras>div{display:grid;gap:14px;padding-bottom:15px}
-#extras summary{font-size:15px;min-height:44px;line-height:44px;color:#dce8f5}
-#extras textarea,#raw{min-height:74px;font-size:16px}
-#raw{min-height:170px}
-#extras+.familiar{margin-top:-15px;border-top:0}
+#raw{min-height:170px;font-size:16px}
 #returnNote{border-color:#8ff9ed47;background:#8ff9ed07}
-#noteHint{margin-top:-5px;color:#b6c4d4}
+#noteHint,#resumeHint{margin-top:-5px;color:#b6c4d4}
 .route-to{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:6px}
 .route-to button{min-height:46px;padding:9px 5px;border-radius:13px;font-size:14px}
 #routing[data-single=true] .route-to{grid-template-columns:minmax(0,1fr)}
 #previewNote{font-size:15px;white-space:pre-wrap}
 @media(max-width:350px){
- .under-call:has(#fresh){gap:5px}
- .under-call:has(#fresh) .link{font-size:13px}
+ :lang(en) .contact-word b{font-size:13px}
+ .under-call .link{font-size:13px}
  .prompt-card{padding:12px}
  .route-to{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:799px) and (max-height:606px){
- .artboard{width:min(100%,32svh)}
- .phone-actions{margin-top:11px}
+ .artboard{width:min(100%,29svh)}
+ .phone-actions{margin-top:7px}
+ #memoryInfo{margin-bottom:9px;font-size:12px}
  .under-call{margin-top:3px}
  .book{padding-bottom:max(3px,env(safe-area-inset-bottom))}
 }

@@ -7,17 +7,20 @@ const file=p=>fs.readFileSync(__dirname+'/../'+p,'utf8');
 test('compact mode links use only public presets and fit within 2048 characters',()=>{
  for(let lang=0;lang<=1;lang++){
   const unique=new Set();
-  for(const free of [true,false])for(const hidden of [true,false])for(const fiction of [true,false]){
-   const url=new URL(bridge.launch(lang,free,hidden,fiction));
+  for(const free of [true,false])for(const hidden of [true,false])for(const fiction of [true,false])for(const memory of [true,false]){
+   const url=new URL(bridge.launch(lang,free,hidden,fiction,memory));
    assert.equal(url.origin,'https://chatgpt.com');
    assert.ok(url.href.length<2048);
    assert.doesNotMatch(url.href,/[()]/);
    const p=url.searchParams.get('q');
    assert.match(p,/🟢.*🟠.*🟣.*OL1/s);
    assert.equal(p.includes(lang?'a one-way ticket':'单程票'),fiction);
+   assert.equal(p.includes(lang?'long-term memory':'可见长期记忆'),memory&&!fiction);
+   assert.equal(p.includes(lang?'Use only this game':'只用本局'),!memory&&!fiction);
+   if(memory||fiction)assert.equal(url.href,bridge.launch(lang,free,hidden,fiction));
    unique.add(p)
   }
-  assert.equal(unique.size,8);
+  assert.equal(unique.size,12);
  }
 });
 test('README, copyable rules and offline build match source',()=>{
@@ -32,11 +35,17 @@ test('README, copyable rules and offline build match source',()=>{
  assert.ok(past.includes(contacts.list.past.line[0]));
  assert.ok(past.includes('OL2|past|'));
  for(const other of ['next','decade','other'])assert.ok(!past.includes(contacts.list[other].line[0]));
- assert.ok(past.length<1300);
+ assert.ok(past.length<1500);
  assert.ok(readme.includes('https://github.com/riseagain1/otherline/blob/main/CALL.md'));
  assert.ok(readme.includes('(STORIES.md)'));
  assert.ok(!readme.includes('🟢 A')&&!readme.includes('手边有什么'));
- assert.ok(past.includes('首轮逐字说开头的两行就停'));
+ assert.equal(past,OTHERLINE.book(0,'past')+'\n');
+ assert.equal(file('CALL.en.md'),OTHERLINE.book(1,'past')+'\n');
+ assert.match(past,/当时已经知道/);
+ assert.match(past,/实在没线索才说/);
+ for(const path of ['CALL.md','CALL.en.md','CONTACTS.zh.md','CONTACTS.en.md','PLAY.zh.md','PLAY.en.md','README.md','STORIES.md','OTHERLINE.html']){
+  assert.doesNotMatch(file(path),/更像我|不像我|熟人模式|Sound like me|Not like me|Familiar mode|More like me|首轮逐字/i,path);
+ }
  for(const asset of ['contacts','memories','portraits'])assert.ok(html.includes(file('web/'+asset+'.js')));
  for(const lang of [0,1]){
   const spec=lang?OTHERLINE.en:OTHERLINE.zh;
@@ -49,6 +58,7 @@ test('README, copyable rules and offline build match source',()=>{
   for(const variant of [[false,true,false],[true,true,false],[false,true,true]])
     assert.ok(stories.includes(']('+bridge.launch(lang,...variant)+')'));
  }
+ assert.ok(html.includes(file('web/app.js').replace('const showFilm=true;','const showFilm=false;').replace(/'(ring|door|booth)\.mp3'/g,(_,fx)=>"'data:audio/mpeg;base64,"+fs.readFileSync(__dirname+'/../web/'+fx+'.mp3').toString('base64')+"'")));
  assert.ok(html.includes('const showFilm=false;'));
  assert.doesNotMatch(html,/<script src=/);
  assert.equal(html.match(/data:audio\/mpeg/g).length,3);

@@ -11,11 +11,15 @@ test('real contact links are bilingual and use only the public dial settings',()
   assert.doesNotMatch(url,/[()']/);
   assert.equal(to.origin,'https://chatgpt.com');
   assert.equal(prompt,c.quick(lang,id,familiar));
-  assert.equal(prompt.includes(lang?'Familiar mode':'熟人模式'),familiar);
+  assert.equal(prompt.includes(lang?'available ChatGPT long-term memory':'可见的长期记忆'),familiar);
+  assert.equal(prompt.includes(lang?'Ignore saved memories':'不用长期记忆'),!familiar);
+  assert.equal(c.launch(lang,id)===url,familiar);
+  assert.equal(prompt.includes(lang?'Only if there’s no lead':'没线索才说'),id!=='menu');
+  assert.match(prompt,lang?/later or undated facts unknown/:/不知后来才知道或时间不明/);
   assert.ok(prompt.includes(lang?'AS that contact':'你只演新接听者'));
   assert.ok(prompt.includes('OL2')&&prompt.includes('OL1'));
-  if(!familiar||(!lang&&id==='past')){
-   const key=familiar?'familiar':id+(lang?'-en':'');
+  if(familiar||id==='menu'){
+   const key=(familiar?id:'fresh')+(lang?'-en':'');
    assert.ok(doc.includes(']['+key+']'));
    assert.ok(doc.split('\n').includes('['+key+']: '+url));
   }
@@ -41,10 +45,10 @@ test('dial settings and transfer rules point to exact OL2 contact IDs',()=>{
    assert.ok(saved);
    assert.deepEqual(m.parse(saved[0]+'a little thing'),{id,note:'a little thing'});
    assert.match(code,/current ID|转接换对应ID/);
-   assert.match(code,/guess what I said|猜我怎么回/);
+   assert.match(code,/from this call|仅本通/);
    assert.doesNotMatch(code,/英文代号|contact id/);
    if(!lang)assert.ok(code.includes(c.list[id].line[0]));
   }
-  assert.match(c.quick(lang,'menu',familiar),/past[\/,]next[\/,]decade[\/,]other/);
+  assert.match(c.quick(lang,'menu',familiar),/past.*next.*decade.*other.*OL2\|id\|/);
  }
 });

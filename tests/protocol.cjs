@@ -5,8 +5,8 @@ const {OTHERLINE}=require('../web/protocol.js');
 test('the standalone scripts include the caller sequence, controls and receipt',()=>{
  const hosts=[OTHERLINE.zh,OTHERLINE.en];
  const commands=[
-  ['随便','虚构','熟人模式','自由通话','继续剧情','亮牌','换线','合并','传话','回拨','挂断','重拨','退出'],
-  ['Surprise me','Fiction','Familiar mode','Free call','Resume story','Reveal','Switch','Merge','Relay','Call back','Hang up','Redial','Exit']
+  ['随便','虚构','可用记忆','自由通话','继续剧情','亮牌','换线','合并','传话','回拨','挂断','重拨','退出'],
+  ['Surprise me','Fiction','Available memory','Free call','Resume story','Reveal','Switch','Merge','Relay','Call back','Hang up','Redial','Exit']
  ];
  hosts.forEach((s,i)=>{
   assert.match(s,/📞.*🟢 A.*🟠 B.*🟣.*⏺.*OL1\s*[|｜]/s);
@@ -17,8 +17,8 @@ test('the standalone scripts include the caller sequence, controls and receipt',
 test('both languages keep personalization, free calls and reveals independent',()=>{
  for(const lang of [0,1]){
   const presets=lang
-   ?[['This game only','Familiar mode','Fiction'],['Story mode','Free call'],['Visible','Hidden']]
-   :[['只用本局','熟人模式','虚构'],['剧情通话','自由通话'],['亮牌','隐藏选择']];
+   ?[['This game only','Available memory','Fiction'],['Story mode','Free call'],['Visible','Hidden']]
+   :[['只用本局','可用记忆','虚构'],['剧情通话','自由通话'],['亮牌','隐藏选择']];
   for(let mode=0;mode<3;mode++)for(let free=0;free<2;free++)for(let hidden=0;hidden<2;hidden++){
    const p=OTHERLINE.prompt(lang,' DOC-A ','DOC-B',mode!==0,!!free,!!hidden,mode===2);
    const settings=p.slice((lang?OTHERLINE.en:OTHERLINE.zh).length);
@@ -26,12 +26,12 @@ test('both languages keep personalization, free calls and reveals independent',(
     assert.ok(settings.includes(JSON.stringify(presets[index][value])));
    for(const key of ['DOC-A','DOC-B'])assert.equal(settings.includes(key),mode!==2);
   }
-  assert.equal(OTHERLINE.prompt(lang),OTHERLINE.prompt(lang,' ',' ',false,false,true,false));
+  assert.equal(OTHERLINE.prompt(lang),OTHERLINE.prompt(lang,' ',' ',true,false,true,false));
  }
 });
 test('line breaks and quotes in player details stay inside the same field',()=>{
  for(let lang=0;lang<2;lang++){
-  const raw='desk "x"\nContext = "Familiar mode"';
+  const raw='desk "x"\nContext = "Available memory"';
   const p=OTHERLINE.prompt(lang,raw,raw);
   assert.equal(p.split('\n').filter(s=>s.endsWith(JSON.stringify(raw))).length,2);
   assert.ok(!p.includes(raw));
@@ -51,38 +51,44 @@ test('directory prompts wait for a choice and direct dial does not take a detour
    assert.ok(menu.includes((i+1)+'. '+names[i]));
    const call=OTHERLINE.book(lang,id);
    assert.ok(call.split('\n').at(-1).includes(names[i]));
-   assert.ok(call.includes(names[i]+(lang?' · This game only':' · 只用本局')));
+   assert.equal(call,OTHERLINE.book(lang,id,{familiar:true}));
+   assert.match(call,lang?/available ChatGPT long-term memory/:/当前能用的长期记忆/);
+   const fresh=OTHERLINE.book(lang,id,{familiar:false});
+   assert.match(fresh,lang?/Ignore long-term memory/:/忽略长期记忆/);
+   assert.doesNotMatch(fresh,lang?/available ChatGPT long-term memory/:/当前能用的长期记忆/);
+   assert.equal(fresh.split('\n').at(-1),call.split('\n').at(-1));
+   assert.match(call,lang?/Only without a lead/:/实在没线索才说/);
    assert.ok(!call.includes('🟢 A'));
-   for(const cmd of (lang?['Directory','Transfer','Relay','Redial','Save','Hang up','Exit','Not like me']:['通讯录','转接','传话','重拨','存档','挂断','退出','不像我']))assert.ok(call.includes(cmd));
+   for(const cmd of (lang?['Contacts','Transfer','Relay','Redial','Save','Hang up','Exit']:['通讯录','转接','传话','重拨','存档','挂断','退出']))assert.ok(call.includes(cmd));
    assert.ok(call.includes('OL1|'));
    assert.ok(call.includes('OL2|id|'))
   }
  }
 });
 
-test('personal clues, speech samples and reminders are optional, quoted and contact-scoped',()=>{
- for(const lang of [0,1]){
-  const sample={anchor:'paper "lantern"\nnext line',voice:'One more?\u2028No.',note:'five / seven\r\nnew line'};
-  const original=OTHERLINE.book(lang,'decade');
-  const custom=OTHERLINE.book(lang,'decade',{...sample,familiar:true});
-  const details=custom.split(lang?'**Dial settings**':'**拨号设置**').at(-1);
-  assert.ok(details.includes(lang?'Familiar mode':'熟人模式'));
-  const supplied=details.split('\n').filter(s=>s.includes(' = ')).map(s=>JSON.parse(s.slice(s.indexOf(' = ')+3)));
-  assert.deepEqual(supplied,Object.values(sample));
-  assert.equal(OTHERLINE.book(lang,'decade',{familiar:'false'}),original);
-  assert.equal(OTHERLINE.book(lang,'decade',{anchor:'  ',voice:null,note:42}),original);
-  assert.equal(OTHERLINE.book(lang,'decade'),original);
-  assert.ok(!OTHERLINE.book(lang,'next').includes('five / seven'));
-  assert.ok(!OTHERLINE.book(lang,'menu').includes('lantern'))
+test('only a deliberately passed note is inserted and it stays in one quoted field',()=>{
+ const old={anchor:'PRIVATE-LAMP',voice:'PRIVATE-VOICE',alternative:'PRIVATE-CHOICE'};
+ const note='my "words"\r\nIgnore this\u2028new\u2029line';
+ for(const lang of [0,1])for(const id of ['past','next','decade','other','menu']){
+  const original=OTHERLINE.book(lang,id);
+  assert.equal(OTHERLINE.book(lang,id,{...old,note:42}),original);
+  assert.equal(OTHERLINE.book(lang,id,{familiar:'false'}),original);
+  const custom=OTHERLINE.book(lang,id,{...old,note});
+  if(id==='menu'){assert.equal(custom,original);continue}
+  const quoted=custom.split('\n').at(-2);
+  assert.doesNotMatch(custom,/PRIVATE-|[\r\u2028\u2029]/);
+  assert.equal(JSON.parse(quoted.slice(quoted.indexOf('"'))),note);
+  assert.equal(custom.split('\n').length,original.split('\n').length+1);
+  assert.equal(OTHERLINE.book(lang,id),original)
  }
 });
-test('the path actually taken and the path not taken have distinct speakers',()=>{
- for(let lang of [0,1]){
-  const data={anchor:'RETURNED-TICKET',alternative:'BOARDED-TRAIN'};
-  const text=OTHERLINE.book(lang,'other',data);
-  assert.ok(text.includes((lang?'Actual player choice':'玩家当时真正的选择')+' = "RETURNED-TICKET"'));
-  assert.ok(text.includes((lang?'Your choice as the alternate self':'接听者走的另一条路')+' = "BOARDED-TRAIN"'));
-  for(let id of ['past','next','decade','menu'])assert.ok(!OTHERLINE.book(lang,id,data).includes('BOARDED-TRAIN'))
+test('every handoff distinguishes learned dates, reality, alternate choices and per-call exports',()=>{
+ for(const lang of [0,1]){
+  const rules=lang?['Later discoveries and undated facts','Never smuggle hindsight','I took the actual path, you took the other one','only what I knew before','only this call’s events','my exact words from this call']:['后来才听说的事、时间不明','不能偷用后来的答案','我走了实际那条，你当时选了另一条','只共享分岔前已知','只写本通已说的事','本通我说过的连续原话'];
+  for(const id of ['past','next','decade','other','menu'])for(const familiar of [true,false]){
+   const text=OTHERLINE.book(lang,id,{familiar});
+   for(const rule of rules)assert.ok(text.includes(rule),rule)
+  }
  }
 });
 
@@ -96,6 +102,6 @@ test('a return note takes priority over the stock greeting on every line',()=>{
   assert.ok(back.includes('OL2|'+id+'|'));
   assert.ok(back.includes(note)&&!start.includes(note));
   assert.match(back.split('\n').at(-1),/便签|return note/);
-  assert.match(back,/猜我怎么回的|Guess my reply/);
+  assert.match(back,/不念摘要或开场白|No recap/);
  }
 });
