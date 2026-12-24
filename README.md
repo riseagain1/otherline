@@ -2,7 +2,13 @@
 
 **[▶ 三天后 · 49 秒](web/film.mp4)**　·　[English](#english)　·　ChatGPT [接通一年前的我][past]
 
-如果你告诉一年前的自己，明天会后悔什么，三天后再打过去，接电话的还是过去的你吗？
+### [盲接 · 截到谁，就接谁](BLIND.md)
+
+在[这段短片](media/blind.mp4?raw=true)里随手截一帧，发给能看图的 AI。挑件手边的东西聊聊。**别删那张截图。再发一次，只有电话那头过了三天。**
+
+[四张来电图和分机链接](BLIND.md)　·　[按住听铃，松手盲接](OTHERLINE.html?raw=true)（下载后用浏览器打开）
+
+### 直接打给一年前的自己
 
 **复制下面整段，发给最懂你的对话 AI。** 不用它打开链接。有旧对话就用旧对话，第一次聊也能玩。
 
@@ -70,6 +76,8 @@
 </details>
 
 ## English
+
+**[Blind call](BLIND.md#english)** · Screenshot a caller and send the picture to an AI that can read images. Talk about something within reach. Send the same picture again in that chat to hear what happened three days later. If the chat describes the picture, add “Play the call on this card, one opening line only.”
 
 **Copy the [opening](CALL.en.md) or the [four contacts](CONTACTS.en.md) into a conversational AI that can follow a role over multiple turns.** Use a chat that knows you well, or share one clue as you play. No link access needed.
 

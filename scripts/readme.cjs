@@ -27,6 +27,68 @@ const scene=`喂？我是明年的你。这一年发生的事，你肯定猜不�
 
 现在接起，直接问我。`;
 write('call/past.md',scene);
+// Every still, QR destination and explicit text handoff selects the same line.
+const {blindCall:blind}=require('../web/blind.js');
+const fence=s=>['```text',s,'```'].join('\n');
+const route=(id,i)=>'call/'+blind.cards[id].code+(i?'.en':'')+'.md';
+const picture=(id,i)=>'media/calls/'+blind.cards[id].code+(i?'e':'')+'.jpg';
+for(const id of contacts.ids){
+ const {stamp,hook}=blind.cards[id];
+ for(const i of [0,1]){
+  const name=contacts.list[id].label[i];
+  const help=i?'Use the copy button on the text below. Paste it in a chat that knows you. Or send the card itself.':'复制下方文字，粘贴到熟悉你的 AI 对话里。能看图的 AI 也可以直接收图。';
+  const again=i?'After you’ve talked, send the same image in the same chat. You can also say “Redial in three days”. Only the other side moves forward.':
+   '聊过再把原图发回同一对话，或说「三天后重拨」。只有接听那边过了三天。';
+  const otherLang='[ '+(i?'中文':'English')+' ]('+route(id,1-i).split('/').pop()+')';
+  const launch='['+(i?'Answer in ChatGPT':'在 ChatGPT 接听')+'][go]';
+  const words=i?'Answer this fictional call using the English script. Say only your opening line.':
+    '请按链接里的中文剧本接这通虚构电话，只说开场那一句。';
+  write(route(id,i),[
+   '# '+stamp+'　/　'+name+'　·　OTHERLINE',
+   '> '+hook[i],
+   launch+'　·　['+(i?'Save the image':'保存来电图')+'](../'+picture(id,i)+'?raw=true)　·　'+otherLang+'　·　[↩](../BLIND.md)',
+   help,
+   fence(blind.short(i,id)),
+   again,
+   '<details>\n<summary>'+(i?'Full prompt with transfer and save':'复制长版，支持存档和转接')+'</summary>\n\n'+fence(blind.prompt(i,id))+'\n\n</details>',
+   '<details>\n<summary>'+(i?'Send a link to an AI with web access':'发给能打开 GitHub 的 AI')+'</summary>\n\n'+fence(words+' '+blind.url(id).replace('.md',i?'.en.md':'.md'))+'\n\n</details>',
+   '[go]: '+blind.shortcut(i,id)
+  ].join('\n\n'))
+ }
+}
+const stops=i=>contacts.ids.map(id=>{
+ const {stamp,hook}=blind.cards[id],name=contacts.list[id].label[i];
+ return '| ['+stamp+' · '+name+']('+route(id,i)+') | '+hook[i]+' | ['+(i?'Card':'存图')+']('+picture(id,i)+'?raw=true) |'
+}).join('\n');
+write('BLIND.md',`# 异时来电　/　盲接
+
+[▶ 14 秒来电](media/blind.mp4?raw=true)　·　[English](#english)　·　[回通讯录](README.md)
+
+**挑一样伸手能碰到的东西。别想太久。** 看着下面的来电，随手截一张。把这一张发给能看图的对话 AI，最好是平时就跟你聊天的那个。
+
+<p align="center"><img src="media/blind.gif" width="330" alt="四个你轮流来电，截一张发给能识图的 AI。静态图片与文字入口在下方。"></p>
+
+**先别删截图。** 等对面有了个小打算，把同一张图发回原对话。只有对面过了三天。听听你说的话改变了什么。想再往后听，继续重发。
+
+只收到图片介绍就补一句 **「接听。按图演，只说第一句。」** 重拨没接上就说 **「三天后重拨，接着上次的约定。」** 不方便截图就选下方分机，复制开局词也能玩。也可以保存[单文件版](OTHERLINE.html?raw=true)在浏览器里打开，点「盲接」，按住听铃，松手揭晓。
+
+| 分机与开局词 | 对面想问的事 | 原图 |
+| --- | --- | --- |
+${stops(0)}
+
+分机号只用来区分来电。二维码只指向本仓库对应的通用开局词。卡片不带任何玩家资料。发送前请裁掉平台通知等不想分享的内容。三天只在虚构故事里流逝。跨对话请用长版「存档」和[续聊便签](README.md#把电话带走)。
+
+## English
+
+**Pick something within reach.** Save a card below and send it to an AI that understands images. If it describes the picture, say “Answer the call on this card. Just the opening line.” Once you’ve talked, send the same card in the same chat or say “Redial in three days”. Only their clock moves. Listen for one thing your call changed.
+
+| Extension & prompt | Your caller | Image |
+| --- | --- | --- |
+${stops(1)}
+
+If the chat can’t read images or links, copy the text from the matching extension. The QR opens its bilingual page. No personal data is in the card. Crop unwanted notifications before sending a screenshot. This is a fictional text game. For a different chat, use the full prompt and a reviewed save note.
+`);
+
 const refs=[];
 for(const [lang,suffix] of [[0,''],[1,'-en']]){
  for(const id of [...contacts.ids,'menu'])refs.push('['+id+suffix+']: '+contacts.launch(lang,id));
@@ -38,7 +100,13 @@ write('README.md',`# 异时来电  /  OTHERLINE
 
 **[▶ 三天后 · 49 秒](web/film.mp4)**　·　[English](#english)　·　ChatGPT [接通一年前的我][past]
 
-如果你告诉一年前的自己，明天会后悔什么，三天后再打过去，接电话的还是过去的你吗？
+### [盲接 · 截到谁，就接谁](BLIND.md)
+
+在[这段短片](media/blind.mp4?raw=true)里随手截一帧，发给能看图的 AI。挑件手边的东西聊聊。**别删那张截图。再发一次，只有电话那头过了三天。**
+
+[四张来电图和分机链接](BLIND.md)　·　[按住听铃，松手盲接](OTHERLINE.html?raw=true)（下载后用浏览器打开）
+
+### 直接打给一年前的自己
 
 **复制下面整段，发给最懂你的对话 AI。** 不用它打开链接。有旧对话就用旧对话，第一次聊也能玩。
 
@@ -94,6 +162,8 @@ ${scene}
 </details>
 
 ## English
+
+**[Blind call](BLIND.md#english)** · Screenshot a caller and send the picture to an AI that can read images. Talk about something within reach. Send the same picture again in that chat to hear what happened three days later. If the chat describes the picture, add “Play the call on this card, one opening line only.”
 
 **Copy the [opening](CALL.en.md) or the [four contacts](CONTACTS.en.md) into a conversational AI that can follow a role over multiple turns.** Use a chat that knows you well, or share one clue as you play. No link access needed.
 

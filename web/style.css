@@ -307,3 +307,68 @@ html[lang=en] .identity h2{letter-spacing:-.04em}
  .under-call{margin-top:3px}
  .book{padding-bottom:max(3px,env(safe-area-inset-bottom))}
 }
+
+/* Blind call */
+.book-nav #blind{color:#d9fcf9;font-weight:600;gap:6px}
+#blind svg{width:18px;height:18px;stroke-width:2.4;filter:drop-shadow(0 0 5px #8ff9ed4d)}
+@media(max-width:440px){
+ .book-nav{gap:8px;justify-content:space-evenly}
+ .book-nav button+button:before{left:-5px}
+ .book-nav .mini{padding:0 4px}
+ html[lang=en] .book-nav .mini{font-size:13px;padding:0 2px}
+}
+@media(max-width:350px){
+ .book-nav{gap:4px}
+ .book-nav button+button:before{display:none}
+ .book-nav .mini{padding:0 2px;font-size:13px}
+ html[lang=en] .book-nav .mini{font-size:12px}
+}
+dialog:has(.blind-dial){background:radial-gradient(ellipse at 50% 53%,#162738,transparent 63%),linear-gradient(160deg,#111b28,#080d16)}
+.blind-dial{text-align:center;padding-block:1svh 2svh;text-wrap:balance}
+.panel .blind-dial h3{font-size:clamp(21px,6.5vw,29px);font-weight:530;margin:0 0 8px}
+#blindHint{max-width:23em;margin:auto}
+.receiver{position:relative;display:grid;place-items:center;width:clamp(152px,min(53vw,31svh),235px);aspect-ratio:1;border-radius:50%;margin:clamp(25px,5svh,56px) auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;isolation:isolate;background:repeating-conic-gradient(#d5fdff57 0 .7deg,transparent 1deg 5deg)}
+.receiver:before,.receiver:after,.rotor,.rotor i{content:'';position:absolute;border-radius:50%;pointer-events:none}
+.receiver:before{inset:6%;background:radial-gradient(#193548,#0b1420);border:1px solid #d4f9ff52}
+.receiver:after{inset:21%;background:linear-gradient(145deg,#e4fff9,#74eddd);box-shadow:0 0 0 10px #94fce90a,0 0 36px #5afad738,inset 0 -4px 9px #21525342}
+.receiver svg{color:#092b31;width:23%;height:23%;z-index:1;animation:ring 3.1s infinite}
+.rotor{inset:-4%}
+.rotor i{inset:0;transform:rotate(var(--angle));background:conic-gradient(currentColor,transparent 78deg);-webkit-mask:radial-gradient(closest-side,transparent 96%,black 97%);mask:radial-gradient(closest-side,transparent 96%,black 97%);filter:drop-shadow(0 0 5px currentColor)}
+.rotor i:nth-child(1){--angle:0deg;color:#cab5ff}
+.rotor i:nth-child(2){--angle:90deg;color:#8ff9ed}
+.rotor i:nth-child(3){--angle:180deg;color:#ffbb76}
+.rotor i:nth-child(4){--angle:270deg;color:#ff8fa8}
+.receiver[data-ringing=true] .rotor{animation:turnDial 1s steps(20) infinite}
+.receiver[data-ringing=true]:after{animation:answerPulse 1s infinite alternate;background:#e2fff8}
+.receiver[data-ringing=true] svg{animation-duration:1.1s}
+@keyframes turnDial{to{transform:rotate(360deg)}}
+@keyframes answerPulse{0%{box-shadow:0 0 42px #cab5ff99}33%{box-shadow:0 0 42px #8ff9ed99}66%{box-shadow:0 0 42px #ffbb7699}100%{box-shadow:0 0 42px #ff8fa899}}
+#blindStatus{display:block;font-size:18px;margin-bottom:4px;color:var(--ice)}
+.blind-stamp{font:500 15px var(--mono);margin-right:12px}
+#sheet:has(.blind-result){max-height:96svh}
+#sheet:has(.blind-result) .modalhead{margin-bottom:12px}
+#sheet:has(.blind-result) h2{font-size:21px;outline:none}
+.blind-result,.blind-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;text-align:center;text-wrap:pretty}
+#blindCard{max-width:100%;width:clamp(155px,22svh,250px);aspect-ratio:9/16;justify-self:center;box-shadow:0 0 42px color-mix(in srgb,var(--tone) 12%,transparent);border-radius:10px;outline:1px solid #ffffff25;-webkit-touch-callout:default}
+.blind-actions{gap:9px}
+.panel .blind-actions p:not(.fine){font-size:14px;line-height:1.5}
+.panel .blind-actions p.blind-hook{color:var(--tone);font-size:17px;text-wrap:balance}
+.blind-actions .split>*{padding:10px 5px;min-height:48px;gap:6px;font-size:15px}
+.blind-actions .fine{color:#b2c3d2;line-height:1.55}
+.blind-actions #manual summary{justify-content:center}
+#blindAgain{justify-self:center;color:var(--tone)}
+@media(min-width:620px){
+ #sheet:has(.blind-result){width:min(740px,94vw)}
+ .blind-result{grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:28px;align-items:center}
+ #blindCard{width:min(100%,35svh)}
+ .blind-actions{gap:14px;text-align:left}
+ .panel .blind-actions p.blind-hook{font-size:20px}
+ .panel .blind-actions p:not(.fine,.blind-hook){font-size:16px}
+ .blind-actions .fine{font-size:14px}
+}
+@media(max-width:350px){
+ .blind-actions .split>*{font-size:14px}
+ .blind-actions .split svg{display:none}
+ .blind-stamp{font-size:13px;margin-right:7px}
+ #sheet:has(.blind-result) h2{font-size:18px}
+}

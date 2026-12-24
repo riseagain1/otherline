@@ -20,6 +20,8 @@ const arts={
  mute:'<path d="M11 4 5.5 9H2v6h3.5l5.5 5zM16 9l6 6M22 9l-6 6"/>',
  stack:'<path d="M3 5h18M3 12h12M3 19h8"/> <circle cx="19" cy="17" r="2.7"/>',
  log:'<path d="M3 4v5h5M3 9a9 9 0 1 1 .8 8M12 7v6l3 1"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+ orbit:'<path stroke="#cab5ff" d="M2.4 10A10 10 0 0 1 10 2.4"/><path stroke="#8ff9ed" d="M14 2.4A10 10 0 0 1 21.6 10"/><path stroke="#ffbb76" d="M21.6 14A10 10 0 0 1 14 21.6"/><path stroke="#ff8fa8" d="M10 21.6A10 10 0 0 1 2.4 14"/><circle fill="currentColor" stroke="none" cx="12" cy="12" r="3"/>',
  rewind:'<path d="M3 4v6h6M3 10l6-5a7.8 7.8 0 1 1-1 13"/>',
  prism:'<path d="M12 2c.7 6.9 3.1 9.3 10 10-6.9.7-9.3 3.1-10 10-.7-6.9-3.1-9.3-10-10C8.9 11.3 11.3 8.9 12 2Z"/><path d="M20 2v4M18 4h4"/>',
  share:'<path d="M12 15V2m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/>',
@@ -49,10 +51,11 @@ function ping(hz=600,long=.24){
 const showFilm=true;
 const tracks={door:'door.mp3',ring:'ring.mp3',booth:'booth.mp3'};
 function silence(){if(fx){fx.pause();fx=null}}
-function play(id,rate=1){
+function play(id,rate=1,fallback=true){
  silence();if(!sound)return;
  fx=new Audio(tracks[id]);fx.volume=.58;fx.playbackRate=rate;
- fx.play().catch(()=>ping(430))
+ const clip=fx;
+ clip.play().catch(()=>{if(fallback&&fx===clip)ping(430)})
 }
 function header(){
  document.documentElement.lang=tr('zh-CN','en');$('lang').textContent=tr('EN','中');
@@ -60,13 +63,15 @@ function header(){
  label($('audio'),sound?tr('静音','Mute'):tr('开启音效','Enable sound'));label($('home'),tr('回到通讯录','Back to contacts'));
  $('archive').innerHTML=icon('stack');label($('archive'),tr('结局收藏与玩法','Collection and how to play'))
 }
+let cancelBlind=null;
 function modal(title,content){
+ cancelBlind?.();
  $('inner').innerHTML='<div class="modalhead"><h2 id="sheetTitle">'+title+'</h2>'+btn('close',icon('close'),'x')+'</div><div class="panel">'+content+'</div>';
  label($('close'),tr('关闭','Close'));bind('close',()=>sheet.close());
  if(!sheet.open)sheet.showModal();sheet.scrollTop=0
 }
 sheet.onclick=e=>{if(e.target===sheet)sheet.close()};
-sheet.addEventListener('close',()=>{if(!sheet.open)$('inner').replaceChildren()});
+sheet.addEventListener('close',()=>{if(!sheet.open){cancelBlind?.();$('inner').replaceChildren()}});
 function display(){
  if(state!=='home'){hero=null;document.body.dataset.book='off'}
  header();document.body.dataset.state=state;
@@ -103,7 +108,7 @@ function showDirectory(){
  '<a class="link" id="dial" aria-describedby="memoryInfo"'+external+' href="'+directory.launch(lang,active)+'">'+icon('phone')+chatShortcut()+'</a>'+
  (note?btn('resumeSaved',tr('带便签重拨','Redial with note'),'link'):'')+
  btn('notes',note?tr('管理便签','Edit note'):icon('log')+tr('续聊便签','Call note'),'link')+'</div></div></div>'+
- '<nav class="book-nav" aria-label="'+tr('更多玩法','More ways to play')+'">'+btn('personal',tr('双线剧情','Two futures'),'mini')+btn('stories',tr('离线故事','Stories'),'mini')+btn('receipt',tr('做回执','Receipt'),'mini')+'</nav></section>';
+ '<nav class="book-nav" aria-label="'+tr('更多玩法','More ways to play')+'">'+btn('blind',icon('orbit')+tr('盲接','Blind call'),'mini')+btn('personal',tr('双线剧情','Two futures'),'mini')+btn('stories',tr('离线故事','Stories'),'mini')+btn('receipt',tr('做回执','Receipt'),'mini')+'</nav></section>';
  hero=$('portrait').getContext('2d');
  for(const id of directory.ids){
   window.portraits.paint($('avatar-'+id).getContext('2d'),id,2,true);
@@ -113,6 +118,7 @@ function showDirectory(){
   })
  }
  bind('guide',guide);bind('notes',editNote);
+ bind('blind',()=>blindDial());
  bind('personal',personal);bind('receipt',importer);
  bind('stories',()=>{offline=true;display()});
  bind('dial',()=>afterDial(true));
@@ -124,6 +130,81 @@ function showDirectory(){
   if(current)resumeNote(current.note);
   else editNote()
  })
+}
+function blindDial(previous){
+ const ready=sound?tr('按住听铃，松手接通','Hold to ring, release to answer'):tr('按住，松手接通 · 已静音','Hold, then release to answer · Muted');
+ modal(tr('盲接','Blind call'),
+  '<div class="blind-dial"><h3>'+tr('这次，哪个你会接？','Which you will pick up?')+'</h3>'+
+  '<p id="blindHint">'+tr('先选一件手边的东西。等电话接通，把它说给另一个你听。','Pick something within reach. When the line opens, tell your other self about it.')+'</p>'+
+  btn('hold','<span class="rotor" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'+icon('phone'),'receiver')+
+  '<b id="blindStatus" role="status">'+ready+'</b><p class="fine">'+tr('也可以轻点接听','A tap works too.')+'</p></div>');
+ const hold=$('hold'),status=$('blindStatus');
+ label(hold,tr('接听随机来电','Answer a random call'));
+ hold.setAttribute('aria-describedby','blindHint blindStatus');
+ hold.focus({preventScroll:true});
+ let source=null,start,timer;
+ function reset(){
+  clearTimeout(timer);cancelBlind=null;
+  source=null;hold.dataset.ringing='false';status.textContent=ready;
+  silence()
+ }
+ function press(input){
+  if(source!==null||!sheet.open||$('hold')!==hold||document.hidden)return;
+  source=input;start=performance.now();cancelBlind=reset;
+  hold.dataset.ringing='true';status.textContent=tr('松手接通','Release to answer');
+  play('ring',1,false)
+ }
+ function release(input){
+  if(source!==input)return;
+  source='released';status.textContent=tr('正在接通…','Connecting…');
+  function answer(){
+   if(source!=='released')return;
+   reset();
+   if(!sheet.open||$('hold')!==hold||document.hidden)return;
+   const ids=directory.ids.filter(id=>id!==previous);
+   blindReveal(ids[Math.floor(Math.random()*ids.length)])
+  }
+  // Let a quick tap sound briefly, without adding a delay to a long hold.
+  const wait=550-(performance.now()-start);
+  if(lowMotion.matches||wait<=0)answer();
+  else timer=setTimeout(answer,wait)
+ }
+ hold.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  hold.setPointerCapture(e.pointerId);press(e.pointerId)
+ };
+ hold.onpointerup=e=>release(e.pointerId);
+ hold.onlostpointercapture=hold.onpointercancel=e=>{if(source===e.pointerId)reset()};
+ hold.oncontextmenu=e=>e.preventDefault();
+ hold.onkeydown=e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  e.preventDefault();if(!e.repeat)press(e.key)
+ };
+ hold.onkeyup=e=>release(e.key);
+ hold.onblur=()=>{if(source===' '||source==='Enter')reset()};
+ // Screen readers and browsers without Pointer Events use native activation.
+ hold.onclick=e=>{if(!e.detail||!window.PointerEvent){press('tap');release('tap')}}
+}
+function blindReveal(id){
+ const {cards,prompt,paint}=window.blindCall,card=cards[id],contact=directory.list[id];
+ const name=loc(contact.label),hook=loc(card.hook);
+ const canvas=document.createElement('canvas');
+ canvas.width=1080;canvas.height=1920;paint(canvas,lang,id);
+ const image=canvas.toDataURL('image/jpeg',.96);
+ modal('<span class="blind-stamp" style="color:'+contact.tint+'">'+esc(card.stamp)+'</span>'+esc(name),
+  '<div class="blind-result" style="--tone:'+contact.tint+'">'+
+  '<img id="blindCard" class="arrive" alt="'+esc(name+' · '+hook)+'">'+
+  '<div class="blind-actions"><p class="blind-hook">'+esc(hook)+'</p>'+
+  '<p>'+tr('截图或存图，发给能看图的 AI。也可以把开局词粘贴到你选的 AI 对话里。','Send the image or a screenshot to an AI that can read it, or paste the prompt into your preferred AI chat.')+'</p>'+
+  '<div class="split"><a id="saveBlind" class="primary" download="OTHERLINE-'+card.code+'-'+tr('zh','en')+'.jpg">'+icon('download')+tr('保存来电图','Save image')+'</a>'+
+  btn('copy',icon('copy')+tr('复制开局词','Copy prompt'))+'</div>'+
+  '<p class="fine">'+tr('聊聊手边那件东西。聊完，在原对话再发一次这张图，或说「三天后重拨」。那边就过了三天。','Tell them about the object you picked. Then resend this image in the same chat or say “Redial in three days”. Three days will have passed for them.')+'</p>'+
+  promptDetails()+btn('blindAgain',icon('rewind')+tr('再盲接一次','Try another call'),'mini')+'</div></div>');
+ $('saveBlind').href=$('blindCard').src=image;
+ $('raw').value=prompt(lang,id);wireCopy();
+ bind('blindAgain',()=>blindDial(id));
+ const title=$('sheetTitle');
+ title.setAttribute('tabindex','-1');title.focus({preventScroll:true})
 }
 // Never interpolate a saved note here, even when a resume button is visible.
 async function copyForChat(familiar){
@@ -368,7 +449,10 @@ function shelf(){
  bind('erase',()=>{modal(tr('清除所有结局？','Clear all endings?'),'<p>'+tr('清除后需要重玩才能解锁。','Replay to find them again.')+'</p><div class="split">'+btn('no',tr('取消','Cancel'))+btn('yes',tr('清除','Clear'))+'</div>');bind('no',shelf);bind('yes',()=>{found=[];remember();shelf()})})
 }
 function copyPanel(label=tr('复制完整开局词','Copy full prompt')){
- return btn('copy',icon('copy')+label,'primary')+'<div id="feedback" role="status"></div><details id="manual"><summary>'+tr('查看完整开局词','Read the full prompt')+'</summary><textarea id="raw" autocomplete="off" spellcheck="false" aria-label="'+tr('开局词','Prompt')+'" readonly></textarea></details>'
+ return btn('copy',icon('copy')+label,'primary')+promptDetails()
+}
+function promptDetails(){
+ return '<div id="feedback" role="status"></div><details id="manual"><summary>'+tr('查看完整开局词','Read the full prompt')+'</summary><textarea id="raw" autocomplete="off" spellcheck="false" aria-label="'+tr('开局词','Prompt')+'" readonly></textarea></details>'
 }
 function selectPrompt(){
  const raw=$('raw');
@@ -529,7 +613,9 @@ function poster(title,quote,source,editable=false){
 bind('audio',()=>{sound=!sound;remember();header();if(!sound)silence();else if(state==='home')play('ring');else ping()});
 bind('lang',()=>{lang=1-lang;remember();display()});
 bind('archive',shelf);bind('home',()=>{offline=false;hang()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)silence()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelBlind?.();silence()}});
+window.addEventListener('blur',()=>cancelBlind?.());
+window.addEventListener('pagehide',()=>cancelBlind?.());
 document.addEventListener('keydown',e=>{
  if(sheet.open||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
  if(state==='call'&&/^[123]$/.test(e.key))$('ch'+(e.key-1))?.click();

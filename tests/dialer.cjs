@@ -44,18 +44,18 @@ function dialer(lang=0){
    this.children=[];this.textContent='';this.markup=''
   }
   showModal(){this.open=true}
-  close(){this.open=false;get('inner').replaceChildren()}
+  close(){this.open=false;this.listeners?.close?.();get('inner').replaceChildren()}
   setAttribute(key,value){this[key]=value}
   removeAttribute(key){delete this[key]}
   getContext(){return {}}
   focus(){}
   select(){this.selected=true}
   setSelectionRange(start,end){this.range=[start,end]}
-  addEventListener(){}
+  addEventListener(type,fn,options){if(!options?.once)(this.listeners??={})[type]=fn}
  }
  for(const id of ['home','app','inner','sheet','audio','archive','lang','signal','notice'])new Field(id);
  const env={
-  document:{body:new Field('body'),documentElement:{},getElementById:get,addEventListener(){}},
+  document:{body:new Field('body'),documentElement:{},getElementById:get,addEventListener:Field.prototype.addEventListener},
   localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
   setTimeout(){},clearTimeout(){},matchMedia:()=>({matches:true}),performance,portraits:{paint(){}},navigator:{},
   requestAnimationFrame(){},scrollTo(){},addEventListener(){}
@@ -584,5 +584,118 @@ test('a paste with two valid notes cannot silently change the active branch or b
   type('inNote','OL2|past|one day');
   assert.equal(get('editNote').value,'one day');
   assert.equal(get('resume').disabled,false)
+ }
+});
+
+function blindSetup(lang){
+ const d=dialer(lang),{env}=d;
+ const clips=[],calls=[],writes=[];
+ env.Audio=class {
+  constructor(path){assert.equal(path,'ring.mp3');clips.push(this)}
+  play(){return Promise.resolve()}
+  pause(){this.paused=true}
+ };
+ env.navigator.clipboard={writeText:async text=>writes.push(text)};
+ env.document.createElement=tag=>{
+  assert.equal(tag,'canvas');
+  return {toDataURL(type){
+   assert.equal(type,'image/jpeg');
+   return 'data:image/jpeg;base64,TEST'
+  }}
+ };
+ env.blindCall={
+  cards:Object.fromEntries(env.contacts.ids.map(id=>[id,{code:'2359',stamp:'23:59',hook:['线索'+id,'hook '+id]}])),
+  paint(canvas,l,id){
+   assert.equal(l,lang);assert.equal(canvas.width,1080);assert.equal(canvas.height,1920);
+   calls.push(id)
+  },
+  prompt:(l,id)=>'full text '+l+' '+id
+ };
+ return {...d,calls,clips,writes}
+}
+
+test('blind calls reveal all four cards and only copy on request, without changing a contact or its note',async()=>{
+ for(const lang of [0,1]){
+  const {click,get,env,calls,clips,storage,writes}=blindSetup(lang);
+  click('pick-other');env.callMemory.put('past','PRIVATE-CALL');
+  const original=[...storage],href=get('dial').href;
+  assert.match(get('app').markup,lang?/Blind call/:/盲接/);
+  for(const [n,id] of env.contacts.ids.entries()){
+   vm.runInContext('Math.random=()=>'+(n+.5)/4,env);
+   click('blind');
+   assert.ok(get('hold')&&!get('blindCard'));
+   click('hold');
+   assert.equal(calls.at(-1),id);
+   assert.ok(clips.at(-1).paused);
+   assert.equal(get('blindCard').src,get('saveBlind').href);
+   assert.ok(get('saveBlind').href.startsWith('data:image/jpeg'));
+   assert.ok(get('inner').markup.includes(env.contacts.list[id].label[lang]));
+   assert.ok(get('inner').markup.includes(env.blindCall.cards[id].hook[lang]));
+   assert.match(get('inner').markup,lang?/same chat.*Redial in three days/:/原对话.*三天后重拨/);
+   assert.equal(writes.length,n);
+   await click('copy');
+   assert.equal(writes.at(-1),env.blindCall.prompt(lang,id));
+   click('close');
+   assert.equal(get('dial').href,href)
+  }
+  click('blind');click('hold');click('blindAgain');click('hold');
+  assert.notEqual(calls.at(-1),calls.at(-2));
+  delete env.navigator.clipboard;
+  await click('copy');
+  assert.ok(get('manual').open&&get('raw').selected);
+  assert.equal(get('raw').value,env.blindCall.prompt(lang,calls.at(-1)));
+  assert.deepEqual([...storage],original)
+ }
+});
+
+test('blind dial stops on blur, dismissal, pointer cancellation and visibility loss, and respects mute',()=>{
+ const {get,click,env,calls,clips}=blindSetup(0);
+ const event={isPrimary:true,pointerId:6,button:0};
+ click('blind');
+ let hold=get('hold');
+ hold.setPointerCapture=()=>{};
+ hold.onpointerdown(event);assert.equal(hold.dataset.ringing,'true');
+ hold.onpointercancel(event);hold.onpointerup(event);
+ assert.ok(clips.at(-1).paused);
+ hold.onpointerdown(event);click('close');hold.onpointerup(event);
+ assert.ok(clips.at(-1).paused);
+ click('blind');hold=get('hold');
+ const key={key:'Enter',preventDefault(){}};
+ hold.onkeydown(key);hold.onblur();hold.onkeyup(key);
+ assert.ok(clips.at(-1).paused);
+ hold.onkeydown(key);env.document.hidden=true;
+ env.document.listeners.visibilitychange();env.document.hidden=false;
+ hold.onkeyup(key);
+ assert.ok(clips.at(-1).paused);assert.deepEqual(calls,[]);
+ hold.onkeydown(key);hold.onkeyup(key);assert.equal(calls.length,1);
+ click('close');click('audio');click('blind');
+ key.key=' ';hold=get('hold');hold.onkeydown(key);hold.onkeyup(key);
+ assert.equal(clips.length,5);assert.equal(calls.length,2)
+});
+
+test('a short tap can only reveal once and pending timers are cleared on close or backgrounding',()=>{
+ const {get,click,env,calls,clips}=blindSetup(1);
+ vm.runInContext('lowMotion.matches=false',env);
+ const timers=new Set();
+ env.setTimeout=fn=>{timers.add(fn);return fn};
+ env.clearTimeout=fn=>timers.delete(fn);
+ for(const action of ['close','hide','release']){
+  click('blind');
+  const hold=get('hold'),event={isPrimary:true,pointerId:4,button:0};
+  hold.setPointerCapture=()=>{};
+  hold.onpointerdown(event);hold.onpointerup(event);hold.onlostpointercapture(event);
+  click('hold');
+  assert.equal(timers.size,1);
+  const [timer]=timers;
+  if(action==='close')click('close');
+  if(action==='hide'){
+   env.document.hidden=true;env.document.listeners.visibilitychange();
+   env.document.hidden=false;click('close')
+  }
+  if(action==='release')timer();
+  assert.ok(clips.at(-1).paused);
+  assert.equal(timers.size,0);
+  timer();
+  assert.equal(calls.length,action==='release'?1:0)
  }
 });
