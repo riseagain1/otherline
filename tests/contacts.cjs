@@ -12,6 +12,7 @@ test('real contact links are bilingual and use only the public dial settings',()
   assert.equal(to.origin,'https://chatgpt.com');
   assert.equal(prompt,c.quick(lang,id,familiar));
   assert.equal(prompt.includes(lang?'Familiar mode':'熟人模式'),familiar);
+  assert.ok(prompt.includes(lang?'AS that contact':'你只演新接听者'));
   assert.ok(prompt.includes('OL2')&&prompt.includes('OL1'));
   if(!familiar)assert.ok(doc.includes(']('+url+')'));
   links.add(url)
