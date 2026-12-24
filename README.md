@@ -11,7 +11,7 @@
 点上方「接通」，或者把下面这一行发给平时陪你聊天的 ChatGPT。你知道后来发生了什么。要不要剧透，随你。
 
 ```text
-请接通一年前的我，只说电话那头的第一句。 https://github.com/riseagain1/otherline/blob/main/CALL.md
+请玩这通电话。你是一年前的我，直接问我一句。 https://github.com/riseagain1/otherline/blob/main/call/past.md
 ```
 
 默认请 ChatGPT 充分参考当前能用的长期记忆和对话。过去的你按当时的想法猜，未来的你从今天的生活往下走。你们可以争，可以聊废话，想换话题就换。
@@ -24,7 +24,7 @@
 | [![十年后的我](media/contact-decade.jpg)][decade] | [![另一条路的我](media/contact-other.jpg)][other] |
 | 「接我电话前一分钟，你在干嘛？」 | 「那年我退了票。你下车以后，第一个电话打给了谁？」 |
 
-点头像也能拨号。文字停在输入框就点发送。也可以只发[第一通电话的链接](https://github.com/riseagain1/otherline/blob/main/CALL.md)。如果它只介绍了文件，补一句「接通，只说第一句」。读不到文件，就复制[第一通电话](CALL.md)或[完整通讯录](CONTACTS.zh.md)的正文。
+点头像也能拨号。文字停在输入框就点发送。也可以只发[这条链接](https://github.com/riseagain1/otherline/blob/main/call/past.md)。如果它只介绍了文件，补一句「接通，只说第一句」。读不到文件，就复制[第一通电话](https://github.com/riseagain1/otherline/blob/main/CALL.md)或[完整通讯录](CONTACTS.zh.md)的正文。
 
 <details>
 <summary>换个人接，或者下次再打</summary>

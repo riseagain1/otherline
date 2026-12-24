@@ -39,4 +39,4 @@
 
 ## 真实入口
 
-另开空白对话，单发 [拨号链接](https://github.com/riseagain1/otherline/blob/main/CALL.md)。再另开对话，发 README 中含有接通请求的完整一行。分别记录是否能读取、是否先介绍规则、第一句是否直接接话。只记录非敏感观察，不让模拟对话冒充真实用户反馈。
+另开空白对话，单发 [拨号链接](https://github.com/riseagain1/otherline/blob/main/call/past.md)。再另开对话，发 README 中含有接通请求的完整一行。分别记录是否能读取、是否先介绍规则、第一句是否直接接话。只记录非敏感观察，不让模拟对话冒充真实用户反馈。

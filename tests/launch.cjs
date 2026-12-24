@@ -93,3 +93,17 @@ test('the browser and bundled builds install contact presets before the full scr
   for(const lang of [0,1])assert.equal(env.window.OTHERLINE.invitation(lang),OTHERLINE.invitation(lang))
  }
 });
+
+test('the short share link keeps the player in the present and the receiver in the past',()=>{
+ const scene=file('call/past.md'),readme=file('README.md');
+ const {contacts}=require('../web/contacts.js');
+ assert.match(scene,/玩家在今天，ChatGPT 只扮演一年前的玩家/);
+ assert.match(scene,/可见的长期记忆.*时间不明的事连猜也别偷用/);
+ assert.ok(scene.includes(contacts.limits[0])&&scene.includes(contacts.list.past.line[0]));
+ assert.match(scene,/OL2\|past\|.*next.*decade.*other.*OL1\|/);
+ assert.ok(scene.length<500);
+ const url='https://github.com/riseagain1/otherline/blob/main/call/past.md';
+ assert.ok(readme.includes('你是一年前的我，直接问我一句。 '+url));
+ assert.ok(readme.includes(']('+url+')'));
+ assert.doesNotMatch(scene,/只使用本局|熟人模式|不像我|更像我|联系人名|^#|^\d+\./m)
+});

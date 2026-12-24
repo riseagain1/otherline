@@ -10,6 +10,20 @@ for(const [lang,i] of [['zh',0],['en',1]]){
 }
 write('CALL.md',OTHERLINE.invitation(0));
 write('CALL.en.md',OTHERLINE.invitation(1));
+fs.mkdirSync(dir+'call',{recursive:true});
+// The shareable scene has one speaker. Keep CALL.md as the longer, compatible version.
+const past=contacts.list.past.line[0];
+write('call/past.md',`玩家说「喂？我是明年的你。这一年发生的事，你肯定猜不到。」
+
+这通中文虚构电话里，玩家在今天，ChatGPT 只扮演一年前的玩家。接起电话就说一句对白，等玩家接话。
+
+充分结合 ChatGPT 可见的长期记忆和对话。按一年前的脾气，挑当时正等结果、又很有自己想法的一件事问。只知道那时已知的事，后来的事和时间不明的事连猜也别偷用。没线索才说「${past}」
+
+听见意外可以不信，抓住最想不通的细节。让玩家慢慢剧透。每次一两句口语，别讲玩法、总结或说教。保护隐私。${contacts.limits[0]}计划不等于结果。
+
+玩家要求才转接一年后、十年后或另一条路的自己。只演新接听者，未来的得失和代价要讲得通，私聊不串台。重拨接着聊。传话只带原句。存档用 OL2|past|本通悬念，转接后用 next、decade 或 other。挂断用 OL1|标题|本通玩家原话。退出即停。
+
+一年前的我接起电话，开口就问——`);
 const refs=[];
 for(const [lang,suffix] of [[0,''],[1,'-en']]){
  for(const id of [...contacts.ids,'menu'])refs.push('['+id+suffix+']: '+contacts.launch(lang,id));
@@ -30,7 +44,7 @@ write('README.md',`# 异时来电  /  OTHERLINE
 点上方「接通」，或者把下面这一行发给平时陪你聊天的 ChatGPT。你知道后来发生了什么。要不要剧透，随你。
 
 \`\`\`text
-请接通一年前的我，只说电话那头的第一句。 https://github.com/riseagain1/otherline/blob/main/CALL.md
+请玩这通电话。你是一年前的我，直接问我一句。 https://github.com/riseagain1/otherline/blob/main/call/past.md
 \`\`\`
 
 默认请 ChatGPT 充分参考当前能用的长期记忆和对话。过去的你按当时的想法猜，未来的你从今天的生活往下走。你们可以争，可以聊废话，想换话题就换。
@@ -43,7 +57,7 @@ write('README.md',`# 异时来电  /  OTHERLINE
 | ${card('decade')} | ${card('other')} |
 | 「接我电话前一分钟，你在干嘛？」 | 「那年我退了票。你下车以后，第一个电话打给了谁？」 |
 
-点头像也能拨号。文字停在输入框就点发送。也可以只发[第一通电话的链接](https://github.com/riseagain1/otherline/blob/main/CALL.md)。如果它只介绍了文件，补一句「接通，只说第一句」。读不到文件，就复制[第一通电话](CALL.md)或[完整通讯录](CONTACTS.zh.md)的正文。
+点头像也能拨号。文字停在输入框就点发送。也可以只发[这条链接](https://github.com/riseagain1/otherline/blob/main/call/past.md)。如果它只介绍了文件，补一句「接通，只说第一句」。读不到文件，就复制[第一通电话](https://github.com/riseagain1/otherline/blob/main/CALL.md)或[完整通讯录](CONTACTS.zh.md)的正文。
 
 <details>
 <summary>换个人接，或者下次再打</summary>
