@@ -97,7 +97,7 @@ details textarea{font-size:14px;min-height:140px}button.copy{color:var(--tone);f
 .shelf button{min-height:57px;padding:10px;border:1px solid #ffffff26;border-radius:13px;color:var(--tone);font-size:15px}
 .shelf button:disabled{color:var(--dim)}
 .danger{color:#ff9394;align-self:center}
-#notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:90%;background:#e2f8f4;color:#0e292c;padding:12px 18px;border-radius:12px;font-size:14px;z-index:99}
+#notice{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));width:max-content;text-align:center;pointer-events:none;left:50%;transform:translateX(-50%);max-width:90%;background:#e2f8f4;color:#0e292c;padding:12px 18px;border-radius:12px;font-size:14px;z-index:99}
 #notice:empty{display:none}
 #poster{width:min(78%,288px);margin:auto;border-radius:12px;display:block}
 .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -210,7 +210,10 @@ html[lang=en] .identity h2{letter-spacing:-.04em}
 #memoryInfo{font-size:13px;line-height:1.5;color:var(--dim);text-wrap:balance;margin-bottom:14px}
 .dial{border-radius:32px;min-height:58px;font-size:18px;box-shadow:0 0 0 6px color-mix(in srgb,var(--tone) 5%,transparent),0 3px 32px color-mix(in srgb,var(--tone) 9%,transparent)}
 .dial svg{animation:ring 4.3s infinite}
-.under-call{margin-top:12px;justify-content:center;gap:clamp(14px,5vw,32px)}
+.under-call{margin-top:12px;justify-content:center;gap:clamp(14px,5vw,32px);flex-wrap:wrap;row-gap:0}
+.under-call:has(#resumeSaved){column-gap:14px}
+.under-call:has(#resumeSaved) svg{display:none}
+.under-call:has(#resumeSaved) .link{font-size:14px}
 .under-call .link{color:#d1dae6;font-size:15px;gap:6px}
 .under-call .link:hover{color:var(--tone)}
 .book-nav{grid-column:1/-1;justify-content:center;width:100%;gap:15px;margin-top:22px}

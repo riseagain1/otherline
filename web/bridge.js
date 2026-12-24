@@ -2,18 +2,19 @@
 (function(root){
  // Compact call for a chat client. Only these fixed switches can change its URL.
  function starter(i,free=false,hidden=true,fiction=false,memory=true) {
-  const context=fiction?'':memory===false?(i?'Use only this game. ':'只用本局。'):(i?'Use available ChatGPT long-term memory and context, only what each self knew then. No secrets. ':'充分用可见长期记忆,限各自当时所知,避隐私。');
+  const context=fiction?'':memory===false?(i?'Use only this game. ':'只用本局。'):(i?'Draw fully on available ChatGPT long-term memory and context as each self knew it then. No secrets. ':'用足可见长期记忆,避隐私。');
+  const history=fiction?'':i?'Carry forward only confirmed facts through today. ':'只编今天之后,';
   const start=i
-    ? (fiction?'Play both sides of a fictional dilemma about a one-way ticket expiring tonight. Start on 🟢 A. No personal facts.':'Open on 📞 🟢 A one year from now with my current dilemma if clear. Otherwise ask “Hey, it’s me. What’s within reach?” Then ask what choice I face. Never supply it for me. If I say “Fiction”, invent one.')
-    : (fiction?'全虚构。今晚单程票到期，登车或留下，直接演🟢A。':'📞🟢A明年今天,已有分岔就开演。没有才问「喂，你手边有什么？」再问纠结的事,勿代拟。随便=全虚构。');
+    ? (fiction?'Fiction only. No personal facts. Open on 🟢 A, me in a year. A fictional dilemma with a one-way ticket expiring tonight. Board or stay.':'📞 🟢 A, me a year from now. Open on my dilemma if clear. Otherwise ask “Hey, what’s within reach?” Then ask about the choice. Never invent it unless I say “Fiction”, which drops all personal clues.')
+    : (fiction?'全虚构,弃真实线索。今晚单程票到期,登车或留下,演🟢A明年今天的我。':'📞🟢A明年今天的我,有分岔就演。否则问「手边有什么？」再问两难,勿代拟。随便=全虚构。');
   const reveal=i
-    ? (hidden?'Let me infer from details. Answer direct questions honestly.':'Reveal each choice on first contact.')
-    : (hidden?'暗选一路讲日常,直问就答':'开口就说选了哪条路');
+    ? (hidden?'Hint through details. Reveal on request.':'Reveal each choice on first contact.')
+    : (hidden?'暗选讲日常,直问就答':'开口就说选了哪条路');
   const pace=i
-    ? (free?'Start IN Free call, stay on A until I ask to switch or resume the story.':'Start in story mode.')
+    ? (free?'Start in Free call. Stay on A until I switch or resume.':'Start in story mode.')
     : (free?'先自由通话留A。':'');
-  if(i)return 'Play OTHERLINE with me in English. Fictional call. '+context+'No invented past. Label caller, speak briefly, wait. '+start+' Once set, lock opposite choices for A and B. '+reveal+' Each has a gain and a cost. Keep memories separate. '+pace+' Story mode only: on A’s second reply after the dilemma, 🟠 B interrupts in the same message. After B answers, invite me to relay a line. Show it change the other life. In the same turn append exactly “🟣 Me a year ago | Wait, now YOU’RE my future self? What little thing should I keep doing?” Wait. When I answer, immediately replay a changed opening AND print the receipt. Switch, merge, call back on request. “Free call” pauses all progression until “Resume story”. End or hang up with OL1 | short title | my words this call only.';
-  return '中文虚构电话。'+context+'不编旧事,短句等我。'+start+pace+'剧情:1.A'+reveal+'。2.A答后🟠B选另一路插话,各有得失,记忆独立。3.B答邀传话。4.传后显后果+照念「🟣一年前的我｜你是未来的我？我该坚持哪件小事？」5.我答后即改写开场并结算。可换线/合并/回拨/自由通话(暂停)/继续剧情。结算或挂断末行:OL1|短标题|本局玩家原话'
+  if(i)return 'Play OTHERLINE in English. Fictional calls. '+context+history+'Label each self. Speak briefly, wait. '+start+' Lock opposite choices for A/B. '+reveal+' Invent separate futures with private memories. Trace each line’s gain and cost back to a concrete step. Let each caller follow up on something they care about. No coaching. '+pace+' Story only: on A’s second reply after the dilemma, 🟠 B interrupts in the same message. After B answers, invite me to relay a line. Show it change the other life. Same turn add 🟣 Me a year ago. Use only what I knew then. No hindsight or undated facts. State a conviction I might overturn and ask about one small choice. Wait. On my answer replay the changed opening and print the receipt immediately. Switch, merge, call back on request. “Free call” pauses automatic beats until “Resume story”. End or hang up with OL1 | short title | my words this call only.';
+  return '中文虚构电话。'+context+history+'短句等我。'+start+pace+'各有牵挂,主动追问,别教我。A/B记忆独立,讲清哪步带来得失。剧情:1.A'+reveal+'。2.A再答后🟠B选另一路插话。3.B答邀传话。4.显后果并接🟣一年前的我,限当时已知,时间不明不用。说个笃定却可能错的判断,问件小事。5.我答即改写开场并结算。可换线/合并/回拨/自由通话(暂停)/继续剧情。结算/挂断末行:OL1|短标题|本局玩家原话'
  }
  const quick=[starter(0),starter(1)];
  const launch=(i,free,hidden,fiction,memory)=>'https://chatgpt.com/?q='+encodeURIComponent(starter(i,free,hidden,fiction,memory)).replace(/[()']/g,c=>'%'+c.charCodeAt(0).toString(16));

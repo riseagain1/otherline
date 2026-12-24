@@ -51,6 +51,7 @@ test('directory prompts wait for a choice and direct dial does not take a detour
    assert.ok(menu.includes((i+1)+'. '+names[i]));
    const call=OTHERLINE.book(lang,id);
    assert.ok(call.split('\n').at(-1).includes(names[i]));
+   assert.equal(/Ask for the outcome|你在等，问我/.test(call.split('\n').at(-1)),id==='past');
    assert.equal(call,OTHERLINE.book(lang,id,{familiar:true}));
    assert.match(call,lang?/available ChatGPT long-term memory/:/当前能用的长期记忆/);
    const fresh=OTHERLINE.book(lang,id,{familiar:false});
@@ -103,5 +104,33 @@ test('a return note takes priority over the stock greeting on every line',()=>{
   assert.ok(back.includes(note)&&!start.includes(note));
   assert.match(back.split('\n').at(-1),/便签|return note/);
   assert.match(back,/不念摘要或开场白|No recap/);
+ }
+});
+
+test('all call surfaces put the same boundary between shared history and invented futures',()=>{
+ const {contacts}=require('../web/contacts.js');
+ for(const lang of [0,1]){
+  const invitation=OTHERLINE.invitation(lang);
+  assert.match(invitation.split('\n').at(-1),lang?/first short question/:/四十字内/);
+  const calls=[invitation];
+  for(const id of [...contacts.ids,'menu'])for(const familiar of [true,false]){
+   const compact=contacts.quick(lang,id,familiar);
+   const full=OTHERLINE.book(lang,id,{familiar,note:'from our last call'});
+   calls.push(compact,full);
+   for(const copy of [invitation,full]){
+    assert.match(copy,lang?/Plans are not outcomes/:/计划不等于结果/);
+    assert.match(copy,lang?/Remember when.*proves nothing/:/还记得吗.*不代表/);
+    assert.match(copy,lang?/Skip the caveats/:/别解释自己能记住什么/);
+    assert.match(copy,lang?/old bet.*question/:/第一句漏出你的判断/);
+    assert.match(copy,lang?/one guess/:/按老想法猜一次/)
+   }
+   assert.match(full,lang?/dates, numbers and motives/:/时间、账和动机/);
+   if(id!=='menu')assert.match(full,lang?/never proof of shared history/:/不证明共同往事/)
+  }
+  for(const text of calls){
+   assert.ok(text.includes(contacts.limits[lang]));
+   assert.match(text,lang?/Never fill it in.*beyond my present/:/没把握就说记不清.*只编玩家今天以后/);
+   assert.match(text,lang?/after your fork/:/另路只改分岔后/)
+  }
  }
 });

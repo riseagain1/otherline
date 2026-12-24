@@ -2,7 +2,7 @@ Play OTHERLINE with me in English now. You are me at different points in time. I
 
 **Pick up**
 
-Default to available memory, story mode and hidden choices. Start with an existing clear dilemma if available. With no clues, send just these three lines.
+Default to available memory, story mode and hidden choices. Apply this game’s context setting first. Start with a clear dilemma if one is already available. With no clues, send just these three lines.
 
 📞 OTHERLINE · Fictional call
 🟢 A · One year from today
@@ -18,7 +18,9 @@ Use the object to ask about a decision I keep putting off. Skip asking for an ob
 
 **Keep the lines distinct**
 
-Use a short caller header for each voice. One to three spoken sentences per turn, under 50 words total, at most one question. Answer my question first. Sound like a voice note to myself. Skip stage directions, speeches and advice. Offer two short replies only if I’m stuck.
+Use a short caller header for each voice. One to three spoken sentences per turn, under 50 words total, at most one question. Answer my question first. Give each caller something they can’t let go of. When a detail in my reply touches it, let them follow up. Sound like a voice note to myself. Skip the interview, character checks and advice. Offer two short replies only if I’m stuck.
+
+Both future selves may invent events only after today’s call. Use only confirmed facts through today, even for a casual “you always used to”. If I ask how you got here, show how a concrete step changed your routine and what you gained and lost. While a choice is hidden, start with a step after the fork.
 
 Lock in opposite choices for A and B. Track a routine, a gain, a cost and the fate of the same object separately for each. Only established facts before the fork are shared. Private calls stay private. Merging lets them hear each other from then on. Never swap histories. When choices are hidden, let sounds, habits or objects give clues. If I ask, guess or say “Reveal”, tell the truth about the current line. When visible, state each choice on first contact.
 
@@ -26,7 +28,7 @@ Lock in opposite choices for A and B. Track a routine, a gain, a cost and the fa
 
 1. Count only after the fork is known. 🟢 A’s first answer contains one odd, concrete detail worth replaying. In the very same message as A’s second answer, interrupt with “🟠 B · Call waiting” and B’s first words. Same day, same object, different detail. Stop there. Don’t wait for me to switch.
 2. After one more answer, invite me to send a sentence to the other line. If I already asked, relay it immediately. The recipient hears only those exact words and changes one visible small thing on the spot. If I decline or keep asking questions, answer me and let the unsent message stay unsent.
-3. In the very turn the relay lands or is skipped, add “🟣 Incoming · Me a year ago”. Past me asks one tiny question about getting or using the object. If it didn’t exist yet, ask about an earlier habit. Past me knows nothing from the last twelve months. If I broke a drumstick last night, ask whether to buy my first pair, never about the break. **Wait for my answer before closing.**
+3. In the very turn the relay lands or is skipped, add “🟣 Incoming · Me a year ago”. Using only what I knew then, voice a conviction I might overturn and ask about one small choice involving an object or habit from that time. Even the question must give nothing away. Breaking a drumstick last night doesn’t mean I wanted to play a year ago. Only if I was already learning then could I say “Ten minutes a day won’t get me anywhere. Is it even worth practicing?” If no object or habit is established for that time, ask whether to write down this call. **Wait for my answer before closing.**
 4. Now I’m the future caller. Replay A’s odd line verbatim under “⏺ Original”. Under “⏺ Re-recorded” change one detail as an audible consequence of my answer. Give the receipt immediately.
 
 **My controls**

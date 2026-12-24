@@ -41,10 +41,11 @@ test('README, copyable rules and offline build match source',()=>{
  assert.ok(!readme.includes('🟢 A')&&!readme.includes('手边有什么'));
  for(const lang of [0,1]){
   const invitation=file(lang?'CALL.en.md':'CALL.md');
+  assert.equal(invitation,OTHERLINE.invitation(lang)+'\n');
   assert.ok(invitation.startsWith(lang?'I’d like to call myself a year ago':'我想和一年前的自己打个电话'));
   assert.ok(invitation.includes(contacts.list.past.line[lang]));
-  assert.ok(invitation.includes(lang?'available ChatGPT long-term memory':'当前可用的长期记忆'));
-  assert.match(invitation,lang?/later or undated/:/后来才听说的、时间不明/);
+  assert.ok(invitation.includes(lang?'available ChatGPT long-term memory':'当前能用的长期记忆'));
+  assert.match(invitation,lang?/Later discoveries and undated facts/:/后来才听说的事、时间不明/);
   assert.match(invitation,/OL2\|past\|.*next.*decade.*other.*OL1\|/s);
   assert.doesNotMatch(invitation,/联系人名|^#|^\*\*|^\d+\./m);
   assert.ok(invitation.length<(lang?1800:780));
@@ -73,4 +74,22 @@ test('README, copyable rules and offline build match source',()=>{
  assert.equal(html.match(/data:audio\/mpeg/g).length,3);
  assert.ok(html.includes(file('web/bridge.js')));
  assert.ok(html.includes(file('web/style.css')));
+});
+
+test('the browser and bundled builds install contact presets before the full scripts',()=>{
+ const vm=require('node:vm');
+ const html=file('OTHERLINE.html');
+ const tags=Array.from(file('web/index.html').matchAll(/<script src="(\w+\.js)"><\/script>/g),m=>m[1]);
+ const scripts=Array.from(html.matchAll(/<script>\n([\s\S]*?)\n<\/script>/g),m=>m[1]);
+ assert.equal(tags.length,scripts.length);
+ assert.ok(tags.indexOf('contacts.js')<tags.indexOf('protocol.js'));
+ for(const offline of [false,true]){
+  const env={window:{}};
+  vm.createContext(env);
+  for(const [idx,name] of tags.entries()){
+   if(!['protocol.js','contacts.js'].includes(name))continue;
+   vm.runInContext(offline?scripts[idx]:file('web/'+name),env,{filename:name})
+  }
+  for(const lang of [0,1])assert.equal(env.window.OTHERLINE.invitation(lang),OTHERLINE.invitation(lang))
+ }
 });

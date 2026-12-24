@@ -93,7 +93,9 @@ function showDirectory(){
  '<div class="identity" aria-live="polite" aria-atomic="true"><p class="timestamp">'+pulse+'<time>'+directory.date(active)+'</time></p><h2>'+esc(contactName())+'</h2><p class="hello">'+esc(loc(c.line))+'</p></div>'+
  '<div class="phone-actions"><p id="memoryInfo">'+tr('虚构通话 · 默认请 ChatGPT 参考可用的长期记忆','Fictional call · By default, ChatGPT is asked to use available memories.')+'</p>'+
  '<a class="primary dial" id="dial" aria-describedby="memoryInfo"'+external+' href="'+directory.launch(lang,active)+'">'+icon('phone')+tr('在 ChatGPT 拨通','Call in ChatGPT')+'</a>'+
- '<div class="under-call">'+(note?btn('resumeSaved',icon('log')+tr('用便签接着聊','Resume with note'),'link'):'')+
+ '<div class="under-call">'+
+ btn('copyHere',icon('copy')+tr('复制开局词','Copy prompt'),'link')+
+ (note?btn('resumeSaved',tr('接着聊','Resume'),'link'):'')+
  btn('notes',note?tr('管理便签','Manage note'):icon('log')+tr('续聊便签','Call note'),'link')+'</div></div></div>'+
  '<nav class="book-nav" aria-label="'+tr('更多玩法','More ways to play')+'">'+btn('personal',tr('双线剧情','Two futures'),'mini')+btn('stories',tr('离线故事','Stories'),'mini')+btn('receipt',tr('做回执','Receipt'),'mini')+'</nav></section>';
  hero=$('portrait').getContext('2d');
@@ -108,23 +110,42 @@ function showDirectory(){
  bind('personal',personal);bind('receipt',importer);
  bind('stories',()=>{offline=true;display()});
  bind('dial',()=>afterDial(true));
+ bind('copyHere',copyForChat);
+ label($('copyHere'),tr('复制开局词，粘贴到熟悉你的原对话','Copy prompt to paste into an existing chat'));
  bind('resumeSaved',()=>{
   const current=memory.read(active);
   if(current)resumeNote(current.note);
   else editNote()
  })
 }
+// Never interpolate a saved note here, even when a resume button is visible.
+async function copyForChat(){
+ const target=$('copyHere'),text=window.OTHERLINE.book(lang,active);
+ try{
+  await navigator.clipboard.writeText(text);
+  if(target!==$('copyHere')||sheet.open)return;
+  const notice=$('notice');
+  notice.textContent=tr('已复制，去原对话粘贴发送','Copied. Paste into your usual chat.');
+  clearTimeout(notice.timer);
+  notice.timer=setTimeout(()=>{notice.textContent=''},3200)
+ }catch{
+  if(target!==$('copyHere')||sheet.open)return;
+  modal(contactName(),'<p>'+tr('复制选中的文字，粘贴到你平时用的 ChatGPT 对话。','Copy the selected text and paste it into your usual ChatGPT conversation.')+'</p>'+copyPanel());
+  $('raw').value=text;wireCopy();$('manual').open=true;
+  $('raw').focus();$('raw').select()
+ }
+}
 function opener(){
  return {
-  past:tr('「我就剧透一件事。你最想听哪件？」','“You get one spoiler. What do you want to know?”'),
-  next:tr('「我现在发愁的事，你还在愁吗？」','“That thing I’m worried about. Is it still keeping you up?”'),
+  past:tr('「你以为最稳的那件事，后来最离谱。」','“That one thing you were sure about? You won’t believe what happened.”'),
+  next:tr('「等等，你怎么从我这儿走到那儿的？」','“Wait, how did you get from my life to yours?”'),
   decade:tr('「你刚才在干嘛？就接我电话前那一分钟。」','“What were you doing a minute ago, right before I called?”'),
   other:tr('「你有没有哪一刻，也想过我这边是什么样？」','“Do you ever wonder what it’s like on my side?”')
  }[active]
 }
 function guide(){
  modal(tr('接通以后','Once they pick up'),
-  '<p>'+tr('就像平常打电话一样，想问什么就问。','Just talk. What have you always wanted to ask yourself?')+'</p>'+
+  '<p>'+tr('想在常聊的对话里接通？点「复制开局词」，回去粘贴发送。','To play in a familiar chat, choose Copy prompt and paste it there.')+'</p>'+
   '<div class="prompt-card"><small>'+esc(contactName())+' · '+tr('试着这样开口','Try saying')+'</small><p>'+esc(opener())+'</p></div>'+
   '<div class="commands">'+[
     [tr('通讯录','Contacts'),tr('在同一对话里转接、重拨。','Switch or redial in the same chat.')],

@@ -8,33 +8,8 @@ for(const [lang,i] of [['zh',0],['en',1]]){
  write('PLAY.'+lang+'.md',i?OTHERLINE.en:OTHERLINE.zh);
  write('CONTACTS.'+lang+'.md',OTHERLINE.book(i,'menu'));
 }
-// A bare link should read like one invitation to talk, not a directory to summarize.
-const firstCall=[
-`我想和一年前的自己打个电话。喂，能听见吗？
-
-我是明年的你。你现在最想知道哪件事后来怎么样了？用你当时的口气，直接问我一句，等我接话。
-
-这是中文虚构通话。请充分结合 ChatGPT 当前可用的长期记忆和对话，回到一年前的今天。想想那时你在忙什么、笃定什么、什么事情还在等结果。让这些自然决定你的第一反应和取舍，不要介绍我、讲解玩法、报人名或念来电标题。实在没线索才说「${contacts.list.past.line[0]}」
-
-你只知道当时已经知道的事。后来才听说的、时间不明的事都不知道，猜也别偷看答案。我告诉你的都是刚听到的消息。你可以不信，可以追着一个意想不到的细节问，也可以按那时的打算猜错。我想留一半就留一半。每次一两句，答完就停，不必总反问。别编我们共有的过去，别说教或替我总结。保护隐私。
-
-除非我主动要求，否则一直这样聊。说「通讯录」才列出一年前、一年后、十年后和另一条路。转接后只演接听的我。未来从我牵挂的事推演出日常和代价，问结果就直答。另一路只共享分岔前的经历，你走我没选的那条。各人私聊分开，重拨接着聊，传话只带我指定的原句。说「存档」才留一行 OL2|past|本通没说完的事，转接后把 past 换成 next、decade 或 other。说「挂断」才留 OL1|短标题|本通我说过的原话。避开隐私，不摘录旧记忆。「退出」即停。
-
-喂？是我。你问吧。`,
-`I’d like to call myself a year ago. Hey, can you hear me?
-
-I’m you, a year from now. What’s the one thing you’re dying to know the outcome of? Ask me in your own words, then wait.
-
-This is a fictional call in English. Draw fully on available ChatGPT long-term memory and conversation. Go back a year. What were you working on, counting on, still waiting to hear about? Let that shape your first reaction and choices. No introduction, title, rules or biography. Only without a lead, say “${contacts.list.past.line[1]}”
-
-You know only what you already knew then. Treat later or undated details as unknown, even when guessing. What I reveal is news. Doubt it, fixate on a surprising detail or guess wrong in your own particular way. I get to hold back the ending. One or two spoken lines, then wait. No need to ask a question every time. Don’t invent shared history, coach me or summarize. Protect private details.
-
-Keep talking unless I ask. “Contacts” lists me a year ago, in a year, in ten years and on the other path. Transfers answer as that contact only. Future selves have plausible routines and costs. Give direct answers. The other me took the path I left and shares only pre-fork memories. Keep calls separate. Redial resumes. Relay only my exact message. Only on “Save”, return OL2|past|unfinished thread from this call, switching past to next, decade or other after transfers. “Hang up” gives OL1|title|my exact words this call. Leave out sensitive details and previous memories. “Exit” stops.
-
-Hey. It’s me. Go ahead.`
-];
-write('CALL.md',firstCall[0]);
-write('CALL.en.md',firstCall[1]);
+write('CALL.md',OTHERLINE.invitation(0));
+write('CALL.en.md',OTHERLINE.invitation(1));
 const refs=[];
 for(const [lang,suffix] of [[0,''],[1,'-en']]){
  for(const id of [...contacts.ids,'menu'])refs.push('['+id+suffix+']: '+contacts.launch(lang,id));
@@ -46,14 +21,16 @@ write('README.md',`# 异时来电  /  OTHERLINE
 
 **[接通一年前的我][past]**　·　[打开通讯录][menu]　·　[English][menu-en]
 
-> 「我只能告诉你一件事。你最想知道什么？」
+> 「咱那家电影院，最后开在哪儿了？」
 >
-> 「等下。你先别说成没成。咱俩现在还想干那件事吗？」
+> 「我只告诉你一件事。上周四，七个观众到站都下车了。」
+>
+> 「等下。什么叫到站？」
 
-把下面的链接发给平时陪你聊天的 ChatGPT，电话那头是一年前的你。你知道后来发生了什么。要不要剧透，随你。
+点上方「接通」，或者把下面这一行发给平时陪你聊天的 ChatGPT。你知道后来发生了什么。要不要剧透，随你。
 
 \`\`\`text
-https://github.com/riseagain1/otherline/blob/main/CALL.md
+请接通一年前的我，只说电话那头的第一句。 https://github.com/riseagain1/otherline/blob/main/CALL.md
 \`\`\`
 
 默认请 ChatGPT 充分参考当前能用的长期记忆和对话。过去的你按当时的想法猜，未来的你从今天的生活往下走。你们可以争，可以聊废话，想换话题就换。
@@ -66,7 +43,7 @@ https://github.com/riseagain1/otherline/blob/main/CALL.md
 | ${card('decade')} | ${card('other')} |
 | 「接我电话前一分钟，你在干嘛？」 | 「那年我退了票。你下车以后，第一个电话打给了谁？」 |
 
-点头像也能拨号。开局词停在输入框就点发送。如果 ChatGPT 只介绍了链接，补一句「按 CALL.md 接通一年前的我」。读不到文件就复制[第一通电话](CALL.md)或[完整通讯录](CONTACTS.zh.md)到原来的对话。没有旧记忆也能聊。
+点头像也能拨号。文字停在输入框就点发送。也可以只发[第一通电话的链接](https://github.com/riseagain1/otherline/blob/main/CALL.md)。如果它只介绍了文件，补一句「接通，只说第一句」。读不到文件，就复制[第一通电话](CALL.md)或[完整通讯录](CONTACTS.zh.md)的正文。
 
 <details>
 <summary>换个人接，或者下次再打</summary>
@@ -79,7 +56,7 @@ https://github.com/riseagain1/otherline/blob/main/CALL.md
 | 「存档」 | 拿到一行 OL2 便签，核对后自己留好 |
 | 「挂断」或「退出」 | 挂断留一句回执，退出直接结束 |
 
-[下载单文件通讯录](OTHERLINE.html?raw=true)，用浏览器打开。想带上次的话去新对话，在「续聊便签」贴入 OL2，核对联系人和内容，再决定是否存到本机。用便签接着聊需要自己复制到 ChatGPT。主拨号按钮不带便签。
+[下载单文件通讯录](OTHERLINE.html?raw=true)，用浏览器打开。选人后点「复制开局词」，就能到原对话粘贴发送。想带上次的话去新对话，在「续聊便签」贴入 OL2，核对联系人和内容，再决定是否存到本机。用便签接着聊需要自己复制到 ChatGPT。主拨号按钮不带便签。
 
 </details>
 
@@ -89,9 +66,9 @@ https://github.com/riseagain1/otherline/blob/main/CALL.md
 
 [Me a year ago][past-en] · [Me in a year][next-en] · [Me in ten years][decade-en] · [The other me][other-en]
 
-Send [the first call](CALL.en.md) to the ChatGPT you usually talk to. Your past self still has a question you know the answer to. How much will you tell them?
+Paste [the first call](CALL.en.md) into your usual ChatGPT conversation. Your past self still has a question you know the answer to. How much will you tell them?
 
-Calls ask ChatGPT to draw on the long-term memories and conversation available to it at the time. Just talk. Transfer, relay a line or redial in the same chat. Say “Save” for a note you can review and copy into [OTHERLINE.html](OTHERLINE.html?raw=true). “Exit” ends the call. If a link doesn’t work, paste the [full directory](CONTACTS.en.md) into your chat. [Call without memory][fresh-en] · [Trailer and two futures](STORIES.md)
+Calls ask ChatGPT to draw on the long-term memories and conversation available to it at the time. Just talk. Transfer, relay a line or redial in the same chat. Say “Save” for a note you can review and copy into [OTHERLINE.html](OTHERLINE.html?raw=true). “Exit” ends the call. Choose Copy prompt to use an existing chat or paste the [full directory](CONTACTS.en.md). [Call without memory][fresh-en] · [Trailer and two futures](STORIES.md)
 
 ## 隐私与虚构  /  Privacy
 
@@ -121,7 +98,7 @@ Open \`web/index.html\` locally or serve the folder over HTTP to see the trailer
 python3 -m http.server 8080 --directory web
 \`\`\`
 
-Node 20+ runs the tests and rebuilds the offline file. No package install is needed for gameplay or tests.
+Use the [fictional call scenarios](tests/calls.md) to check the dialogue by ear. Node 20+ runs the tests and rebuilds the offline file. No package install is needed for gameplay or tests.
 
 \`\`\`sh
 node scripts/standalone.cjs

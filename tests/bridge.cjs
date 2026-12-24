@@ -17,6 +17,22 @@ test('bilingual handoff and receipt', () => {
     assert.ok(link.href.length<2048);
   }
 });
+test('story links and full prompts keep future causes and past knowledge separate',()=>{
+  for(const lang of [0,1]){
+    for(const memory of [true,false]){
+      const compact=new URL(bridge.launch(lang,true,true,false,memory)).searchParams.get('q');
+      const full=OTHERLINE.prompt(lang,'','',memory,true);
+      for(const script of [compact,full]){
+        const [future,past]=script.split('🟣');
+        assert.match(future,lang?/only confirmed facts through today/:/只编今天之后|今天及以前只用已确认的事实/);
+        assert.match(future,lang?/concrete step/:/哪步带来得失|怎样改变了日常/);
+        assert.match(future,lang?/follow up/:/主动追问|忍不住追问/);
+        assert.match(past,lang?/only what I knew then/:/当时已知|那时已经知道/);
+        assert.match(past,lang?/conviction I might overturn.*Wait/s:/(笃定却可能错|深信、我却可能推翻).*(我答即|等我亲口回答)/s);
+      }
+    }
+  }
+});
 test('calendar handles leap day, new year, escaped control text and line folding',()=>{
   const created=new Date(2024,1,29,14,0);
   const data=bridge.calendar(created,'记录一段声音','琴弦,;\nSUMMARY: X'+'一'.repeat(61),0);

@@ -16,7 +16,7 @@ test('real contact links are bilingual and use only the public dial settings',()
   assert.equal(c.launch(lang,id)===url,familiar);
   assert.equal(prompt.includes(lang?'Only if there’s no lead':'没线索才说'),id!=='menu');
   assert.match(prompt,lang?/later or undated facts unknown/:/不知后来才知道或时间不明/);
-  assert.ok(prompt.includes(lang?'AS that contact':'你只演新接听者'));
+  assert.ok(prompt.includes(lang?'AS that contact':'只演接听者'));
   assert.ok(prompt.includes('OL2')&&prompt.includes('OL1'));
   if(familiar||id==='menu'){
    const key=(familiar?id:'fresh')+(lang?'-en':'');
@@ -44,7 +44,7 @@ test('dial settings and transfer rules point to exact OL2 contact IDs',()=>{
    const saved=code.match(/OL2\|([a-z]+)\|/);
    assert.ok(saved);
    assert.deepEqual(m.parse(saved[0]+'a little thing'),{id,note:'a little thing'});
-   assert.match(code,/current ID|转接换对应ID/);
+   assert.match(code,/current ID|转接换ID/);
    assert.match(code,/from this call|仅本通/);
    assert.doesNotMatch(code,/英文代号|contact id/);
    if(!lang)assert.ok(code.includes(c.list[id].line[0]));

@@ -42,11 +42,11 @@ function dialer(lang=0){
   select(){this.selected=true}
   addEventListener(){}
  }
- for(const id of ['home','app','inner','sheet','audio','archive','lang','signal'])new Field(id);
+ for(const id of ['home','app','inner','sheet','audio','archive','lang','signal','notice'])new Field(id);
  const env={
   document:{body:new Field('body'),documentElement:{},getElementById:get,addEventListener(){}},
   localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
-  matchMedia:()=>({matches:true}),performance,portraits:{paint(){}},navigator:{},
+  setTimeout(){},clearTimeout(){},matchMedia:()=>({matches:true}),performance,portraits:{paint(){}},navigator:{},
   requestAnimationFrame(){},scrollTo(){},addEventListener(){}
  };
  env.window=env;vm.createContext(env);
@@ -234,4 +234,40 @@ test('a correct-looking but misaddressed tag needs explicit correction and never
   assert.equal(env.callMemory.read('past').note,'What did I say about the van?');
   assert.equal(env.callMemory.read('next').note,'Only for next')
  }
+});
+
+test('copy into an existing chat is contact-specific and never copies saved notes',async()=>{
+ for(const lang of [0,1]){
+  const {get,click,env}=dialer(lang);
+  const copied=[];
+  env.navigator.clipboard={writeText:async text=>copied.push(text)};
+  for(const id of env.contacts.ids)env.callMemory.put(id,'PRIVATE-'+id);
+  for(const id of ['next','decade','other','past']){
+   click('pick-'+id);
+   assert.ok(get('resumeSaved'));
+   assert.equal(get('copyHere').href,undefined);
+   const before=copied.length;
+   await click('copyHere');
+   assert.equal(copied.length,before+1);
+   assert.equal(copied.at(-1),env.OTHERLINE.book(lang,id));
+   assert.doesNotMatch(copied.at(-1),/PRIVATE-/);
+   assert.match(get('notice').textContent,/已复制|Copied/);
+   assert.ok(!get('sheet').open)
+  }
+ }
+});
+test('manual copy fallback keeps the right caller and ignores a late failure',async()=>{
+ const {get,click,env}=dialer();
+ let reject;
+ env.navigator.clipboard={writeText:()=>new Promise((_,r)=>{reject=r})};
+ const pending=click('copyHere');
+ click('pick-next');
+ reject(new Error('clipboard denied'));
+ await pending;
+ assert.ok(!get('sheet').open);
+ delete env.navigator.clipboard;
+ await click('copyHere');
+ assert.ok(get('sheet').open&&get('manual').open&&get('raw').selected);
+ assert.equal(get('raw').value,env.OTHERLINE.book(0,'next'));
+ assert.equal(get('notice').textContent,undefined)
 });
