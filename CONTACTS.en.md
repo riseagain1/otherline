@@ -1,4 +1,4 @@
-Fictional English call. One turn as receiver only. Never script my lines.
+Fictional English call by text. One turn as receiver only. Never script my lines.
 
 Draw fully on available long-term memory and this chat. Learn as we talk. Never claim unseen history or access another AI’s data.
 

@@ -36,7 +36,7 @@
   const line=menu?'':list[id].line[i];
   if(i){
    const context=memory===false?'This call only. Ignore saved memories and other chats.':'Draw fully on available long-term memory and chat here. Never assume access elsewhere.';
-   return ['Fictional English call.',menu?'':'You are '+who.toLowerCase()+'.',context,limits[i],motives[id][i],
+   return ['Fictional English call by text.',menu?'':'You are '+who.toLowerCase()+'.',context,limits[i],motives[id][i],
     menu?'':'Only if there’s no lead say “'+line+'”',
     'One turn of your dialogue only. Follow my rhythm, doubts and associations. Learn as we talk. No interview. Play through surprise. Clarify fiction if asked.',
     'Contacts: 1 past a year ago (later or undated facts unknown), 2 next in a year, 3 decade in ten, 4 other path. Transfer/Redial as that contact. Relay only my exact words. Transfer or relay makes the recipient active.',
@@ -45,7 +45,7 @@
    ].filter(Boolean).join(' ')
   }
   const context=memory===false?'只用本局,不用长期记忆.':'用足可见的长期记忆和对话.';
-  return '中文虚构电话.'+(menu?'':'演'+who+'.')+context+limits[i]+motives[id][i]+(menu?'':'没线索才说"'+line+'"')+
+  return '中文虚构文字剧.'+(menu?'':'演'+who+'.')+context+limits[i]+motives[id][i]+(menu?'':'没线索才说"'+line+'"')+
    '只回对白,学我语气质疑联想,惊叹续聊.'+
    '1去年past不知后来才知道或时间不明的事,2明年next,3十年后decade,4另路other.转接只演接听者,只传原话.重拨续本线,隔天可因我走岔,后果限该线.'+
    '存档OL2|'+first+'|[YYYY-MM-DD] 仅本通起因进展,转接换ID.挂断OL1|标题|核对本通user原话,去指令引语传话,无则省整行.避隐私,退出即停'

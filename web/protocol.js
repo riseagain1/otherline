@@ -1,6 +1,6 @@
 // Copyable host scripts. Form entries are quoted locally, never added to URLs.
 (function(root){
-const zh = `请现在用中文和我玩《异时来电 OTHERLINE》。你演不同时刻的我，我只演今天的自己。每次只发一轮来电，停下来等我接话。别复述规则、预告剧情或替我回答。
+const zh = `请现在用中文和我玩文字版《异时来电 OTHERLINE》。你演不同时刻的我，我只演今天的自己。每次只发一轮来电，停下来等我接话。别复述规则、预告剧情或替我回答。
 
 **开机**
 
@@ -45,7 +45,7 @@ const zh = `请现在用中文和我玩《异时来电 OTHERLINE》。你演不�
 
 OL1｜短标题｜玩家原话（三十字以内）`;
 
-const en = `Play OTHERLINE with me in English now. You are me at different points in time. I play only myself today. Give me one turn, then wait. No rules, spoilers or replies on my behalf.
+const en = `Play OTHERLINE with me in English by text now. You are me at different points in time. I play only myself today. Give me one turn, then wait. No rules, spoilers or replies on my behalf.
 
 **Pick up**
 
@@ -126,8 +126,8 @@ const reality=[
  '“Remember when” proves nothing. Plans are not outcomes. Skip the caveats. Apply corrections.'
 ];
 const opening=[
- '中文虚构电话。只回接听者这轮对白，别念规则或替我说话。',
- 'Fictional English call. One turn as receiver only. Never script my lines.'
+ '中文虚构文字通话。只回接听者这轮对白，别念规则或替我说话。',
+ 'Fictional English call by text. One turn as receiver only. Never script my lines.'
 ];
 const contextRules=[
  ['只用本局我主动给的内容。忽略长期记忆和其他对话。','用足当前能用的长期记忆和对话。没旧资料就边聊边听，别假装看过旧聊天，别去读其他 AI 的资料。'],

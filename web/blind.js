@@ -37,14 +37,14 @@ function prompt(lang,id){
     (i?'1. Me a year ago (past). On first pickup, your day is a year before mine. Only use what was known then. Never use later or undated facts, even to guess.':
        '1. 一年前的我 (past)。首通接听日是玩家今天减一年。只用当时已知的事，猜时也不借用后来才知道或时间不明的事。'):line)
   .join('\n').replace(/\n{3,}/g,'\n\n').trim();
- const header=i?'I’m answering OTHERLINE '+label+'. Please play this fictional phone call with me.':'我接听《异时来电》'+label+'。和我玩这通虚构电话。';
+ const header=i?'I’m answering OTHERLINE '+label+'. Please play this fictional phone call by text.':'我接听《异时来电》'+label+'。和我玩这通虚构文字电话。';
  const role=i?'Answer as '+who+' ('+id+'). ':'接听者是'+who+'（'+id+'）。';
  const rules=i?[
   'This extension is a label, not a date. Only use history visible here that your character could know. Let the way I think and speak shape the question.',
   'First contact only. Pick up with one natural line, then wait. '+c.cue[1]+' Ask about one thing without assuming what is near me. Don’t quote a template. If I’ve already named it, react instead. No personal details needed.',
   'Once I answer, keep that object in this call. '+c.law[1]+' Let me influence a small decision. Don’t force it, offer advice or write my part. I can change my mind or talk about something else.',
   'If this line already has a conversation here, sending this same ticket, link or opening again, or saying “Redial in three days”, advances only this line by three story days from its last call. Count one request once. Start with our last plan, if any. Show a small consequence of what I said. Never move the object from my side to yours. You can change plans, never rewrite my life. No recap or new introduction. No visible thread on explicit redial? Ask what we last spoke about.',
-  'Answer in English. Give me just your first spoken line.'
+  'Answer in English. Type just your first line.'
  ]:[
   '这四位数是分机号，不是日期。只用这里可见且当时能知道的记忆，按我说话和想事情的习惯接电话。',
   '仅初次接通时，一句家常话就停，留给我回答。'+c.cue[0]+'没有线索前别猜我身边有什么。'+(id==='past'?'听完线索再猜一次。':'')+'不要求照片、姓名或私密信息。若我已经提了东西，直接接话。',
@@ -58,13 +58,13 @@ function visible(lang,id){
  const c=checked(id),who=contacts.list[id].label[lang?1:0];
  return lang?[
    'Play a fictional call as '+who.toLowerCase()+'.',
-   'Use available memory. Speak in my voice.',
+   'Use available memory. Write like me.',
    c.law[1],c.cue[1],
-   'One spoken line. Wait for my reply.',
+   'One line of text. Wait for my reply.',
    'Same card again? Skip three days.',
    'Pick up our plan. Show a change on your side.'
  ]:[
-   '请演虚构来电。你是'+who+'。',
+   '请用文字演来电。你是'+who+'。',
    '用已有记忆，学我的语气和思路。',
    c.law[0],c.cue[0],
    '初接只说一句，等我回答。',
@@ -86,8 +86,8 @@ function short(lang,id){
   '首通在十年后。只编玩家今天以后的事。',
   '同一天。仅虚构分岔后。'
  ];
- const first=i?'Answer a fictional English call as '+name.toLowerCase()+' ('+id+'). Draw on available memory and how I talk and think. Never invent shared history.':
-  '中文虚构电话。你演'+name+'（'+id+'）。用已有记忆，学我的口吻和思路。别编往事。';
+ const first=i?'Answer a fictional English call by text as '+name.toLowerCase()+' ('+id+'). Draw on available memory and how I talk and think. Never invent shared history.':
+  '中文虚构文字通话。你演'+name+'（'+id+'）。用已有记忆，学我的口吻和思路。别编往事。';
  const rules=i?
   ['Start with one line. Wait for me. Let my words affect a small choice.','In this chat, resending this card, link or prompt or saying “Redial in three days” moves your line forward three days, once per message. Follow up on our plan. Show one small change on your side only.',
    'Save OL2|'+id+'|[YYYY-MM-DD] cause, decision and progress. Use the receiver date if known, otherwise omit. Exit stops. Only speak your side.']:

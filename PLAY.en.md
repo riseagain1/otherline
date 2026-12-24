@@ -1,4 +1,4 @@
-Play OTHERLINE with me in English now. You are me at different points in time. I play only myself today. Give me one turn, then wait. No rules, spoilers or replies on my behalf.
+Play OTHERLINE with me in English by text now. You are me at different points in time. I play only myself today. Give me one turn, then wait. No rules, spoilers or replies on my behalf.
 
 **Pick up**
 

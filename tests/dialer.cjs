@@ -61,7 +61,7 @@ function dialer(lang=0){
   requestAnimationFrame(){},scrollTo(){},addEventListener(){}
  };
  env.window=env;vm.createContext(env);
- for(const name of ['episodes','contacts','protocol','bridge','memories','app']){
+ for(const name of ['episodes','contacts','protocol','bridge','memories','operator','app']){
   const filename=require.resolve('../web/'+name+'.js');
   vm.runInContext(fs.readFileSync(filename,'utf8'),env,{filename})
  }
@@ -122,6 +122,62 @@ test('all contacts lead with the full prompt and keep both ChatGPT shortcuts sec
    click('close')
   }
   assert.deepEqual([...storage],initial)
+ }
+});
+
+test('voice stays on the ChatGPT path and an optional text reminder is a separate manual request',async()=>{
+ for(const lang of [0,1]){
+  const {get,click,env,storage}=dialer(lang),line=env.operatorLine,copies=[];
+  env.navigator.clipboard={writeText:async text=>copies.push(text)};
+  env.callMemory.put('next','PRIVATE-CALL');
+  click('pick-next');
+  const before=[...storage],textHref=get('dial').href;
+  assert.ok(get('resumeSaved'));
+  assert.match(get('app').markup,lang?/Play by text.*ChatGPT Voice/:/文字玩法.*ChatGPT 语音/);
+  assert.equal(get('operator').href,undefined);
+  click('operator');
+  assert.equal(get('operatorNew').href,line.launch(lang));
+  assert.notEqual(get('operatorNew').href,textHref);
+  assert.match(get('inner').markup,lang?/Operator, connect me.*Call back.*other AIs, use text/:/喂，帮我接通.*帮我回拨.*其他 AI 暂用文字玩法/);
+  assert.doesNotMatch(get('inner').markup,/PRIVATE-CALL/);
+  assert.equal(get('raw').value,line.prompt(lang));
+  assert.equal(copies.length,0);
+  await click('copy');
+  assert.match(get('feedback').textContent,lang?/original ChatGPT chat/:/原来的 ChatGPT 对话/);
+  click('reminderInfo');
+  assert.equal(get('raw').value,line.reminder(lang));
+  assert.match(get('inner').markup,lang?/ChatGPT to confirm creation.*one text reminder.*won’t start a voice call/:/ChatGPT 确认创建.*一次文字提醒.*不会自动拨号/);
+  assert.match(get('inner').markup,lang?/Redial in three days.*Call back, three days later/:/三天后重拨.*帮我回拨，接三天后那通/);
+  assert.doesNotMatch(get('inner').markup,/href=|PRIVATE-CALL/);
+  assert.equal(copies.length,1);
+  await click('copy');
+  assert.match(get('feedback').textContent,lang?/Copied only/:/仅已复制/);
+  assert.deepEqual(copies,[line.prompt(lang),line.reminder(lang)]);
+  assert.doesNotMatch(copies.join(''),/PRIVATE-CALL/);
+  click('operatorBack');
+  assert.equal(get('raw').value,line.prompt(lang));
+  click('close');
+  assert.equal(get('dial').href,textHref);
+  assert.deepEqual([...storage],before)
+ }
+});
+
+test('voice and reminder copy failures offer only the relevant ChatGPT text',async()=>{
+ const {get,click,env}=dialer();
+ click('operator');
+ let reject;
+ env.navigator.clipboard={writeText:()=>new Promise((_,fail)=>{reject=fail})};
+ const pending=click('copy');
+ click('reminderInfo');
+ reject();await pending;
+ assert.ok(!get('manual').open);
+ delete env.navigator.clipboard;
+ for(const script of [env.operatorLine.reminder(0),env.operatorLine.prompt(0)]){
+  await click('copy');
+  assert.ok(get('manual').open&&get('raw').selected);
+  assert.equal(get('raw').value,script);
+  assert.match(get('feedback').textContent,/原来的 ChatGPT 对话/);
+  if(get('operatorBack'))click('operatorBack')
  }
 });
 
@@ -697,5 +753,31 @@ test('a short tap can only reveal once and pending timers are cleared on close o
   assert.equal(timers.size,0);
   timer();
   assert.equal(calls.length,action==='release'?1:0)
+ }
+});
+
+test('text users can request an optional reminder and return to the same contact and memory choice',async()=>{
+ for(const lang of [0,1]){
+  const {get,click,env,storage}=dialer(lang),writes=[];
+  env.navigator.clipboard={writeText:async v=>writes.push(v)};
+  env.callMemory.put('other','PRIVATE-NOTE');
+  click('pick-other');
+  const before=[...storage];
+  for(const from of ['guide','dial','dialOnce']){
+   if(from==='dialOnce')click('guide');
+   click(from);
+   const text=get('raw')?.value,href=get('dialOnce')?.href;
+   click('reminderInfo');
+   assert.equal(get('raw').value,env.operatorLine.reminder(lang));
+   assert.doesNotMatch(get('inner').markup,/href=|PRIVATE-NOTE/);
+   assert.match(get('inner').markup,lang?/Back to text play/:/返回文字玩法/);
+   click('operatorBack');
+   assert.equal(get('raw')?.value,text);
+   assert.equal(get('dialOnce')?.href,href);
+   assert.equal(get('pick-other').id,'pick-other');
+   click('close')
+  }
+  assert.deepEqual(writes,[]);
+  assert.deepEqual([...storage],before)
  }
 });

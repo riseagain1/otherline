@@ -101,13 +101,14 @@ function showDirectory(){
  '<div class="directory"><div class="directory-title"><h1>'+tr('跨时间通讯录','Time contacts')+'</h1><button id="guide">'+tr('怎么玩','How to play')+'</button></div><div class="contact-list" role="group" aria-label="'+tr('选择联系人','Choose a contact')+'">'+contacts+'</div></div>'+
  '<div class="selected"><div class="artboard"><canvas id="portrait" width="816" height="480" aria-hidden="true"></canvas></div>'+
  '<div class="identity" aria-live="polite" aria-atomic="true"><p class="timestamp">'+pulse+'<time>'+directory.date(active)+'</time></p><h2>'+esc(contactName())+'</h2><p class="hello">'+esc(loc(c.line))+'</p></div>'+
- '<div class="phone-actions"><p id="memoryInfo"><span>'+tr('粘贴到熟悉你的 AI 对话里，发送就能接通。','Paste and send in an AI chat that knows you.')+'</span>'+
+ '<div class="phone-actions"><p id="memoryInfo"><span>'+tr('文字玩法 · 粘贴到熟悉你的 AI 对话里。','Play by text in an AI chat that knows you.')+'</span>'+
  tr('虚构通话 · 默认请 AI 参考可用记忆，没有也能聊。','Fictional call · Asks to use memory if available.')+'</p>'+
  btn('copyHere',icon('copy')+tr('复制完整开局词','Copy full prompt')+(note?'<small>'+tr('不带便签','No note')+'</small>':''),'primary dial')+
  '<div class="under-call">'+
- '<a class="link" id="dial" aria-describedby="memoryInfo"'+external+' href="'+directory.launch(lang,active)+'">'+icon('phone')+chatShortcut()+'</a>'+
+ '<a class="link" id="dial" aria-describedby="memoryInfo"'+external+' href="'+directory.launch(lang,active)+'">'+chatShortcut()+'</a>'+
+ btn('operator',tr('ChatGPT 语音','ChatGPT Voice'),'link')+
  (note?btn('resumeSaved',tr('带便签重拨','Redial with note'),'link'):'')+
- btn('notes',note?tr('管理便签','Edit note'):icon('log')+tr('续聊便签','Call note'),'link')+'</div></div></div>'+
+ btn('notes',note?tr('管理便签','Edit note'):tr('续聊便签','Call note'),'link')+'</div></div></div>'+
  '<nav class="book-nav" aria-label="'+tr('更多玩法','More ways to play')+'">'+btn('blind',icon('orbit')+tr('盲接','Blind call'),'mini')+btn('personal',tr('双线剧情','Two futures'),'mini')+btn('stories',tr('离线故事','Stories'),'mini')+btn('receipt',tr('做回执','Receipt'),'mini')+'</nav></section>';
  hero=$('portrait').getContext('2d');
  for(const id of directory.ids){
@@ -122,6 +123,7 @@ function showDirectory(){
  bind('personal',personal);bind('receipt',importer);
  bind('stories',()=>{offline=true;display()});
  bind('dial',()=>afterDial(true));
+ bind('operator',showOperator);
  bind('copyHere',()=>copyForChat(true));
  $('copyHere').setAttribute('aria-describedby','memoryInfo');
  label($('copyHere'),tr('复制完整开局词，不带便签','Copy full prompt without a note'));
@@ -130,6 +132,42 @@ function showDirectory(){
   if(current)resumeNote(current.note);
   else editNote()
  })
+}
+function reminderButton(){
+ return btn('reminderInfo',icon('log')+tr('可选 · 三天后文字提醒','Optional reminder in three days'),'link')
+}
+function showOperator(){
+ const line=window.operatorLine;
+ modal(tr('ChatGPT 语音','ChatGPT Voice'),
+  '<p>'+tr('把开局词发到原来的 ChatGPT 对话里，再点语音。第一次玩也可以直接试拨新对话。','Send the prompt in your original ChatGPT chat, then tap Voice. For a first call, try the shortcut below.')+'</p>'+
+  '<div class="prompt-card operator-cue"><small>'+pulse+tr('异时通讯局 · 首次接线','Time exchange · First call')+'</small><p>'+tr('「喂，帮我接通」','“Operator, connect me”')+'</p>'+
+  '<p class="fine">'+tr('先试线，再告诉接线员想找哪个自己。下次说「帮我回拨」就能接着聊。','Try a line, then say which self you want. Next time, say “Call back” to pick up where you left off.')+'</p></div>'+
+  copyPanel(tr('复制语音开局词','Copy voice prompt'))+
+  '<a class="secondary" id="operatorNew"'+external+' href="'+line.launch(lang)+'">'+icon('phone')+tr('用 ChatGPT 新对话试拨','Try in a new ChatGPT chat')+'</a>'+
+  '<p class="fine">'+tr('请在实时语音里说出口令。听写和打字走文字，其他 AI 暂用文字玩法。试线也在同一对话里，游戏不克隆声音。','Say the phrase in live Voice. Dictation and typing stay in text. For other AIs, use text play. The line check stays in the same chat. No voice cloning.')+'</p>'+
+  reminderButton());
+ $('raw').value=line.prompt(lang);
+ wireCopy({
+  success:tr('已复制。回到原来的 ChatGPT 对话，粘贴发送后再点语音。','Copied. Paste and send in the original ChatGPT chat, then tap Voice.'),
+  fallback:tr('请复制下方全文，发到原来的 ChatGPT 对话里，再点语音。','Copy the text below into your original ChatGPT chat. Send it, then tap Voice.')
+ });
+ bind('reminderInfo',()=>showReminder(showOperator))
+}
+function showReminder(back){
+ const review=tr('查看提醒请求','Read reminder request');
+ modal(tr('三天后文字提醒','A reminder in three days'),
+  '<p>'+tr('想在现实中等三天？退出语音后，把下面的请求发到原来的 ChatGPT 对话里。','Want to wait three real days? Leave Voice, then send this request in the original ChatGPT chat.')+'</p>'+
+  '<p class="fine">'+tr('需要账户支持定时任务。只有 ChatGPT 确认创建后才生效。开启通知可收到一次文字提醒，不会自动拨号。','Requires scheduled tasks. Wait for ChatGPT to confirm creation. With notifications on, you can receive one text reminder. It won’t start a voice call.')+'</p>'+
+  copyPanel(tr('复制提醒请求','Copy reminder request'),review)+
+  '<p>'+tr('收到提醒后回到原对话，打字「三天后重拨」。已发送语音开局词的玩家也可以打开语音，说「帮我回拨，接三天后那通」。','After the reminder, return to your game chat. Type “Redial in three days”. If you sent the voice prompt, you can also open Voice and say “Call back, three days later”.')+'</p>'+
+  btn('operatorBack',back===showOperator?tr('返回语音接线','Back to Voice'):tr('返回文字玩法','Back to text play'),'link'));
+ $('raw').value=window.operatorLine.reminder(lang);
+ label($('raw'),review);
+ wireCopy({
+  success:tr('仅已复制。发送给 ChatGPT 后，等它确认。','Copied only. Send to ChatGPT and wait for confirmation.'),
+  fallback:tr('请手动复制下方请求，发到原来的 ChatGPT 对话里。','Copy the request below and send it in your original ChatGPT chat.')
+ });
+ bind('operatorBack',back)
 }
 function blindDial(previous){
  const ready=sound?tr('按住听铃，松手接通','Hold to ring, release to answer'):tr('按住，松手接通 · 已静音','Hold, then release to answer · Muted');
@@ -251,7 +289,8 @@ function guide(){
     [tr('重拨','Redial'),redialHint()],
     [tr('存档','Save'),saveHint()+tr('核对后选「带便签重拨」，复制到另一个 AI。',' Review it, choose “Redial with note” and copy the prompt to another AI.')],
     [tr('挂断','Hang up'),tr('有合适的原话才留 OL1 回执。说「退出」直接结束。','Get an OL1 receipt if there’s a line of yours to keep. “Exit” simply stops.')]
-   ].map(([a,b])=>'<p><strong>'+a+'</strong>'+b+'</p>').join('')+'</div>');
+   ].map(([a,b])=>'<p><strong>'+a+'</strong>'+b+'</p>').join('')+'</div>'+reminderButton());
+ bind('reminderInfo',()=>showReminder(guide));
  $('copyOnce').setAttribute('aria-describedby','onceInfo');
  bind('copyOnce',()=>copyForChat(false));
  bind('dialOnce',()=>afterDial(false))
@@ -259,7 +298,8 @@ function guide(){
 function afterDial(familiar){
  modal(callTitle(familiar),'<p>'+tr('如果开局词还在输入框，点发送。链接打不开或对话是空白的？复制完整版，到你选的 AI 对话里粘贴发送。','Send the starter if it’s still in the box. If the link fails or the chat is blank, copy the full prompt and send it in any AI chat.')+'</p>'+copyPanel()+
   '<p class="fine">'+redialHint()+(lang?' ':'')+saveHint()+'</p>'+
-  btn('bringNote',tr('带回便签','Bring a note back'))+btn('import',tr('做一张回执','Make a receipt'),'link'));
+  btn('bringNote',tr('带回便签','Bring a note back'))+btn('import',tr('做一张回执','Make a receipt'),'link')+reminderButton());
+ bind('reminderInfo',()=>showReminder(()=>afterDial(familiar)));
  $('raw').value=window.OTHERLINE.book(lang,active,{familiar});wireCopy();
  bind('bringNote',editNote);bind('import',importer)
 }
@@ -448,20 +488,20 @@ function shelf(){
  });
  bind('erase',()=>{modal(tr('清除所有结局？','Clear all endings?'),'<p>'+tr('清除后需要重玩才能解锁。','Replay to find them again.')+'</p><div class="split">'+btn('no',tr('取消','Cancel'))+btn('yes',tr('清除','Clear'))+'</div>');bind('no',shelf);bind('yes',()=>{found=[];remember();shelf()})})
 }
-function copyPanel(label=tr('复制完整开局词','Copy full prompt')){
- return btn('copy',icon('copy')+label,'primary')+promptDetails()
+function copyPanel(label=tr('复制完整开局词','Copy full prompt'),review){
+ return btn('copy',icon('copy')+label,'primary')+promptDetails(review)
 }
-function promptDetails(){
- return '<div id="feedback" role="status"></div><details id="manual"><summary>'+tr('查看完整开局词','Read the full prompt')+'</summary><textarea id="raw" autocomplete="off" spellcheck="false" aria-label="'+tr('开局词','Prompt')+'" readonly></textarea></details>'
+function promptDetails(review=tr('查看完整开局词','Read the full prompt')){
+ return '<div id="feedback" role="status"></div><details id="manual"><summary>'+review+'</summary><textarea id="raw" autocomplete="off" spellcheck="false" aria-label="'+tr('开局词','Prompt')+'" readonly></textarea></details>'
 }
-function selectPrompt(){
+function selectPrompt(hint=manualHint()){
  const raw=$('raw');
- $('feedback').textContent=manualHint();
+ $('feedback').textContent=hint;
  $('manual').open=true;
  raw.focus();raw.select();
  raw.setSelectionRange?.(0,raw.value.length)
 }
-function wireCopy(){
+function wireCopy({success,fallback}={}){
  bind('copy',async()=>{
   const raw=$('raw'),out=$('feedback'),v=raw.value;
   const current=()=>raw===$('raw')&&raw.value===v&&sheet.open;
@@ -469,14 +509,14 @@ function wireCopy(){
    await navigator.clipboard.writeText(v);
   }catch{
    if(!current())return;
-   selectPrompt();
+   selectPrompt(fallback);
    return
   }
   if(!current())return;
   // Private drafts can offer an empty chat after copying, never a prefilled URL.
   if($('returnNote')||$('instant')?.hidden){
    out.innerHTML=esc(copiedHint())+'<a class="link"'+external+' href="https://chatgpt.com/">'+tr('打开 ChatGPT 粘贴','Open ChatGPT to paste')+'</a>'
-  }else out.textContent=copiedHint()
+  }else out.textContent=success||copiedHint()
  })
 }
 function personal(){

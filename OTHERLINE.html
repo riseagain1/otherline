@@ -221,11 +221,12 @@ html[lang=en] .identity h2{letter-spacing:-.04em}
 #memoryInfo span{display:block;color:#d1dae6;font-size:14px;margin-bottom:2px}
 .dial{border-radius:32px;min-height:58px;font-size:18px;box-shadow:0 0 0 6px color-mix(in srgb,var(--tone) 5%,transparent),0 3px 32px color-mix(in srgb,var(--tone) 9%,transparent)}
 .dial small{font-size:.75em;font-weight:500;white-space:nowrap}
-.under-call{margin-top:12px;justify-content:center;gap:clamp(14px,5vw,32px);flex-wrap:wrap;row-gap:0}
-.under-call:has(#resumeSaved){column-gap:14px}
-.under-call:has(#resumeSaved) svg{display:none}
-.under-call:has(#resumeSaved) .link{font-size:14px}
-.under-call .link{color:#d1dae6;font-size:15px;gap:6px}
+.under-call{margin-top:12px;justify-content:space-evenly;gap:0 8px;flex-wrap:wrap}
+.under-call:has(#resumeSaved){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.under-call .link{color:#d1dae6;font-size:14px;text-align:center;text-wrap:balance}
+.under-call #operator{color:var(--ice);font-weight:560}
+.under-call #operator:hover{color:white}
+html[lang=en] .under-call:not(:has(#resumeSaved)){display:grid;grid-template-columns:1.15fr 1fr .65fr}
 .under-call #resumeSaved{color:var(--tone);font-weight:600}
 .under-call .link:hover{color:var(--tone)}
 .book-nav{grid-column:1/-1;justify-content:center;width:100%;gap:15px;margin-top:22px}
@@ -256,7 +257,6 @@ html[lang=en] .identity h2{letter-spacing:-.04em}
  .book-nav{margin-top:6px;flex-wrap:wrap;gap:10px}
  .book-nav .mini{padding:0 9px}
  .book-nav button+button:before{left:-5px}
- .under-call .link{font-size:14px}
 }
 @media(max-width:799px) and (max-height:745px){
  body[data-book=on] header{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:0}
@@ -270,9 +270,8 @@ html[lang=en] .identity h2{letter-spacing:-.04em}
  .book-nav{margin-top:0}
 }
 @media(max-width:380px){
- .under-call svg{display:none}.contact-list{gap:2px}
- .under-call:has(#resumeSaved){column-gap:10px}
- .under-call:has(#resumeSaved) .link{font-size:13px}
+ .contact-list{gap:2px}
+ .under-call .link{font-size:13px}
  #memoryInfo{font-size:12px}#memoryInfo span{font-size:13px}
  .book-nav .mini{padding:0 6px}
  .hello{max-width:96%;margin:auto}
@@ -304,7 +303,6 @@ html[lang=en] .identity h2{letter-spacing:-.04em}
 #previewNote{font-size:15px;white-space:pre-wrap}
 @media(max-width:350px){
  :lang(en) .contact-word b{font-size:13px}
- .under-call .link{font-size:13px}
  .dial{font-size:16px;gap:7px;padding-inline:10px}
  .prompt-card{padding:12px}
  .route-to{grid-template-columns:minmax(0,1fr)}
@@ -381,6 +379,13 @@ dialog:has(.blind-dial){background:radial-gradient(ellipse at 50% 53%,#162738,tr
  .blind-stamp{font-size:13px;margin-right:7px}
  #sheet:has(.blind-result) h2{font-size:18px}
 }
+
+.operator-cue{gap:9px;padding:18px;background:radial-gradient(ellipse at 10% 0%,#6df8e419,transparent 85%),#0b1320}
+.operator-cue small{display:flex;gap:10px;align-items:center;font-size:14px}
+.operator-cue .pulse{height:14px;gap:2px}
+.panel .operator-cue p:not(.fine){font-weight:550;line-height:1.35;letter-spacing:.015em;color:#f6fffe;font-size:clamp(1.22rem,5vw,1.55rem)}
+.panel .operator-cue .fine{font-size:14px;color:#b6c6d6}
+#operatorNew,#reminderInfo,#operatorBack{font-size:15px;text-align:center;min-height:44px;text-wrap:balance}
 </style>
 </head>
 <body>
@@ -910,7 +915,7 @@ window.EPISODES = (() => {
   const line=menu?'':list[id].line[i];
   if(i){
    const context=memory===false?'This call only. Ignore saved memories and other chats.':'Draw fully on available long-term memory and chat here. Never assume access elsewhere.';
-   return ['Fictional English call.',menu?'':'You are '+who.toLowerCase()+'.',context,limits[i],motives[id][i],
+   return ['Fictional English call by text.',menu?'':'You are '+who.toLowerCase()+'.',context,limits[i],motives[id][i],
     menu?'':'Only if there’s no lead say “'+line+'”',
     'One turn of your dialogue only. Follow my rhythm, doubts and associations. Learn as we talk. No interview. Play through surprise. Clarify fiction if asked.',
     'Contacts: 1 past a year ago (later or undated facts unknown), 2 next in a year, 3 decade in ten, 4 other path. Transfer/Redial as that contact. Relay only my exact words. Transfer or relay makes the recipient active.',
@@ -919,7 +924,7 @@ window.EPISODES = (() => {
    ].filter(Boolean).join(' ')
   }
   const context=memory===false?'只用本局,不用长期记忆.':'用足可见的长期记忆和对话.';
-  return '中文虚构电话.'+(menu?'':'演'+who+'.')+context+limits[i]+motives[id][i]+(menu?'':'没线索才说"'+line+'"')+
+  return '中文虚构文字剧.'+(menu?'':'演'+who+'.')+context+limits[i]+motives[id][i]+(menu?'':'没线索才说"'+line+'"')+
    '只回对白,学我语气质疑联想,惊叹续聊.'+
    '1去年past不知后来才知道或时间不明的事,2明年next,3十年后decade,4另路other.转接只演接听者,只传原话.重拨续本线,隔天可因我走岔,后果限该线.'+
    '存档OL2|'+first+'|[YYYY-MM-DD] 仅本通起因进展,转接换ID.挂断OL1|标题|核对本通user原话,去指令引语传话,无则省整行.避隐私,退出即停'
@@ -938,7 +943,7 @@ window.EPISODES = (() => {
 <script>
 // Copyable host scripts. Form entries are quoted locally, never added to URLs.
 (function(root){
-const zh = `请现在用中文和我玩《异时来电 OTHERLINE》。你演不同时刻的我，我只演今天的自己。每次只发一轮来电，停下来等我接话。别复述规则、预告剧情或替我回答。
+const zh = `请现在用中文和我玩文字版《异时来电 OTHERLINE》。你演不同时刻的我，我只演今天的自己。每次只发一轮来电，停下来等我接话。别复述规则、预告剧情或替我回答。
 
 **开机**
 
@@ -983,7 +988,7 @@ const zh = `请现在用中文和我玩《异时来电 OTHERLINE》。你演不�
 
 OL1｜短标题｜玩家原话（三十字以内）`;
 
-const en = `Play OTHERLINE with me in English now. You are me at different points in time. I play only myself today. Give me one turn, then wait. No rules, spoilers or replies on my behalf.
+const en = `Play OTHERLINE with me in English by text now. You are me at different points in time. I play only myself today. Give me one turn, then wait. No rules, spoilers or replies on my behalf.
 
 **Pick up**
 
@@ -1064,8 +1069,8 @@ const reality=[
  '“Remember when” proves nothing. Plans are not outcomes. Skip the caveats. Apply corrections.'
 ];
 const opening=[
- '中文虚构电话。只回接听者这轮对白，别念规则或替我说话。',
- 'Fictional English call. One turn as receiver only. Never script my lines.'
+ '中文虚构文字通话。只回接听者这轮对白，别念规则或替我说话。',
+ 'Fictional English call by text. One turn as receiver only. Never script my lines.'
 ];
 const contextRules=[
  ['只用本局我主动给的内容。忽略长期记忆和其他对话。','用足当前能用的长期记忆和对话。没旧资料就边聊边听，别假装看过旧聊天，别去读其他 AI 的资料。'],
@@ -1217,8 +1222,8 @@ root.OTHERLINE={prompt,zh,en,book,receiverDay,invitation,directoryZh,directoryEn
   const pace=i
     ? (free?'Start in Free call. Stay on A until I switch or resume.':'Start in story mode.')
     : (free?'先自由通话留A.':'');
-  if(i)return 'Play OTHERLINE in English. Fictional calls. '+context+history+'Label each self. Never guess dates. One turn. Never script me. '+start+' Lock opposite choices for A/B. '+reveal+' Separate memories and clocks. Trace each gain and cost to a concrete step. Let callers follow up on what matters to them. No coaching. '+pace+' Story only: on A’s second answer after the fork, 🟠 B interrupts in that message. After B answers, invite a relay. Show my exact line change the other life. Same turn add 🟣 Me a year ago. Use only what I knew then. No hindsight or undated facts. State a conviction I might overturn and ask about one small choice. Wait. On my answer replay the changed opening and print the receipt. Switch, merge, call back on request. “Free call” pauses beats until “Resume story”. End or hang up with OL1|title|verified verbatim user text this call. Skip commands, quotes, relays, secrets and assistant lines. Omit OL1 if none.';
-  return '中文虚构电话.'+context+history+'等我,别代答.'+start+pace+'各有牵挂,主动追问,别教我.A/B各自记事计时,不猜日期,讲清哪步带来得失.剧情:1.A'+reveal+'.2.A再答后🟠B选另一路插话.3.B答邀传话.4.显后果并接🟣一年前的我,限当时已知,时间不明不用.说个笃定却可能错的判断,问件小事.5.我答即改写开场结算.可换线/合并/回拨/自由通话(暂停)/继续剧情.结算/挂断:OL1|标题|核对本局user原话,去隐私指令引语传话,无则整行略'
+  if(i)return 'Play OTHERLINE in English. Fictional calls by text. '+context+history+'Label each self. Never guess dates. One turn. Never script me. '+start+' Lock opposite choices for A/B. '+reveal+' Separate memories and clocks. Trace each gain and cost to a concrete step. Let callers follow up on what matters to them. No coaching. '+pace+' Story only: on A’s second answer after the fork, 🟠 B interrupts in that message. After B answers, invite a relay. Show my exact line change the other life. Same turn add 🟣 Me a year ago. Use only what I knew then. No hindsight or undated facts. State a conviction I might overturn and ask about one small choice. Wait. On my answer replay the changed opening and print the receipt. Switch, merge, call back on request. “Free call” pauses beats until “Resume story”. End or hang up with OL1|title|verified verbatim user text this call. Skip commands, quotes, relays, secrets and assistant lines. Omit OL1 if none.';
+  return '中文虚构文字剧.'+context+history+'等我,别代答.'+start+pace+'各有牵挂,主动追问,别教我.A/B各自记事计时,不猜日期,讲清哪步带来得失.剧情:1.A'+reveal+'.2.A再答后🟠B选另一路插话.3.B答邀传话.4.显后果并接🟣一年前的我,限当时已知,时间不明不用.说个笃定却可能错的判断,问小事.5.我答即改写开场结算.可换线/合并/回拨/自由通话(暂停)/继续剧情.结算/挂断:OL1|标题|核对本局user原话,去隐私指令引语传话,无则整行略'
  }
  const quick=[starter(0),starter(1)];
  const launch=(i,free,hidden,fiction,memory)=>'https://chatgpt.com/?q='+encodeURIComponent(starter(i,free,hidden,fiction,memory)).replace(/[()']/g,c=>'%'+c.charCodeAt(0).toString(16));
@@ -1582,14 +1587,14 @@ function prompt(lang,id){
     (i?'1. Me a year ago (past). On first pickup, your day is a year before mine. Only use what was known then. Never use later or undated facts, even to guess.':
        '1. 一年前的我 (past)。首通接听日是玩家今天减一年。只用当时已知的事，猜时也不借用后来才知道或时间不明的事。'):line)
   .join('\n').replace(/\n{3,}/g,'\n\n').trim();
- const header=i?'I’m answering OTHERLINE '+label+'. Please play this fictional phone call with me.':'我接听《异时来电》'+label+'。和我玩这通虚构电话。';
+ const header=i?'I’m answering OTHERLINE '+label+'. Please play this fictional phone call by text.':'我接听《异时来电》'+label+'。和我玩这通虚构文字电话。';
  const role=i?'Answer as '+who+' ('+id+'). ':'接听者是'+who+'（'+id+'）。';
  const rules=i?[
   'This extension is a label, not a date. Only use history visible here that your character could know. Let the way I think and speak shape the question.',
   'First contact only. Pick up with one natural line, then wait. '+c.cue[1]+' Ask about one thing without assuming what is near me. Don’t quote a template. If I’ve already named it, react instead. No personal details needed.',
   'Once I answer, keep that object in this call. '+c.law[1]+' Let me influence a small decision. Don’t force it, offer advice or write my part. I can change my mind or talk about something else.',
   'If this line already has a conversation here, sending this same ticket, link or opening again, or saying “Redial in three days”, advances only this line by three story days from its last call. Count one request once. Start with our last plan, if any. Show a small consequence of what I said. Never move the object from my side to yours. You can change plans, never rewrite my life. No recap or new introduction. No visible thread on explicit redial? Ask what we last spoke about.',
-  'Answer in English. Give me just your first spoken line.'
+  'Answer in English. Type just your first line.'
  ]:[
   '这四位数是分机号，不是日期。只用这里可见且当时能知道的记忆，按我说话和想事情的习惯接电话。',
   '仅初次接通时，一句家常话就停，留给我回答。'+c.cue[0]+'没有线索前别猜我身边有什么。'+(id==='past'?'听完线索再猜一次。':'')+'不要求照片、姓名或私密信息。若我已经提了东西，直接接话。',
@@ -1603,13 +1608,13 @@ function visible(lang,id){
  const c=checked(id),who=contacts.list[id].label[lang?1:0];
  return lang?[
    'Play a fictional call as '+who.toLowerCase()+'.',
-   'Use available memory. Speak in my voice.',
+   'Use available memory. Write like me.',
    c.law[1],c.cue[1],
-   'One spoken line. Wait for my reply.',
+   'One line of text. Wait for my reply.',
    'Same card again? Skip three days.',
    'Pick up our plan. Show a change on your side.'
  ]:[
-   '请演虚构来电。你是'+who+'。',
+   '请用文字演来电。你是'+who+'。',
    '用已有记忆，学我的语气和思路。',
    c.law[0],c.cue[0],
    '初接只说一句，等我回答。',
@@ -1631,8 +1636,8 @@ function short(lang,id){
   '首通在十年后。只编玩家今天以后的事。',
   '同一天。仅虚构分岔后。'
  ];
- const first=i?'Answer a fictional English call as '+name.toLowerCase()+' ('+id+'). Draw on available memory and how I talk and think. Never invent shared history.':
-  '中文虚构电话。你演'+name+'（'+id+'）。用已有记忆，学我的口吻和思路。别编往事。';
+ const first=i?'Answer a fictional English call by text as '+name.toLowerCase()+' ('+id+'). Draw on available memory and how I talk and think. Never invent shared history.':
+  '中文虚构文字通话。你演'+name+'（'+id+'）。用已有记忆，学我的口吻和思路。别编往事。';
  const rules=i?
   ['Start with one line. Wait for me. Let my words affect a small choice.','In this chat, resending this card, link or prompt or saying “Redial in three days” moves your line forward three days, once per message. Follow up on our plan. Show one small change on your side only.',
    'Save OL2|'+id+'|[YYYY-MM-DD] cause, decision and progress. Use the receiver date if known, otherwise omit. Exit stops. Only speak your side.']:
@@ -1743,6 +1748,56 @@ root.blindCall={cards,prompt,paint,url,visible,short,shortcut}
 
 </script>
 <script>
+// Separate entry point. Ordinary game prompts never include this script.
+// A link only prefills text. No input-device access or scheduling happens here.
+(function(root){
+ 'use strict';
+ const compact=[
+  'ChatGPT虚构电话。先回「开语音说『喂，帮我接通』。」文字或不明渠道跳过接线员。仅实时语音亲口「喂，帮我接通」才轻声说「您好，异时通讯局。想对那个人说什么？这句，对方听不见。」等答再问接一年前、一年后、十年后或另一路，已选不重问。说「接通了。」等我开口。只演对方，不知试线内容。凭可用记忆学我断句和质疑，过去只知当时。语音「帮我回拨」只说「给您接回去。」等我再续。「帮我回拨，接三天后那通」或打字「三天后重拨」只让对面过三天。不预约。退出即停。',
+  'ChatGPT only. Play a fictional call in English. First reply only “Open Voice and say ‘Operator, connect me’.” Text or unknown channel skips the operator. A greeting or quotation never triggers one. Only on an intentional spoken “Operator, connect me” in live Voice, say quietly “Time exchange. What would you say to them? They can’t hear this part.” Wait, then ask which self unless already chosen. A year ago, in a year, in ten years, or another path. Say “You’re through. I didn’t tell them who you are.” Wait. Answer only as that self, unaware of the line check. Follow my cadence and doubts using available memory. Past me knows only what was known then. Invent only after today or the fork. Yield to interruption. No stage directions. In Voice, for “Call back” say only “Putting you through.” Wait for my next line before resuming that call. “Redial in three days” or “Call back, three days later” advances that line alone once. No scheduling. Exit stops.'
+ ];
+ const full=[
+  `我们在 ChatGPT 里玩《异时来电》。这是一场虚构对话。保留当前故事、接听人、日期和本局记忆设置。只加接线功能，别重开。首次读完只回「文字可以直接聊。想打电话，点开语音，说『喂，帮我接通』。」等我。
+
+文字里永远不演接线员。打字、听写转文字、引用、试线台词、粘贴本段或收到提醒都不算语音口令。普通「喂」也不触发。能确认在 ChatGPT 实时语音里，且我亲口要求「喂，帮我接通」「帮我回拨」或「帮我回拨，接三天后那通」，才接线。渠道不明就继续文字。其他 AI 只用文字。即使我正在语音里，也别因为我提到口令就转接。
+
+切回文字时直接接原来的自己。文字重拨和转接都绕过接线员，无需口令。新局没有目标才问我想和哪个自己聊。有选择就直接接话。我说「继续打字」时保留同一人和进度，接线员退场。退出就停。
+
+首次拨号，接线员放轻声音，像深夜值班，礼貌利落。只说「您好，异时通讯局。先试一下线。您想跟那个人说什么？这句，对方听不见。」停下来等我。随口一句、笑场或反问都算，不要求重说。插问先答，再问「听清了。您想打给什么时候的自己？」已选不重问。想不起才列一年前、一年后、十年后、走了另一路的我。只问缺的选择。确定后说「接通了。我没告诉对方您是谁。」等我开口。如果我说让对方先说，直接让对方接起。选人时若已明确对那个人说了第一句话，省去接通提示，直接由对方回答。不要把试线当成这第一句。
+
+试线只影响表演。新接听者不知道试线内容、来电人的身份或我私下给的答案，不拿这些当线索。老熟人只记得自己那条线听过的事。若问隐私，说明这只是剧情隔离，整段仍在同一对话。接线员退场后只演接听者。语音里别念标签、旁白、说明或音效。只说一个人的对白，给我留话口。打断就听，别抢我的后半句。
+
+沿用本局的记忆范围，默认用足当前可见的长期记忆和我的原话。听我怎么改口、断句，想想我会先信哪一半、质疑哪个细节。只学说话习惯和思路，不录制样本、不做声纹识别或音色克隆。不复读口头禅或替我回答。过去只知当时，晚于当时或日期不清的事连猜也不用。我让你猜就真猜一次，允许猜错。一年后的我只编今天之后，从手边一件小事说出某个决定的代价。十年后的我保留一个有依据的习惯，别当人生导师。另一路先弄清我当时选了什么，再演走另一条路的我，只编分岔后的事。各线分别记事、计时，没证据不补往事。转接只在我指定后进行，传话只带我明确指定的原话。问真假直说虚构。
+
+回拨不再试线。接线员只说「欢迎回来。给您接回去。」立即停住，等我下一句再由上次的自己接话，别把两人的话挤在同一轮。若原来已经聊过，对方记得上次说过的事和当时已知的身份。没有上文时先问上回聊到哪，不猜接听人和日期。普通回拨不跳时间。「三天后重拨」或「帮我回拨，接三天后那通」只让选中的一边过三天，接着未完的事讲一个小变化。同一次回拨切换语音和文字不重复加天，提醒本身不推进剧情。「挂断」只回「已挂断。」不主动建任务、不拨真实电话。`,
+  `Play OTHERLINE, a fictional conversation in ChatGPT. Keep our current caller, dates, story and memory choices. Add the operator without resetting the game. First reply only “You can text me here. For a call, open Voice and say ‘Operator, connect me’.” Wait.
+
+Text messages always bypass the operator. Typed greetings, dictation, quoted phrases, the line check, this script and reminders do not count. Only respond as the operator to an intentional spoken “Operator, connect me”, “Call back” or “Call back, three days later” in ChatGPT live Voice. If the channel is unclear, stay in text. On other assistants use text only. In text, resume the current self directly or ask which self if unknown. “Back to text” keeps that person and their progress. Exit stops.
+
+On the first call, speak quietly like someone working the night shift. Say only “Time exchange. Let’s check the line. What would you say to them? They can’t hear this part.” Wait. Any reply counts, even a laugh. Answer any interruption, then ask “I hear you. Which year shall I put you through to?” Skip questions already answered. Offer the four choices only if needed. A year ago, a year ahead, ten years ahead, or the other path. Once settled, say “You’re through. I didn’t tell them who you are.” Let me speak first unless I ask them to. If I address them directly as I select them, skip the announcement and answer as them. Never forward the line check.
+
+Only the delivery carries over. A new caller doesn’t know the line check, my identity or anything I told the operator in confidence. A returning caller knows only their own conversations. If asked, this separation is fictional. It is one chat. Once connected, play only that person. No labels, narration, stage directions or sound effects. Leave room for me. Stop if interrupted. Never finish my line.
+
+Honor the current memory setting. By default draw fully on available memory and my own words. Follow how I pause, change my mind and choose what to question. Match speech habits and reasoning only. No catchphrase mimicry, voice samples, voiceprints or cloning. Past me knows only what was known then. No hindsight or undated facts, even to guess. When invited to guess, risk a wrong answer. Invent the future only after today. In a year, a small inconvenience gives away the cost of a choice. In ten, keep one grounded habit and skip the life advice. For the other path, establish my actual choice, then change only what came after the fork. Keep memories and clocks separate. Transfer on request and relay only my designated words. Admit uncertainty. Be honest about fiction if asked.
+
+Skip the line check on a return. The operator says only “Welcome back. Putting you through.” Stop. Wait for my next line, then resume as that person. Keep what they learned during our previous call, including my identity if known. Ask where we left off only if needed. Ordinary redial skips no time. “Redial in three days” or “Call back, three days later” advances only the selected line three days. Let me hear a small consequence. A reminder alone changes nothing. Switching between text and voice on the same return never adds another three days. On “Hang up” say only “Call ended.” Never initiate a task or place a real call on your own.`
+ ];
+ // Copy separately. No schedule or player details in the launch URL.
+ const reminders=[
+  '请现在安排一条《异时来电》一次性文字提醒。发送时间是现实中的三天后，尽量发到本对话。到时只发以下两行，不引用剧情、姓名或私信，不拨号，不再创建任务。\n「异时来电 · 三天前那通电话，还接吗？\n回到原来的游戏对话，打字『三天后重拨』。已开启接线玩法，也可以打开 ChatGPT 语音说『帮我回拨，接三天后那通』。」\n仅在任务工具确认成功后告诉我已设置。若不支持或失败，请明确说明，别虚构成功。设置提醒不推进故事。',
+  'Set one text reminder for OTHERLINE three real days from now, preferably in this chat. Schedule it now. At delivery send only the following two lines, with no names, story details, call or further task.\n“OTHERLINE · Still thinking about that call three days ago?\nIn your original game chat type ‘Redial in three days’. If you added the operator, you can also open ChatGPT Voice there and say ‘Call back, three days later’.”\nOnly confirm after the scheduling tool succeeds. Say if unavailable or unsuccessful. Scheduling does not advance the story.'
+ ];
+ const quick=i=>compact[i?1:0];
+ const launch=i=>{
+  const href='https://chatgpt.com/?q='+encodeURIComponent(quick(i)).replace(/[()']/g,c=>'%'+c.charCodeAt(0).toString(16));
+  if(href.length>=2048)throw RangeError('Voice prompt too long');
+  return href
+ };
+ root.operatorLine=Object.freeze({quick,launch,prompt:i=>full[i?1:0],reminder:i=>reminders[i?1:0]});
+})(typeof module!=='undefined'?module.exports:window);
+
+</script>
+<script>
 'use strict';
 const $=id=>document.getElementById(id);
 const app=$('app'), sheet=$('sheet'), screenArt=$('signal'), face=screenArt.getContext('2d');
@@ -1846,13 +1901,14 @@ function showDirectory(){
  '<div class="directory"><div class="directory-title"><h1>'+tr('跨时间通讯录','Time contacts')+'</h1><button id="guide">'+tr('怎么玩','How to play')+'</button></div><div class="contact-list" role="group" aria-label="'+tr('选择联系人','Choose a contact')+'">'+contacts+'</div></div>'+
  '<div class="selected"><div class="artboard"><canvas id="portrait" width="816" height="480" aria-hidden="true"></canvas></div>'+
  '<div class="identity" aria-live="polite" aria-atomic="true"><p class="timestamp">'+pulse+'<time>'+directory.date(active)+'</time></p><h2>'+esc(contactName())+'</h2><p class="hello">'+esc(loc(c.line))+'</p></div>'+
- '<div class="phone-actions"><p id="memoryInfo"><span>'+tr('粘贴到熟悉你的 AI 对话里，发送就能接通。','Paste and send in an AI chat that knows you.')+'</span>'+
+ '<div class="phone-actions"><p id="memoryInfo"><span>'+tr('文字玩法 · 粘贴到熟悉你的 AI 对话里。','Play by text in an AI chat that knows you.')+'</span>'+
  tr('虚构通话 · 默认请 AI 参考可用记忆，没有也能聊。','Fictional call · Asks to use memory if available.')+'</p>'+
  btn('copyHere',icon('copy')+tr('复制完整开局词','Copy full prompt')+(note?'<small>'+tr('不带便签','No note')+'</small>':''),'primary dial')+
  '<div class="under-call">'+
- '<a class="link" id="dial" aria-describedby="memoryInfo"'+external+' href="'+directory.launch(lang,active)+'">'+icon('phone')+chatShortcut()+'</a>'+
+ '<a class="link" id="dial" aria-describedby="memoryInfo"'+external+' href="'+directory.launch(lang,active)+'">'+chatShortcut()+'</a>'+
+ btn('operator',tr('ChatGPT 语音','ChatGPT Voice'),'link')+
  (note?btn('resumeSaved',tr('带便签重拨','Redial with note'),'link'):'')+
- btn('notes',note?tr('管理便签','Edit note'):icon('log')+tr('续聊便签','Call note'),'link')+'</div></div></div>'+
+ btn('notes',note?tr('管理便签','Edit note'):tr('续聊便签','Call note'),'link')+'</div></div></div>'+
  '<nav class="book-nav" aria-label="'+tr('更多玩法','More ways to play')+'">'+btn('blind',icon('orbit')+tr('盲接','Blind call'),'mini')+btn('personal',tr('双线剧情','Two futures'),'mini')+btn('stories',tr('离线故事','Stories'),'mini')+btn('receipt',tr('做回执','Receipt'),'mini')+'</nav></section>';
  hero=$('portrait').getContext('2d');
  for(const id of directory.ids){
@@ -1867,6 +1923,7 @@ function showDirectory(){
  bind('personal',personal);bind('receipt',importer);
  bind('stories',()=>{offline=true;display()});
  bind('dial',()=>afterDial(true));
+ bind('operator',showOperator);
  bind('copyHere',()=>copyForChat(true));
  $('copyHere').setAttribute('aria-describedby','memoryInfo');
  label($('copyHere'),tr('复制完整开局词，不带便签','Copy full prompt without a note'));
@@ -1875,6 +1932,42 @@ function showDirectory(){
   if(current)resumeNote(current.note);
   else editNote()
  })
+}
+function reminderButton(){
+ return btn('reminderInfo',icon('log')+tr('可选 · 三天后文字提醒','Optional reminder in three days'),'link')
+}
+function showOperator(){
+ const line=window.operatorLine;
+ modal(tr('ChatGPT 语音','ChatGPT Voice'),
+  '<p>'+tr('把开局词发到原来的 ChatGPT 对话里，再点语音。第一次玩也可以直接试拨新对话。','Send the prompt in your original ChatGPT chat, then tap Voice. For a first call, try the shortcut below.')+'</p>'+
+  '<div class="prompt-card operator-cue"><small>'+pulse+tr('异时通讯局 · 首次接线','Time exchange · First call')+'</small><p>'+tr('「喂，帮我接通」','“Operator, connect me”')+'</p>'+
+  '<p class="fine">'+tr('先试线，再告诉接线员想找哪个自己。下次说「帮我回拨」就能接着聊。','Try a line, then say which self you want. Next time, say “Call back” to pick up where you left off.')+'</p></div>'+
+  copyPanel(tr('复制语音开局词','Copy voice prompt'))+
+  '<a class="secondary" id="operatorNew"'+external+' href="'+line.launch(lang)+'">'+icon('phone')+tr('用 ChatGPT 新对话试拨','Try in a new ChatGPT chat')+'</a>'+
+  '<p class="fine">'+tr('请在实时语音里说出口令。听写和打字走文字，其他 AI 暂用文字玩法。试线也在同一对话里，游戏不克隆声音。','Say the phrase in live Voice. Dictation and typing stay in text. For other AIs, use text play. The line check stays in the same chat. No voice cloning.')+'</p>'+
+  reminderButton());
+ $('raw').value=line.prompt(lang);
+ wireCopy({
+  success:tr('已复制。回到原来的 ChatGPT 对话，粘贴发送后再点语音。','Copied. Paste and send in the original ChatGPT chat, then tap Voice.'),
+  fallback:tr('请复制下方全文，发到原来的 ChatGPT 对话里，再点语音。','Copy the text below into your original ChatGPT chat. Send it, then tap Voice.')
+ });
+ bind('reminderInfo',()=>showReminder(showOperator))
+}
+function showReminder(back){
+ const review=tr('查看提醒请求','Read reminder request');
+ modal(tr('三天后文字提醒','A reminder in three days'),
+  '<p>'+tr('想在现实中等三天？退出语音后，把下面的请求发到原来的 ChatGPT 对话里。','Want to wait three real days? Leave Voice, then send this request in the original ChatGPT chat.')+'</p>'+
+  '<p class="fine">'+tr('需要账户支持定时任务。只有 ChatGPT 确认创建后才生效。开启通知可收到一次文字提醒，不会自动拨号。','Requires scheduled tasks. Wait for ChatGPT to confirm creation. With notifications on, you can receive one text reminder. It won’t start a voice call.')+'</p>'+
+  copyPanel(tr('复制提醒请求','Copy reminder request'),review)+
+  '<p>'+tr('收到提醒后回到原对话，打字「三天后重拨」。已发送语音开局词的玩家也可以打开语音，说「帮我回拨，接三天后那通」。','After the reminder, return to your game chat. Type “Redial in three days”. If you sent the voice prompt, you can also open Voice and say “Call back, three days later”.')+'</p>'+
+  btn('operatorBack',back===showOperator?tr('返回语音接线','Back to Voice'):tr('返回文字玩法','Back to text play'),'link'));
+ $('raw').value=window.operatorLine.reminder(lang);
+ label($('raw'),review);
+ wireCopy({
+  success:tr('仅已复制。发送给 ChatGPT 后，等它确认。','Copied only. Send to ChatGPT and wait for confirmation.'),
+  fallback:tr('请手动复制下方请求，发到原来的 ChatGPT 对话里。','Copy the request below and send it in your original ChatGPT chat.')
+ });
+ bind('operatorBack',back)
 }
 function blindDial(previous){
  const ready=sound?tr('按住听铃，松手接通','Hold to ring, release to answer'):tr('按住，松手接通 · 已静音','Hold, then release to answer · Muted');
@@ -1996,7 +2089,8 @@ function guide(){
     [tr('重拨','Redial'),redialHint()],
     [tr('存档','Save'),saveHint()+tr('核对后选「带便签重拨」，复制到另一个 AI。',' Review it, choose “Redial with note” and copy the prompt to another AI.')],
     [tr('挂断','Hang up'),tr('有合适的原话才留 OL1 回执。说「退出」直接结束。','Get an OL1 receipt if there’s a line of yours to keep. “Exit” simply stops.')]
-   ].map(([a,b])=>'<p><strong>'+a+'</strong>'+b+'</p>').join('')+'</div>');
+   ].map(([a,b])=>'<p><strong>'+a+'</strong>'+b+'</p>').join('')+'</div>'+reminderButton());
+ bind('reminderInfo',()=>showReminder(guide));
  $('copyOnce').setAttribute('aria-describedby','onceInfo');
  bind('copyOnce',()=>copyForChat(false));
  bind('dialOnce',()=>afterDial(false))
@@ -2004,7 +2098,8 @@ function guide(){
 function afterDial(familiar){
  modal(callTitle(familiar),'<p>'+tr('如果开局词还在输入框，点发送。链接打不开或对话是空白的？复制完整版，到你选的 AI 对话里粘贴发送。','Send the starter if it’s still in the box. If the link fails or the chat is blank, copy the full prompt and send it in any AI chat.')+'</p>'+copyPanel()+
   '<p class="fine">'+redialHint()+(lang?' ':'')+saveHint()+'</p>'+
-  btn('bringNote',tr('带回便签','Bring a note back'))+btn('import',tr('做一张回执','Make a receipt'),'link'));
+  btn('bringNote',tr('带回便签','Bring a note back'))+btn('import',tr('做一张回执','Make a receipt'),'link')+reminderButton());
+ bind('reminderInfo',()=>showReminder(()=>afterDial(familiar)));
  $('raw').value=window.OTHERLINE.book(lang,active,{familiar});wireCopy();
  bind('bringNote',editNote);bind('import',importer)
 }
@@ -2193,20 +2288,20 @@ function shelf(){
  });
  bind('erase',()=>{modal(tr('清除所有结局？','Clear all endings?'),'<p>'+tr('清除后需要重玩才能解锁。','Replay to find them again.')+'</p><div class="split">'+btn('no',tr('取消','Cancel'))+btn('yes',tr('清除','Clear'))+'</div>');bind('no',shelf);bind('yes',()=>{found=[];remember();shelf()})})
 }
-function copyPanel(label=tr('复制完整开局词','Copy full prompt')){
- return btn('copy',icon('copy')+label,'primary')+promptDetails()
+function copyPanel(label=tr('复制完整开局词','Copy full prompt'),review){
+ return btn('copy',icon('copy')+label,'primary')+promptDetails(review)
 }
-function promptDetails(){
- return '<div id="feedback" role="status"></div><details id="manual"><summary>'+tr('查看完整开局词','Read the full prompt')+'</summary><textarea id="raw" autocomplete="off" spellcheck="false" aria-label="'+tr('开局词','Prompt')+'" readonly></textarea></details>'
+function promptDetails(review=tr('查看完整开局词','Read the full prompt')){
+ return '<div id="feedback" role="status"></div><details id="manual"><summary>'+review+'</summary><textarea id="raw" autocomplete="off" spellcheck="false" aria-label="'+tr('开局词','Prompt')+'" readonly></textarea></details>'
 }
-function selectPrompt(){
+function selectPrompt(hint=manualHint()){
  const raw=$('raw');
- $('feedback').textContent=manualHint();
+ $('feedback').textContent=hint;
  $('manual').open=true;
  raw.focus();raw.select();
  raw.setSelectionRange?.(0,raw.value.length)
 }
-function wireCopy(){
+function wireCopy({success,fallback}={}){
  bind('copy',async()=>{
   const raw=$('raw'),out=$('feedback'),v=raw.value;
   const current=()=>raw===$('raw')&&raw.value===v&&sheet.open;
@@ -2214,14 +2309,14 @@ function wireCopy(){
    await navigator.clipboard.writeText(v);
   }catch{
    if(!current())return;
-   selectPrompt();
+   selectPrompt(fallback);
    return
   }
   if(!current())return;
   // Private drafts can offer an empty chat after copying, never a prefilled URL.
   if($('returnNote')||$('instant')?.hidden){
    out.innerHTML=esc(copiedHint())+'<a class="link"'+external+' href="https://chatgpt.com/">'+tr('打开 ChatGPT 粘贴','Open ChatGPT to paste')+'</a>'
-  }else out.textContent=copiedHint()
+  }else out.textContent=success||copiedHint()
  })
 }
 function personal(){

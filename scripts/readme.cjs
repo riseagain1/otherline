@@ -15,7 +15,7 @@ fs.mkdirSync(dir+'call',{recursive:true});
 const past=contacts.list.past.line[0];
 const scene=`喂？我是明年的你。这一年发生的事，你肯定猜不到。
 
-玩一通中文虚构电话。玩家在今天，你只扮演一年前的玩家。只回本轮你的对白。
+玩一通中文虚构文字通话。玩家在今天，你只扮演一年前的玩家。只回本轮你的对白。
 
 用足这里可见的长期记忆和对话。带当时的判断问一件还没结果的事。开口也别补事实。后来的事和时间不明的事连猜也别偷用。没线索才说「${past}」
 
@@ -30,6 +30,83 @@ write('call/past.md',scene);
 // Every still, QR destination and explicit text handoff selects the same line.
 const {blindCall:blind}=require('../web/blind.js');
 const fence=s=>['```text',s,'```'].join('\n');
+// The optional reminder is a separate request. Never include it in a game link.
+const {operatorLine}=require('../web/operator.js');
+write('LIVE.zh.md',`# 异时通讯局 · ChatGPT 语音
+
+**[新开一通][live]**　·　[文字版](README.md)　·　[English](LIVE.en.md)
+
+想接着上次聊，复制下方开局词，发到**原来的 ChatGPT 游戏对话**。第一次玩也可以点「新开一通」，发送预填的简版。
+
+点消息栏的 **[语音](https://help.openai.com/en/articles/20001274-chatgpt-voice)**，说 **「喂，帮我接通」**。接线员会让你试一下线。你可以先说一句一直没说出口的话。听到「接通了」再决定要不要原样说给对方听。
+
+> 试线时那句，游戏里的另一个你不知道。整段仍在同一个 ChatGPT 对话里，按你的账户设置处理。游戏本身不采集声纹，也不会克隆声音。
+
+| 想做什么 | 在原对话里 |
+| --- | --- |
+| 先打字 | 直接发消息。另一个你接话，跳过接线员 |
+| 从上次继续 | 打开语音说「帮我回拨」 |
+| 让对面过三天 | 打字「三天后重拨」，或在语音里说「帮我回拨，接三天后那通」 |
+| 想改用文字 | 退出语音后发「继续打字」。时间不再往前跳 |
+
+本版的语音玩法仅支持 ChatGPT。其他 AI 请用[文字通讯录](CONTACTS.zh.md)。快捷链接只带预设文字，不会替你打开麦克风。游戏无法可靠检测语音按钮，靠口令和对话上下文区分。没接上就检查是否开启了实时语音，再说一次口令。打字时若误接，说「继续打字」。
+
+## 语音开局词
+
+${fence(operatorLine.prompt(0))}
+
+## 三天后提醒
+
+想在现实里等三天，就在聊过之后退出语音，**另行复制并发送下方请求**。直接玩、查看此页或说「三天后重拨」均不预约。需账户支持定时任务，等 ChatGPT 明确确认创建，并开启通知。可在 ChatGPT 的[定时任务](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt)里管理或取消。
+
+提醒只有一条文字消息，不包含故事细节，不会拨号。收到后回到原游戏对话，打字或语音选一种就行。
+
+<details>
+<summary>查看单次提醒请求</summary>
+
+${fence(operatorLine.reminder(0))}
+
+</details>
+
+[live]: ${operatorLine.launch(0)}`);
+write('LIVE.en.md',`# Time exchange · ChatGPT Voice
+
+**[Start a new call][live]** · [Play by text](README.md#english) · [中文](LIVE.zh.md)
+
+For an existing game, paste the prompt below into **the original ChatGPT conversation**. For a new game, use the shortcut above and send the shorter prompt.
+
+Tap **[Voice](https://help.openai.com/en/articles/20001274-chatgpt-voice)** in the message bar and say **“Operator, connect me.”** Try out a sentence you’ve been keeping to yourself. When you hear “You’re through”, decide whether to say it again.
+
+> The other self in the story doesn’t hear the line check. The whole exchange is still in one ChatGPT chat and subject to your account settings. The game collects no voiceprint and doesn’t clone your voice.
+
+| To | In the original game chat |
+| --- | --- |
+| Text your other self | Type directly. No operator |
+| Pick up where you left off | Open Voice and say “Call back” |
+| Give the caller three days | Type “Redial in three days” or say “Call back, three days later” in Voice |
+| Continue typing | Leave Voice and type “Back to text”. No extra days pass |
+
+This edition offers voice play only in ChatGPT. For other assistants, use [text contacts](CONTACTS.en.md). The game cannot turn on your microphone or reliably detect a tap on Voice. It relies on the phrase and context. Check that live Voice is on and repeat the phrase if needed. Type “Back to text” to dismiss the operator.
+
+## Voice prompt
+
+${fence(operatorLine.prompt(1))}
+
+## Optional reminder
+
+After playing, exit Voice. **Copy and send the separate request below only if you want a reminder in three real days.** Reading this page, playing and skipping story time schedule nothing. Scheduled tasks must be available on your account. Wait for ChatGPT to confirm creation, then check your notification settings. Manage or cancel the task in [Scheduled](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt).
+
+The reminder is a single text notification with no story details. It won’t dial you. Go back to your original game and choose either text or Voice to continue.
+
+<details>
+<summary>Read the one-time reminder request</summary>
+
+${fence(operatorLine.reminder(1))}
+
+</details>
+
+[live]: ${operatorLine.launch(1)}`);
+
 const route=(id,i)=>'call/'+blind.cards[id].code+(i?'.en':'')+'.md';
 const picture=(id,i)=>'media/calls/'+blind.cards[id].code+(i?'e':'')+'.jpg';
 for(const id of contacts.ids){
@@ -92,12 +169,12 @@ If the chat can’t read images or links, copy the text from the matching extens
 const refs=[];
 // The printed ticket, its copy button and the chat shortcut all start with a choice.
 const ticket=[
- `陪我玩《异时来电》。演两个一年后的我。开口只问我最近在犹豫什么，等我回答。
+ `用文字陪我玩《异时来电》。演两个一年后的我。开口只问我最近在犹豫什么，等我回答。
 听完各选一条路，轮流打给我。每轮只说一个人的台词，等我接话。
 用足这里可见的长期记忆和对话，学我的语气和思路。只虚构未来，不编过去。
 先别说选了哪边。让我从同一件小事的两种结局听出来。我问就直说。
 我重发车票或说「三天后重拨」，只让接听的那条线过三天，从刚聊的事接着说。`,
- `Play OTHERLINE in English. Start by asking only what choice I’m weighing. Wait.
+ `Play OTHERLINE in English by text. Start by asking only what choice I’m weighing. Wait.
 Play two versions of me a year from now. Each took a different path. Call me in turn, one speaker per reply, and wait for me.
 Draw on available memory and chat. Follow how I talk and think. Invent only the future.
 Let the same small detail play out differently. Tell me which path you took if I ask.
@@ -118,13 +195,17 @@ write('README.md',`# 异时来电  /  OTHERLINE
 
 **同一天，两个一年后的你打来电话。一个去了，一个留下了。**
 
-把片尾这张票发给最懂你、能看图的 AI。电话接通后，换成你自己的选择。
+把片尾这张票发给最懂你、能看图的 AI，用文字聊你自己的选择。
 
 <p align="center"><a href="media/return-ticket.jpg?raw=true"><img src="media/return-ticket.jpg" width="320" alt="异时来电双程票，从今天到一年后。存图发给 AI 开始，文字玩法见下方。"></a></p>
 
-**[在 ChatGPT 接听][ticket]**　·　[完整双线剧本](PLAY.zh.md)　·　[下载 1080p 预告](movie/the-first-six-words.mp4?raw=true)
+**[ChatGPT 文字接听][ticket]**　·　**[ChatGPT 语音接线](LIVE.zh.md)**　·　[完整文字剧本](PLAY.zh.md)
+
+本版的语音玩法仅支持 ChatGPT，其他 AI 用文字。想听到接线员，先发[语音开局词](LIVE.zh.md#语音开局词)，再点语音说「喂，帮我接通」。打字直接和另一个自己聊。
 
 聊过之后，**把票再发回原对话**，或说「三天后重拨」。不用真的等三天，只有接电话的那个你过了三天。
+
+[可选 · 三天后提醒我](LIVE.zh.md#三天后提醒)　·　[下载 1080p 预告](movie/the-first-six-words.mp4?raw=true)
 
 <details>
 <summary>AI 只描述了图片，或者看不了图？复制这段就能玩</summary>
@@ -192,11 +273,15 @@ ${scene}
 
 ## English
 
-**[▶ The First Six Words · 55s](web/film.mp4)** · [1080p](movie/the-first-six-words.mp4?raw=true) · [English subtitles](web/film.en.vtt) · [Play in ChatGPT][ticket-en]
+**[▶ The First Six Words · 55s](web/film.mp4)** · [1080p](movie/the-first-six-words.mp4?raw=true) · [English subtitles](web/film.en.vtt)
 
 You have a job offer in Shanghai. She wants to stay. Two versions of you call from the same day next year. One went. One stayed.
 
 Send the [ticket](media/return-ticket.jpg?raw=true) to a chat that can read images and add “Play in English.” Bring your own choice. Send it again in the same chat to hear what changed three days later. The [full English script](PLAY.en.md) also works without images.
+
+**[ChatGPT text][ticket-en]** · **[ChatGPT Voice](LIVE.en.md)** · [Optional reminder in three days](LIVE.en.md#optional-reminder)
+
+This edition offers voice play only in ChatGPT. Other assistants use text. For the operator, send the [voice prompt](LIVE.en.md#voice-prompt), open Voice and say “Operator, connect me.” Text goes straight to your other self.
 
 <details>
 <summary>Copy the ticket in English</summary>
@@ -228,9 +313,9 @@ Tell your past self half a story. Try **“Redial my past self three days later.
 
 ## 隐私与虚构  /  Privacy
 
-这是 AI 模拟，可能记错或串台。未来是虚构的，没有后台模拟或定时来电。效果取决于所用 AI 的指令遵循、上下文和实际可用记忆。网页不读取你的 AI 账户，不会把对话写回 GitHub。快捷链接只含预设文字。「这通不用记忆」只改变提示词，不改变账户设置。没有录音、追踪或玩家数据库。浏览器只记录偏好、结局编号和主动保存的明文便签。可在「管理便签」删除。分享或粘贴前请检查内容。
+这是 AI 模拟，可能记错或串台。未来是虚构的，没有后台模拟或定时来电。效果取决于所用 AI 的指令遵循、上下文和实际可用记忆。网页不读取你的 AI 账户，不会把对话写回 GitHub。快捷链接只含预设文字。「这通不用记忆」只改变提示词，不改变账户设置。通讯录本身不录音、不追踪，没有玩家数据库。语音和可选提醒由 ChatGPT 按你的设置处理。浏览器只记录偏好、结局编号和主动保存的明文便签。可在「管理便签」删除。分享或粘贴前请检查内容。
 
-The story is fictional. Results depend on the assistant, context and available memory. There is no background simulation or scheduled call. Links carry preset text only. The dialer cannot read your AI account. The memory switch changes the prompt, never account settings. No recording, trackers or player database. This browser keeps preferences, ending IDs and notes you choose to save in plain text. Delete notes under Edit note. Review before sharing. Chat, clipboard and calendar services handle data separately.
+The story is fictional. Results depend on the assistant, context and available memory. There is no background simulation or scheduled call. Links carry preset text only. The dialer cannot read your AI account. The memory switch changes the prompt, never account settings. The dialer has no recording, trackers or player database. ChatGPT handles Voice and optional reminders under your settings. This browser keeps preferences, ending IDs and notes you choose to save in plain text. Delete notes under Edit note. Review before sharing. Chat, clipboard and calendar services handle data separately.
 
 [Run locally and rebuild](STORIES.md#run--make)
 
