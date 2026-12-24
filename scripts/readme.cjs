@@ -169,7 +169,9 @@ for(const [lang,suffix] of [[0,''],[1,'-en']]){
  refs.push('[fresh'+suffix+']: '+contacts.launch(lang,'menu',false));
 }
 const name=id=>'[**'+contacts.list[id].label[0]+'**]['+id+']';
-const card=id=>'[!['+contacts.list[id].label[0]+'](media/contact-'+id+'.jpg)]['+id+']';
+// Repeating long references on every avatar exhausts GitHub's Markdown
+// reference expansion budget. Inline the avatar URLs so later links render.
+const card=id=>'[!['+contacts.list[id].label[0]+'](media/contact-'+id+'.jpg)]('+contacts.launch(0,id)+')';
 write('README.md',`# 异时来电  /  OTHERLINE
 
 **[▶ 前六个字 · 55 秒](web/film.mp4)**　·　[保存双程票](media/return-ticket.jpg?raw=true)　·　[English](#english)

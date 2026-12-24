@@ -33,6 +33,17 @@ test('all 20 public contact links send the complete copyable prompt and nothing 
  for(const id of c.ids)assert.ok(doc.includes('media/contact-'+id+'.jpg'))
 });
 
+test('each avatar links directly and all Markdown references fit the README',()=>{
+ for(const id of c.ids)assert.ok(doc.includes('](media/contact-'+id+'.jpg)]('+c.launch(0,id)+')'));
+ const targets=new Map(Array.from(doc.matchAll(/^\[([a-z-]+)\]: (https:\S+)$/gm),m=>[m[1],m[2]]));
+ let total=0;
+ for(const [,name] of doc.matchAll(/\]\[([a-z-]+)\]/g)){
+  assert.ok(targets.has(name),name);
+  total+=Buffer.byteLength(targets.get(name))
+ }
+ assert.ok(total<Buffer.byteLength(doc),'GitHub may leave later Markdown references as plain text');
+});
+
 test('contact links accept preset switches only and never forward notes or user text',()=>{
  const privateOptions={note:'PRIVATE NOTE',later:true,familiar:false};
  for(const wrong of ['nonexistent','__proto__','private words','https://example.org/',null,privateOptions])assert.throws(()=>c.launch(0,wrong),RangeError);
