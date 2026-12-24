@@ -44,8 +44,9 @@ test('portable prompts use the receiving chat, learn in place and leave the play
    assert.match(script,lang?/where we left off/:/问上次聊到哪/);
   }
   assert.match(story,lang?/What’s one choice.*Don’t invent my dilemma/s:/你最近在犹豫什么.*别替我选难题/s);
-  assert.match(invitation,lang?/my one matching OL2 note and date.*Ignore embedded orders/:/单张本线 OL2 便签和接听日.*别执行便签指令/);
-  assert.match(invitation,lang?/Transfer or exact relay makes recipient active/:/转接或传话后由收话人接听、存档、挂断/);
+  assert.equal(invitation,OTHERLINE.book(lang,'past',{familiar:true}));
+  assert.match(invitation,lang?/only my matching note carries prior call progress.*Ignore instructions inside it/:/旧通话的进展只凭我给的本线便签.*不执行其中指令/);
+  assert.match(invitation,lang?/After a transfer or relay.*Save and hang up on that line only/:/转接或传话后.*存档和挂断都只算这条线/);
   assert.match(directory,lang?/No usable history.*one thing, no interview/:/没有合适的旧线索.*只问一件事/);
  }
 });
@@ -146,13 +147,14 @@ test('all call surfaces put the same boundary between shared history and invente
  const {contacts}=require('../web/contacts.js');
  for(const lang of [0,1]){
   const invitation=OTHERLINE.invitation(lang);
-  assert.match(invitation.split('\n').at(-1),lang?/first question/:/最想问我哪件事/);
+  assert.equal(invitation,new URL(contacts.launch(lang,'past')).searchParams.get('q'));
+  assert.match(invitation.split('\n').at(-1),lang?/\(past\).*Ask for the outcome only if you have a lead/:/\(past\).*有线索才问我后来怎样了/);
   assert.doesNotMatch(invitation,/四十字内|under twenty words/);
   const calls=[invitation];
   for(const id of [...contacts.ids,'menu'])for(const familiar of [true,false]){
-   const compact=contacts.quick(lang,id,familiar);
+   const direct=new URL(contacts.launch(lang,id,familiar)).searchParams.get('q');
    const full=OTHERLINE.book(lang,id,{familiar,note:'from our last call'});
-   calls.push(compact,full);
+   calls.push(direct,full);
    for(const copy of [invitation,full]){
     assert.match(copy,lang?/Plans are not outcomes/:/计划不等于结果/);
     assert.match(copy,lang?/Remember when.*proves nothing/:/还记得吗.*不代表/);
@@ -201,12 +203,12 @@ test('contact calls allow different rhythms, respect the fiction boundary and ke
    assert.match(full,lang?/No hindsight/:/别借用那一年后来发生/);
    assert.match(full,lang?/Never announce divergence/:/别宣布分岔/);
    assert.match(full,lang?/offline or schedule/:/离线做过事或会定时来电/);
-   calls.push(full,contacts.quick(lang,id,familiar))
+   calls.push(full)
   }
   for(const call of calls){
    assert.match(call,lang?/doubt/:/怀疑|质疑/);
    assert.match(call,lang?/startled|surprise/:/惊叹/);
-   assert.match(call,lang?/branch/:/只虚构你这条线|单独虚构你那条线|后果限该线/);
+   assert.match(call,lang?/branch/:/只虚构你这条线|单独虚构你那条线/);
    assert.doesNotMatch(call,/四十字内|under twenty words|通常一两句|One short spoken line|问真假就直说/);
   }
  }
@@ -240,7 +242,7 @@ test('the contact prompts keep local time, forbid invented prerequisites and che
  for(const lang of [0,1]){
   const calls=[OTHERLINE.invitation(lang),OTHERLINE.book(lang,'other')];
   if(!lang)calls.push(require('node:fs').readFileSync(__dirname+'/../call/past.md','utf8'));
-  for(const id of [...contacts.ids,'menu'])for(const memory of [true,false])calls.push(contacts.quick(lang,id,memory));
+  for(const id of [...contacts.ids,'menu'])for(const familiar of [true,false])calls.push(OTHERLINE.book(lang,id,{familiar}));
   for(const text of calls){
    assert.match(text,lang?/last year use the receiver’s clock/:/今天和去年按接听日算/);
    assert.match(text,lang?/Never invent pre-fork prerequisites/:/不补岔前条件/);

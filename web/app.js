@@ -296,7 +296,7 @@ function guide(){
  bind('dialOnce',()=>afterDial(false))
 }
 function afterDial(familiar){
- modal(callTitle(familiar),'<p>'+tr('如果开局词还在输入框，点发送。链接打不开或对话是空白的？复制完整版，到你选的 AI 对话里粘贴发送。','Send the starter if it’s still in the box. If the link fails or the chat is blank, copy the full prompt and send it in any AI chat.')+'</p>'+copyPanel()+
+ modal(callTitle(familiar),'<p>'+tr('如果开局词还在输入框，点发送。链接打不开或对话是空白的？复制同一份完整开局词，到你选的 AI 对话里粘贴发送。','Tap Send if the prompt is still in the box. If the link fails or the chat is blank, copy the same full prompt and send it in any AI chat.')+'</p>'+copyPanel()+
   '<p class="fine">'+redialHint()+(lang?' ':'')+saveHint()+'</p>'+
   btn('bringNote',tr('带回便签','Bring a note back'))+btn('import',tr('做一张回执','Make a receipt'),'link')+reminderButton());
  bind('reminderInfo',()=>showReminder(()=>afterDial(familiar)));
@@ -545,7 +545,7 @@ function personal(){
   else $('instant').href=window.bridge.launch(lang,free,hidden,fiction,mode===2);
   $('handoff').textContent=custom
     ?tr('开局词包含你写的内容。请核对后发到你选的 AI 对话里，内容不会放进链接。','The prompt includes your details. Review it before sending to your chosen AI. Your words stay out of links.')
-    :tr('复制开局词，到你选的 AI 对话里粘贴发送。','Copy the prompt, then paste and send it in any AI chat.');
+    :tr('新对话会带上完整开局词。想继续旧对话或打开后是空白，请复制全文发送。','New chats include the full prompt. To use an existing chat or if the chat opens blank, copy and send the same text.');
   $('feedback').replaceChildren()
  };
  $('inner').querySelectorAll('input, #seed').forEach(el=>el.oninput=sync);sync();wireCopy()

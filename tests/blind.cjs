@@ -18,19 +18,21 @@ test('Each extension has one public QR destination and two language editions wit
    assert.ok(guide.includes('('+path+')')&&guide.includes(clip)&&md.includes(clip));
    assert.ok(md.includes('['+(lang?' 中文 ':' English ')+']('));
    const blocks=Array.from(md.matchAll(/\x60{3}text\n([\s\S]*?)\n\x60{3}/g),m=>m[1]);
-   assert.deepEqual(blocks,[b.short(lang,id),b.prompt(lang,id),blocks[2]]);
-   assert.ok(blocks[2].endsWith('github.com/riseagain1/otherline/blob/main/'+path));
-   assert.ok(md.includes('[go]: '+b.shortcut(lang,id)));
-   assert.equal(new URL(b.shortcut(lang,id)).searchParams.get('q'),blocks[0]);
-   assert.ok(b.shortcut(lang,id).length<2048);
-   for(const txt of blocks.slice(0,2)){
-    assert.ok(txt.includes(item.cue[lang]));
-    assert.ok(txt.includes('OL2|'));
-    assert.match(txt,lang?/Redial in three days/:/三天后重拨/);
-    assert.doesNotMatch(txt,/https?:|ChatGPT|Claude|OpenAI|Gemini|not like me|不像我/i)
-   }
-   assert.ok(blocks[1].includes('OL1|'));
-   assert.doesNotMatch(blocks[1],/明年的我？挑件事说一半|Tell me half the story/);
+   assert.equal(blocks.length,2);
+   const [script,linkRequest]=blocks;
+   assert.equal(script,b.prompt(lang,id));
+   assert.ok(linkRequest.endsWith('github.com/riseagain1/otherline/blob/main/'+path));
+   const href=b.shortcut(lang,id),url=new URL(href);
+   assert.equal(md.split('\n').find(line=>line.startsWith('[go]: ')),'[go]: '+href);
+   assert.equal(url.origin,'https://chatgpt.com');
+   assert.deepEqual([...url.searchParams],[['q',script]]);
+   assert.equal(b.shortcut(lang,id,'PRIVATE NOTE'),href);
+   assert.ok(script.includes(item.cue[lang])&&script.includes(item.law[lang]));
+   assert.ok(script.includes('OL2|'+id+'|')&&script.includes('OL1|'));
+   assert.match(script,lang?/same ticket, link or opening again.*Redial in three days.*only this line.*once/:/同一张图、同一分机链接、同一开局词.*三天后重拨.*只让这一条线.*一次消息只算一次/);
+   assert.match(script,lang?/Transfer.*recipient is active.*Save and hang up on that line only/:/转接.*收话人成为当前接听者.*存档和挂断都只算这条线/);
+   assert.match(script,lang?/Omit private details/:/便签和回执避开隐私/);
+   assert.doesNotMatch(script,/https?:|ChatGPT|Claude|OpenAI|Gemini|not like me|不像我|明年的我？挑件事说一半|Tell me half the story/i);
    assert.ok(b.visible(lang,id).includes(item.cue[lang]));
    assert.match(b.visible(lang,id).join(' '),lang?/Skip three days.*your side/:/重发此图.*三天.*你那边/);
   }

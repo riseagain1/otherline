@@ -4,19 +4,20 @@ const fs=require('node:fs');
 const {bridge}=require('../web/bridge.js');
 const {OTHERLINE}=require('../web/protocol.js');
 const file=p=>fs.readFileSync(__dirname+'/../'+p,'utf8');
-test('compact mode links use only public presets and fit within 2048 characters',()=>{
+test('all two-future links send only the complete story and its matching public settings',()=>{
  for(let lang=0;lang<=1;lang++){
   const unique=new Set();
   for(const free of [true,false])for(const hidden of [true,false])for(const fiction of [true,false])for(const memory of [true,false]){
    const url=new URL(bridge.launch(lang,free,hidden,fiction,memory));
    assert.equal(url.origin,'https://chatgpt.com');
-   assert.ok(url.href.length<2048);
+   assert.deepEqual([...url.searchParams],[['q',OTHERLINE.prompt(lang,'','',memory,free,hidden,fiction)]]);
    assert.doesNotMatch(url.href,/[()]/);
    const p=url.searchParams.get('q');
    assert.match(p,/🟢.*🟠.*🟣.*OL1/s);
-   assert.equal(p.includes(lang?'a one-way ticket':'单程票'),fiction);
-   assert.equal(p.includes(lang?'long-term memory':'可见长期记忆'),memory&&!fiction);
-   assert.equal(p.includes(lang?'Use only this game':'只用本局'),!memory&&!fiction);
+   const settings=p.slice((lang?OTHERLINE.en:OTHERLINE.zh).length);
+   const source=lang?(fiction?'Fiction':memory?'Available memory':'This game only'):(fiction?'虚构':memory?'可用记忆':'只用本局');
+   assert.ok(settings.includes(JSON.stringify(source)));
+   assert.doesNotMatch(settings,/Decision =|Object =|物品 =|分岔 =/);
    if(memory||fiction)assert.equal(url.href,bridge.launch(lang,free,hidden,fiction));
    unique.add(p)
   }
@@ -36,21 +37,20 @@ test('README, copyable rules and offline build match source',()=>{
  assert.ok(past.includes(contacts.list.past.line[0]));
  assert.ok(past.includes('OL2|past|'));
  for(const other of ['next','decade','other'])assert.ok(!past.includes(contacts.list[other].line[0]));
- assert.ok(past.length<1500);
- assert.ok(readme.includes('https://github.com/riseagain1/otherline/blob/main/CALL.md'));
+ assert.equal(past,file('call/past.md'));
+ assert.ok(readme.includes('(CALL.md)'));
  assert.ok(readme.includes('(STORIES.md)'));
- assert.ok(!readme.includes('🟢 A')&&!readme.includes('手边有什么'));
+ assert.doesNotMatch(readme,/简版|长版开局|shorter prompt/i);
  for(const lang of [0,1]){
   const invitation=file(lang?'CALL.en.md':'CALL.md');
   assert.equal(invitation,OTHERLINE.invitation(lang)+'\n');
-  assert.ok(invitation.startsWith(lang?'I’d like to call myself a year ago':'我想和一年前的自己打个电话'));
+  assert.equal(invitation.trim(),new URL(dial(lang,'past')).searchParams.get('q'));
   assert.ok(invitation.includes(contacts.list.past.line[lang]));
   assert.ok(invitation.includes(lang?'available long-term memory':'当前能用的长期记忆'));
   assert.match(invitation,lang?/Later discoveries and undated facts/:/后来才听说的事、时间不明/);
   assert.doesNotMatch(invitation,/ChatGPT|Claude|Gemini|OpenAI/i);
   assert.match(invitation,/OL2\|past\|.*next.*decade.*other.*OL1\|/s);
-  assert.doesNotMatch(invitation,/联系人名|^#|^\*\*|^\d+\./m);
-  assert.ok(invitation.length<(lang?1800:780));
+  assert.match(invitation.trim().split('\n').at(-1),/\(past\)/);
   for(const id of contacts.ids.slice(1))assert.ok(!invitation.includes(contacts.list[id].line[lang]))
  }
  assert.match(past,/当时已经知道/);
@@ -61,7 +61,7 @@ test('README, copyable rules and offline build match source',()=>{
  for(const asset of ['contacts','memories','portraits'])assert.ok(html.includes(file('web/'+asset+'.js')));
  for(const lang of [0,1]){
   const spec=lang?OTHERLINE.en:OTHERLINE.zh;
-  assert.equal(file('PLAY.'+(lang?'en':'zh')+'.md'),spec+'\n');
+  assert.equal(file('PLAY.'+(lang?'en':'zh')+'.md'),OTHERLINE.prompt(lang)+'\n');
   const directory=OTHERLINE.book(lang,'menu');
   assert.equal(file('CONTACTS.'+(lang?'en':'zh')+'.md'),directory+'\n');
   assert.ok(readme.includes('(CONTACTS.'+(lang?'en':'zh')+'.md)'));
@@ -96,20 +96,19 @@ test('the browser and bundled builds install contact presets before the full scr
  }
 });
 
-test('the short share link keeps the player in the present and the receiver in the past',()=>{
+test('shared past links keep the full contact rules and address only the past self',()=>{
  const scene=file('call/past.md'),readme=file('README.md');
  const {contacts}=require('../web/contacts.js');
- assert.match(scene,/玩家在今天，你只扮演一年前的玩家/);
- assert.match(scene,/可见的长期记忆.*时间不明的事连猜也别偷用/);
+ assert.equal(scene,OTHERLINE.book(0,'past')+'\n');
  assert.ok(scene.includes(contacts.limits[0])&&scene.includes(contacts.list.past.line[0]));
- assert.match(scene,/OL2\|past\|.*next.*decade.*other.*OL1\|/);
- assert.match(scene,/首通接听日＝玩家今天减一年.*只给接听日加三天/);
- assert.match(scene,/存档只发 OL2.*接听日带方括号，未知省略/);
- assert.ok(scene.length<500);
+ assert.match(scene,/OL2\|past\|.*next.*decade.*other.*OL1\|/s);
+ assert.match(scene,/初次接通时，你的今天比我的今天早一年.*重拨从本线上次接听日算/s);
+ assert.match(scene,/接听日期时.*\[YYYY-MM-DD\].*不确定就不写日期/);
  const url='https://github.com/riseagain1/otherline/blob/main/call/past.md';
  assert.ok(readme.includes('你是一年前的我，直接问我一句。 '+url));
  assert.ok(readme.includes(']('+url+')'));
- assert.doesNotMatch(scene,/只使用本局|熟人模式|不像我|更像我|联系人名|^#|^\d+\./m)
+ assert.doesNotMatch(scene,/只使用本局|熟人模式|不像我|更像我|联系人名/);
+ assert.match(scene.trim().split('\n').at(-1),/当前接听者 一年前的我.*只说上面那句开场/)
 });
 
 test('both ticket shortcuts carry the exact copyable dialogue and support a three-day return',()=>{
@@ -118,11 +117,12 @@ test('both ticket shortcuts carry the exact copyable dialogue and support a thre
   const ref=readme.split('\n').find(l=>l.startsWith('['+key+']: ')).split(' ')[1];
   const url=new URL(ref);
   assert.equal(url.origin,'https://chatgpt.com');
-  assert.ok(ref.length<2048);
+  assert.equal(ref,bridge.launch(i));
   const words=url.searchParams.get('q');
   assert.ok(readme.includes(']['+key+']'));
   assert.ok(readme.includes('```text\n'+words+'\n```'));
-  assert.match(words,i?/two versions.*available memory.*Redial in three days.*only that caller/s:/两个一年后的我.*可见的长期记忆.*三天后重拨.*只让接听的那条线/s);
+  assert.equal(words,OTHERLINE.prompt(i));
+  assert.match(words,i?/What’s one choice.*opposite choices.*exact player words/s:/你最近在犹豫什么.*相反选择.*玩家原话/s);
   assert.match(i?OTHERLINE.en:OTHERLINE.zh,i?/resend the ticket.*Redial in three days.*skips no time/:/双程票发回本对话.*三天后重拨.*重拨」不跳时间/);
  }
 });
@@ -146,7 +146,7 @@ test('the current trailer, its return ticket and the bonus short stay separate',
  assert.ok(fs.statSync(__dirname+'/../media/return-ticket.jpg').size>50000);
 });
 
-test('the original past call and both longer openings still work without external access',()=>{
+test('both full past openings work without external access',()=>{
  const readme=file('README.md');
  const extracts=Array.from(readme.matchAll(/\x60{3}text\n([\s\S]*?)\n\x60{3}/g),m=>m[1]);
  assert.equal(extracts[1],file('call/past.md').trim());

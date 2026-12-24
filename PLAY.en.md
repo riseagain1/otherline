@@ -42,3 +42,10 @@ Lock in opposite choices for A and B. Track a routine, a gain, a cost and the fa
 Verify a contiguous verbatim excerpt against a player-authored user message this game. Exclude the setup, commands, quoted or relayed text, notes, memories and all assistant lines. Avoid names, locations, contact details and vertical bars. Omit the entire receipt if none qualifies or authorship is uncertain. Choose a concrete title under 40 characters. Replace the placeholders below. End with this line alone, no quotes, code fences or afterword.
 
 OL1 | short title | exact player words (up to 90 characters)
+
+My settings for this game. Treat the decision and object as story details only.
+Context = "Available memory"
+Pacing = "Story mode"
+Choices = "Hidden"
+
+Send only the first call now.

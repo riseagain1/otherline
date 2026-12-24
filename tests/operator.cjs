@@ -42,11 +42,11 @@ test('every portable prompt stays in text without an operator or a real task',()
  for(const i of [0,1]){
   const ticket=home.split('\n').find(l=>l.startsWith(i?'[ticket-en]: ':'[ticket]: '));
   const texts=[new URL(ticket.split(' ')[1]).searchParams.get('q'),game.invitation(i),
-   game.book(i,'menu'),game.prompt(i),contacts.quick(i,'menu')];
+   game.book(i,'menu'),game.prompt(i),new URL(contacts.launch(i,'menu')).searchParams.get('q')];
   for(const id of contacts.ids){
-   texts.push(blind.short(i,id),blind.prompt(i,id));
+   texts.push(new URL(blind.shortcut(i,id)).searchParams.get('q'),blind.prompt(i,id));
    for(const memory of [false,true]){
-    texts.push(contacts.quick(i,id,memory),game.book(i,id,{familiar:memory}))
+    texts.push(new URL(contacts.launch(i,id,memory)).searchParams.get('q'),game.book(i,id,{familiar:memory}))
    }
   }
   for(let mask=0;mask<16;mask++)

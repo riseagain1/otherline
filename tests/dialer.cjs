@@ -111,12 +111,16 @@ test('all contacts lead with the full prompt and keep both ChatGPT shortcuts sec
    assert.equal(get('copyOnce')['aria-describedby'],'onceInfo');
    assert.equal(get('dialOnce').href,contacts.launch(lang,id,false));
    assert.notEqual(get('dialOnce').href,get('dial').href);
+   const onceText=new URL(get('dialOnce').href).searchParams.get('q');
    click('dialOnce');
+   assert.equal(get('raw').value,onceText);
    assert.equal(get('raw').value,OTHERLINE.book(lang,id,{familiar:false}));
    assert.match(get('inner').markup,lang?/link fails.*any AI chat/:/链接打不开.*你选的 AI 对话/);
    click('close');
    assert.equal(get('dial').href,contacts.launch(lang,id,true));
+   const directText=new URL(get('dial').href).searchParams.get('q');
    click('dial');
+   assert.equal(get('raw').value,directText);
    assert.equal(get('raw').value,OTHERLINE.book(lang,id));
    assert.notEqual(get('raw').value,OTHERLINE.book(lang,id,{familiar:false}));
    click('close')
@@ -395,6 +399,7 @@ test('two futures defaults to memory, keeps private story details out of links a
    choose(mode);
    assert.equal(get('instant').href,env.bridge.launch(lang,free,hidden,mode===0,mode===2));
    assert.equal(get('raw').value,env.OTHERLINE.prompt(lang,'','',mode===2,free,hidden,mode===0));
+   assert.equal(new URL(get('instant').href).searchParams.get('q'),get('raw').value);
    assert.equal(get('feedback').textContent,'');
    assert.equal(get('copy').className,'primary');
    await click('copy');

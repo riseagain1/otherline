@@ -41,16 +41,16 @@ function prompt(lang,id){
  const role=i?'Answer as '+who+' ('+id+'). ':'接听者是'+who+'（'+id+'）。';
  const rules=i?[
   'This extension is a label, not a date. Only use history visible here that your character could know. Let the way I think and speak shape the question.',
-  'First contact only. Pick up with one natural line, then wait. '+c.cue[1]+' Ask about one thing without assuming what is near me. Don’t quote a template. If I’ve already named it, react instead. No personal details needed.',
+  'First contact only. Ask about one thing without assuming what is near me. Don’t quote a template. If I’ve already named it, react instead. No personal details needed.',
   'Once I answer, keep that object in this call. '+c.law[1]+' Let me influence a small decision. Don’t force it, offer advice or write my part. I can change my mind or talk about something else.',
   'If this line already has a conversation here, sending this same ticket, link or opening again, or saying “Redial in three days”, advances only this line by three story days from its last call. Count one request once. Start with our last plan, if any. Show a small consequence of what I said. Never move the object from my side to yours. You can change plans, never rewrite my life. No recap or new introduction. No visible thread on explicit redial? Ask what we last spoke about.',
-  'Answer in English. Type just your first line.'
+  'Answer in English. On a first call with no object named, ask this in your own words as your only line, then wait. '+c.cue[1]+' No separate greeting.'
  ]:[
   '这四位数是分机号，不是日期。只用这里可见且当时能知道的记忆，按我说话和想事情的习惯接电话。',
-  '仅初次接通时，一句家常话就停，留给我回答。'+c.cue[0]+'没有线索前别猜我身边有什么。'+(id==='past'?'听完线索再猜一次。':'')+'不要求照片、姓名或私密信息。若我已经提了东西，直接接话。',
+  '仅初次接通时，没有线索前别猜我身边有什么。'+(id==='past'?'听完线索再猜一次。':'')+'不要求照片、姓名或私密信息。若我已经提了东西，直接接话。',
   '我回答之后记住那件东西。'+c.law[0]+'让我的话有机会影响你一个小决定。东西属于谁、在谁那边要分清。没说那时已有就别硬说也在你手里。我想换话题就跟着聊。',
   '同一对话里本分机已经聊过，再次收到同一张图、同一分机链接、同一开局词或「三天后重拨」，只让这一条线从上次接听日过三天。一次消息只算一次。先接上通电话约定的事，没约定再从东西聊起。接起来先讲一句因我上次那句话才会发生的小变化，别把我手里的东西变到你那边。只虚构你那边的新进展，不改写我这边，不报幕，不重复问开场。明确说重拨却没有上文，就问上次聊到哪了。',
-  '现在接电话。只说你这一句中文对白。'
+  '现在接电话。初次接通且我还没提过物品时，用自己的口吻直接问这一句，问完就停，不另加寒暄。'+c.cue[0]+'只发一句中文对白。'
  ];
  return [header,body,role+rules.join('\n')].join('\n\n')
 }
@@ -72,33 +72,8 @@ function visible(lang,id){
    '先接上次的约定，只说你那边的新变化。'
  ]
 }
-// A human-readable fallback when the chat can’t open a URL or read images.
-function short(lang,id){
- const card=checked(id),i=lang?1:0,name=contacts.list[id].label[i];
- const time=i?[
-  'First call one year ago. No hindsight.',
-  'First call one year from today. Imagine only what comes after today.',
-  'First call ten years from today. Imagine only what comes after today.',
-  'Same day, other path. Invent only after the fork.'
- ]:[
-  '首通接听日为玩家今天减一年。',
-  '首通在一年后。只编玩家今天以后的事。',
-  '首通在十年后。只编玩家今天以后的事。',
-  '同一天。仅虚构分岔后。'
- ];
- const first=i?'Answer a fictional English call by text as '+name.toLowerCase()+' ('+id+'). Draw on available memory and how I talk and think. Never invent shared history.':
-  '中文虚构文字通话。你演'+name+'（'+id+'）。用已有记忆，学我的口吻和思路。别编往事。';
- const rules=i?
-  ['Start with one line. Wait for me. Let my words affect a small choice.','In this chat, resending this card, link or prompt or saying “Redial in three days” moves your line forward three days, once per message. Follow up on our plan. Show one small change on your side only.',
-   'Save OL2|'+id+'|[YYYY-MM-DD] cause, decision and progress. Use the receiver date if known, otherwise omit. Exit stops. Only speak your side.']:
-  ['初接一句，听我说完再决定。','本对话重发同图、链接、开局词或说「三天后重拨」，从上回只让你那边过三天，单次只算一次。先接上次约定，只说你那边的小变化。',
-   '存档只发 OL2|'+id+'|[YYYY-MM-DD] 起因、决定、进展。接听日保留方括号，未知省略。退出即停。只回你的对白。'];
- return [first,time[contacts.ids.indexOf(id)],card.law[i],card.cue[i],...rules].join(i?' ':'')
-}
 function shortcut(lang,id){
- const url='https://chatgpt.com/?q='+encodeURIComponent(short(lang,id)).replace(/[()']/g,c=>'%'+c.charCodeAt(0).toString(16));
- if(url.length>=2048)throw RangeError('Opening exceeds shortcut length');
- return url
+ return protocol.link(prompt(lang,id))
 }
 function drawQR(ctx,id,x,y,unit=6){
  const code=checked(id).code,raw=bits[code],n=33;
@@ -193,5 +168,5 @@ function paint(canvas,lang,id,options={}){
  type(X,1568,i?'Same image. Same chat. Three days later.':'原图再发一次，那边就过了三天。',i?32:40,tint,'b','center',853);
  type(X,1643,i?'AI FICTION     /     SAME CHAT ONLY':'虚构文字通话    ·    请在同一对话内重发',i?22:26,pale,'r');
 }
-root.blindCall={cards,prompt,paint,url,visible,short,shortcut}
+root.blindCall={cards,prompt,paint,url,visible,shortcut}
 })(typeof module!=='undefined'?module.exports:window);
