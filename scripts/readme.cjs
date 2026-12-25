@@ -432,5 +432,5 @@ save('STORIES.md',`# 异时来电 · 双线剧情
 [Run and rebuild the original game](classic/STORIES.md#run--make)`);
 
 // The current game has a separate homepage and separate English play guides.
-english.generate(save,fence,operatorLine);
+english.generate(save);
 save('README.md',home(english.version));

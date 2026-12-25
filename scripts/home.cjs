@@ -11,7 +11,7 @@ module.exports = version => {
 <h1 align="center">异时来电　/　OTHERLINE</h1>
 <p align="center"><strong>明年的你，发来了一条消息。</strong></p>
 <p align="center">
-  <a href="${home}#play"><b>接通明年的我 ↗</b></a>　·　
+  <a href="${home}#play"><b>领取主票原图 ↗</b></a>　·　
   <a href="${center}#receive">拆开朋友的来信</a>　·　
   <a href="${center}">存档与更新</a>　·　
   <a href="#english">English</a>
@@ -25,8 +25,8 @@ module.exports = version => {
 
 ## 接通第一条时间线
 
-1. 打开 **[游戏首页](${home}#play)**，复制完整游戏，或下载主票原图。
-2. 把全文或原图单独发到一个新的 AI 对话。图读不出来，直接用 [中文全文 · v${version}](editions/zh/v${version}.txt)。
+1. **[领取中文主票 · v${version}](${home}#play)**，保存 PNG 原图。
+2. 新开一个 AI 对话，只发送这张原图。无需配文。若读不出四个码，请用未压缩的原文件重试。
 3. 看到「明年的我」后，像平时聊天一样回一句。想从虚构情境开始，发 \`/虚构\`。
 
 [选哪个模型？](${center}models.html) · [制作分享卡](${center}#share) · [版本记录](${center}history.html)
@@ -45,7 +45,9 @@ module.exports = version => {
 | 看看有几个我，换个人聊 | \`/联系人\`，再发 \`/切换 2\` |
 | 看分岔从哪一刻开始 | \`/时间线\` |
 | 看看三天后发生了什么 | \`/三天后重拨\` |
-| 换个对话继续玩 | \`/存档\` 取私人图片，或 \`/导出\` 取完整文本 |
+| 换个对话继续玩 | 发 \`/存档\`，把私人存档原图单独发到新对话 |
+
+如果进度装不下一张图，发 \`/导出\` 备份私人存档。换对话时，把这份 JSON 和同版本的主票原图一起发给 AI。
 
 **想把故事寄给朋友？** 发 \`/分享全部 @小满\`，把小满换成你的网名，也可以选 \`/匿名\`。预览后发 \`/确认制作\`。朋友把分享卡原图发给 AI，没自动打开就补一句「拆信」。用 \`/1\` 读原文，\`/4\` 看短片，\`/5\` 开始自己的故事。短片需要当前 AI 能制作并验播 MP4。
 
@@ -61,7 +63,9 @@ module.exports = version => {
 
 Play as yourself, today. Ask a future you about a decision you are facing. Meet the one who chose differently. Pass a message between the two and call back three days later to find out what changed.
 
-Send the original ticket or the [full English text](PLAY.en.md) to a new AI chat. Reply normally, or use [ChatGPT Voice](LIVE.en.md). Try \`/contacts\`, \`/fork\`, \`/timeline\` or \`/three\`. Keep unencrypted saves private. To send a story, preview it with \`/shareall @June\`, then use \`/confirm\`. The future in the story is fictional.
+Save the **[English ticket](${home}#play-en)** as a PNG. Send the original image by itself in a new AI chat. Reply to “Me next year” by typing or switch to [ChatGPT Voice](LIVE.en.md). Try \`/contacts\`, \`/fork\`, \`/timeline\` or \`/three\`.
+
+Use \`/save\` to take a private save image with you. Saves are unencrypted. To share your story with a friend, preview it with \`/shareall @June\`, then use \`/confirm\` and send the public card. [More controls](PLAY.en.md). The future in the story is fictional.
 
 ---
 
