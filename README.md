@@ -6,13 +6,13 @@
 
 **同一天，两个一年后的你打来电话。一个去了，一个留下了。**
 
-**[新版主票 · v19.7](https://riseagain1.github.io/otherline/update/)**　·　[本机制卡](https://riseagain1.github.io/otherline/update/#share)　·　[版本记录](https://riseagain1.github.io/otherline/update/history.html)
+**[新版主票 · v19.8](https://riseagain1.github.io/otherline/update/)**　·　[本机制卡](https://riseagain1.github.io/otherline/update/#share)　·　[版本记录](https://riseagain1.github.io/otherline/update/history.html)
 
-**[选哪个模型？](https://riseagain1.github.io/otherline/update/models.html)** 在 ChatGPT 免费版试试默认的 GPT-6 Luna。想同时聊几条时间线，建议选 GPT-6.2 Sol，有 High 档可以试试。游戏里发「/配置」查看建议和实测范围。更新站打不开时，可以复制[中文新局全文](editions/zh/v19.7.txt)。
+**[选哪个模型？](https://riseagain1.github.io/otherline/update/models.html)** 在 ChatGPT 免费版试试默认的 GPT-6 Luna。想同时聊几条时间线，建议选 GPT-6.2 Sol，有 High 档可以试试。游戏里发「/配置」查看建议和实测范围。更新站打不开时，可以复制[中文新局全文](editions/zh/v19.8.txt)。
 
 发「/分享全部 @小满」一次预览完整故事和署名。用「/匿名」去掉署名，或用「/保留」「/删改」调整细节。核对全文后发「/确认制作」。是否转发由你决定。
 
-**收到朋友的分享卡？** 把原图和「拆信」发给 AI。卡内的 Muyan Arcade 会直接打开来信。发「/1」读原文，「/5」开始自己的故事，「/大厅」逛游戏厅，「/继续游戏」回到原处。AI 看不清图时，可到[本机拆信页](https://riseagain1.github.io/otherline/update/#receive)取完整 TXT。单码内含完整来信和基础文字开局，配套 TXT 自带完整游戏。
+**收到朋友的分享卡？** 把原图和「拆信」发给 AI。Muyan Arcade 在拆信时先加载并核对完整游戏，失败才进入轻量版。发「/1」读原文，「/4」看短片，「/5」沿用当前版本开始自己的故事，「/大厅」逛游戏厅，「/继续游戏」回到原处。AI 看不清图时，可到[本机拆信页](https://riseagain1.github.io/otherline/update/#receive)取完整 TXT。配套 TXT 自带完整游戏。轻量版或 AI 无法交付 MP4 时，「/4」会显示「当前暂不可用」。
 
 **经典版的红色双程票上印着完整的中文双线剧本。** 点开下方的票，保存原图，发给能看图的 AI。
 
@@ -182,15 +182,15 @@ ChatGPT [接通一年前的我][past]　·　[看番外《三天后》· 49 秒]
 
 ## English
 
-**[Play OTHERLINE in English · v19.7](https://riseagain1.github.io/otherline/update/en/)** · [Full text](PLAY.en.md) · [ChatGPT Voice](LIVE.en.md) · [Updates](https://riseagain1.github.io/otherline/update/en/history.html)
+**[Play OTHERLINE in English · v19.8](https://riseagain1.github.io/otherline/update/en/)** · [Full text](PLAY.en.md) · [ChatGPT Voice](LIVE.en.md) · [Updates](https://riseagain1.github.io/otherline/update/en/history.html)
 
 > **Me next year**  
 > Hey, you there?  
 > I just sent myself a text. Why does it say it got delivered a year ago?
 
-Download the ticket and send the whole image to an AI that can read QR codes. No caption needed. If the image is hard to read, send the [full English prompt](https://riseagain1.github.io/otherline/update/en/v19.7.txt).
+Download the ticket and send the whole image to an AI that can read QR codes. No caption needed. If the image is hard to read, send the [full English prompt](https://riseagain1.github.io/otherline/update/en/v19.8.txt).
 
-[Which model should I use?](https://riseagain1.github.io/otherline/update/en/models.html) Try GPT-6 Luna on ChatGPT Free. For multiple timelines, try GPT-6.2 Sol with High if available. These are suggested settings. Send `/models` for help. If the site is unavailable, copy the [complete English file](editions/en/v19.7.txt).
+[Which model should I use?](https://riseagain1.github.io/otherline/update/en/models.html) Try GPT-6 Luna on ChatGPT Free. For multiple timelines, try GPT-6.2 Sol with High if available. These are suggested settings. Send `/models` for help. If the site is unavailable, copy the [complete English file](editions/en/v19.8.txt).
 
 Reply normally to keep chatting. Send a command on its own when you want to do something else.
 
@@ -203,7 +203,7 @@ Reply normally to keep chatting. Send a command on its own when you want to do s
 | Make a public story with a credit you choose | `/share` |
 | Check for updates | `/check`, then `/upgrade` only if you want the offered version |
 
-Use `/shareall @June` to preview a full story with your byline. Send the image to an AI with “Open letter”. One QR opens your story inside Muyan Arcade. Use `/1` to read, `/5` to start fresh, `/lobby` to browse games and `/return` to resume. [Open a card locally](https://riseagain1.github.io/otherline/update/en/#receive) for the full TXT if scanning fails. Use `/anonymous` to remove the credit. Review each edit before `/confirm`, or [make the card on your device](https://riseagain1.github.io/otherline/update/en/#share).
+Use `/shareall @June` to preview a full story with your byline. Send the image to an AI with “Open letter”. Muyan Arcade loads the full game before the menu, using Lite only if it cannot verify the full rules. The bundled TXT works with no web fetch. Use `/1` to read, `/4` for a film (marked unavailable without Full and working MP4 tools), `/5` to start fresh in the same mode, `/lobby` to browse games and `/return` to resume. [Open a card locally](https://riseagain1.github.io/otherline/update/en/#receive) for the full TXT if scanning fails. Use `/anonymous` to remove the credit. Review each edit before `/confirm`, or [make the card on your device](https://riseagain1.github.io/otherline/update/en/#share).
 
 A private save is unencrypted. Keep it to yourself. Use the [update center](https://riseagain1.github.io/otherline/update/en/) to organize contacts or move a save between English and Chinese. An older OL2 note can recover only what it recorded.
 
