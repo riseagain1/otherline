@@ -1,5 +1,5 @@
 // An update never advances a character or reads messages.
-export const VERSION='19.1'
+export const VERSION='19.2'
 const end='\n【正文完】', own=(o,k)=>Object.hasOwn(o,k)
 const obj=x=>x!==null && typeof x==='object' && !Array.isArray(x)
 const str=x=>typeof x==='string' && !!x.trim()
@@ -23,7 +23,7 @@ function safe(o,depth=0){
 export function validate(s){
  safe(s)
  must(obj(s)&&s.format==='OTHERLINE','需要《异时来电》的私人存档。')
- must((s.schema===1&&s.game==='19.0')||(s.schema===2&&s.game===VERSION),'版本未知或与格式不符。请保留原件并检查更新。')
+ must((s.schema===1&&s.game==='19.0')||(s.schema===2&&['19.1',VERSION].includes(s.game)),'版本未知或与格式不符。请保留原件并检查更新。')
  must(str(s.id)&&integer(s.revision)&&s.revision>0&&timestamp(s.savedAt))
  must(obj(s.settings)&&['session','available'].includes(s.settings.memory)&&['story','free'].includes(s.settings.mode)&&typeof s.settings.hidden==='boolean')
  must(note(s.premise)&&note(s.player)&&list(s.open))
@@ -34,7 +34,9 @@ export function validate(s){
   ids.add(l.id)
   must(s.schema===1?!own(l,'clock'):!['year','skip','lastAt'].some(k=>own(l,k)),'时间记录冲突，原件未修改。')
   const c=s.schema===1?l:l.clock
-  must(obj(c)&&(integer(c.year)||c.year===null)&&(c.skip===null||integer(c.skip)&&c.skip>=0)&&timestamp(c.lastAt),'时间记录缺失或不合法。')
+  must(obj(c)&&(integer(c.year)||c.year===null)&&(c.skip===null||integer(c.skip)&&c.skip>=0),'时间记录缺失或不合法。')
+  must(timestamp(c.lastAt)||(!own(c,'lastAt')&&s.game!==VERSION),'最后交谈时间不合法。')
+  if(s.schema===2&&own(c,'estimated'))must(typeof c.estimated==='boolean'&&(!c.estimated||str(c.lastAt)),'时间估计标记不合法。')
   must(note(l.last)&&['facts','unknown','pending','unread'].every(k=>list(l[k])))
  }
  must(ids.has(s.active)&&(s.previous===null||ids.has(s.previous)),'找不到当前或上一个联系人。')
@@ -68,6 +70,20 @@ export function readSave(raw){
  return validate(s)
 }
 const stable=o=>JSON.stringify(o,(_,x)=>obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x)
+// last records an actual exchange. A pending notification alone is not a visit.
+const contacted=l=>str(l.last)&&!l.unread.includes(l.last)
+function fillMissing(s){
+ for(const l of s.lines){
+  const c=l.clock
+  if(c.lastAt!=null)continue
+  c.lastAt=null
+  // A prior save is only a lower bound on absences, never an exact chat time.
+  if(s.savedAt&&contacted(l)){
+   c.lastAt=s.savedAt
+   c.estimated=true
+  }
+ }
+}
 export function upgrade(input){
  const before=validate(input),after=structuredClone(before)
  if(after.schema===1){
@@ -76,13 +92,29 @@ export function upgrade(input){
    line.clock={year,skip,lastAt}
    delete line.year;delete line.skip;delete line.lastAt
   }
-  after.schema=2;after.game=VERSION
+  after.schema=2
  }
+ after.game=VERSION
+ fillMissing(after)
  validate(after)
+ // Undo only the permitted changes, and compare all other data including extensions.
  const round=structuredClone(after)
- if(before.schema===1){
-  for(const l of round.lines){Object.assign(l,l.clock);delete l.clock}
-  round.schema=1;round.game='19.0'
+ round.game=before.game;round.schema=before.schema
+ for(const [i,l] of round.lines.entries()){
+  const source=before.lines[i],c=l.clock
+  const old=before.schema===1?source:source.clock
+  if(old.lastAt==null){
+   const anchor=contacted(source)?before.savedAt:null
+   must(c.lastAt===anchor,'时间修复核对失败，请保留原件。')
+   if(anchor){
+    must(c.estimated===true)
+    if(before.schema===2&&own(old,'estimated'))c.estimated=old.estimated
+    else delete c.estimated
+   }
+   if(own(old,'lastAt'))c.lastAt=null
+   else delete c.lastAt
+  }
+  if(before.schema===1){Object.assign(l,c);delete l.clock}
  }
  must(stable(before)===stable(round),'迁移前后记录不一致，请保留原件。')
  return after
@@ -100,16 +132,35 @@ export function legacy(rules,summary){
  must(t&&t.length<=120000&&!/(?:^|\n)(?:【(?:正文完|来信|私档|旧摘要)】|OL1[｜|]|【异时来电[\d.]+】)/.test(t)&&!t.startsWith('{'),'请只粘贴旧分线摘要，回执、分享卡或完整文件不能放在这里。')
  return validRules(rules)+'\n【旧摘要】\n'+t
 }
-// Reference clock for the same rule used in an AI conversation. Only call on contact.
+// Only a new save increments the revision. Preserve earlier anchors first.
+export function checkpoint(input,now){
+ must(input?.game===VERSION&&timestamp(now),'请检查版本与存档时间。')
+ const s=upgrade(input)
+ if(now!==null){
+  const instant=Date.parse(now)
+  must((s.savedAt===null||instant>=Date.parse(s.savedAt))&&s.lines.every(l=>!l.clock.lastAt||instant>=Date.parse(l.clock.lastAt)),'时钟早于已有记录，请核对时间。')
+ }
+ s.savedAt=now;s.revision++
+ fillMissing(s)
+ return validate(s)
+}
+// Calculate local days using the player's current offset, even if the old time is UTC.
+function localDays(lastAt,now){
+ const today=Date.parse(now.slice(0,10)+'T00:00:00'+now.match(/Z$|[+-]\d\d:\d\d$/)[0])
+ return Math.max(0,Math.ceil((today-Date.parse(lastAt))/86400000))
+}
 export function visit(input,id,now,jump=false){
  const s=structuredClone(validate(input)),l=s.lines.find(x=>x.id===id)
- must(s.schema===2&&l&&timestamp(now)&&now!==null,'请提供可用的当地时间与联系人。')
+ must(s.game===VERSION&&l&&timestamp(now)&&now!==null,'请提供当前版本、可用的当地时间与联系人。')
  const {lastAt}=l.clock
- const day=t=>Date.parse(t.slice(0,10)+'T00:00Z')/86400000
- const elapsed=lastAt===null||Date.parse(now)<Date.parse(lastAt)?null:Math.max(0,day(now)-day(lastAt))
- const extra=jump?Math.max(0,3-(elapsed??0)):0
+ const backwards=lastAt!==null&&Date.parse(now)<Date.parse(lastAt)
+ const elapsed=lastAt===null||backwards?null:localDays(lastAt,now)
+ const extra=jump&&!backwards?Math.max(0,3-(elapsed??0)):0
  if(extra)l.clock.skip=(l.clock.skip??0)+extra
- l.clock.lastAt=now
+ if(!backwards){
+  l.clock.lastAt=now
+  delete l.clock.estimated
+ }
  if(s.active!==id){s.previous=s.active;s.active=id}
  return {state:validate(s),elapsed,extra}
 }

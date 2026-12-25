@@ -65,3 +65,5 @@ footer{border-top:3px double var(--rule);padding:22px 0 40px;color:var(--soft)}
  #help{margin:31px 0 45px}summary{font-size:15px}.line>div{font-size:12px}button.link{margin-left:5px}
 }
 @media(max-width:370px){.brand span{display:none}.stamp{width:28%}.line{padding:12px}.body{padding:14px}}
+
+#repair:not(:empty){font-size:14px;margin:0 0 14px;max-width:48em}

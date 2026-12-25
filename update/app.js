@@ -1,11 +1,11 @@
-import {readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js'
+import {readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js?v=19.2'
 import {encodePacket,decodePacket} from './codec.js'
-import {drawCard} from './art.js'
+import {drawCard} from './art.js?v=19.2'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0
-const hash='1e03c927c02e48cdfd40d1b5b01ffd1e7929acfde2c3fe2ed6f65309b4ad9f14'
+const hash='db191c4cfc7fa1c0d9ec44115a279421098a4503983698292be6ddd1f1851abf'
 const utf8=new TextEncoder()
 const asText=t=>new Blob([t],{type:'text/plain;charset=utf-8'})
 function show(id,text='',error=false){
@@ -41,21 +41,32 @@ function wipe(){
 $('wipe').onclick=wipe
 $('summary').oninput=()=>release('legacy')
 window.addEventListener('pagehide',()=>{clear();wipe();release('ticketOut')})
+// Fetch only fixed public files. Reading a private archive never starts a fetch.
+async function publicText(filename){
+ const abort=new AbortController()
+ const timer=setTimeout(()=>abort.abort(),10000)
+ try{
+  const r=await fetch(filename,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:abort.signal})
+  if(!r.ok)throw Error('暂时无法读取')
+  return await r.text()
+ }finally{clearTimeout(timer)}
+}
 async function check(manual){
  $('check').disabled=true
  show('version','核对中…')
  try{
-  const r=await fetch('latest.txt',{cache:'no-store',credentials:'omit',redirect:'error'})
-  if(!r.ok)throw Error('无法联网')
-  const t=await r.text()
+  const [meta,body]=await Promise.allSettled([publicText('version.txt'),publicText('latest.txt')])
+  if(body.status!=='fulfilled')throw Error('没有取得规则')
+  const t=body.value
   if(!t.startsWith('【异时来电'+VERSION+'】\n')){show('version','版本有变，请刷新页面',true);return}
   const digest=await crypto.subtle.digest('SHA-256',utf8.encode(t))
   if(Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')!==hash)throw Error('文件不完整')
   rules=validRules(t)
-  show('version','V'+VERSION+(manual?' · 已是最新':''))
+  const confirmed=meta.status==='fulfilled'&&meta.value.trim()==='OTHERLINE '+VERSION
+  show('version','V'+VERSION+(confirmed?(manual?' · 已是最新':''):' · 版本未核实'),!confirmed)
   for(const id of ['pick','ticket','convert'])$(id).disabled=false
  }catch{
-  show('version',rules?'离线 · V'+VERSION:'暂未取得完整规则，请重试',true)
+  show('version',rules?'V'+VERSION+' · 检查失败':'暂未取得完整规则，请重试',true)
  }finally{$('check').disabled=false}
 }
 $('check').onclick=()=>check(true)
@@ -92,7 +103,9 @@ $('file').onchange=async()=>{
   const current=state.game===VERSION
   show('progress',current?'这份存档已经是 V'+VERSION+'，可以重新制图。':'可以升级　V'+state.game+' → V'+VERSION)
   show('stats',state.lines.length+' 位联系人　·　'+state.events.length+' 条事件　·　'+state.lines.reduce((v,l)=>v+l.unread.length,0)+' 条未读　·　修订 '+state.revision)
-  $('build').textContent=current?'重新生成副本':'生成新版副本'
+  const missing=state.lines.filter(l=>!(state.schema===1?l:l.clock).lastAt&&l.last?.trim()&&!l.unread.includes(l.last)).length
+  show('repair',missing?(state.savedAt?missing+' 位联系人缺少聊天时间。生成副本时会暂用原存档时间估算，下次聊天再校准。':'原档没有足够的时间信息。保留空值，等下次对话重新计时。'):'')
+  $('build').textContent=current?'重新生成副本':'确认升级并生成副本'
   $('review').hidden=false
  }catch(e){if(n===serial)show('progress',e.message,true)}
 }
@@ -120,6 +133,8 @@ $('build').onclick=async()=>{
   link('downloads',asText(packet),'完整续玩文本',name+'.txt',!image)
   link('downloads',new Blob([JSON.stringify(after)],{type:'application/json'}),'备份 JSON',name+'.json')
   $('output').hidden=false
+  const estimates=after.lines.filter(l=>l.clock.estimated===true).length
+  show('repair',estimates?estimates+' 位联系人使用估算时间。下次与该联系人聊天时，以真实消息时间为准。':'')
   show('progress',image?'已核对 '+after.lines.length+' 条时间线和全部事件。新版图片已通过回读。':error+' 请保存完整续玩文本。',!image)
  }catch(e){if(n===serial)show('progress',e.message,true)}
  finally{$('build').disabled=false}

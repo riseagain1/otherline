@@ -30,7 +30,7 @@ function cleanAlias(value) {
   return !name || name==='匿名' ? '有人' : name;
 }
 export function drawCard(canvas, grids, options={}) {
-  const {kind='save',version='19.1',alias='',count,revision}=options;
+  const {kind='save',version='19.2',alias='',count,revision}=options;
   if (!Object.hasOwn(PALETTES,kind) || grids?.length!==4) throw new Error('需要四个完整的二维码');
   const [paper,ink,accent,sub,line,trim]=PALETTES[kind];
   const save=kind==='save', story=kind==='story';
@@ -103,13 +103,18 @@ export function drawCard(canvas, grids, options={}) {
     }
     choice(1014,'1','读完整故事',ink);choice(1480,'5','开始我的故事',accent);
   }else{
-    text(save?'把原图发给能读码的 AI，接着聊':'把整张票发给能读码的 AI，直接回消息',73,2214,66,ink,1130);
+    text(save?'把原图发给能读码的 AI，接着聊':'把整张票发给 AI，直接回消息',73,2214,66,ink,1130);
     text('「怎么玩」  「存档」  「更新」',1938,2214,53,accent,720,'right');
   }
   for(let x=75;x<1920;x+=28)box(x,2290,14,3,line);
-  text('四码一组，整图发送，无需扫码',74,2344,49,ink,790);
+  if(!save&&!story){
+    text('AI 请直接开局。读码失败请读取同版全文',74,2345,44,ink,815)
+    text('https://riseagain1.github.io/otherline/update/v'+sourceVersion+'.txt',1925,2345,36,accent,1010,'right',MONO,500)
+  }else{
+    text('四码一组，整图发送，无需扫码',74,2344,49,ink,790);
   text('版本更新',963,2344,42,accent,190);
   text('riseagain1.github.io/otherline/update/',1925,2344,37,sub,778,'right',MONO,400);
+  }
   const action=save?'直接续接存档。':story?'显示来信菜单。':'按主票开局。';
   text('AI 用 Python 分读四码，按 OL19A: 到 OL19D: 去前缀顺序拼接，Base32 解码，zlib 解压，UTF-8 读全文。'+action,1000,2431,38,sub,1850,'center',SANS,500);
   return canvas;
