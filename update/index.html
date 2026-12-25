@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>存档与更新 · 异时来电 OTHERLINE</title>
-<link rel="stylesheet" href="page.css?v=19.3">
-<script type="module" src="app.js?v=19.3"></script>
+<title>时间线与存档 · 异时来电 OTHERLINE</title>
+<link rel="stylesheet" href="page.css?v=19.4">
+<script type="module" src="app.js?v=19.4"></script>
 </head>
 <body>
 <header><div class="wrap bar">
  <a class="brand" href="../" aria-label="异时来电首页"><svg viewBox="0 0 56 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M11 4a25 25 0 0 0 0 36M17 10a17 17 0 0 0 0 24M22 16a9 9 0 0 0 0 12M45 4a25 25 0 0 1 0 36M39 10a17 17 0 0 1 0 24M34 16a9 9 0 0 1 0 12"/></g><circle cx="28" cy="22" r="3.5" fill="currentColor"/></svg>异时来电 <span>OTHERLINE</span></a>
- <a href="#help">使用说明</a>
+ <nav><a href="history.html">版本记录</a><a href="#help">使用说明</a></nav>
 </div></header>
 <main class="wrap">
  <section class="intro">
   <div>
-   <div class="label">异时通讯局　/　版本更新</div>
+   <div class="label">异时通讯局　/　存档与更新</div>
    <h1>换个版本，<br>接着上次聊<span>。</span></h1>
-   <p>把存档换成新版，保留每条时间线。<br>只想续聊？把存档原图直接发给能读码的 AI。</p>
+   <p>选一份存档，查看时间线，整理联系人。<br>只想续聊？把存档原图直接发给能读码的 AI。</p>
   </div>
   <div class="stamp" aria-hidden="true"><svg viewBox="0 0 320 195"><g fill="none" stroke="currentColor"><g stroke-width="1.6">
    <path d="M18 75H125 Q170 75 197 45T266 15H300M18 86H170Q209 86 234 68T302 50M18 97H300M18 108H180Q217 108 239 129T301 151M18 119H123Q157 119 195 151T300 179"/>
@@ -42,8 +42,17 @@
     <div id="stats"></div>
     <p id="repair"></p>
     <details id="contacts" hidden>
-     <summary>预览联系人</summary>
+     <summary>查看时间线与整理联系人</summary>
+     <div class="switcher" role="group" aria-label="通讯录视图">
+      <button type="button" id="chatList" aria-controls="roster">联系人</button>
+      <button type="button" id="timeline" aria-controls="tree">时间线</button>
+      <button type="button" id="archiveList" aria-controls="roster">已归档</button>
+     </div>
+     <div id="groupStatus"></div>
      <div id="roster" role="list"></div>
+     <button type="button" id="all" class="smallAction" hidden>全部联系人</button>
+     <div id="tree" hidden></div>
+     <div class="editStatus"><span id="actionNote" role="status"></span><button type="button" class="link" id="undoEdits" hidden>撤销本页更改</button></div>
     </details>
     <button id="build">确认升级并生成副本</button>
     <button id="clear" class="link">清除本页记录</button>
@@ -57,15 +66,21 @@
  </div>
  <section class="entry">
   <div><h2>第一次来？</h2><p>保存主票，整图发给能读码的 AI，直接回消息。</p></div>
-  <div class="links"><button class="outline" id="ticket" disabled>保存新版主票</button><a id="full" href="latest.txt" download="OTHERLINE-19.3-Full.txt">完整提示词</a></div>
+  <div class="links"><button class="outline" id="ticket" disabled>保存新版主票</button><a id="full" href="latest.txt" download="OTHERLINE-19.4-Full.txt">完整提示词</a></div>
  </section>
  <div id="ticketOut" aria-live="polite"></div>
  <section id="help">
   <h2>使用说明</h2>
+  <details><summary>怎样看懂和整理时间线？</summary>
+   <p>在游戏里发「/时间线」，可以看到每位联系人的来路。发「/回顾 2」，重温第二位和你经历过的事情。同一条人生可以有几个年份，作出不同选择才会分岔。旧档没有记下来源时会分开列出。</p>
+   <p>发「/置顶 2」让这位联系人留在前面，发「/取消置顶 2」取消。最近联系人默认列五位，发「/联系人 全部」展开其余联系人。满七天没聊的非置顶联系人会休眠，当前聊天除外。时间不确定时不会自动休眠。</p>
+   <p>发「/归档 2」收起一位联系人，发「/已归档」查看。发「/唤醒 2」解除归档，再发「/切换 2」打开原来的消息。请先切走再归档当前聊天。归档会取消置顶，保留未读和故事。</p>
+   <p>也可以在本页选择旧档，展开「查看时间线与整理联系人」调整分组。确认生成后，保存新副本再发给 AI 续聊。关闭网页会清除未保存的调整。</p>
+  </details>
   <details><summary>怎样切换、备注和探索分岔？</summary>
    <p>直接说话只会回给当前的自己。单独发「/联系人」查看最近消息，发「/切换 2」打开第二位，发「/切回」回到上一位。编号按结识顺序固定。</p>
    <p>发「/备注 齐总」给当前联系人改名，发「/备注 -」恢复默认称呼。之前的地点名仍然能用来切换。</p>
-   <p>新的选择可能让另一个你发来消息。你可以留着未读继续聊，也能自己试一次，比如「/分岔 如果我最终没上那趟船」。发「/自由聊」暂停剧情，发「/继续剧情」恢复。</p>
+   <p>遇到新的选择，可能收到另一条人生的邀请。发「/接入」才会开新聊天，发「/跳过」拒绝。继续聊天会保留邀请。你也可以发「/分岔 如果我最终没上那趟船」。发「/自由聊」暂停剧情，发「/继续剧情」恢复。</p>
   </details>
   <details id="old"><summary>手里只有 V18 或更早的分线摘要</summary>
    <p>粘贴旧摘要，把转换文本发给 AI。请和 AI 核对能找回的部分，再发「/存档」。没写进摘要的消息、时间和分岔无法复原。分享卡和一句话回执无法读档。</p>
@@ -73,7 +88,7 @@
    <button id="convert" disabled>打包为续玩文本</button> <button class="link" id="wipe">清空</button><div id="legacy" aria-live="polite"></div>
   </details>
   <details><summary>AI 读不出图，或长局装不下一张图</summary><p>优先发送未经裁剪的原图。仍然读不出时，在这里选择存档，生成副本后下载完整文本发给 AI。长局超出图片容量时保留全部时间线，改用文本续玩。</p></details>
-  <details><summary>怎样检查和确认升级？</summary><p>从 19.2 开始，开局和读档首轮显示版本，能联网时尝试检查更新。继续聊天保留旧版。</p><p>正在玩 19.2？先发「检查更新」，看到新版提示后再发「确认升级」。升级至 19.3 后，系统指令统一加斜杠，例如「/检查更新」「/确认升级」。</p><p>旧票内的规则不会自行改变。19.0 至 19.2 私档可在本页选择文件，核对版本后点击「确认升级并生成副本」。原件不变。旧档缺少某位联系人的上次聊天时间时，用原存档时间暂估，无记录则不猜。升级不快进，也不会清除未读。</p></details>
+  <details><summary>怎样检查和确认升级？</summary><p>从 19.2 开始，开局和读档首轮显示版本，能联网时尝试检查更新。继续聊天保留旧版。</p><p>正在玩 19.2？先发「检查更新」，看到新版提示后再发「确认升级」。19.3 起请单独发「/检查更新」，看到提示再发「/确认升级」。</p><p>旧票内的规则不会自行改变。19.0 至 19.3 私档可在本页选择文件，核对版本后点击「确认升级并生成副本」。原件不变。旧档缺少某位联系人的上次聊天时间时，用原存档时间暂估，无记录则不猜。升级不快进，也不会清除未读。</p></details>
   <details><summary>存档和分享卡有什么区别？</summary><p>「/存档」只给自己用。图片包含局内事实和完整规则，不含整段聊天。把它发给 AI 时，所用平台会收到图片。「/分享」可另制公开卡，预览、去身份、确认后再发给朋友。朋友可以发「/5」开自己的新局。</p></details>
  </section>
  <noscript>启用 JavaScript 后即可在本机处理存档。仍可下载上方完整提示词。</noscript>

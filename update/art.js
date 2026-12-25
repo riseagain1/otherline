@@ -30,7 +30,7 @@ function cleanAlias(value) {
   return !name || name==='匿名' ? '有人' : name;
 }
 export function drawCard(canvas, grids, options={}) {
-  const {kind='save',version='19.3',alias='',count,revision}=options;
+  const {kind='save',version='19.4',alias='',count,revision}=options;
   if (!Object.hasOwn(PALETTES,kind) || grids?.length!==4) throw new Error('需要四个完整的二维码');
   const [paper,ink,accent,sub,line,trim]=PALETTES[kind];
   const save=kind==='save', story=kind==='story';
@@ -104,7 +104,7 @@ export function drawCard(canvas, grids, options={}) {
     choice(1014,'/1','读完整故事',ink);choice(1480,'/5','开始我的故事',accent);
   }else{
     text(save?'把原图发给能读码的 AI，接着聊':'把整张票发给 AI，直接回消息',73,2214,66,ink,1130);
-    text('「/联系人」 「/存档」 「/帮助」',1938,2214,53,accent,720,'right');
+    text('「/联系人」 「/时间线」 「/存档」',1938,2214,53,accent,720,'right');
   }
   for(let x=75;x<1920;x+=28)box(x,2290,14,3,line);
   if(!save&&!story){

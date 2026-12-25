@@ -1,5 +1,5 @@
 // An update never advances a character or reads messages.
-export const VERSION='19.3'
+export const VERSION='19.4'
 const end='\n【正文完】', own=(o,k)=>Object.hasOwn(o,k)
 const obj=x=>x!==null && typeof x==='object' && !Array.isArray(x)
 const str=x=>typeof x==='string' && !!x.trim()
@@ -20,10 +20,56 @@ function safe(o,depth=0){
   safe(o[key],depth+1)
  }
 }
-export function validate(s){
+// Build the graph only from explicit links. A contact without a branchId
+// gets its own node even if another branch is named after that contact.
+function timeline(s){
+ const groups=new Map(),contacts=new Map()
+ for(const [i,line] of s.lines.entries()){
+  const key=line.branchId??i
+  if(!groups.has(key))groups.set(key,{number:i+1,parent:null,label:'',members:[]})
+  const group=groups.get(key)
+  group.members.push(i+1)
+  contacts.set(line.id,{number:i+1,group})
+ }
+ for(const line of s.lines){
+  const {group}=contacts.get(line.id)
+  if(line.parentId!=null){
+   const source=contacts.get(line.parentId)
+   must(source&&source.group!==group,'分岔来源不存在或指向同一条时间线。')
+   must(group.parent===null||group.parent===source.number,'同一条时间线的分岔来源不一致。')
+   group.parent=source.number
+  }
+  const label=line.forkLabel?.trim()
+  if(label){
+   must(!group.label||group.label===label,'同一条时间线的分岔名称不一致。')
+   group.label=label
+  }
+ }
+ // Iterative traversal also catches cycles created by grouping different years.
+ const done=new Set()
+ for(const group of groups.values()){
+  if(done.has(group))continue
+  const path=new Set()
+  let node=group
+  while(node&&!done.has(node)){
+   must(!path.has(node),'时间线的分岔来源形成循环。')
+   path.add(node)
+   node=node.parent===null?null:contacts.get(s.lines[node.parent-1].id).group
+  }
+  for(const part of path)done.add(part)
+ }
+ let invitation=null
+ if(s.invite!=null){
+  const t=s.invite
+  must(obj(t)&&contacts.has(t.from)&&str(t.label),'分岔邀请不完整或来源不存在。')
+  invitation={from:contacts.get(t.from).number,label:t.label.trim()}
+ }
+ return {branches:[...groups.values()],invitation}
+}
+function inspect(s){
  safe(s)
  must(obj(s)&&s.format==='OTHERLINE','需要《异时来电》的私人存档。')
- must((s.schema===1&&s.game==='19.0')||(s.schema===2&&['19.1','19.2',VERSION].includes(s.game)),'版本未知或与格式不符。请保留原件并检查更新。')
+ must((s.schema===1&&s.game==='19.0')||(s.schema===2&&['19.1','19.2','19.3',VERSION].includes(s.game)),'版本未知或与格式不符。请保留原件并检查更新。')
  must(str(s.id)&&integer(s.revision)&&s.revision>0&&timestamp(s.savedAt))
  must(obj(s.settings)&&['session','available'].includes(s.settings.memory)&&['story','free'].includes(s.settings.mode)&&typeof s.settings.hidden==='boolean')
  must(note(s.premise)&&note(s.player)&&list(s.open))
@@ -32,6 +78,9 @@ export function validate(s){
  for(const l of s.lines){
   must(obj(l)&&str(l.id)&&str(l.name)&&l.id!=='player'&&!ids.has(l.id),'联系人缺失或编号重复。')
   must(['nick','note'].every(k=>!own(l,k)||note(l[k]))&&(!own(l,'aliases')||list(l.aliases)),'联系人备注或别名格式不合法。')
+  must(['pinned','archived'].every(k=>!own(l,k)||typeof l[k]==='boolean'),'联系人分组格式有误。')
+  must(!l.archived||(!l.pinned&&l.id!==s.active),'当前聊天和置顶联系人不能处于归档状态。')
+  must(['branchId','parentId'].every(k=>l[k]==null||str(l[k]))&&(!own(l,'forkLabel')||note(l.forkLabel)),'时间线标识或分岔名称格式有误。')
   ids.add(l.id)
   must(s.schema===1?!own(l,'clock'):!['year','skip','lastAt'].some(k=>own(l,k)),'时间记录冲突，原件未修改。')
   const c=s.schema===1?l:l.clock
@@ -47,6 +96,10 @@ export function validate(s){
   must(obj(e)&&str(e.id)&&!events.has(e.id)&&ids.has(e.from)&&ids.has(e.to)&&note(e.text)&&note(e.effect),'传话或事件引用不完整。')
   events.add(e.id)
  }
+ return timeline(s)
+}
+export function validate(s){
+ inspect(s)
  return s
 }
 function timeLabel(year){
@@ -70,8 +123,8 @@ function preview(line){
 }
 // Creation order is permanent, including lines with explicit nicknames.
 // Neither a preview nor a migration promotes a legacy location into a name.
-export function roster(state){
- const s=validate(state),ordinals=new Map(),names=new Map()
+function contactRows(s){
+ const ordinals=new Map(),names=new Map()
  const rows=s.lines.map((line,i)=>{
   const {year,skip}=s.schema===1?line:line.clock
   const ordinal=(ordinals.get(year)??0)+1
@@ -88,6 +141,54 @@ export function roster(state){
   }
  }
  return rows
+}
+export function roster(state){
+ return contactRows(validate(state))
+}
+// Caller supplies a real current instant. Without it, no contact is inferred
+// to be asleep. Routing and grouping never modify a save or mark anything read.
+export function organize(state,now=null){
+ must(timestamp(now),'请使用带时区的当前时间。')
+ const {branches,invitation}=inspect(state),rows=contactRows(state)
+ const pinned=[],active=[],sleeping=[],archived=[],times=[]
+ const instant=now===null?null:Date.parse(now)
+ for(const [i,line] of state.lines.entries()){
+  const row=rows[i],clock=state.schema===1?line:line.clock
+  const last=clock.lastAt&&!clock.estimated?Date.parse(clock.lastAt):null
+  times[row.number]=last??-Infinity
+  if(line.archived)archived.push(row)
+  else if(line.pinned)pinned.push(row)
+  else if(!row.current&&instant!==null&&last!==null&&instant-last>=7*86400000)sleeping.push(row)
+  else active.push(row)
+ }
+ active.sort((a,b)=>b.current-a.current||times[b.number]-times[a.number]||a.number-b.number)
+ const more=active.splice(5)
+ for(const branch of branches)branch.members=branch.members.map(n=>rows[n-1])
+ return {pinned,active,more,sleeping,archived,branches,invitation}
+}
+// Stage an edit on a copy. Creating a new revision or upgrading is separate.
+export function manage(state,id,action){
+ const next=structuredClone(validate(state)),line=next.lines.find(l=>l.id===id)
+ must(line,'找不到这位联系人。')
+ switch(action){
+  case 'pin':
+   must(!line.archived,'请先唤醒这位联系人，再置顶。')
+   line.pinned=true
+   break
+  case 'unpin':
+   if(line.pinned)line.pinned=false
+   break
+  case 'archive':
+   must(id!==next.active,'请先切换到其他联系人，再归档当前聊天。')
+   if(line.pinned)line.pinned=false
+   line.archived=true
+   break
+  case 'wake':
+   if(line.archived)line.archived=false
+   break
+  default: throw Error('无法识别的联系人操作。')
+ }
+ return validate(next)
 }
 export function readSave(raw){
  const t=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim()
@@ -193,6 +294,7 @@ function localDays(lastAt,now){
 export function visit(input,id,now,jump=false){
  const s=structuredClone(validate(input)),l=s.lines.find(x=>x.id===id)
  must(s.game===VERSION&&l&&timestamp(now)&&now!==null,'请提供当前版本、可用的当地时间与联系人。')
+ must(!l.archived,'请先唤醒这位联系人。')
  const {lastAt}=l.clock
  const backwards=lastAt!==null&&Date.parse(now)<Date.parse(lastAt)
  const elapsed=lastAt===null||backwards?null:localDays(lastAt,now)

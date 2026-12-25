@@ -1,11 +1,12 @@
-import {roster,readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js?v=19.3'
+import {manager} from './manager.js?v=19.4'
+import {readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js?v=19.4'
 import {encodePacket,decodePacket} from './codec.js'
-import {drawCard} from './art.js?v=19.3'
+import {drawCard} from './art.js?v=19.4'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
-let rules='',state=null,serial=0
-const hash='a3d28c7fd3e4d55e63c51e551b2a574398b3cd42879896d1f2648f087c442c10'
+let rules='',state=null,serial=0,edited=false
+const hash='480ae91206ca74fdc521f1826e062ba5168cf28468cb960289f46f915459b14c'
 const utf8=new TextEncoder()
 const asText=t=>new Blob([t],{type:'text/plain;charset=utf-8'})
 function show(id,text='',error=false){
@@ -28,29 +29,20 @@ function link(id,blob,label,name,primary=false){
  $(id).append(a)
  return a
 }
-function renderContacts(input){
- const list=$('roster')
- list.replaceChildren()
- $('contacts').open=false
- $('contacts').hidden=!input
- if(!input)return
- for(const item of roster(input)){
-  const row=document.createElement('div')
-  row.setAttribute('role','listitem')
-  const name=document.createElement('b')
-  name.textContent=item.number+'　'+item.label
-  const stamp=document.createElement('small')
-  stamp.textContent=item.time
-  const status=document.createElement('em')
-  status.textContent=[item.current?'当前聊天':'',item.unread?item.unread+'条未读':''].filter(Boolean).join(' · ')
-  const message=document.createElement('span')
-  message.textContent=item.preview
-  row.append(name,stamp,status,message)
-  list.append(row)
- }
-}
+const renderContacts=manager((next,dirty)=>{
+ serial++
+ state=next
+ edited=dirty
+ release('downloads')
+ $('output').hidden=true
+ $('build').disabled=false
+ const current=state.game===VERSION
+ $('build').textContent=current?(edited?'保存为新副本':'重新生成副本'):'确认升级并生成副本'
+ show('progress',dirty?'分组更改仅保留在本页，原档未改动。':current?'当前为 V'+VERSION:'可以升级　V'+state.game+' → V'+VERSION)
+})
 function clear(){
- serial++;state=null;renderContacts(null)
+ serial++;state=null;edited=false;renderContacts(null)
+ $('build').disabled=false;show('repair')
  $('file').value=''
  $('review').hidden=$('output').hidden=true
  release('downloads');show('progress');show('stats')
@@ -145,7 +137,12 @@ $('build').onclick=async()=>{
  release('downloads');$('output').hidden=true
  show('progress','正在核对每条时间线…')
  try{
-  const after=upgrade(state),packet=pack(rules,after)
+  const after=upgrade(state)
+  if(edited){
+   after.revision++
+   after.savedAt=new Date().toISOString()
+  }
+  const packet=pack(rules,after)
   const name='Save-r'+after.revision
   let image,error
   try{image=await png(packet,{kind:'save',count:after.lines.length,revision:after.revision,version:VERSION})}
@@ -157,7 +154,8 @@ $('build').onclick=async()=>{
   $('output').hidden=false
   const estimates=after.lines.filter(l=>l.clock.estimated===true).length
   show('repair',estimates?estimates+' 位联系人使用估算时间。下次与该联系人聊天时，以真实消息时间为准。':'')
-  show('progress',image?'已核对 '+after.lines.length+' 条时间线和全部事件。新版图片已通过回读。':error+' 请保存完整续玩文本。',!image)
+  if(edited)$('actionNote').textContent='已生成新副本，记得保存到设备。'
+  show('progress',image?'已核对 '+after.lines.length+' 位联系人和全部事件。新版图片已通过回读。':error+' 请保存完整续玩文本。',!image)
  }catch(e){if(n===serial)show('progress',e.message,true)}
  finally{$('build').disabled=false}
 }

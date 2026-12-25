@@ -73,3 +73,37 @@ footer{border-top:3px double var(--rule);padding:22px 0 40px;color:var(--soft)}
 #roster b{font-weight:650}
 #roster em{font-size:13px;font-style:normal;color:var(--rust);margin-left:auto}
 #roster span{color:var(--soft);width:100%;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar nav{display:flex;gap:20px}
+#contacts{padding-bottom:0}
+#contacts[open]{padding-bottom:12px}
+.switcher{display:flex;gap:3px;background:#eee6d3;border-radius:7px;padding:3px}
+.switcher button{border:none;flex:1;color:var(--soft);padding:8px 3px;min-height:37px;font-size:14px;background:none;white-space:nowrap}
+.switcher button[aria-pressed=true]{background:var(--ink);color:#fffaf0}
+.switcher button[aria-pressed=false]:hover{background:#fbf3e3;color:var(--rust)}
+#groupStatus,.editStatus{font-size:13px;line-height:1.5;color:var(--soft)}
+#groupStatus{padding:13px 0}
+.editStatus{color:var(--rust);overflow-wrap:anywhere}
+.editStatus span:not(:empty){display:inline-block;margin-top:10px}
+#roster .tools{display:flex;gap:8px;margin:4px 0 0}
+.smallAction{font-size:13px;border:1px solid #b8b9a6;border-radius:17px;min-height:32px;padding:5px 15px;color:var(--ink);background:transparent;font-weight:500}
+.smallAction:hover{color:white}
+#all{margin-top:5px;width:100%;min-height:40px}
+.branch,.invite{position:relative;margin:4px 0 15px;background:#f2eddc;overflow-wrap:anywhere;border-left:3px solid var(--ink);padding:10px 16px;border-radius:1px 5px 5px 1px}
+.branch>small{display:block;color:var(--soft);font-size:13px}
+.tier1{margin-left:20px}
+.tier2{margin-left:40px}
+.tier3{margin-left:60px}
+.branch:not(.tier0){border-color:var(--rust)}
+.branch:not(.tier0):before{content:"";position:absolute;left:-17px;top:-15px;width:14px;height:39px;border:solid var(--rule);border-width:0 0 1px 1px;border-bottom-left-radius:7px}
+.person{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px;margin-top:6px}
+.person+.person{border-top:1px dashed var(--rule);padding-top:7px}
+.person em{color:var(--rust);font:inherit;font-size:13px;margin-left:auto}
+.invite{background:transparent;border:1px dashed var(--rust);color:var(--rust);white-space:pre-line;font-size:14px}
+@media(max-width:650px){
+ .bar nav{gap:12px;font-size:13px}
+ .branch,.invite{padding:10px 11px}.tier3{margin-left:43px}.tier2{margin-left:32px}.tier1{margin-left:16px}
+ .branch:not(.tier0):before{width:10px;left:-13px}
+ #contacts summary{padding-block:15px}
+ #roster>div{gap:3px 8px}
+}
+@media(max-width:405px){.brand span{display:none}}
