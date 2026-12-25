@@ -1,9 +1,9 @@
 // Public mail carries a reader and public data. A recipient always gets a
 // fresh trusted rule set from this installation, never code from an upload.
-import {readers} from './readers.js?v=19.10'
-import {publicDraft,letter} from './share.js?v=19.10'
-import {decodePacket,mailMatrix,unpackMailCode,readMailBits,findMailCode} from './codec.js?v=19.10'
-import {drawPostcard,POSTCARD} from './postcard.js?v=19.10'
+import {readers} from './readers.js?v=19.11'
+import {publicDraft,letter} from './share.js?v=19.11'
+import {decodePacket,mailMatrix,unpackMailCode,readMailBits,findMailCode} from './codec.js?v=19.11'
+import {drawPostcard,POSTCARD} from './postcard.js?v=19.11'
 
 const start=lang=>lang==='en'?'【Muyan Arcade · 001 · LETTER】':'【Muyan Arcade · 001 · 来信】'
 const sep=lang=>lang==='en'?'\n【LETTER】\n':'\n【来信】\n'

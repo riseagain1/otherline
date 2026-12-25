@@ -31,19 +31,22 @@ function check(lang, dir, title, end, index) {
  const lobby=index?'【Muyan Arcade · 001 · LETTER】':'【Muyan Arcade · 001 · 来信】'
  const launcher=rules.split('\n'+lobby+'\n')[1]?.split('\n【/MA1】\n')[0]
  assert(launcher?.includes(index?'/lobby':'/大厅')&&launcher.includes(index?'/return':'/继续游戏'),lang+' missing arcade route')
- assert(launcher.includes('/update/'+dir+snapshot)&&launcher.includes('/MUYAN-ARCADE/releases/0.2.7/')&&launcher.includes('#receive'),lang+' incomplete launcher addresses')
+ assert(launcher.includes('/update/'+dir+snapshot)&&launcher.includes('/MUYAN-ARCADE/releases/0.2.8/')&&launcher.includes('#receive'),lang+' incomplete launcher addresses')
  readers[lang.toLowerCase()]=lobby+'\n'+launcher+'\n【/MA1】'
  const station=index?'Egret':'白鹭台'
  const id=index?'【READER ID】':'【来信台标】'
  assert(launcher.includes(id)&&rules.includes('\n'+id+'\n'+(index?'Full':'完整版')+' v'+version+' · '+station+'\n'),lang+' missing full-only station')
  assert(!launcher.includes(station),lang+' do not embed the station name in the QR')
  assert(!launcher.includes(index?'Time Exchange · Lite':'异时通讯局 · 轻量版'),lang+' avoid a competing literal Lite opening')
- assert(launcher.includes('OTHERLINE v'+version),lang+' preserve the verified opening on /5')
+ assert(launcher.includes(index?'every subsequent turn':'及此后每轮'),lang+' keep the loaded edition after /5')
  const menu=Array.from(launcher.matchAll(/^\/([1-5]) /gm),m=>m[1])
  assert.deepEqual(menu.slice(0,5),['1','2','3','4','5'],lang+' letter menu must be continuous')
  assert(launcher.includes(index?'Currently unavailable':'当前暂不可用'))
  assert(launcher.indexOf('/update/'+dir+snapshot)<launcher.indexOf('\n/1 '),lang+' fetch full rules before menu')
- assert(!launcher.slice(launcher.indexOf('\n/5 ')).includes('/update/'+dir+snapshot),lang+' do not defer loading to /5')
+ const recovery=launcher.slice(launcher.indexOf('\n/5 '))
+ const url='https://riseagain1.github.io/otherline/update/'+dir+snapshot
+ assert(launcher.slice(0,launcher.indexOf('\n/1 ')).includes(url),lang+' first fetch must precede reading')
+ assert(recovery.includes(index?'drop out of context':'遇指令找不到规则')&&recovery.includes(url),lang+' restore forgotten rules from the same edition')
  assert(!rules.includes(index?'Offer /4 Watch a short film before':'/4 看短片 仅确认'))
  for(const key of ['receive','mailFile','mailLinks','mailFallback','copyMail','mailReview','mailStory','mailStatus'])
   assert(get('index.html').includes('id="'+key+'"'),lang+' missing reader element '+key)

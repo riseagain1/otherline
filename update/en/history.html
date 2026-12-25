@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Release notes · OTHERLINE</title>
 <meta name="description" content="Send your ticket to an AI to chat with another version of yourself. Organize your contacts, explore your timelines or update your save on this device.">
-<link rel="stylesheet" href="../page.css?v=19.10">
-<link rel="stylesheet" href="en.css?v=19.10">
-<link rel="stylesheet" href="../history.css?v=19.10">
+<link rel="stylesheet" href="../page.css?v=19.11">
+<link rel="stylesheet" href="en.css?v=19.11">
+<link rel="stylesheet" href="../history.css?v=19.11">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -21,7 +21,16 @@
   <h1>Release notes<span>.</span></h1>
   <p>The English and Chinese editions now share a version number and a save format. Each has its own full prompt, ticket and commands.</p>
  </section>
- <section class="log current" id="v19-10">
+ <section class="log current" id="v19-11">
+  <div><time datetime="2026-12-25">25 Dec 2026</time><span class="number">v19.11</span></div>
+  <div><h2>Recover a forgotten command in the same edition</h2>
+   <p>When the letter menu shows “Full v19.11 · Egret”, send <code>/5</code> to start your story. If the AI forgets a command, Muyan Arcade 0.2.8 asks it to reopen the same edition, find the relevant section and continue in Full with your progress intact.</p>
+   <p>Lite is the fallback if the AI can’t load and check the full game when opening the letter. Both modes keep <code>/4</code> on the menu. If the AI lacks MP4 tools, the film is unavailable and your mode stays the same.</p>
+   <p>If the AI still forgets the rules, open the original card here and send the full letter TXT alone in a new chat. This also works for older cards. Your original stays unchanged. You can upgrade a copy of a private save from v19.0 through v19.10.</p>
+   <div class="links"><a href="./#receive">Open a card</a><a href="./#share">Make a card</a><a href="v19.11.txt">Full rules</a><a href="../v19.11.txt" lang="zh-Hans">中文全文</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.11.txt">GitHub history</a></div>
+  </div>
+ </section>
+ <section class="log" id="v19-10">
   <div><time datetime="2026-12-25">25 Dec 2026</time><span class="number">v19.10</span></div>
   <div><h2>Keep the full game when you start your story</h2>
    <p>In a Chinese guest chat, ChatGPT showed the full game’s station name but sometimes copied the sample Lite dialogue after <code>/5</code>. Muyan Arcade 0.2.7 removes that sample.</p>

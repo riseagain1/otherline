@@ -4,6 +4,16 @@
 
 以下按版本倒序列出可核实的公开规则。固定版本文件保留当时的全文。升级存档时请从更新中心或旧对话进入，直接打开规则会开始新局。
 
+## v19.11 · 拆信后忘了指令，回读同版规则 · 2026-12-25
+
+[拆信](https://riseagain1.github.io/otherline/update/#receive) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share) · [中文全文](https://riseagain1.github.io/otherline/update/v19.11.txt) · [Open a card](https://riseagain1.github.io/otherline/update/en/#receive) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share) · [English rules](https://riseagain1.github.io/otherline/update/en/v19.11.txt)
+
+- 拆信看到「完整版 v19.11 · 白鹭台」后，若 AI 忘了 `/5` 等指令，Muyan Arcade 0.2.8 要求它重新读取同一版本，找到对应段落，保留进度并继续按完整版执行。
+- 只有拆信时无法加载或核对完整规则才用轻量版。`/4 看短片` 保留在菜单里，无法生成、验播或交付 MP4 时标明暂不可用，游戏模式保持不变。
+- 若 AI 仍记不住规则，可在拆信页打开原图，将完整来信 TXT 单独发到新对话。旧图不变，支持升级 19.0 至 19.10 私档副本。
+
+After the menu shows “Full v19.11 · Egret”, Muyan Arcade 0.2.8 asks the AI to recover forgotten commands such as `/5` by reopening the same edition and reading the relevant section while keeping your progress. Lite is the fallback only if the AI can’t load and check the full rules when opening the letter. An unavailable `/4` stays visible and leaves the mode unchanged. If the AI still forgets the rules, open the original card on the site and send the full letter TXT alone in a new chat. Private saves from v19.0 through v19.10 can be upgraded as copies.
+
 ## v19.10 · 读到「白鹭台」后，按完整版开局 · 2026-12-25
 
 [拆信](https://riseagain1.github.io/otherline/update/#receive) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share) · [中文全文](https://riseagain1.github.io/otherline/update/v19.10.txt) · [Open a card](https://riseagain1.github.io/otherline/update/en/#receive) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share) · [English rules](https://riseagain1.github.io/otherline/update/en/v19.10.txt)
