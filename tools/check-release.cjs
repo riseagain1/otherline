@@ -1,0 +1,59 @@
+'use strict'
+// Run from gh-pages. Optionally supply the main checkout to verify both branches.
+const fs = require('node:fs')
+const path = require('node:path')
+const assert = require('node:assert/strict')
+const {createHash} = require('node:crypto')
+const {deflateSync} = require('node:zlib')
+const root = path.resolve(__dirname, '..')
+const read = name => fs.readFileSync(path.join(root, name), 'utf8')
+const version = /^OTHERLINE (\d+\.\d+)\n?$/.exec(read('update/version.txt'))?.[1]
+assert(version, 'Bad version.txt')
+const snapshot = 'v' + version + '.txt'
+const world = read('update/world.js')
+assert(world.includes("const VERSION='" + version + "'"), 'Update the shared save reader')
+const commands = [
+ ['联系人','contacts'], ['切换','switch'], ['备注','name'], ['归档','archive'],
+ ['置顶','pin'], ['唤醒','wake'], ['时间线','timeline'], ['回顾','recap'],
+ ['接入','accept'], ['跳过','skip'], ['分岔','fork'], ['传话','relay'],
+ ['重拨','redial'], ['三天后重拨','three'], ['分享','share'], ['匿名','anonymous'],
+ ['确认制作','confirm'], ['存档','save'], ['导出','export'], ['检查更新','check'],
+ ['确认升级','upgrade'], ['帮助','help']
+]
+function check(lang, dir, title, end, index) {
+ const get = name => read('update/' + dir + name)
+ const rules = get('latest.txt')
+ assert(rules === get(snapshot), lang + ' latest and snapshot differ')
+ assert(rules.startsWith('【' + title + version + '】\n'), lang + ' wrong header')
+ assert(rules.endsWith('\n' + end) && rules.split('\n' + end).length === 2, lang + ' wrong ending')
+ const hash = createHash('sha256').update(rules).digest('hex')
+ assert(get('app.js').includes("const hash='" + hash + "'"), lang + ' integrity check failed')
+ assert(get('index.html').includes('download="OTHERLINE-' + version + (index ? '-EN' : '') + '-Full.txt"'), lang + ' download name')
+ assert(get('index.html').includes(index ? 'href="../" lang="zh-Hans"' : 'href="en/"'), lang + ' language link')
+ assert(get('history.html').includes('href="' + snapshot + '"'), lang + ' missing history link')
+ assert(rules.includes(index ? 'schema 2, game "' + version + '"' : 'schema整数2，game字符串' + version), lang + ' schema')
+ const slashes = new Set(rules.match(/\/[a-z一-龥]+/g))
+ for(const pair of commands) assert(slashes.has('/' + pair[index]), lang + ' missing /' + pair[index])
+ for(const key of ['lastAt','revision','branchId','parentId','savedAt','OL2','/5','/update/version.txt'])
+  assert(rules.includes(key), lang + ' missing ' + key)
+ const bytes = deflateSync(Buffer.from(rules), {level:9}).length
+ assert(bytes <= 10680, lang + ' exceeds the four-code limit')
+ console.log(lang, version, bytes + ' compressed bytes', hash)
+ return rules
+}
+check('ZH','','异时来电','【正文完】',0)
+const en = check('EN','en/','OTHERLINE ','【END】',1)
+assert(read('index.html').includes('href="update/en/"'))
+assert(read('CHANGELOG.md').includes('/update/en/' + snapshot), 'Missing English release record')
+if (process.argv[2]) {
+ const main = name => fs.readFileSync(path.resolve(process.argv[2], name), 'utf8')
+ for (const file of ['editions/en/' + snapshot,'call/live.en.txt','CALL.en.md','CONTACTS.en.md'])
+  assert(main(file) === en, 'Divergent English copy in ' + file)
+ for (const file of ['PLAY.en.md','LIVE.en.md']) {
+  const page = main(file)
+  assert(page.includes('\x60\x60\x60text\n' + en + '\n\x60\x60\x60'), file + ' missing full prompt')
+  assert(page.includes('/update/en/' + snapshot), file + ' stale shortcut')
+ }
+ assert(main('README.md').includes('Play OTHERLINE in English · v' + version))
+ console.log('English repository entries match the public edition.')
+}

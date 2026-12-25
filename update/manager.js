@@ -1,4 +1,4 @@
-import {organize,manage} from './world.js?v=19.4'
+import {organize,manage} from './world.js?v=19.4en1'
 
 const $=id=>document.getElementById(id)
 function el(tag,text='',klass=''){

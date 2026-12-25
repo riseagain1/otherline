@@ -6,6 +6,10 @@
 
 ## v19.4 · 时间线与分岔邀请 · 2026-12-25
 
+**English edition** · [Play in English](https://riseagain1.github.io/otherline/update/en/) · [Full rules](https://riseagain1.github.io/otherline/update/en/v19.4.txt) · [English release notes](https://riseagain1.github.io/otherline/update/en/history.html) · [Commit history](https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.4.txt)
+
+The English edition now includes text-first chats, optional Voice, fork invitations, a timeline view, contact groups, private saves, reviewed public stories and explicit upgrades. The two editions share version metadata and save state. Repack a compatible save to switch languages while preserving the original messages. Import older OL2 notes for partial recovery.
+
 发「/时间线」查看各条路从哪里分开，发「/回顾 2」回忆一位联系人。同一段人生在不同年份的联系会放在一起。收到新邀请后，发「/接入」才会新增联系人。
 
 置顶、归档和唤醒都保留原编号。最近联系人默认显示五位。更新中心也可以在本机整理存档，确认后另存副本。兼容 19.0 至 19.3 的私人存档。

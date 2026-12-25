@@ -1,7 +1,7 @@
-import {manager} from './manager.js?v=19.4'
-import {readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js?v=19.4'
+import {manager} from './manager.js?v=19.4en1'
+import {readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js?v=19.4en1'
 import {encodePacket,decodePacket} from './codec.js'
-import {drawCard} from './art.js?v=19.4'
+import {drawCard} from './art.js?v=19.4en1'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()

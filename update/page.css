@@ -107,3 +107,6 @@ footer{border-top:3px double var(--rule);padding:22px 0 40px;color:var(--soft)}
  #roster>div{gap:3px 8px}
 }
 @media(max-width:405px){.brand span{display:none}}
+
+@media(max-width:480px){html[lang="zh-Hans"] .brand span{display:none}html[lang="zh-Hans"] .bar nav{gap:13px;font-size:13px}}
+@media(max-width:350px){html[lang="zh-Hans"] .bar nav{gap:8px;font-size:12px}}
