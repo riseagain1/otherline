@@ -31,8 +31,12 @@ function check(lang, dir, title, end, index) {
  const lobby=index?'【Muyan Arcade · 001 · LETTER】':'【Muyan Arcade · 001 · 来信】'
  const launcher=rules.split('\n'+lobby+'\n')[1]?.split('\n【/MA1】\n')[0]
  assert(launcher?.includes(index?'/lobby':'/大厅')&&launcher.includes(index?'/return':'/继续游戏'),lang+' missing arcade route')
- assert(launcher.includes('/update/'+dir+snapshot)&&launcher.includes('/MUYAN-ARCADE/releases/0.2.5/')&&launcher.includes('#receive'),lang+' incomplete launcher addresses')
+ assert(launcher.includes('/update/'+dir+snapshot)&&launcher.includes('/MUYAN-ARCADE/releases/0.2.6/')&&launcher.includes('#receive'),lang+' incomplete launcher addresses')
  readers[lang.toLowerCase()]=lobby+'\n'+launcher+'\n【/MA1】'
+ const station=index?'Egret':'白鹭台'
+ const id=index?'【READER ID】':'【来信台标】'
+ assert(launcher.includes(id)&&rules.includes('\n'+id+'\n'+(index?'Full':'完整版')+' v'+version+' · '+station+'\n'),lang+' missing full-only station')
+ assert(!launcher.includes(station),lang+' do not embed the station name in the QR')
  const menu=Array.from(launcher.matchAll(/^\/([1-5]) /gm),m=>m[1])
  assert.deepEqual(menu.slice(0,5),['1','2','3','4','5'],lang+' letter menu must be continuous')
  assert(launcher.includes(index?'Currently unavailable':'当前暂不可用'))

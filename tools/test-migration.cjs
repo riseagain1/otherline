@@ -5,8 +5,8 @@ const assert = require('node:assert/strict')
 const {readFileSync} = require('node:fs')
 const path = require('node:path')
 const read = file => readFileSync(path.join(__dirname, '../update', file), 'utf8')
-const current = '19.8'
-const supported = ['19.0','19.1','19.2','19.3','19.4','19.5','19.6','19.7',current]
+const current = '19.9'
+const supported = ['19.0','19.1','19.2','19.3','19.4','19.5','19.6','19.7','19.8',current]
 const rules = {zh:read('latest.txt'), en:read('en/latest.txt')}
 const stories = {
   zh:`“别再给我寄那把钥匙了。”明年今天的我发来一张照片，钥匙上还系着我昨天才打的红绳。今晚九点前，我得决定要不要把外婆留下的修表铺交给房东。可在照片里，店门半掩着，玻璃上贴着一张手写的招工启事。
@@ -87,7 +87,7 @@ for (const game of supported) {
     // No historical 19.0 snapshot exists here. Exercise its wrapper with the full current body.
     const zh = game==='19.0'?rules.zh.replace('【异时来电'+current+'】','【异时来电19.0】'):read('v'+game+'.txt')
     const samples = [data,'\uFEFF'+(zh+'\n【私档】\n'+data).replaceAll('\n','\r\n')]
-    if (['19.4','19.5','19.6','19.7',current].includes(game)) samples.push(read('en/v'+game+'.txt')+'\n【SAVE】\n'+data)
+    if (['19.4','19.5','19.6','19.7','19.8',current].includes(game)) samples.push(read('en/v'+game+'.txt')+'\n【SAVE】\n'+data)
     for (const sample of samples) for (const [lang,api] of Object.entries(world)) {
       const source = api.readSave(sample)
       const result = api.upgrade(source)
@@ -107,7 +107,7 @@ test('missing timestamps use the old save time only after an actual exchange', (
     const b = source.lines[1]
     for (const line of source.lines) {
       const clock = source.schema===1?line:line.clock
-      if (['19.5','19.6','19.7',current].includes(game)) clock.lastAt=null
+      if (['19.5','19.6','19.7','19.8',current].includes(game)) clock.lastAt=null
       else delete clock.lastAt
     }
     b.last = b.unread.at(-1)
@@ -125,12 +125,14 @@ test('inconsistent versions, unsupported schemas and missing contacts fail close
   const s = save(current)
   for (const api of Object.values(world)) {
     assert.throws(()=>api.readSave(rules.en+'\n【SAVE】\n'+JSON.stringify(save('19.4'))))
-    assert.throws(()=>api.readSave(read('v19.7.txt')+'\n【私档】\n'+JSON.stringify(s)))
-    assert.throws(()=>api.readSave(rules.zh+'\n【私档】\n'+JSON.stringify(save('19.7'))))
+    for (const oldVersion of ['19.7','19.8']) {
+      assert.throws(()=>api.readSave(read('v'+oldVersion+'.txt')+'\n【私档】\n'+JSON.stringify(s)))
+      assert.throws(()=>api.readSave(rules.zh+'\n【私档】\n'+JSON.stringify(save(oldVersion))))
+    }
     const [major,minor]=current.split('.').map(Number)
     for (const change of [{game:major+'.'+(minor+1)},{game:'19.0'},{schema:1},{schema:3},{active:'missing'}])
       assert.throws(()=>api.upgrade({...s,...change}))
-    for (const game of ['19.5','19.6','19.7',current]) {
+    for (const game of ['19.5','19.6','19.7','19.8',current]) {
       const source = save(game)
       delete source.lines[0].clock.lastAt
       assert.throws(()=>api.upgrade(source))
@@ -146,7 +148,7 @@ test('inconsistent versions, unsupported schemas and missing contacts fail close
 
 test('story launcher inputs never enter the save or legacy paths', () => {
   for (const [lang, api] of Object.entries(world)) {
-    for (const data of ['MA1:ABCD2345', '【Muyan Arcade 0.2.4 · zh】', '【Muyan Arcade 0.2.4 · en】', '【Muyan Arcade 0.2.5 · zh】', '【Muyan Arcade 0.2.5 · en】']) {
+    for (const data of ['MA1:ABCD2345', '【Muyan Arcade 0.2.4 · zh】', '【Muyan Arcade 0.2.4 · en】', '【Muyan Arcade 0.2.5 · zh】', '【Muyan Arcade 0.2.5 · en】', '【Muyan Arcade 0.2.6 · zh】', '【Muyan Arcade 0.2.6 · en】']) {
       assert.throws(()=>api.readSave(data), /公开分享卡|shared story/)
       assert.throws(()=>api.legacy(rules[lang],data))
     }
@@ -154,16 +156,18 @@ test('story launcher inputs never enter the save or legacy paths', () => {
 })
 
 // Keep real QR pixels and capture every text draw without a browser or native canvas.
-function render(packet, options) {
+function render(packet, options, drawMail) {
   const text = []
   const pixels = new Uint32Array(2000*2500)
   const ctx = {
     save(){},restore(){},translate(){},scale(){},beginPath(){},arc(){},fill(){},stroke(){},strokeRect(){},
+    createLinearGradient(){return {addColorStop(){}}},
+    createRadialGradient(){return {addColorStop(){}}},
     fillText(t){text.push(t)},
     measureText(t){return {width:104*Array.from(t).length}},
     fillRect(x,y,w,h){
-      if (!['#fff','#000000'].includes(this.fillStyle)) return
-      const color = this.fillStyle==='#fff'?0xffffffff:0xff000000
+      if (!['#fff','#000000','#fff9eb','#09192b'].includes(this.fillStyle)) return
+      const color = this.fillStyle.startsWith('#fff')?0xffffffff:0xff000000
       for (let i=y;i<y+h;i++) pixels.fill(color,2000*i+x,2000*i+x+w)
     },
     getImageData(x,y,width,height){
@@ -175,7 +179,9 @@ function render(packet, options) {
       return {width,height,data:new Uint8ClampedArray(copy.buffer)}
     }
   }
-  const canvas = drawCard({getContext:()=>ctx},encodePacket(packet),options)
+  const canvas = {getContext:()=>ctx}
+  if (drawMail) drawMail(canvas,packet,options)
+  else drawCard(canvas,encodePacket(packet),options)
   return {canvas,text}
 }
 
@@ -183,7 +189,7 @@ for (const lang of ['zh','en']) {
   const en = lang==='en'
   const letter = rules[lang]+(en?'\n【LETTER】\n':'\n【来信】\n')
   const anonymous = en?'Anonymous':'匿名'
-  for (const oldVersion of ['19.5','19.6','19.7']) test(lang+' '+oldVersion+' QR saves keep contacts, relays and redial results across languages', () => {
+  for (const oldVersion of ['19.5','19.6','19.7','19.8']) test(lang+' '+oldVersion+' QR saves keep contacts, relays and redial results across languages', () => {
     const other = en?'zh':'en'
     const previous = save(oldVersion)
     previous.events[0].effect='挂上红绳，留下钥匙'
@@ -206,11 +212,11 @@ for (const lang of ['zh','en']) {
     assert.deepEqual(world[lang].readSave(decodePacket(newCard.canvas)),expected)
   })
 
-  test(lang+' 19.7 single-code letter can reopen with current full rules without rewriting the old card', async () => {
+  for (const oldVersion of ['19.7','19.8']) test(lang+' '+oldVersion+' single-code letter can reopen with current full rules without rewriting the old card', async () => {
     const {readPublicMail}=await import('../update/mail.js')
     const {packMailCode,unpackMailCode}=await import('../update/codec.js')
     const {letter:reissue}=await import('../update/share.js')
-    const old=read((en?'en/':'')+'v19.7.txt')
+    const old=read((en?'en/':'')+'v'+oldVersion+'.txt')
     const marker=en?'【Muyan Arcade · 001 · LETTER】':'【Muyan Arcade · 001 · 来信】'
     const begin=old.indexOf('\n'+marker+'\n')
     const end='\n【/MA1】'
@@ -258,20 +264,33 @@ for (const lang of ['zh','en']) {
     assert(!image.text.includes('青岚 ✨'))
   })
 
-  test(lang+' story labels honor anonymity and keep complete display names', () => {
+  test(lang+' legacy and current story labels honor anonymity and keep complete display names', async () => {
+    const {drawMail,readMailImage,readPublicMail} = await import('../update/mail.js')
+    const {letter:reissue} = await import('../update/share.js')
+    const oldRules = read((en?'en/':'')+'v19.6.txt')
     const story = stories[lang]
     const bytes = Buffer.byteLength(story)
     assert(bytes>=1300 && bytes<=1700,lang+' story '+bytes+' bytes')
     for (const alias of ['/匿名','匿名','/anonymous','Anonymous','', '匿名小熊', '@Anonymous_7 👩🏽‍🚀','AnonymousByTheRiver 🌙','@小满 ✨','河边一起等第三班夜车的咖啡店老板 👩🏽‍🚀']) {
       const name = !alias || ['匿名','/匿名','Anonymous','/anonymous'].includes(alias)?null:alias
-      const packet = letter+(name??anonymous)+'\n'+story
-      const {text,canvas} = render(packet,{kind:'story',lang,alias})
+      const data = (en?'\n【LETTER】\n':'\n【来信】\n')+(name??anonymous)+'\n'+story
+      const packet = oldRules+data
+      const {text,canvas} = render(packet,{kind:'story',lang,alias,version:'19.6'})
       const recovered = decodePacket(canvas)
       assert.equal(recovered,packet)
       assert.throws(()=>world[lang].readSave(recovered),/公开分享卡|shared story/)
       assert(text.includes(name??(en?'Someone':'有人')))
       if (!name) assert(!text.includes(alias))
-      assert(text.includes((en?'v':'V')+current))
+      assert(text.includes((en?'v':'V')+'19.6'))
+
+      const full = reissue(rules[lang],readPublicMail(recovered).draft,lang)
+      assert.equal(full,rules[lang]+data)
+      const card = render(full,{lang},drawMail)
+      const compact = readMailImage(card.canvas)
+      assert.equal(readPublicMail(compact).draft.credit,name??anonymous)
+      assert(compact.endsWith(data))
+      const by = name??(en?'Someone':'有人')
+      assert(card.text.includes(en?by+' left you a story.':by+(name?' ':'')+'给你留了一封信。'))
     }
   })
 

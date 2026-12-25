@@ -48,8 +48,12 @@ for (const lang of ['zh','en']){
     const opened=await mail.resolveMail(card,options)
     assert.deepEqual(opened,attached)
     assert.equal(count,1)
-    const old=mail.compactLetter(letter(read(lang,'v19.7.txt'),opened.draft,lang))
-    assert.deepEqual(await mail.resolveMail(old,options),opened)
+    for(const version of ['19.7','19.8']){
+      const old=mail.compactLetter(letter(read(lang,'v'+version+'.txt'),opened.draft,lang))
+      assert.deepEqual(await mail.resolveMail(old,options),opened)
+    }
+    assert(opened.packet.includes(en?'Egret':'白鹭台'))
+    assert(!card.includes(en?'Egret':'白鹭台'))
     assert.equal(count,1)
   })
   test(lang+' use the fixed snapshot for damaged or missing rules before falling back',async()=>{

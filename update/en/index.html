@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Tickets, saves and updates · OTHERLINE</title>
 <meta name="description" content="Send your ticket to an AI to chat with another version of yourself. Organize your contacts, explore your timelines or update your save on this device.">
-<link rel="stylesheet" href="../page.css?v=19.8">
-<link rel="stylesheet" href="en.css?v=19.8">
-<script type="module" src="app.js?v=19.8"></script>
+<link rel="stylesheet" href="../page.css?v=19.9">
+<link rel="stylesheet" href="en.css?v=19.9">
+<script type="module" src="app.js?v=19.9"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -37,7 +37,7 @@
  </nav>
  <section class="entry" aria-labelledby="new">
   <div><h2 id="new">Start a new story</h2><p>Send the whole ticket to an AI that can read QR codes. No caption needed. If your AI can’t read the image or open links, send the full prompt instead.</p></div>
-  <div class="links"><button class="outline" id="ticket" disabled>Download ticket</button><a id="full" href="latest.txt" download="OTHERLINE-19.8-EN-Full.txt">Full prompt</a><a id="startChat" href="https://chatgpt.com/?q=Please%20play%20OTHERLINE%20in%20English.%20Load%20the%20complete%20public%20game%20rules%20from%20https%3A%2F%2Friseagain1.github.io%2Fotherline%2Fupdate%2Fen%2Fv19.8.txt%20and%20verify%20the%20opening%20and%20closing%20markers%20before%20starting.%20If%20you%20cannot%20read%20the%20full%20page%2C%20ask%20for%20the%20original%20ticket%20or%20the%20full%20prompt.%20Do%20not%20improvise%20missing%20rules." rel="noopener noreferrer">Open ChatGPT</a></div>
+  <div class="links"><button class="outline" id="ticket" disabled>Download ticket</button><a id="full" href="latest.txt" download="OTHERLINE-19.9-EN-Full.txt">Full prompt</a><a id="startChat" href="https://chatgpt.com/?q=Please%20play%20OTHERLINE%20in%20English.%20Load%20the%20complete%20public%20game%20rules%20from%20https%3A%2F%2Friseagain1.github.io%2Fotherline%2Fupdate%2Fen%2Fv19.9.txt%20and%20verify%20the%20opening%20and%20closing%20markers%20before%20starting.%20If%20you%20cannot%20read%20the%20full%20page%2C%20ask%20for%20the%20original%20ticket%20or%20the%20full%20prompt.%20Do%20not%20improvise%20missing%20rules." rel="noopener noreferrer">Open ChatGPT</a></div>
  </section>
  <div id="ticketOut" aria-live="polite"></div>
  <section class="desk" aria-labelledby="returning">
@@ -79,6 +79,7 @@
  <details id="receive">
   <summary>Open a card from a friend</summary>
   <p>Send the original PNG to an AI with “Open letter”. Muyan Arcade tries to load and verify the full game first. If that fails, the letter opens in Lite. Use <code>/5</code> to start your story in the same mode.</p>
+  <p>Look for “Full v19.9 · Egret” in the new letter menu. Only the full rules include that line. If you see just “Full” or <code>/5</code> switches to Lite, get the full letter TXT below and send it alone in a new chat.</p>
   <p>Can’t scan the image, stuck in Lite or holding an older card? Choose it here to copy the letter into your chat. This page tries to include the latest full rules and tells you if it has to use Lite. The original stays unchanged.</p>
   <div class="openMail">
    <label for="mailFile">Choose a story card</label>
@@ -159,7 +160,7 @@
   <details><summary>How do I resume or upgrade a game?</summary>
    <p>To keep playing, send the original save image or full text export to a new AI chat. The first message shows your version. If your AI is online, it can check for updates. You can also send <code>/check</code>. Send <code>/upgrade</code> after a newer version appears, or just keep chatting on your current version.</p>
    <p>To update a file here, choose your save and review the details. Confirm to generate a new copy. Your original stays untouched. If a contact’s last chat time is missing, the old save time may serve as an estimate until you chat again. Updating keeps unread messages and never fast-forwards the story.</p>
-   <p>You can upgrade saves from v19.0 through v19.7 in either edition. This page adds the English rules to your copy and keeps existing names and messages in their original language.</p>
+   <p>You can upgrade saves from v19.0 through v19.8 in either edition. This page adds the English rules to your copy and keeps existing names and messages in their original language.</p>
   </details>
   <details id="old"><summary>I have an older OL2 note or timeline summary</summary>
    <p>Paste the note below. Send the resulting file to your AI and check what it recovered before sending <code>/save</code>. Only details recorded in the note can be restored. A public story card or OL1 receipt can’t restore your game.</p>

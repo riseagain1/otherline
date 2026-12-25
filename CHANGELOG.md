@@ -4,6 +4,16 @@
 
 以下按版本倒序列出可核实的公开规则。固定版本文件保留当时的全文。升级存档时请从更新中心或旧对话进入，直接打开规则会开始新局。
 
+## v19.9 · 拆信时核对台名，开局沿用同一模式 · 2026-12-25
+
+[拆信](https://riseagain1.github.io/otherline/update/#receive) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share) · [中文全文](https://riseagain1.github.io/otherline/update/v19.9.txt) · [Open a card](https://riseagain1.github.io/otherline/update/en/#receive) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share) · [English rules](https://riseagain1.github.io/otherline/update/en/v19.9.txt)
+
+- 针对 AI 拆信时报「完整版」、发 `/5` 却进入轻量版的问题，Muyan Arcade 0.2.6 要求拆信时确定一次模式，`/5` 沿用这次结果。
+- 中文完整规则含「完整版 v19.9 · 白鹭台」，英文为「Full v19.9 · Egret」。单码里的启动器不含台名。菜单上的台名方便核对，不能保证模型每一步都照做。
+- 读不到完整规则时应显示轻量版，仍列出 `/4 看短片` 并标明暂不可用。如果模式变了，可用拆信页将原图转成完整来信 TXT，单独发到新对话。支持升级 19.0 至 19.8 私档副本。
+
+Some AIs displayed “Full” and then started a Lite story with `/5`. Muyan Arcade 0.2.6 asks the AI to keep the mode chosen at opening. Look for “Full v19.9 · Egret” on the English letter menu. The station name comes from the full rules and is absent from the QR launcher. It helps you check what the AI read, but can’t guarantee its behavior. Lite keeps `/4` visible and unavailable. If the mode changes, open the original card on the site and send the full letter TXT alone in a new chat. Private saves from v19.0 through v19.8 can be upgraded as copies.
+
 ## v19.8 · 拆信时优先加载完整版 · 2026-12-25
 
 [拆信](https://riseagain1.github.io/otherline/update/#receive) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share) · [中文全文](https://riseagain1.github.io/otherline/update/v19.8.txt) · [Open a card](https://riseagain1.github.io/otherline/update/en/#receive) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share) · [English rules](https://riseagain1.github.io/otherline/update/en/v19.8.txt)

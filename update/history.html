@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>版本记录 · 异时来电 OTHERLINE</title>
-<link rel="stylesheet" href="page.css?v=19.8">
-<link rel="stylesheet" href="history.css?v=19.8">
+<link rel="stylesheet" href="page.css?v=19.9">
+<link rel="stylesheet" href="history.css?v=19.9">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -20,7 +20,17 @@
   <h1>版本记录<span>。</span></h1>
   <p>这里可以读到每次更新的内容、当时的完整规则和对应的 GitHub 提交。想保留原来的故事，请在原对话升级，或把存档带回更新中心。</p>
  </section>
-<section id="v19-8" class="log current">
+<section id="v19-9" class="log current">
+ <div><time datetime="2026-12-25">2026.12.25</time><span class="number">v19.9</span></div>
+ <div><h2>拆信时核对台名，开局沿用同一模式</h2>
+  <p>有时 AI 拆信时显示「完整版」，发「/5」却进入轻量版。Muyan Arcade 0.2.6 要求 AI 在拆信时确定一次模式，「/5」沿用这次结果。</p>
+  <p>在来信菜单里找「完整版 v19.9 · 白鹭台」。台名取自完整规则，单码里的启动器不含台名。这能帮你判断 AI 是否读到了规则，但不能保证它每一步都照做。</p>
+  <p>读不到完整规则时，菜单应显示「轻量版」。两种模式都保留「/4 看短片」，只有完整版且 AI 能生成、验播和交付 MP4 时才可用。</p>
+  <p>如果开局时模式变了，或手里是旧卡，可在拆信页打开原图，将完整来信 TXT 单独发到新对话。原图保持不变。19.0 至 19.8 的私人存档可升级副本。</p>
+  <div class="links"><a href="./#receive">拆信</a><a href="./#share">制作分享卡</a><a href="v19.9.txt">中文全文</a><a href="en/v19.9.txt" lang="en">English</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/v19.9.txt">GitHub 提交</a></div>
+ </div>
+</section>
+<section id="v19-8" class="log">
  <div><time datetime="2026-12-25">2026.12.25</time><span class="number">v19.8</span></div>
  <div><h2>拆信时优先加载完整版</h2>
   <p>收到新版单码分享卡，把原图发给 AI，说「拆信」。Muyan Arcade 会先加载并核对《异时来电》完整版，再打开来信菜单。只有加载或核对失败才使用轻量版。配套 TXT 自带完整规则，无需 AI 联网取文件。</p>
