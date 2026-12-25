@@ -5,7 +5,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const file = name => path.join(__dirname,'..',name)
 const center='https://riseagain1.github.io/otherline/update/en/'
-const version='19.4'
+const version='19.5'
 const prompt=fs.readFileSync(file('editions/en/v'+version+'.txt'),'utf8')
 if(!prompt.startsWith('【OTHERLINE '+version+'】\n') || !prompt.endsWith('\n【END】')) throw Error('Wrong English release')
 const full=center+'v'+version+'.txt'
@@ -17,6 +17,7 @@ const home=[
  'Download the ticket and send the whole image to an AI that can read QR codes. No caption needed. If the image is hard to read, send the [full English prompt]('+full+').',
  'Reply normally to keep chatting. Send a command on its own when you want to do something else.',
  '| What you want to do | What to send |\n| --- | --- |\n| See your chats and pick one | `/contacts`, then `/switch 2` |\n| Meet another version of you | `/accept` when invited, or `/skip` to pass |\n| See where things changed | `/timeline` or `/recap 2` |\n| Keep playing in a new chat | `/save` for a private image or `/export` for text |\n| Make a public story with a credit you choose | `/share` |\n| Check for updates | `/check`, then `/upgrade` only if you want the offered version |',
+ 'Try `/share full credit @June` for a preview in your own words. Use `/anonymous` to remove the credit. Review each edit before `/confirm`, or [make the card on your device]('+center+'#share).',
  'A private save is unencrypted. Keep it to yourself. Use the [update center]('+center+') to organize contacts or move a save between English and Chinese. An older OL2 note can recover only what it recorded.',
  'For an old printed card or the standalone phone game, see the classic edition below.'
 ].join('\n\n')
