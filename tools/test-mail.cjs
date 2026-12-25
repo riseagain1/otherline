@@ -48,7 +48,7 @@ for (const lang of ['zh','en']){
     const opened=await mail.resolveMail(card,options)
     assert.deepEqual(opened,attached)
     assert.equal(count,1)
-    for(const version of ['19.7','19.8']){
+    for(const version of ['19.7','19.8','19.9']){
       const old=mail.compactLetter(letter(read(lang,'v'+version+'.txt'),opened.draft,lang))
       assert.deepEqual(await mail.resolveMail(old,options),opened)
     }

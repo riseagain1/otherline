@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>时间线与存档 · 异时来电 OTHERLINE</title>
-<link rel="stylesheet" href="page.css?v=19.9">
-<script type="module" src="app.js?v=19.9"></script>
+<link rel="stylesheet" href="page.css?v=19.10">
+<script type="module" src="app.js?v=19.10"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -71,13 +71,13 @@
  </div>
  <section class="entry">
   <div><h2>第一次来？</h2><p>保存主票，整图发给能读码的 AI，直接回消息。</p></div>
-  <div class="links"><button class="outline" id="ticket" disabled>保存新版主票</button><a id="full" href="latest.txt" download="OTHERLINE-19.9-Full.txt">完整提示词</a></div>
+  <div class="links"><button class="outline" id="ticket" disabled>保存新版主票</button><a id="full" href="latest.txt" download="OTHERLINE-19.10-Full.txt">完整提示词</a></div>
  </section>
  <div id="ticketOut" aria-live="polite"></div>
  <details id="receive">
   <summary>收到分享卡？在这里拆信</summary>
   <p>把原图发给 AI，说「拆信」。Muyan Arcade 会先尝试载入并核对《异时来电》完整版，失败才用轻量版。发「/5」沿用当前模式开启自己的故事。</p>
-  <p>在新版来信菜单里找「完整版 v19.9 · 白鹭台」。这行字只写在完整规则里。若只看到「完整版」或发「/5」后变成轻量版，可在下方取完整来信 TXT，单独发到新对话。</p>
+  <p>在新版来信菜单里找「完整版 v19.10 · 白鹭台」。台名来自完整规则。即使「/4 看短片」暂不可用，「/5」也应沿用完整版。若只看到「完整版」或发「/5」后变成轻量版，可在下方取完整来信 TXT，单独发到新对话。</p>
   <p>读不出二维码、只进了轻量版，或收到的是旧卡？在这里选取原图，网页会尝试附上新版完整规则，供你复制到聊天里。若无法载入完整版，会注明使用轻量版。原图保持不变。</p>
   <div class="openMail">
    <label for="mailFile">选择分享卡</label>
@@ -157,7 +157,7 @@
    <button id="convert" disabled>打包为续玩文本</button> <button class="link" id="wipe">清空</button><div id="legacy" aria-live="polite"></div>
   </details>
   <details><summary>AI 读不出图，或长局装不下一张图</summary><p>先试未经裁剪的原图。需要换模型时，可在游戏里发「/配置」或<a href="models.html">查看设置指南</a>。</p><p>新局可以发完整提示词。要续聊，请在这里选择存档，生成副本后下载完整文本发给 AI。长局超出图片容量时，文本仍能保留全部时间线。收到朋友的分享卡，可以<a href="#receive">在这里拆信</a>并取得完整 TXT，也可以请对方补发文字版。</p></details>
-  <details><summary>怎样检查和确认升级？</summary><p>从 19.2 开始，开局和读档首轮显示版本，能联网时尝试检查更新。继续聊天保留旧版。</p><p>正在玩 19.2？先发「检查更新」，看到新版提示后再发「确认升级」。19.3 起请单独发「/检查更新」，看到提示再发「/确认升级」。</p><p>旧票内的规则不会自行改变。19.0 至 19.8 私档可在本页选择文件，核对版本后点击「确认升级并生成副本」。原件不变。旧档缺少某位联系人的上次聊天时间时，用原存档时间暂估，无记录则不猜。升级不快进，也不会清除未读。</p></details>
+  <details><summary>怎样检查和确认升级？</summary><p>从 19.2 开始，开局和读档首轮显示版本，能联网时尝试检查更新。继续聊天保留旧版。</p><p>正在玩 19.2？先发「检查更新」，看到新版提示后再发「确认升级」。19.3 起请单独发「/检查更新」，看到提示再发「/确认升级」。</p><p>旧票内的规则不会自行改变。19.0 至 19.9 私档可在本页选择文件，核对版本后点击「确认升级并生成副本」。原件不变。旧档缺少某位联系人的上次聊天时间时，用原存档时间暂估，无记录则不猜。升级不快进，也不会清除未读。</p></details>
   <details><summary>存档和分享卡有什么区别？</summary><p>「/存档」只给自己用。图片包含局内事实和完整规则，不含整段聊天。把它发给 AI 时，所用平台会收到图片。</p><p>发「/分享全部 @小满」或「/分享 全部 署名 @小满」直接预览整局。网名里的 @、重要原话和选择带来的变化都会保留。想隐藏署名就发「/匿名」。用「/保留」「/删改」「/改署名」调整后再看预览。</p><p>发「/确认制作」才会制卡。拿不到图片时，可以<a href="#share">在这里制卡或复制完整 TXT</a>。朋友可以把图片发给 AI 并说「拆信」，或直接发完整文字。发「/1」读故事，随时发「/5」就能从头开始，不会沿用你的经历或署名。</p><p>读信菜单始终保留「/4 看短片」。轻量版或当前 AI 无法生成、验播和交付 MP4 时，会标明暂不可用。</p></details>
  </section>
  <noscript>启用 JavaScript 后即可在本机处理存档。仍可下载上方完整提示词。</noscript>

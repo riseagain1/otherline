@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Release notes · OTHERLINE</title>
 <meta name="description" content="Send your ticket to an AI to chat with another version of yourself. Organize your contacts, explore your timelines or update your save on this device.">
-<link rel="stylesheet" href="../page.css?v=19.9">
-<link rel="stylesheet" href="en.css?v=19.9">
-<link rel="stylesheet" href="../history.css?v=19.9">
+<link rel="stylesheet" href="../page.css?v=19.10">
+<link rel="stylesheet" href="en.css?v=19.10">
+<link rel="stylesheet" href="../history.css?v=19.10">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -21,7 +21,17 @@
   <h1>Release notes<span>.</span></h1>
   <p>The English and Chinese editions now share a version number and a save format. Each has its own full prompt, ticket and commands.</p>
  </section>
- <section class="log current" id="v19-9">
+ <section class="log current" id="v19-10">
+  <div><time datetime="2026-12-25">25 Dec 2026</time><span class="number">v19.10</span></div>
+  <div><h2>Keep the full game when you start your story</h2>
+   <p>In a Chinese guest chat, ChatGPT showed the full game’s station name but sometimes copied the sample Lite dialogue after <code>/5</code>. Muyan Arcade 0.2.7 removes that sample.</p>
+   <p>When you see “Full v19.10 · Egret” in the English letter menu, <code>/5</code> should use the opening from the full rules. The AI should use Lite only if it can’t load and check those rules when you open the letter.</p>
+   <p>The menu keeps <code>/4</code> Watch a short film. If the AI can’t create, check and deliver an MP4, the film is unavailable. That should leave your game mode unchanged.</p>
+   <p>If the mode changes or you have an older card, open it here and send the full letter TXT alone in a new chat. Your original image stays unchanged. You can upgrade a copy of a private save from v19.0 through v19.9.</p>
+   <div class="links"><a href="./#receive">Open a card</a><a href="./#share">Make a card</a><a href="v19.10.txt">Full rules</a><a href="../v19.10.txt" lang="zh-Hans">中文全文</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.10.txt">GitHub history</a></div>
+  </div>
+ </section>
+ <section class="log" id="v19-9">
   <div><time datetime="2026-12-25">25 Dec 2026</time><span class="number">v19.9</span></div>
   <div><h2>Check which mode opened your letter</h2>
    <p>Some AIs showed “Full” and then started a Lite story with <code>/5</code>. Muyan Arcade 0.2.6 asks the AI to choose the mode once, when the letter opens, and keep it for <code>/5</code>.</p>

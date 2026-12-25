@@ -5,8 +5,8 @@ const assert = require('node:assert/strict')
 const {readFileSync} = require('node:fs')
 const path = require('node:path')
 const read = file => readFileSync(path.join(__dirname, '../update', file), 'utf8')
-const current = '19.9'
-const supported = ['19.0','19.1','19.2','19.3','19.4','19.5','19.6','19.7','19.8',current]
+const current = '19.10'
+const supported = ['19.0','19.1','19.2','19.3','19.4','19.5','19.6','19.7','19.8','19.9',current]
 const rules = {zh:read('latest.txt'), en:read('en/latest.txt')}
 const stories = {
   zh:`“别再给我寄那把钥匙了。”明年今天的我发来一张照片，钥匙上还系着我昨天才打的红绳。今晚九点前，我得决定要不要把外婆留下的修表铺交给房东。可在照片里，店门半掩着，玻璃上贴着一张手写的招工启事。
@@ -87,7 +87,7 @@ for (const game of supported) {
     // No historical 19.0 snapshot exists here. Exercise its wrapper with the full current body.
     const zh = game==='19.0'?rules.zh.replace('【异时来电'+current+'】','【异时来电19.0】'):read('v'+game+'.txt')
     const samples = [data,'\uFEFF'+(zh+'\n【私档】\n'+data).replaceAll('\n','\r\n')]
-    if (['19.4','19.5','19.6','19.7','19.8',current].includes(game)) samples.push(read('en/v'+game+'.txt')+'\n【SAVE】\n'+data)
+    if (['19.4','19.5','19.6','19.7','19.8','19.9',current].includes(game)) samples.push(read('en/v'+game+'.txt')+'\n【SAVE】\n'+data)
     for (const sample of samples) for (const [lang,api] of Object.entries(world)) {
       const source = api.readSave(sample)
       const result = api.upgrade(source)
@@ -107,7 +107,7 @@ test('missing timestamps use the old save time only after an actual exchange', (
     const b = source.lines[1]
     for (const line of source.lines) {
       const clock = source.schema===1?line:line.clock
-      if (['19.5','19.6','19.7','19.8',current].includes(game)) clock.lastAt=null
+      if (['19.5','19.6','19.7','19.8','19.9',current].includes(game)) clock.lastAt=null
       else delete clock.lastAt
     }
     b.last = b.unread.at(-1)
@@ -125,14 +125,15 @@ test('inconsistent versions, unsupported schemas and missing contacts fail close
   const s = save(current)
   for (const api of Object.values(world)) {
     assert.throws(()=>api.readSave(rules.en+'\n【SAVE】\n'+JSON.stringify(save('19.4'))))
-    for (const oldVersion of ['19.7','19.8']) {
+    // A decimal comparison would confuse 19.1 with 19.10. Require exact release strings.
+    for (const oldVersion of ['19.1','19.7','19.8','19.9']) {
       assert.throws(()=>api.readSave(read('v'+oldVersion+'.txt')+'\n【私档】\n'+JSON.stringify(s)))
       assert.throws(()=>api.readSave(rules.zh+'\n【私档】\n'+JSON.stringify(save(oldVersion))))
     }
     const [major,minor]=current.split('.').map(Number)
     for (const change of [{game:major+'.'+(minor+1)},{game:'19.0'},{schema:1},{schema:3},{active:'missing'}])
       assert.throws(()=>api.upgrade({...s,...change}))
-    for (const game of ['19.5','19.6','19.7','19.8',current]) {
+    for (const game of ['19.5','19.6','19.7','19.8','19.9',current]) {
       const source = save(game)
       delete source.lines[0].clock.lastAt
       assert.throws(()=>api.upgrade(source))
@@ -148,7 +149,9 @@ test('inconsistent versions, unsupported schemas and missing contacts fail close
 
 test('story launcher inputs never enter the save or legacy paths', () => {
   for (const [lang, api] of Object.entries(world)) {
-    for (const data of ['MA1:ABCD2345', '【Muyan Arcade 0.2.4 · zh】', '【Muyan Arcade 0.2.4 · en】', '【Muyan Arcade 0.2.5 · zh】', '【Muyan Arcade 0.2.5 · en】', '【Muyan Arcade 0.2.6 · zh】', '【Muyan Arcade 0.2.6 · en】']) {
+    const lobbyHeaders = ['0.2.4','0.2.5','0.2.6','0.2.7'].flatMap(version=>
+      ['zh','en'].map(locale=>'【Muyan Arcade '+version+' · '+locale+'】'))
+    for (const data of ['MA1:ABCD2345', ...lobbyHeaders]) {
       assert.throws(()=>api.readSave(data), /公开分享卡|shared story/)
       assert.throws(()=>api.legacy(rules[lang],data))
     }
@@ -189,7 +192,7 @@ for (const lang of ['zh','en']) {
   const en = lang==='en'
   const letter = rules[lang]+(en?'\n【LETTER】\n':'\n【来信】\n')
   const anonymous = en?'Anonymous':'匿名'
-  for (const oldVersion of ['19.5','19.6','19.7','19.8']) test(lang+' '+oldVersion+' QR saves keep contacts, relays and redial results across languages', () => {
+  for (const oldVersion of ['19.5','19.6','19.7','19.8','19.9']) test(lang+' '+oldVersion+' QR saves keep contacts, relays and redial results across languages', () => {
     const other = en?'zh':'en'
     const previous = save(oldVersion)
     previous.events[0].effect='挂上红绳，留下钥匙'
@@ -212,7 +215,7 @@ for (const lang of ['zh','en']) {
     assert.deepEqual(world[lang].readSave(decodePacket(newCard.canvas)),expected)
   })
 
-  for (const oldVersion of ['19.7','19.8']) test(lang+' '+oldVersion+' single-code letter can reopen with current full rules without rewriting the old card', async () => {
+  for (const oldVersion of ['19.7','19.8','19.9']) test(lang+' '+oldVersion+' single-code letter can reopen with current full rules without rewriting the old card', async () => {
     const {readPublicMail}=await import('../update/mail.js')
     const {packMailCode,unpackMailCode}=await import('../update/codec.js')
     const {letter:reissue}=await import('../update/share.js')

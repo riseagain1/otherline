@@ -1,14 +1,14 @@
-import {initMail,storyPNG,verifiedRules} from '../mail.js?v=19.9'
-import {initShare} from '../share.js?v=19.9'
-import {manager} from './manager.js?v=19.9'
-import {readSave,upgrade,pack,legacy,validRules,VERSION} from '../world.js?v=19.9'
-import {encodePacket,decodePacket} from '../codec.js?v=19.9'
-import {drawCard} from '../art.js?v=19.9'
+import {initMail,storyPNG,verifiedRules} from '../mail.js?v=19.10'
+import {initShare} from '../share.js?v=19.10'
+import {manager} from './manager.js?v=19.10'
+import {readSave,upgrade,pack,legacy,validRules,VERSION} from '../world.js?v=19.10'
+import {encodePacket,decodePacket} from '../codec.js?v=19.10'
+import {drawCard} from '../art.js?v=19.10'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='3ed22b8af038daa212166a01ebd7d1368be0795484d93e6dd4b2d091947e8442'
+const hash='3e7ad54f68b1637e737488f0c1be8f51479596dc1c454db7aacc0760720e10b3'
 const countLabel=(n,noun)=>n+' '+noun+(n===1?'':'s')
 const asText=t=>new Blob([t],{type:'text/plain;charset=utf-8'})
 function show(id,text='',error=false){

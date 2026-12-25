@@ -4,6 +4,17 @@
 
 以下按版本倒序列出可核实的公开规则。固定版本文件保留当时的全文。升级存档时请从更新中心或旧对话进入，直接打开规则会开始新局。
 
+## v19.10 · 读到「白鹭台」后，按完整版开局 · 2026-12-25
+
+[拆信](https://riseagain1.github.io/otherline/update/#receive) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share) · [中文全文](https://riseagain1.github.io/otherline/update/v19.10.txt) · [Open a card](https://riseagain1.github.io/otherline/update/en/#receive) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share) · [English rules](https://riseagain1.github.io/otherline/update/en/v19.10.txt)
+
+- 在 ChatGPT 访客网页测试 19.9 时，菜单显示了「白鹭台」，发 `/5` 后，AI 有时仍会照抄轻量版的示例对话。Muyan Arcade 0.2.7 已移除这段示例。
+- 拆信时先加载并核对完整规则，失败才用轻量版。菜单显示「完整版 v19.10 · 白鹭台」后，`/5` 应使用完整规则里的新局开场。
+- 菜单保留 `/4 看短片`。缺少生成、验播或交付 MP4 的工具时，短片暂不可用，游戏模式保持不变。
+- 旧图不变。若模式仍有变化，可在拆信页打开原图，将完整来信 TXT 单独发到新对话。支持升级 19.0 至 19.9 私档副本。
+
+In a Chinese ChatGPT guest chat, the v19.9 menu showed the station name, but `/5` sometimes copied the sample Lite dialogue. Muyan Arcade 0.2.7 removes that sample. When the English menu shows “Full v19.10 · Egret”, `/5` should use the full game opening. The menu keeps `/4` visible even if the AI lacks MP4 tools. An unavailable film should leave the mode unchanged. If the mode changes, open the original card on the site and send the full letter TXT alone in a new chat. Private saves from v19.0 through v19.9 can be upgraded as copies.
+
 ## v19.9 · 拆信时核对台名，开局沿用同一模式 · 2026-12-25
 
 [拆信](https://riseagain1.github.io/otherline/update/#receive) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share) · [中文全文](https://riseagain1.github.io/otherline/update/v19.9.txt) · [Open a card](https://riseagain1.github.io/otherline/update/en/#receive) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share) · [English rules](https://riseagain1.github.io/otherline/update/en/v19.9.txt)

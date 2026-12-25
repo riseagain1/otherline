@@ -8,9 +8,9 @@
 <title>Choosing an AI model · OTHERLINE</title>
 <meta name="description" content="Pick a chat model for OTHERLINE, check test results and see how to resume from a save, read a ticket, take a voice call or share a story.">
 <link rel="alternate" hreflang="zh-Hans" href="../models.html">
-<link rel="stylesheet" href="../page.css?v=19.9">
-<link rel="stylesheet" href="en.css?v=19.9">
-<link rel="stylesheet" href="../models.css?v=19.9">
+<link rel="stylesheet" href="../page.css?v=19.10">
+<link rel="stylesheet" href="en.css?v=19.10">
+<link rel="stylesheet" href="../models.css?v=19.10">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -32,7 +32,7 @@
    <circle cx="124" cy="94" r="2.4" fill="currentColor"/>
   </svg>
   <p>Send the full TXT in a fresh chat or paste the entire text. Already subscribed and following several timelines? Try <b>GPT-6.2 Sol in ChatGPT</b> first.</p>
-  <div class="links"><a class="action" href="latest.txt" download="OTHERLINE-19.9-EN-Full.txt">New story TXT ↓</a><a href="https://github.com/riseagain1/otherline/blob/main/editions/en/v19.9.txt">GitHub backup</a><a href="#recover">I have a save or card</a></div>
+  <div class="links"><a class="action" href="latest.txt" download="OTHERLINE-19.10-EN-Full.txt">New story TXT ↓</a><a href="https://github.com/riseagain1/otherline/blob/main/editions/en/v19.10.txt">GitHub backup</a><a href="#recover">I have a save or card</a></div>
  </section>
  <section id="choose" class="desk">
   <div class="line"><h2>Which AI do you use?</h2><a href="#tests">Model tests pending</a></div>
@@ -93,17 +93,18 @@
   <details><summary>Share a story card or video</summary>
    <p>Send <code>/share</code>, review your credit and story, then send <code>/confirm</code> separately. If the AI can’t make an image, paste only the approved public story into the <a href="./#share">local card maker</a>. Preview it, then make the image or copy the full card TXT. Keep saves private.</p>
    <p>On new cards Muyan Arcade tries to load and verify the full game as the letter opens. It uses Lite only if that fails. Send <code>/1</code> to read or <code>/5</code> to start fresh in the same mode.</p>
-   <p>Look for “Full v19.9 · Egret” on the letter menu. That line appears in the full rules and is absent from the launcher in the QR code. It helps you check what the AI read, but can’t guarantee it will follow every rule. If the line is missing or the mode changes when you start, <a href="./#receive">open the card here</a> and send the full letter TXT alone in a new chat.</p>
-   <p>The reader always lists <code>/4</code> Watch a short film, marked unavailable in Lite. In the full game, <code>/4</code> and <code>/film</code> both require tools that can create, check playback and deliver an MP4. If these are unavailable, you can keep reading.</p>
+   <p>Look for “Full v19.10 · Egret” on the letter menu. That line appears in the full rules and is absent from the launcher in the QR code. It helps you check what the AI read, but can’t guarantee it will follow every rule. If the line is missing or the mode changes when you start, <a href="./#receive">open the card here</a> and send the full letter TXT alone in a new chat.</p>
+   <p>The reader always lists <code>/4</code> Watch a short film, marked unavailable in Lite. In the full game, <code>/4</code> and <code>/film</code> both require tools that can create, check playback and deliver an MP4. If these tools are unavailable, you can keep reading. An unavailable <code>/4</code> should leave the mode for <code>/5</code> unchanged.</p>
   </details>
  </section>
  <section id="tests" class="chapter">
   <div class="line"><h2>Game test results</h2><time datetime="2026-12-25">2026-12-25</time></div>
   <p>Provider guides explain the menus. The guest web chat showed no model name. These results apply only to the game version and access method tested.</p>
   <dl class="steps">
+   <div><dt class="limited">Limited</dt><dd><b>v19.9 · ChatGPT guest web chat · Chinese letters</b>The menu showed the Chinese station name “白鹭台”, but the AI sometimes copied the sample Lite dialogue after /5. Version 19.10 removes that sample.</dd></div>
    <div><dt class="good">Playable</dt><dd><b>v19.7 · ChatGPT guest web chat · Chinese letters</b>Both the decoded message and full TXT opened in the reader. The small launcher's /5 worked without the full game file. The full TXT resumed from the lobby and started a new game. Image decoding was checked separately. Signed-in image uploads remain untested.</dd></div>
    <div><dt class="good">Playable</dt><dd><b>v19.6 · ChatGPT guest web chat · Chinese TXT</b>Three separate chats. Two received the same story and preserved its byline. Both /5 directly and /1 followed by /5 opened a clean new game. The third chat tested a relay, a three-day redial and a credited preview. Signed-in image sharing remains untested.</dd></div>
-   <div><dt class="pending">Untested</dt><dd><b>v19.9 · All named models</b>The guest page did not display a model name. Each model recommendation still needs a separate playtest.</dd></div>
+   <div><dt class="pending">Untested</dt><dd><b>v19.10 · All named models</b>The guest page did not display a model name. Each model recommendation still needs a separate playtest.</dd></div>
    <div><dt class="good">Playable</dt><dd><b>v19.5 · ChatGPT guest web chat · Full TXT</b>Text play worked. Long games with several timelines, PNG round trips and Voice remain unverified.</dd></div>
    <div><dt class="limited">Unsupported</dt><dd><b>ChatGPT guest web chat · Original PNG</b>An earlier upload attempt required sign-in. This applies only to that signed-out upload. Decoding after sign-in remains untested.</dd></div>
   </dl>

@@ -1,14 +1,14 @@
-import {initMail,storyPNG,verifiedRules} from './mail.js?v=19.9'
-import {initShare} from './share.js?v=19.9'
-import {manager} from './manager.js?v=19.9'
-import {readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js?v=19.9'
-import {encodePacket,decodePacket} from './codec.js?v=19.9'
-import {drawCard} from './art.js?v=19.9'
+import {initMail,storyPNG,verifiedRules} from './mail.js?v=19.10'
+import {initShare} from './share.js?v=19.10'
+import {manager} from './manager.js?v=19.10'
+import {readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js?v=19.10'
+import {encodePacket,decodePacket} from './codec.js?v=19.10'
+import {drawCard} from './art.js?v=19.10'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='f7dd263ee0cea13d1597ed65af52b9129c957ef9501f7b4b822525effad31401'
+const hash='1b9054d91b24c27d85e07e57d22dea5b37c046c8eee78dfc642c4b675775133a'
 const asText=t=>new Blob([t],{type:'text/plain;charset=utf-8'})
 function show(id,text='',error=false){
  const node=$(id)
