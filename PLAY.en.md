@@ -1,6 +1,6 @@
 # OTHERLINE · A message from next year
 
-**[Open ChatGPT][play]** · [中文](PLAY.zh.md)
+**[Open ChatGPT][play]** · [中文](https://riseagain1.github.io/otherline/update/)
 
 [Model guide](https://riseagain1.github.io/otherline/update/en/models.html) · [Ticket and saves](https://riseagain1.github.io/otherline/update/en/) · [Full plain text](https://riseagain1.github.io/otherline/update/en/v19.11.txt) · [Release notes](https://riseagain1.github.io/otherline/update/en/history.html)
 

@@ -20,10 +20,11 @@ test('one full English edition reaches text, Voice and old direct file routes', 
  assert.doesNotMatch(prompt, /🟠|🟢|🟣|23:17/)
 })
 test('new English links lead to the released edition before the archived phone game', () => {
- const readme = file('README.md').split('## English\n')[1]
- const intro = readme.split('<summary>Classic edition')[0]
+ const readme = file('README.md')
+ const intro = readme.split('## English\n')[1]
  assert(intro.includes(center) && intro.includes('PLAY.en.md') && intro.includes('LIVE.en.md'))
- assert(!intro.includes('[ticket-en]'))
+ assert(!readme.includes('[ticket-en]'))
+ assert(!readme.includes('](PLAY.zh.md)') && !readme.includes('](LIVE.zh.md)'))
  assert(file('STORIES.md').includes(center))
  const url = new URL(launch)
  assert.equal(url.origin, 'https://chatgpt.com')

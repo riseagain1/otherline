@@ -1,6 +1,6 @@
-# Time exchange · ChatGPT Voice
+# Time Exchange Classic · ChatGPT Voice
 
-**[Start a new call][live]** · [Play by text](../README.md#english) · [中文](../LIVE.zh.md)
+**[Start a new call][live]** · [Play by text](README.md#english) · [中文](LIVE.zh.md)
 
 “Start a new call” opens ChatGPT with the full prompt. If it appears in the composer, tap Send. To continue a game or if the chat opens blank, copy the full prompt below and send it in **the chat you want to play in**.
 

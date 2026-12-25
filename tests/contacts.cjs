@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const {contacts:c}=require('../web/contacts.js');
 const {OTHERLINE}=require('../web/protocol.js');
 const fs=require('node:fs');
-const doc=fs.readFileSync(__dirname+'/../README.md','utf8');
+const doc=fs.readFileSync(__dirname+'/../classic/README.md','utf8');
 const dial=(lang,id,familiar)=>new URL(c.launch(lang,id,familiar)).searchParams.get('q');
 
 test('all 20 public contact links send the complete copyable prompt and nothing else',()=>{
@@ -33,8 +33,8 @@ test('all 20 public contact links send the complete copyable prompt and nothing 
  for(const id of c.ids)assert.ok(doc.includes('media/contact-'+id+'.jpg'))
 });
 
-test('each avatar links directly and all Markdown references fit the README',()=>{
- for(const id of c.ids)assert.ok(doc.includes('](media/contact-'+id+'.jpg)]('+c.launch(0,id)+')'));
+test('each avatar links directly and all Markdown references fit the Classic README',()=>{
+ for(const id of c.ids)assert.ok(doc.includes('](../media/contact-'+id+'.jpg)]('+c.launch(0,id)+')'));
  const targets=new Map(Array.from(doc.matchAll(/^\[([a-z-]+)\]: (https:\S+)$/gm),m=>[m[1],m[2]]));
  let total=0;
  for(const [,name] of doc.matchAll(/\]\[([a-z-]+)\]/g)){

@@ -1,0 +1,72 @@
+'use strict'
+// The landing page stays small. Rules and historical dialers have their own files.
+module.exports = version => {
+  const home='https://riseagain1.github.io/otherline/'
+  const center=home+'update/'
+  const en=center+'en/'
+  return `<p align="center">
+  <a href="${home}"><img src="media/otherline-hero.webp" width="100%" alt="月光下，一座红色电话亭在海港边亮着灯 · OTHERLINE"></a>
+</p>
+
+<h1 align="center">异时来电　/　OTHERLINE</h1>
+<p align="center"><strong>明年的你，发来了一条消息。</strong></p>
+<p align="center">
+  <a href="${home}#play"><b>接通明年的我 ↗</b></a>　·　
+  <a href="${center}#receive">拆开朋友的来信</a>　·　
+  <a href="${center}">存档与更新</a>　·　
+  <a href="#english">English</a>
+</p>
+
+> **明年的我**  
+> 在吗？  
+> 我刚给自己发了条消息，怎么显示一年前就送达了？
+
+《异时来电》是一款在 AI 对话里玩的互动小说。你只扮演今天的自己。聊起一个犹豫了很久的决定，去问问做了不同选择的两个你，后来过得怎么样。
+
+## 接通第一条时间线
+
+1. 打开 **[游戏首页](${home}#play)**，复制完整游戏，或下载主票原图。
+2. 把全文或原图单独发到一个新的 AI 对话。图读不出来，直接用 [中文全文 · v${version}](editions/zh/v${version}.txt)。
+3. 看到「明年的我」后，像平时聊天一样回一句。想从虚构情境开始，发 \`/虚构\`。
+
+[选哪个模型？](${center}models.html) · [制作分享卡](${center}#share) · [版本记录](${center}history.html)
+
+## 如果那天，你做了另一个决定
+
+> **我**　那份外地的工作，后来我接了吗？  
+> **明年的我**　接了。今天搬家，在大衣口袋里翻到了她家的钥匙。  
+> **另一个我**　没去。你还记得那把总卡住的钥匙吗？昨天我们换了把锁。
+
+你可以追问一把钥匙的下落，把一句话捎给另一条时间线，或者隔几天再回来。下面的指令每次单独发一条。
+
+| 想做什么 | 发给 AI |
+| --- | --- |
+| 找到做了另一种选择的自己 | \`/分岔 如果我当时留下了呢？\`，收到邀请后发 \`/接入\` |
+| 看看有几个我，换个人聊 | \`/联系人\`，再发 \`/切换 2\` |
+| 看分岔从哪一刻开始 | \`/时间线\` |
+| 看看三天后发生了什么 | \`/三天后重拨\` |
+| 换个对话继续玩 | \`/存档\` 取私人图片，或 \`/导出\` 取完整文本 |
+
+**想把故事寄给朋友？** 发 \`/分享全部 @小满\`，把小满换成你的网名，也可以选 \`/匿名\`。预览后发 \`/确认制作\`。朋友把分享卡原图发给 AI，没自动打开就补一句「拆信」。用 \`/1\` 读原文，\`/4\` 看短片，\`/5\` 开始自己的故事。短片需要当前 AI 能制作并验播 MP4。
+
+**私人存档未加密，别当作分享卡转发。** 游戏中的未来是虚构的。想只用本次对话，发 \`/只用本局\`。语音接线限 ChatGPT 实时语音，进入语音后说「帮我接通」。
+
+## English
+
+**[Play OTHERLINE in English · v${version}](${home}#play-en)** · [Open a letter](${en}#receive) · [Saves and updates](${en}) · [Model guide](${en}models.html)
+
+> **Me next year**  
+> Hey, you there?  
+> I just sent myself a text. Why does it say it got delivered a year ago?
+
+Play as yourself, today. Ask a future you about a decision you are facing. Meet the one who chose differently. Pass a message between the two and call back three days later to find out what changed.
+
+Send the original ticket or the [full English text](PLAY.en.md) to a new AI chat. Reply normally, or use [ChatGPT Voice](LIVE.en.md). Try \`/contacts\`, \`/fork\`, \`/timeline\` or \`/three\`. Keep unencrypted saves private. To send a story, preview it with \`/shareall @June\`, then use \`/confirm\`. The future in the story is fictional.
+
+---
+
+**[Classic](classic/README.md)**　旧双程票、盲接、旧通讯录、离线故事与原版预告片 · [Classic in English](classic/README.md#english)
+
+[MUYAN LABS](${home})　·　[001 in Muyan Arcade ↗](https://riseagain1.github.io/MUYAN-ARCADE/)
+`
+}

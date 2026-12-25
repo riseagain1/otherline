@@ -10,4 +10,8 @@ let html = fromWeb('index.html').toString()
     return '<script>\n'+source+'\n</script>\n';
  });
 if (html.includes('<script src=') || html.includes("const showFilm=true;") || (html.match(/data:audio\/mpeg/g)||[]).length!==3) throw Error('Incomplete offline build');
+// Preserve the original download URL for players with old links.
+const archive = path.join(__dirname,'..','classic');
+fs.mkdirSync(archive,{recursive:true});
+fs.writeFileSync(path.join(archive,'OTHERLINE.html'),html);
 fs.writeFileSync(path.join(__dirname,'..','OTHERLINE.html'),html);

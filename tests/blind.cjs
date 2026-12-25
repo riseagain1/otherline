@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const {blindCall:b}=require('../web/blind.js');
 const {contacts:c}=require('../web/contacts.js');
 const file=path=>fs.readFileSync(__dirname+'/../'+path,'utf8');
-const readme=file('README.md'),guide=file('BLIND.md'),offline=file('OTHERLINE.html');
+const readme=file('classic/README.md'),guide=file('classic/BLIND.md'),offline=file('classic/OTHERLINE.html');
 test('Each extension has one QR destination and the same full text on each card, page and shortcut',()=>{
  assert.equal(new Set(c.ids.map(id=>b.cards[id].code)).size,4);
  for(const id of c.ids){
@@ -15,8 +15,10 @@ test('Each extension has one QR destination and the same full text on each card,
    const path='call/'+item.code+(lang?'.en':'')+'.md',md=file(path);
    const clip='media/calls/'+item.code+(lang?'e':'')+'.jpg';
    assert.ok(fs.statSync(__dirname+'/../'+clip).size>8000);
-   assert.ok(guide.includes('('+path+')')&&guide.includes('('+clip+'?raw=true)'));
+   assert.ok(guide.includes('('+path+')')&&guide.includes('(../'+clip+'?raw=true)'));
    assert.ok(md.includes('(../'+clip+'?raw=true)'));
+   const archived=file('classic/'+path);
+   assert.equal(md,archived.replace('](../../media/','](../media/').replace('](../BLIND.md','](../classic/BLIND.md'));
    const other=item.code+(lang?'':'.en')+'.md';
    assert.ok(md.includes('['+(lang?' 中文 ':' English ')+']('+other+')'));
    const blocks=Array.from(md.matchAll(/\x60{3}text\n([\s\S]*?)\n\x60{3}/g),m=>m[1]);

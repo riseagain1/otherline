@@ -4,23 +4,34 @@ const {OTHERLINE}=require('../web/protocol.js');
 const {contacts}=require('../web/contacts.js');
 const dir=__dirname+'/../';
 const english=require('./english.cjs');
-// Old dialer presets are still needed for existing offline games and printed cards.
-const classic=new Set(['CALL.en.md','CONTACTS.en.md','PLAY.en.md','LIVE.en.md','call/live.en.txt']);
-const write=(file,body)=>{
- if(classic.has(file)){
-  file='classic/'+file;
-  body=body.replace(/\]\((README\.md|(?:PLAY|LIVE)\.zh\.md)/g,'](../$1')
-           .replace('/main/call/live.en.txt','/main/classic/call/live.en.txt');
- }
- fs.mkdirSync(require('node:path').dirname(dir+file),{recursive:true});
+const path=require('node:path');
+const home=require('./home.cjs');
+const save=(file,body)=>{
+ fs.mkdirSync(path.dirname(dir+file),{recursive:true});
  fs.writeFileSync(dir+file,body.trim()+'\n');
+};
+
+// All dialer scripts are built in Classic. Old QR codes point at PLAY.zh.md
+// and call/*.md, so those exact routes must still deliver the full prompts.
+const write=(file,body)=>{
+ save('classic/'+file,body);
+ if(file==='PLAY.zh.md'){
+  save(file,body.replace('](PLAY.en.md)','](classic/PLAY.en.md)')
+                .replace('](README.md)','](classic/README.md)'));
+ } else if(/^call\/\d{4}(?:\.en)?\.md$/.test(file)){
+  save(file,body.replace('](../../media/','](../media/')
+                .replace('](../BLIND.md','](../classic/BLIND.md'));
+ } else if(['CALL.md','CONTACTS.zh.md','call/past.md','call/live.zh.txt'].includes(file)){
+  // Plain-text links are pasted into chat. Even a navigation label alters play.
+  save(file,body);
+ }
 };
 const fence=s=>['```text',s,'```'].join('\n');
 // Printed tickets and trailer screenshots already point to PLAY.zh.md.
 // Keep that address stable and expose a single, complete script on both paths.
 for(const [lang,i] of [['zh',0],['en',1]]){
  write('PLAY.'+lang+'.md',[
-  i?'# OTHERLINE · Two futures':'# 异时来电 · 双程票',
+  i?'# OTHERLINE Classic · Two futures':'# 异时来电 Classic · 双程票',
   i?'**[Start a new ChatGPT call by text][play]** · [中文](PLAY.zh.md)':
     '**[在 ChatGPT 新对话里文字接听][play]**　·　[English](PLAY.en.md)',
   i?'If you see the script in the message box, tap Send. Tell the caller about a choice you’re weighing.':
@@ -38,7 +49,6 @@ for(const [lang,i] of [['zh',0],['en',1]]){
 }
 write('CALL.md',OTHERLINE.invitation(0));
 write('CALL.en.md',OTHERLINE.invitation(1));
-fs.mkdirSync(dir+'call',{recursive:true});
 // Keep existing links valid. They use the same full script as direct dial.
 const scene=OTHERLINE.invitation(0);
 write('call/past.md',scene);
@@ -49,8 +59,8 @@ const {operatorLine}=require('../web/operator.js');
 for(const [i,lang] of ['zh','en'].entries()){
  write('call/live.'+lang+'.txt',operatorLine.prompt(i));
 }
-const liveFile=lang=>'https://raw.githubusercontent.com/riseagain1/otherline/main/call/live.'+lang+'.txt';
-write('LIVE.zh.md',`# 异时通讯局 · ChatGPT 语音
+const liveFile=lang=>'https://raw.githubusercontent.com/riseagain1/otherline/main/classic/call/live.'+lang+'.txt';
+write('LIVE.zh.md',`# 异时通讯局 Classic · ChatGPT 语音
 
 **[新开一通][live]**　·　[文字版](README.md)　·　[English](LIVE.en.md)
 
@@ -89,7 +99,7 @@ ${fence(operatorLine.reminder(0))}
 </details>
 
 [live]: ${operatorLine.launch(0)}`);
-write('LIVE.en.md',`# Time exchange · ChatGPT Voice
+write('LIVE.en.md',`# Time Exchange Classic · ChatGPT Voice
 
 **[Start a new call][live]** · [Play by text](README.md#english) · [中文](LIVE.zh.md)
 
@@ -144,7 +154,7 @@ for(const id of contacts.ids){
   write(route(id,i),[
    '# '+stamp+'　/　'+name+'　·　OTHERLINE',
    '> '+hook[i],
-   launch+'　·　['+(i?'Save original card':'保存高清原图')+'](../'+picture(id,i)+'?raw=true)　·　'+otherLang+'　·　[↩](../BLIND.md'+(i?'#english':'')+')',
+   launch+'　·　['+(i?'Save original card':'保存高清原图')+'](../../'+picture(id,i)+'?raw=true)　·　'+otherLang+'　·　[↩](../BLIND.md'+(i?'#english':'')+')',
    help,
    fence(blind.prompt(i,id)),
    again,
@@ -154,15 +164,15 @@ for(const id of contacts.ids){
 }
 const stops=i=>contacts.ids.map(id=>{
  const {stamp,hook}=blind.cards[id],name=contacts.list[id].label[i];
- return '| ['+stamp+' · '+name+']('+route(id,i)+') | '+hook[i]+' | ['+(i?'Card':'存图')+']('+picture(id,i)+'?raw=true) |'
+ return '| ['+stamp+' · '+name+']('+route(id,i)+') | '+hook[i]+' | ['+(i?'Card':'存图')+'](../'+picture(id,i)+'?raw=true) |'
 }).join('\n');
-write('BLIND.md',`# 异时来电　/　盲接
+write('BLIND.md',`# 异时来电 Classic　/　盲接
 
-[▶ 14.4 秒来电](media/blind.mp4?raw=true)　·　[English](#english)　·　[回通讯录](README.md)
+[▶ 14.4 秒来电](../media/blind.mp4?raw=true)　·　[English](#english)　·　[回通讯录](README.md)
 
 **挑一样伸手能碰到的东西。别想太久。** 随手截一张来电，发给能看图的 AI。每张卡都印着这个分机的完整开局词。
 
-<p align="center"><img src="media/blind.gif" width="330" alt="四个你轮流来电，截一张发给能识图的 AI。静态图片与文字入口在下方。"></p>
+<p align="center"><img src="../media/blind.gif" width="330" alt="四个你轮流来电，截一张发给能识图的 AI。静态图片与文字入口在下方。"></p>
 
 截图被压缩或 AI 没认出卡片时，按分机号在下表找一找。可以改发高清原图，也可以点开分机，把完整开局词复制到对话里发送。扫卡上的二维码也能打开对应分机。
 
@@ -202,28 +212,27 @@ for(const [lang,suffix] of [[0,''],[1,'-en']]){
 const name=id=>'[**'+contacts.list[id].label[0]+'**]['+id+']';
 // Repeating long references on every avatar exhausts GitHub's Markdown
 // reference expansion budget. Inline the avatar URLs so later links render.
-const card=id=>'[!['+contacts.list[id].label[0]+'](media/contact-'+id+'.jpg)]('+contacts.launch(0,id)+')';
-write('README.md',`# 异时来电  /  OTHERLINE
+const card=id=>'[!['+contacts.list[id].label[0]+'](../media/contact-'+id+'.jpg)]('+contacts.launch(0,id)+')';
+write('README.md',`# 异时来电　/　OTHERLINE Classic
 
-**[▶ 前六个字 · 55 秒](web/film.mp4)**　·　[保存双程票](media/return-ticket.jpg?raw=true)　·　[English](#english)
+**[▶ 前六个字 · 55 秒](../web/film.mp4)**　·　[保存双程票](../media/return-ticket.jpg?raw=true)　·　[English](#english)　·　[回到新版](../README.md)
 
 > 「我拿到上海的 offer 了。但她不想走。我到底该不该去？」
 
 **同一天，两个一年后的你打来电话。一个去了，一个留下了。**
 
-**[新版主票 · v${english.version}](https://riseagain1.github.io/otherline/update/)**　·　[本机制卡](https://riseagain1.github.io/otherline/update/#share)　·　[版本记录](https://riseagain1.github.io/otherline/update/history.html)
-
-**[选哪个模型？](https://riseagain1.github.io/otherline/update/models.html)** 在 ChatGPT 免费版试试默认的 GPT-6 Luna。想同时聊几条时间线，建议选 GPT-6.2 Sol，有 High 档可以试试。游戏里发「/配置」查看建议和实测范围。更新站打不开时，可以复制[中文新局全文](editions/zh/v${english.version}.txt)。
-
-发「/分享全部 @小满」一次预览完整故事和署名。用「/匿名」去掉署名，或用「/保留」「/删改」调整细节。核对全文后发「/确认制作」。是否转发由你决定。
-
-**收到朋友的分享卡？** 把原图和「拆信」发给 AI。Muyan Arcade 在拆信时先加载并核对完整游戏，失败才进入轻量版。发「/1」读原文，「/4」看短片，「/5」沿用当前版本开始自己的故事，「/大厅」逛游戏厅，「/继续游戏」回到原处。AI 看不清图时，可到[本机拆信页](https://riseagain1.github.io/otherline/update/#receive)取完整 TXT。配套 TXT 自带完整游戏。轻量版或 AI 无法交付 MP4 时，「/4」会显示「当前暂不可用」。
+| 你手里有什么 | 从这里开始 |
+| --- | --- |
+| 一张红色双程票 | [接听两条人生](PLAY.zh.md) |
+| 一张有四位分机号的截图 | [找到这通盲接来电](BLIND.md) |
+| 一张 OL2 续聊便签 | [把电话带走](#把电话带走) |
+| 想重玩《月球上的纱门》和《第四格》 | [下载离线版](OTHERLINE.html?raw=true)，用浏览器打开 |
 
 **经典版的红色双程票上印着完整的中文双线剧本。** 点开下方的票，保存原图，发给能看图的 AI。
 
 如果图片被压缩，或 AI 没有接起电话，扫票上的二维码打开[双程票页](PLAY.zh.md)，把「完整双线剧本」整段复制到对话里发送。用 ChatGPT 也可以直接点下方「ChatGPT 文字接听」。
 
-<p align="center"><a href="media/return-ticket.jpg?raw=true"><img src="media/return-ticket.jpg" width="320" alt="异时来电红色双程票，印有完整中文双线剧本。点开保存原图。"></a></p>
+<p align="center"><a href="../media/return-ticket.jpg?raw=true"><img src="../media/return-ticket.jpg" width="320" alt="异时来电红色双程票，印有完整中文双线剧本。点开保存原图。"></a></p>
 
 **[ChatGPT 文字接听][ticket]**　·　**[ChatGPT 语音接线](LIVE.zh.md)**　·　[完整文字剧本](PLAY.zh.md)
 
@@ -231,7 +240,7 @@ write('README.md',`# 异时来电  /  OTHERLINE
 
 聊过之后，**把票再发回原对话**，或说「三天后重拨」。不用真的等三天，只有接电话的那个你过了三天。
 
-[可选 · 三天后提醒我](LIVE.zh.md#三天后提醒)　·　[下载 1080p 预告](movie/the-first-six-words.mp4?raw=true)
+[可选 · 三天后提醒我](LIVE.zh.md#三天后提醒)　·　[下载 1080p 预告](../movie/the-first-six-words.mp4?raw=true)
 
 <details>
 <summary>复制完整双线剧本 · 也适用于链接打开后没有文字的情况</summary>
@@ -244,11 +253,11 @@ ${fence(ticket[0])}
 
 [盲接 · 截到谁，就接谁](BLIND.md)　·　[按住听铃，松手盲接](OTHERLINE.html?raw=true)（下载后用浏览器打开）
 
-在[这段短片](media/blind.mp4?raw=true)里随手截一张来电，发给能看图的 AI。挑件手边的东西聊聊。每张卡都印着对应分机的完整开局词。截图被压缩或 AI 没认出来，就按[分机号](BLIND.md)改发高清原图或复制完整开局词发送。
+在[这段短片](../media/blind.mp4?raw=true)里随手截一张来电，发给能看图的 AI。挑件手边的东西聊聊。每张卡都印着对应分机的完整开局词。截图被压缩或 AI 没认出来，就按[分机号](BLIND.md)改发高清原图或复制完整开局词发送。
 
 ### 直接打给一年前的自己
 
-ChatGPT [接通一年前的我][past]　·　[看番外《三天后》· 49 秒](media/three-days.mp4)
+ChatGPT [接通一年前的我][past]　·　[看番外《三天后》· 49 秒](../media/three-days.mp4)
 
 <details>
 <summary>复制完整开局词 · 一年前的我</summary>
@@ -292,7 +301,7 @@ ${scene}
 <details>
 <summary>分享完整开局词与无记忆玩法</summary>
 
-想分享给朋友，可以把[一年前的我](https://github.com/riseagain1/otherline/blob/main/call/past.md)这页发给对方。玩的时候，把页面全文复制到 AI 对话里发送。[CALL.md](CALL.md) 也有同一份完整开局词。
+想分享给朋友，可以把[一年前的我](https://github.com/riseagain1/otherline/blob/main/classic/call/past.md)这页发给对方。玩的时候，把页面全文复制到 AI 对话里发送。[CALL.md](CALL.md) 也有同一份完整开局词。
 
 没旧记忆也没关系。接通后可以给个线索，比如「那时我还在等一封邮件，后来我把它删了。你猜为什么？」不需要提交个人档案。
 
@@ -300,24 +309,19 @@ ${scene}
 
 ## English
 
-${english.home}
+[Current edition](../README.md#english) · [Two futures](PLAY.en.md) · [Blind calls](BLIND.md#english) · [Contacts](CONTACTS.en.md) · [Offline stories](OTHERLINE.html?raw=true)
 
-[Contacts prompt](CONTACTS.en.md) · [Standalone English prompt](CALL.en.md)
-
-<details>
-<summary>Classic edition · Original phone game, film and shortcuts</summary>
-
-**[▶ The First Six Words · 55s](web/film.mp4)** · [1080p](movie/the-first-six-words.mp4?raw=true) · [English subtitles](web/film.en.vtt)
+**[▶ The First Six Words · 55s](../web/film.mp4)** · [1080p](../movie/the-first-six-words.mp4?raw=true) · [English subtitles](../web/film.en.vtt)
 
 You have a job offer in Shanghai. She wants to stay. Two versions of you call from the same day next year. One went. One stayed.
 
-The [red ticket](media/return-ticket.jpg?raw=true) carries the full Chinese script. For the current English edition see [English](PLAY.en.md). The links in this section are for the original phone game.
+The [red ticket](../media/return-ticket.jpg?raw=true) carries the full Chinese script. Choose [the English script](PLAY.en.md) to play the same story in English.
 
-If the image is compressed, copy the full script from [Classic](classic/PLAY.en.md) and send it in your chat. To call back, resend the ticket in the same chat or say “Redial in three days”.
+If the image is compressed, copy the full script from [Classic](PLAY.en.md) and send it in your chat. To call back, resend the ticket in the same chat or say “Redial in three days”.
 
-**[ChatGPT text][ticket-en]** · **[ChatGPT Voice](classic/LIVE.en.md)** · [Optional reminder in three days](classic/LIVE.en.md#optional-reminder)
+**[ChatGPT text][ticket-en]** · **[ChatGPT Voice](LIVE.en.md)** · [Optional reminder in three days](LIVE.en.md#optional-reminder)
 
-This edition offers voice play only in ChatGPT. Other assistants use text. For the operator, send the [voice prompt](classic/LIVE.en.md#voice-prompt), open Voice and say “Operator, connect me.” Text goes straight to your other self.
+This edition offers voice play only in ChatGPT. Other assistants use text. For the operator, send the [voice prompt](LIVE.en.md#voice-prompt), open Voice and say “Operator, connect me.” Text goes straight to your other self.
 
 <details>
 <summary>Copy the full story in English</summary>
@@ -328,7 +332,7 @@ ${fence(ticket[1])}
 
 **[Blind call](BLIND.md#english)** · Send an English card to an AI that reads images. Talk about something within reach. If a screenshot is compressed or hard to read, send the original card or copy the full prompt for that extension. Resend the card in the same chat to hear what happened three days later.
 
-**Copy the [opening](classic/CALL.en.md) or the [four contacts](classic/CONTACTS.en.md) into a conversational AI that can follow a role over multiple turns.** Use a chat that knows you well, or share one clue as you play. No link access needed.
+**Copy the [opening](CALL.en.md) or the [four contacts](CONTACTS.en.md) into a conversational AI that can follow a role over multiple turns.** Use a chat that knows you well, or share one clue as you play. No link access needed.
 
 <details>
 <summary>Copy the English opening here</summary>
@@ -341,13 +345,11 @@ ${OTHERLINE.invitation(1)}
 
 Tell your past self half a story. Try **“Redial my past self three days later.”** Only their timeline advances. What did they do that you never did?
 
-**Switching assistants?** Say “Save” first. Review the OL2 line and check that any date in square brackets is the receiver’s. Append it to the [directory](classic/CONTACTS.en.md) and paste both into your new chat in one message. Only the note travels. “Hang up” may give you your own words to keep. “Exit” ends the call.
+**Switching assistants?** Say “Save” first. Review the OL2 line and check that any date in square brackets is the receiver’s. Append it to the [directory](CONTACTS.en.md) and paste both into your new chat in one message. Only the note travels. “Hang up” may give you your own words to keep. “Exit” ends the call.
 
 **ChatGPT shortcuts with the full prompt**　[Who would you call?][menu-en] · [A year ago][past-en] · [In a year][next-en] · [In ten years][decade-en] · [Other path][other-en] · [Without memory][fresh-en]
 
-[Bonus short · Three Days Later](media/three-days.mp4) · [English subtitles for the short](media/three-days.en.vtt) · [Offline edition](OTHERLINE.html?raw=true)
-
-</details>
+[Bonus short · Three Days Later](../media/three-days.mp4) · [English subtitles for the short](../media/three-days.en.vtt) · [Offline edition](OTHERLINE.html?raw=true)
 
 ## 隐私与虚构  /  Privacy
 
@@ -359,15 +361,9 @@ The story is fictional. Results depend on the assistant, context and available m
 
 ${refs.join('\n')}`);
 
-english.generate((name,content)=>fs.writeFileSync(dir+name,content.trim()+'\n'),fence,operatorLine);
+write('STORIES.md',`# 双线剧情  /  Two futures · Classic
 
-write('STORIES.md',`# 双线剧情  /  Two futures
-
-**[English v${english.version} · Tickets, timelines and saves](${english.center})** · [Full English prompt](PLAY.en.md)
-
-The original film and classic phone shortcuts follow.
-
-[回到跨时间通讯录](README.md)　·　[▶ 《前六个字》· 55 秒](web/film.mp4)　·　[保存片尾双程票](media/return-ticket.jpg?raw=true)
+[回到跨时间通讯录](README.md)　·　[▶ 《前六个字》· 55 秒](../web/film.mp4)　·　[保存片尾双程票](../media/return-ticket.jpg?raw=true)
 
 红色双程票上印着完整的中文双线剧本。保存原图，发给能看图的 AI。如果图片被压缩或未能开局，扫票上的二维码打开[中文剧本](PLAY.zh.md)，复制全文发送。也可以选择 [English script](PLAY.en.md)。
 
@@ -379,21 +375,21 @@ The original film and classic phone shortcuts follow.
 
 说出一个选择，听两个一年后的自己接电话。聊过再把票发回原对话，或说「三天后重拨」。只有接听的那条线过了三天。
 
-想像[番外《三天后》](media/three-days.mp4)那样打给过去，用[跨时间通讯录](CONTACTS.zh.md)。[单文件版](OTHERLINE.html?raw=true)另有《月球上的纱门》和《第四格》两篇离线故事，共十二个结局。
+想像[番外《三天后》](../media/three-days.mp4)那样打给过去，用[跨时间通讯录](CONTACTS.zh.md)。[单文件版](OTHERLINE.html?raw=true)另有《月球上的纱门》和《第四格》两篇离线故事，共十二个结局。
 
 ## Publish the English edition
 
-Use the matching numbered full text from the Pages checkout in \`editions/en/\`. Set the release number in \`scripts/english.cjs\` and regenerate with \`node scripts/readme.cjs\`. Run \`node tools/check-release.cjs /path/to/main\` from the Pages checkout to compare both languages and these generated entry points before publishing. Old phone presets stay under \`classic/\`.
+From the repository root use the matching numbered full text from the Pages checkout in \`editions/en/\`. Set the release number in \`scripts/english.cjs\` and regenerate with \`node scripts/readme.cjs\`. Run \`node tools/check-release.cjs /path/to/main\` from the Pages checkout to compare both languages and these generated entry points before publishing. Old phone presets stay under \`classic/\`.
 
 ## Run & make
 
-Open \`web/index.html\` locally or serve the folder over HTTP to see the trailer with its optional English subtitles. The standalone build embeds the art, sounds and both stories. It omits the video.
+From the repository root open \`web/index.html\` locally or serve the folder over HTTP to see the trailer with its optional English subtitles. The standalone build embeds the art, sounds and both stories. It omits the video.
 
 \`\`\`sh
 python3 -m http.server 8080 --directory web
 \`\`\`
 
-Use the [fictional call scenarios](tests/calls.md) to check the dialogue by ear. Node 20+ runs the tests and rebuilds the offline file. No package install is needed for gameplay or tests.
+Use the [fictional call scenarios](../tests/calls.md) to check the dialogue by ear. Node 20+ runs the tests and rebuilds the offline file. No package install is needed for gameplay or tests.
 
 \`\`\`sh
 node scripts/standalone.cjs
@@ -401,5 +397,40 @@ node scripts/readme.cjs
 node --test tests/*.cjs
 \`\`\`
 
-The optional README thumbnails are generated by \`node scripts/portraits.cjs\` with \`@napi-rs/canvas\`. The story tests walk all 576 choice sequences through 43 scenes. The offline game does not save transcripts. The [early trailer experiments](movie/README.md) are separate from the current short.
+The optional README thumbnails are generated by \`node scripts/portraits.cjs\` with \`@napi-rs/canvas\`. The story tests walk all 576 choice sequences through 43 scenes. The offline game does not save transcripts. The [early trailer experiments](../movie/README.md) are separate from the current short.
 `);
+
+// Existing bookmarks retain their old anchors. Link to one maintained guide.
+save('BLIND.md',`# 异时来电 · 盲接
+
+[用分机号找回原图和剧本](classic/BLIND.md)　·　[Classic](classic/README.md)
+
+## English
+
+[Find the original card and prompt by extension](classic/BLIND.md#english)`);
+save('LIVE.zh.md',`# 异时来电 · ChatGPT 语音
+
+[经典版语音接线](classic/LIVE.zh.md)　·　[新版游戏](README.md)
+
+## 语音开局词
+
+[查看并复制经典版开局词](classic/LIVE.zh.md#语音开局词)
+
+## 三天后提醒
+
+[查看单次提醒说明](classic/LIVE.zh.md#三天后提醒)`);
+save('STORIES.md',`# 异时来电 · 双线剧情
+
+[经典双线剧本与离线故事](classic/STORIES.md)　·　[Classic](classic/README.md)　·　[Current English edition](${english.center})
+
+## Publish the English edition
+
+[Release instructions](classic/STORIES.md#publish-the-english-edition)
+
+## Run & make
+
+[Run and rebuild the original game](classic/STORIES.md#run--make)`);
+
+// The current game has a separate homepage and separate English play guides.
+english.generate(save,fence,operatorLine);
+save('README.md',home(english.version));
