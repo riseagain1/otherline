@@ -174,17 +174,45 @@ ChatGPT [接通一年前的我][past]　·　[看番外《三天后》· 49 秒]
 
 ## English
 
+**[Play OTHERLINE in English · v19.4](https://riseagain1.github.io/otherline/update/en/)** · [Full text](PLAY.en.md) · [ChatGPT Voice](LIVE.en.md) · [Updates](https://riseagain1.github.io/otherline/update/en/history.html)
+
+> **Me next year**  
+> Hey, you there?  
+> I just sent myself a text. Why does it say it got delivered a year ago?
+
+Download the ticket and send the whole image to an AI that can read QR codes. No caption needed. If the image is hard to read, send the [full English prompt](https://riseagain1.github.io/otherline/update/en/v19.4.txt).
+
+Reply normally to keep chatting. Send a command on its own when you want to do something else.
+
+| What you want to do | What to send |
+| --- | --- |
+| See your chats and pick one | `/contacts`, then `/switch 2` |
+| Meet another version of you | `/accept` when invited, or `/skip` to pass |
+| See where things changed | `/timeline` or `/recap 2` |
+| Keep playing in a new chat | `/save` for a private image or `/export` for text |
+| Make a public story with a credit you choose | `/share` |
+| Check for updates | `/check`, then `/upgrade` only if you want the offered version |
+
+A private save is unencrypted. Keep it to yourself. Use the [update center](https://riseagain1.github.io/otherline/update/en/) to organize contacts or move a save between English and Chinese. An older OL2 note can recover only what it recorded.
+
+For an old printed card or the standalone phone game, see the classic edition below.
+
+[Contacts prompt](CONTACTS.en.md) · [Standalone English prompt](CALL.en.md)
+
+<details>
+<summary>Classic edition · Original phone game, film and shortcuts</summary>
+
 **[▶ The First Six Words · 55s](web/film.mp4)** · [1080p](movie/the-first-six-words.mp4?raw=true) · [English subtitles](web/film.en.vtt)
 
 You have a job offer in Shanghai. She wants to stay. Two versions of you call from the same day next year. One went. One stayed.
 
-The [red ticket](media/return-ticket.jpg?raw=true) carries the full Chinese script. For English, tap “ChatGPT text” below or scan the QR code and choose [English](PLAY.en.md).
+The [red ticket](media/return-ticket.jpg?raw=true) carries the full Chinese script. For the current English edition see [English](PLAY.en.md). The links in this section are for the original phone game.
 
-If the image is compressed or the call doesn’t start, copy the full script from that page and send it in your chat. To call back, resend the ticket in the same chat or say “Redial in three days”.
+If the image is compressed, copy the full script from [Classic](classic/PLAY.en.md) and send it in your chat. To call back, resend the ticket in the same chat or say “Redial in three days”.
 
-**[ChatGPT text][ticket-en]** · **[ChatGPT Voice](LIVE.en.md)** · [Optional reminder in three days](LIVE.en.md#optional-reminder)
+**[ChatGPT text][ticket-en]** · **[ChatGPT Voice](classic/LIVE.en.md)** · [Optional reminder in three days](classic/LIVE.en.md#optional-reminder)
 
-This edition offers voice play only in ChatGPT. Other assistants use text. For the operator, send the [voice prompt](LIVE.en.md#voice-prompt), open Voice and say “Operator, connect me.” Text goes straight to your other self.
+This edition offers voice play only in ChatGPT. Other assistants use text. For the operator, send the [voice prompt](classic/LIVE.en.md#voice-prompt), open Voice and say “Operator, connect me.” Text goes straight to your other self.
 
 <details>
 <summary>Copy the full story in English</summary>
@@ -247,7 +275,7 @@ Send only the first call now.
 
 **[Blind call](BLIND.md#english)** · Send an English card to an AI that reads images. Talk about something within reach. If a screenshot is compressed or hard to read, send the original card or copy the full prompt for that extension. Resend the card in the same chat to hear what happened three days later.
 
-**Copy the [opening](CALL.en.md) or the [four contacts](CONTACTS.en.md) into a conversational AI that can follow a role over multiple turns.** Use a chat that knows you well, or share one clue as you play. No link access needed.
+**Copy the [opening](classic/CALL.en.md) or the [four contacts](classic/CONTACTS.en.md) into a conversational AI that can follow a role over multiple turns.** Use a chat that knows you well, or share one clue as you play. No link access needed.
 
 <details>
 <summary>Copy the English opening here</summary>
@@ -295,11 +323,13 @@ Active contact Me a year ago (past) Pick up. Give me room to answer. Ask for the
 
 Tell your past self half a story. Try **“Redial my past self three days later.”** Only their timeline advances. What did they do that you never did?
 
-**Switching assistants?** Say “Save” first. Review the OL2 line and check that any date in square brackets is the receiver’s. Append it to the [directory](CONTACTS.en.md) and paste both into your new chat in one message. Only the note travels. “Hang up” may give you your own words to keep. “Exit” ends the call.
+**Switching assistants?** Say “Save” first. Review the OL2 line and check that any date in square brackets is the receiver’s. Append it to the [directory](classic/CONTACTS.en.md) and paste both into your new chat in one message. Only the note travels. “Hang up” may give you your own words to keep. “Exit” ends the call.
 
 **ChatGPT shortcuts with the full prompt**　[Who would you call?][menu-en] · [A year ago][past-en] · [In a year][next-en] · [In ten years][decade-en] · [Other path][other-en] · [Without memory][fresh-en]
 
 [Bonus short · Three Days Later](media/three-days.mp4) · [English subtitles for the short](media/three-days.en.vtt) · [Offline edition](OTHERLINE.html?raw=true)
+
+</details>
 
 ## 隐私与虚构  /  Privacy
 

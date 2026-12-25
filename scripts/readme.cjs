@@ -3,7 +3,18 @@ const {bridge}=require('../web/bridge.js');
 const {OTHERLINE}=require('../web/protocol.js');
 const {contacts}=require('../web/contacts.js');
 const dir=__dirname+'/../';
-const write=(file,body)=>fs.writeFileSync(dir+file,body.trim()+'\n');
+const english=require('./english.cjs');
+// Old dialer presets are still needed for existing offline games and printed cards.
+const classic=new Set(['CALL.en.md','CONTACTS.en.md','PLAY.en.md','LIVE.en.md','call/live.en.txt']);
+const write=(file,body)=>{
+ if(classic.has(file)){
+  file='classic/'+file;
+  body=body.replace(/\]\((README\.md|(?:PLAY|LIVE)\.zh\.md)/g,'](../$1')
+           .replace('/main/call/live.en.txt','/main/classic/call/live.en.txt');
+ }
+ fs.mkdirSync(require('node:path').dirname(dir+file),{recursive:true});
+ fs.writeFileSync(dir+file,body.trim()+'\n');
+};
 const fence=s=>['```text',s,'```'].join('\n');
 // Printed tickets and trailer screenshots already point to PLAY.zh.md.
 // Keep that address stable and expose a single, complete script on both paths.
@@ -281,17 +292,24 @@ ${scene}
 
 ## English
 
+${english.home}
+
+[Contacts prompt](CONTACTS.en.md) · [Standalone English prompt](CALL.en.md)
+
+<details>
+<summary>Classic edition · Original phone game, film and shortcuts</summary>
+
 **[▶ The First Six Words · 55s](web/film.mp4)** · [1080p](movie/the-first-six-words.mp4?raw=true) · [English subtitles](web/film.en.vtt)
 
 You have a job offer in Shanghai. She wants to stay. Two versions of you call from the same day next year. One went. One stayed.
 
-The [red ticket](media/return-ticket.jpg?raw=true) carries the full Chinese script. For English, tap “ChatGPT text” below or scan the QR code and choose [English](PLAY.en.md).
+The [red ticket](media/return-ticket.jpg?raw=true) carries the full Chinese script. For the current English edition see [English](PLAY.en.md). The links in this section are for the original phone game.
 
-If the image is compressed or the call doesn’t start, copy the full script from that page and send it in your chat. To call back, resend the ticket in the same chat or say “Redial in three days”.
+If the image is compressed, copy the full script from [Classic](classic/PLAY.en.md) and send it in your chat. To call back, resend the ticket in the same chat or say “Redial in three days”.
 
-**[ChatGPT text][ticket-en]** · **[ChatGPT Voice](LIVE.en.md)** · [Optional reminder in three days](LIVE.en.md#optional-reminder)
+**[ChatGPT text][ticket-en]** · **[ChatGPT Voice](classic/LIVE.en.md)** · [Optional reminder in three days](classic/LIVE.en.md#optional-reminder)
 
-This edition offers voice play only in ChatGPT. Other assistants use text. For the operator, send the [voice prompt](LIVE.en.md#voice-prompt), open Voice and say “Operator, connect me.” Text goes straight to your other self.
+This edition offers voice play only in ChatGPT. Other assistants use text. For the operator, send the [voice prompt](classic/LIVE.en.md#voice-prompt), open Voice and say “Operator, connect me.” Text goes straight to your other self.
 
 <details>
 <summary>Copy the full story in English</summary>
@@ -302,7 +320,7 @@ ${fence(ticket[1])}
 
 **[Blind call](BLIND.md#english)** · Send an English card to an AI that reads images. Talk about something within reach. If a screenshot is compressed or hard to read, send the original card or copy the full prompt for that extension. Resend the card in the same chat to hear what happened three days later.
 
-**Copy the [opening](CALL.en.md) or the [four contacts](CONTACTS.en.md) into a conversational AI that can follow a role over multiple turns.** Use a chat that knows you well, or share one clue as you play. No link access needed.
+**Copy the [opening](classic/CALL.en.md) or the [four contacts](classic/CONTACTS.en.md) into a conversational AI that can follow a role over multiple turns.** Use a chat that knows you well, or share one clue as you play. No link access needed.
 
 <details>
 <summary>Copy the English opening here</summary>
@@ -315,11 +333,13 @@ ${OTHERLINE.invitation(1)}
 
 Tell your past self half a story. Try **“Redial my past self three days later.”** Only their timeline advances. What did they do that you never did?
 
-**Switching assistants?** Say “Save” first. Review the OL2 line and check that any date in square brackets is the receiver’s. Append it to the [directory](CONTACTS.en.md) and paste both into your new chat in one message. Only the note travels. “Hang up” may give you your own words to keep. “Exit” ends the call.
+**Switching assistants?** Say “Save” first. Review the OL2 line and check that any date in square brackets is the receiver’s. Append it to the [directory](classic/CONTACTS.en.md) and paste both into your new chat in one message. Only the note travels. “Hang up” may give you your own words to keep. “Exit” ends the call.
 
 **ChatGPT shortcuts with the full prompt**　[Who would you call?][menu-en] · [A year ago][past-en] · [In a year][next-en] · [In ten years][decade-en] · [Other path][other-en] · [Without memory][fresh-en]
 
 [Bonus short · Three Days Later](media/three-days.mp4) · [English subtitles for the short](media/three-days.en.vtt) · [Offline edition](OTHERLINE.html?raw=true)
+
+</details>
 
 ## 隐私与虚构  /  Privacy
 
@@ -331,7 +351,13 @@ The story is fictional. Results depend on the assistant, context and available m
 
 ${refs.join('\n')}`);
 
+english.generate((name,content)=>fs.writeFileSync(dir+name,content.trim()+'\n'),fence,operatorLine);
+
 write('STORIES.md',`# 双线剧情  /  Two futures
+
+**[English v${english.version} · Tickets, timelines and saves](${english.center})** · [Full English prompt](PLAY.en.md)
+
+The original film and classic phone shortcuts follow.
 
 [回到跨时间通讯录](README.md)　·　[▶ 《前六个字》· 55 秒](web/film.mp4)　·　[保存片尾双程票](media/return-ticket.jpg?raw=true)
 
@@ -346,6 +372,10 @@ write('STORIES.md',`# 双线剧情  /  Two futures
 说出一个选择，听两个一年后的自己接电话。聊过再把票发回原对话，或说「三天后重拨」。只有接听的那条线过了三天。
 
 想像[番外《三天后》](media/three-days.mp4)那样打给过去，用[跨时间通讯录](CONTACTS.zh.md)。[单文件版](OTHERLINE.html?raw=true)另有《月球上的纱门》和《第四格》两篇离线故事，共十二个结局。
+
+## Publish the English edition
+
+Use the matching numbered full text from the Pages checkout in \`editions/en/\`. Set the release number in \`scripts/english.cjs\` and regenerate with \`node scripts/readme.cjs\`. Run \`node tools/check-release.cjs /path/to/main\` from the Pages checkout to compare both languages and these generated entry points before publishing. Old phone presets stay under \`classic/\`.
 
 ## Run & make
 

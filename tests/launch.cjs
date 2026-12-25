@@ -43,7 +43,7 @@ test('README, copyable rules and offline build match source',()=>{
  assert.ok(readme.includes('(STORIES.md)'));
  assert.doesNotMatch(readme,/简版|长版开局|shorter prompt/i);
  for(const lang of [0,1]){
-  const invitation=file(lang?'CALL.en.md':'CALL.md');
+  const invitation=file(lang?'classic/CALL.en.md':'CALL.md');
   assert.equal(invitation,OTHERLINE.invitation(lang)+'\n');
   assert.equal(invitation.trim(),new URL(dial(lang,'past')).searchParams.get('q'));
   assert.ok(invitation.includes(contacts.list.past.line[lang]));
@@ -62,9 +62,9 @@ test('README, copyable rules and offline build match source',()=>{
  for(const asset of ['contacts','memories','portraits'])assert.ok(html.includes(file('web/'+asset+'.js')));
  for(const lang of [0,1]){
   const spec=lang?OTHERLINE.en:OTHERLINE.zh;
-  assert.deepEqual(textBlocks(file('PLAY.'+(lang?'en':'zh')+'.md')),[OTHERLINE.prompt(lang)]);
+  assert.deepEqual(textBlocks(file(lang?'classic/PLAY.en.md':'PLAY.zh.md')),[OTHERLINE.prompt(lang)]);
   const directory=OTHERLINE.book(lang,'menu');
-  assert.equal(file('CONTACTS.'+(lang?'en':'zh')+'.md'),directory+'\n');
+  assert.equal(file(lang?'classic/CONTACTS.en.md':'CONTACTS.zh.md'),directory+'\n');
   assert.ok(readme.includes('(CONTACTS.'+(lang?'en':'zh')+'.md)'));
   assert.ok(html.includes(spec));
   assert.ok(html.includes(file('web/protocol.js')));
@@ -147,13 +147,13 @@ test('the red ticket and its recovery instructions use the full script in either
  }
 });
 
-test('ticket scans keep the original PLAY address and lead with the complete text game',()=>{
+test('classic scans retain their original scripts and the public PLAY address remains linked',()=>{
  const readme=file('README.md');
  for(const [i,lang] of ['zh','en'].entries()){
-  const path='PLAY.'+lang+'.md',page=file(path),header=page.split('\x60\x60\x60text')[0];
+  const path='PLAY.'+lang+'.md',page=file(i?'classic/'+path:path),header=page.split('\x60\x60\x60text')[0];
   assert.ok(readme.includes(']('+path+')'));
   assert.match(header,/^# .+\n\n\*\*\[[^\]]*ChatGPT[^\]]*\]\[play\]\*\*/);
-  assert.ok(header.includes(i?'[中文](PLAY.zh.md)':'[English](PLAY.en.md)'));
+  assert.ok(header.includes(i?'[中文](../PLAY.zh.md)':'[English](PLAY.en.md)'));
   assert.match(header,i?/original chat.*resend the ticket.*Redial in three days/:/原对话.*重发双程票.*三天后重拨/);
   const refs=page.split('\n').filter(l=>l.startsWith('[play]: '));
   assert.deepEqual(refs,['[play]: '+bridge.launch(i)]);
@@ -197,12 +197,12 @@ test('the current trailer, its return ticket and the bonus short stay separate',
  assert.ok(fs.statSync(__dirname+'/../media/return-ticket.jpg').size>50000);
 });
 
-test('both full past openings work without external access',()=>{
+test('both classic past openings work without external access',()=>{
  const readme=file('README.md');
  const extracts=textBlocks(readme);
  assert.equal(extracts[1],file('call/past.md').trim());
- assert.equal(extracts.at(-1),file('CALL.en.md').trim());
- for(const src of [extracts[1],extracts.at(-1),file('CONTACTS.zh.md'),file('CONTACTS.en.md'),...textBlocks(file('PLAY.en.md')),...textBlocks(file('PLAY.zh.md'))]){
+ assert.equal(extracts.at(-1),file('classic/CALL.en.md').trim());
+ for(const src of [extracts[1],extracts.at(-1),file('CONTACTS.zh.md'),file('classic/CONTACTS.en.md'),...textBlocks(file('classic/PLAY.en.md')),...textBlocks(file('PLAY.zh.md'))]){
   assert.doesNotMatch(src,/https?:\/\/|ChatGPT|Gemini|Claude|OpenAI/i);
   assert.match(src,/OL1/)
  }

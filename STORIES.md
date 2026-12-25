@@ -1,5 +1,9 @@
 # 双线剧情  /  Two futures
 
+**[English v19.4 · Tickets, timelines and saves](https://riseagain1.github.io/otherline/update/en/)** · [Full English prompt](PLAY.en.md)
+
+The original film and classic phone shortcuts follow.
+
 [回到跨时间通讯录](README.md)　·　[▶ 《前六个字》· 55 秒](web/film.mp4)　·　[保存片尾双程票](media/return-ticket.jpg?raw=true)
 
 红色双程票上印着完整的中文双线剧本。保存原图，发给能看图的 AI。如果图片被压缩或未能开局，扫票上的二维码打开[中文剧本](PLAY.zh.md)，复制全文发送。也可以选择 [English script](PLAY.en.md)。
@@ -13,6 +17,10 @@
 说出一个选择，听两个一年后的自己接电话。聊过再把票发回原对话，或说「三天后重拨」。只有接听的那条线过了三天。
 
 想像[番外《三天后》](media/three-days.mp4)那样打给过去，用[跨时间通讯录](CONTACTS.zh.md)。[单文件版](OTHERLINE.html?raw=true)另有《月球上的纱门》和《第四格》两篇离线故事，共十二个结局。
+
+## Publish the English edition
+
+Use the matching numbered full text from the Pages checkout in `editions/en/`. Set the release number in `scripts/english.cjs` and regenerate with `node scripts/readme.cjs`. Run `node tools/check-release.cjs /path/to/main` from the Pages checkout to compare both languages and these generated entry points before publishing. Old phone presets stay under `classic/`.
 
 ## Run & make
 

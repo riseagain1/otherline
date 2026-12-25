@@ -9,16 +9,16 @@ const {bridge}=require('../web/bridge.js');
 const file=name=>fs.readFileSync(__dirname+'/../'+name,'utf8');
 const blocks=text=>Array.from(text.matchAll(/\x60{3}text\n([\s\S]*?)\n\x60{3}/g),m=>m[1]);
 
-test('both language editions have an isolated ChatGPT Voice page and opt-in reminder',()=>{
+test('both classic editions have an isolated ChatGPT Voice page and opt-in reminder',()=>{
  const home=file('README.md');
  for(const i of [0,1]){
-  const path=i?'LIVE.en.md':'LIVE.zh.md';
+  const path=i?'classic/LIVE.en.md':'LIVE.zh.md';
   const guide=file(path);
   assert.ok(home.includes('('+path+')'));
   assert.match(guide,i?/only in ChatGPT.*other assistants.*text/i:/仅支持 ChatGPT.*其他 AI.*文字/);
   assert.deepEqual(blocks(guide),[op.prompt(i),op.reminder(i)]);
   assert.ok(guide.includes('[live]: '+op.launch(i)));
-  const raw=i?'call/live.en.txt':'call/live.zh.txt';
+  const raw=i?'classic/call/live.en.txt':'call/live.zh.txt';
   assert.equal(file(raw),op.prompt(i)+'\n');
   assert.ok(guide.includes('(https://raw.githubusercontent.com/riseagain1/otherline/main/'+raw+')'));
   assert.doesNotMatch(guide,/简版|shorter prompt/);
