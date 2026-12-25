@@ -1,5 +1,5 @@
 // An update never advances a character or reads messages.
-export const VERSION='19.2'
+export const VERSION='19.3'
 const end='\n【正文完】', own=(o,k)=>Object.hasOwn(o,k)
 const obj=x=>x!==null && typeof x==='object' && !Array.isArray(x)
 const str=x=>typeof x==='string' && !!x.trim()
@@ -23,7 +23,7 @@ function safe(o,depth=0){
 export function validate(s){
  safe(s)
  must(obj(s)&&s.format==='OTHERLINE','需要《异时来电》的私人存档。')
- must((s.schema===1&&s.game==='19.0')||(s.schema===2&&['19.1',VERSION].includes(s.game)),'版本未知或与格式不符。请保留原件并检查更新。')
+ must((s.schema===1&&s.game==='19.0')||(s.schema===2&&['19.1','19.2',VERSION].includes(s.game)),'版本未知或与格式不符。请保留原件并检查更新。')
  must(str(s.id)&&integer(s.revision)&&s.revision>0&&timestamp(s.savedAt))
  must(obj(s.settings)&&['session','available'].includes(s.settings.memory)&&['story','free'].includes(s.settings.mode)&&typeof s.settings.hidden==='boolean')
  must(note(s.premise)&&note(s.player)&&list(s.open))
@@ -31,6 +31,7 @@ export function validate(s){
  const ids=new Set(),events=new Set()
  for(const l of s.lines){
   must(obj(l)&&str(l.id)&&str(l.name)&&l.id!=='player'&&!ids.has(l.id),'联系人缺失或编号重复。')
+  must(['nick','note'].every(k=>!own(l,k)||note(l[k]))&&(!own(l,'aliases')||list(l.aliases)),'联系人备注或别名格式不合法。')
   ids.add(l.id)
   must(s.schema===1?!own(l,'clock'):!['year','skip','lastAt'].some(k=>own(l,k)),'时间记录冲突，原件未修改。')
   const c=s.schema===1?l:l.clock
@@ -47,6 +48,46 @@ export function validate(s){
   events.add(e.id)
  }
  return s
+}
+function timeLabel(year){
+ if(year===null)return '时间未知'
+ if(year===0)return '今天'
+ if(Math.abs(year)===1)return year>0?'明年今天':'去年今天'
+ const n=Math.abs(year)
+ return ('零一两三四五六七八九十'[n]??n)+(year>0?'年后':'年前')
+}
+function defaultLabel(year,ordinal){
+ if(year===1&&ordinal===2)return '另一个我'
+ const base=year===1?'明年的我':year===-1?'去年的我':year===null?'另一个我':timeLabel(year)+'的我'
+ return ordinal===1?base:'又一个我'
+}
+function preview(line){
+ const latest=line.unread.at(-1)
+ const msg=str(latest)?latest:line.last
+ if(!str(msg))return '暂无消息'
+ const chars=Array.from(msg.trim().split(/[\r\n]/,1)[0].trimEnd())
+ return chars.length>26?chars.slice(0,25).join('')+'…':chars.join('')
+}
+// Creation order is permanent, including lines with explicit nicknames.
+// Neither a preview nor a migration promotes a legacy location into a name.
+export function roster(state){
+ const s=validate(state),ordinals=new Map(),names=new Map()
+ const rows=s.lines.map((line,i)=>{
+  const {year,skip}=s.schema===1?line:line.clock
+  const ordinal=(ordinals.get(year)??0)+1
+  ordinals.set(year,ordinal)
+  const label=line.nick?.trim()||line.note?.trim()||defaultLabel(year,ordinal)
+  names.set(label,(names.get(label)??0)+1)
+  const time=timeLabel(year)+(skip?' · +'+skip+'天':'')
+  return {id:line.id,number:i+1,label,time,current:line.id===s.active,unread:line.unread.length,preview:preview(line)}
+ })
+ for(const row of rows){
+  if(names.get(row.label)>1){
+   do{row.label+='（'+row.number+'）'}while(names.has(row.label))
+   names.set(row.label,1)
+  }
+ }
+ return rows
 }
 export function readSave(raw){
  const t=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim()

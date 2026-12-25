@@ -1,11 +1,11 @@
-import {readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js?v=19.2'
+import {roster,readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js?v=19.3'
 import {encodePacket,decodePacket} from './codec.js'
-import {drawCard} from './art.js?v=19.2'
+import {drawCard} from './art.js?v=19.3'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0
-const hash='2fef4825982ef8400fa35bccf2463ba5bdac85e87b7c14909e093ba8551096bb'
+const hash='a3d28c7fd3e4d55e63c51e551b2a574398b3cd42879896d1f2648f087c442c10'
 const utf8=new TextEncoder()
 const asText=t=>new Blob([t],{type:'text/plain;charset=utf-8'})
 function show(id,text='',error=false){
@@ -28,8 +28,29 @@ function link(id,blob,label,name,primary=false){
  $(id).append(a)
  return a
 }
+function renderContacts(input){
+ const list=$('roster')
+ list.replaceChildren()
+ $('contacts').open=false
+ $('contacts').hidden=!input
+ if(!input)return
+ for(const item of roster(input)){
+  const row=document.createElement('div')
+  row.setAttribute('role','listitem')
+  const name=document.createElement('b')
+  name.textContent=item.number+'　'+item.label
+  const stamp=document.createElement('small')
+  stamp.textContent=item.time
+  const status=document.createElement('em')
+  status.textContent=[item.current?'当前聊天':'',item.unread?item.unread+'条未读':''].filter(Boolean).join(' · ')
+  const message=document.createElement('span')
+  message.textContent=item.preview
+  row.append(name,stamp,status,message)
+  list.append(row)
+ }
+}
 function clear(){
- serial++;state=null
+ serial++;state=null;renderContacts(null)
  $('file').value=''
  $('review').hidden=$('output').hidden=true
  release('downloads');show('progress');show('stats')
@@ -99,6 +120,7 @@ $('file').onchange=async()=>{
  try{
   const input=readSave(await readFile(file))
   if(n!==serial)return
+  renderContacts(input)
   state=input
   const current=state.game===VERSION
   show('progress',current?'这份存档已经是 V'+VERSION+'，可以重新制图。':'可以升级　V'+state.game+' → V'+VERSION)

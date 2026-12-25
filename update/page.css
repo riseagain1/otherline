@@ -67,3 +67,9 @@ footer{border-top:3px double var(--rule);padding:22px 0 40px;color:var(--soft)}
 @media(max-width:370px){.brand span{display:none}.stamp{width:28%}.line{padding:12px}.body{padding:14px}}
 
 #repair:not(:empty){font-size:14px;margin:0 0 14px;max-width:48em}
+#contacts{margin:0 0 18px;border-bottom:1px solid var(--rule)}
+#contacts summary{font-size:15px;padding-block:12px}
+#roster>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;padding:13px 0;border-top:1px dashed var(--rule);overflow-wrap:anywhere}
+#roster b{font-weight:650}
+#roster em{font-size:13px;font-style:normal;color:var(--rust);margin-left:auto}
+#roster span{color:var(--soft);width:100%;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
