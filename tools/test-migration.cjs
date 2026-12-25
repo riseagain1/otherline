@@ -5,8 +5,8 @@ const assert = require('node:assert/strict')
 const {readFileSync} = require('node:fs')
 const path = require('node:path')
 const read = file => readFileSync(path.join(__dirname, '../update', file), 'utf8')
-const current = '19.11'
-const supported = ['19.0','19.1','19.2','19.3','19.4','19.5','19.6','19.7','19.8','19.9','19.10',current]
+const current = '19.12'
+const supported = ['19.0','19.1','19.2','19.3','19.4','19.5','19.6','19.7','19.8','19.9','19.10','19.11',current]
 const rules = {zh:read('latest.txt'), en:read('en/latest.txt')}
 const stories = {
   zh:`“别再给我寄那把钥匙了。”明年今天的我发来一张照片，钥匙上还系着我昨天才打的红绳。今晚九点前，我得决定要不要把外婆留下的修表铺交给房东。可在照片里，店门半掩着，玻璃上贴着一张手写的招工启事。
@@ -41,7 +41,7 @@ The sign was still there. Under it was a signup sheet for a card game. Mum was f
 The landlord wants to know if I’m coming by at nine. If all Mum wants is that table, do I still sign a lease for the whole shop?`
 }
 const world = {}
-let drawCard, encodePacket, decodePacket, initShare
+let drawCard, encodePacket, decodePacket
 before(async () => {
   assert.equal(read('version.txt').trim(),'OTHERLINE '+current)
   for (const lang of ['zh','en']) {
@@ -53,7 +53,6 @@ before(async () => {
   }
   ;({drawCard} = await import('../update/art.js'))
   ;({encodePacket,decodePacket} = await import('../update/codec.js'))
-  ;({initShare} = await import('../update/share.js'))
 })
 
 function save(game) {
@@ -87,7 +86,7 @@ for (const game of supported) {
     // No historical 19.0 snapshot exists here. Exercise its wrapper with the full current body.
     const zh = game==='19.0'?rules.zh.replace('【异时来电'+current+'】','【异时来电19.0】'):read('v'+game+'.txt')
     const samples = [data,'\uFEFF'+(zh+'\n【私档】\n'+data).replaceAll('\n','\r\n')]
-    if (['19.4','19.5','19.6','19.7','19.8','19.9','19.10',current].includes(game)) samples.push(read('en/v'+game+'.txt')+'\n【SAVE】\n'+data)
+    if (['19.4','19.5','19.6','19.7','19.8','19.9','19.10','19.11',current].includes(game)) samples.push(read('en/v'+game+'.txt')+'\n【SAVE】\n'+data)
     for (const sample of samples) for (const [lang,api] of Object.entries(world)) {
       const source = api.readSave(sample)
       const result = api.upgrade(source)
@@ -107,7 +106,7 @@ test('missing timestamps use the old save time only after an actual exchange', (
     const b = source.lines[1]
     for (const line of source.lines) {
       const clock = source.schema===1?line:line.clock
-      if (['19.5','19.6','19.7','19.8','19.9','19.10',current].includes(game)) clock.lastAt=null
+      if (['19.5','19.6','19.7','19.8','19.9','19.10','19.11',current].includes(game)) clock.lastAt=null
       else delete clock.lastAt
     }
     b.last = b.unread.at(-1)
@@ -127,14 +126,14 @@ test('inconsistent versions, unsupported schemas and missing contacts fail close
     assert.throws(()=>api.readSave(rules.en+'\n【SAVE】\n'+JSON.stringify(save('19.4'))))
     // A decimal comparison would confuse 19.1 with 19.10. Require exact release strings.
     assert.throws(()=>api.readSave(read('v19.1.txt')+'\n【私档】\n'+JSON.stringify(save('19.10'))))
-    for (const oldVersion of ['19.1','19.7','19.8','19.9','19.10']) {
+    for (const oldVersion of ['19.1','19.7','19.8','19.9','19.10','19.11']) {
       assert.throws(()=>api.readSave(read('v'+oldVersion+'.txt')+'\n【私档】\n'+JSON.stringify(s)))
       assert.throws(()=>api.readSave(rules.zh+'\n【私档】\n'+JSON.stringify(save(oldVersion))))
     }
     const [major,minor]=current.split('.').map(Number)
     for (const change of [{game:major+'.'+(minor+1)},{game:'19.0'},{schema:1},{schema:3},{active:'missing'}])
       assert.throws(()=>api.upgrade({...s,...change}))
-    for (const game of ['19.5','19.6','19.7','19.8','19.9','19.10',current]) {
+    for (const game of ['19.5','19.6','19.7','19.8','19.9','19.10','19.11',current]) {
       const source = save(game)
       delete source.lines[0].clock.lastAt
       assert.throws(()=>api.upgrade(source))
@@ -193,7 +192,7 @@ for (const lang of ['zh','en']) {
   const en = lang==='en'
   const letter = rules[lang]+(en?'\n【LETTER】\n':'\n【来信】\n')
   const anonymous = en?'Anonymous':'匿名'
-  for (const oldVersion of ['19.5','19.6','19.7','19.8','19.9','19.10']) test(lang+' '+oldVersion+' QR saves keep contacts, relays and redial results across languages', () => {
+  for (const oldVersion of ['19.5','19.6','19.7','19.8','19.9','19.10','19.11']) test(lang+' '+oldVersion+' QR saves keep contacts, relays and redial results across languages', () => {
     const other = en?'zh':'en'
     const previous = save(oldVersion)
     previous.events[0].effect='挂上红绳，留下钥匙'
@@ -216,7 +215,7 @@ for (const lang of ['zh','en']) {
     assert.deepEqual(world[lang].readSave(decodePacket(newCard.canvas)),expected)
   })
 
-  for (const oldVersion of ['19.7','19.8','19.9','19.10']) test(lang+' '+oldVersion+' single-code letter can reopen with current full rules without rewriting the old card', async () => {
+  for (const oldVersion of ['19.7','19.8','19.9','19.10','19.11']) test(lang+' '+oldVersion+' single-code letter can reopen with current full rules without rewriting the old card', async () => {
     const {readPublicMail}=await import('../update/mail.js')
     const {packMailCode,unpackMailCode}=await import('../update/codec.js')
     const {letter:reissue}=await import('../update/share.js')
@@ -298,92 +297,32 @@ for (const lang of ['zh','en']) {
     }
   })
 
-  test(lang+' clipboard and manual copy use the approved text packet even without PNG', async t => {
-    const html=read((en?'en/':'')+'index.html')
-    assert.match(html,/<textarea[^>]*id="cardText"[^>]*readonly/)
-    const fields=Object.fromEntries(Array.from(html.matchAll(/id="([^"]+)"/g),m=>[m[1],{value:'',focus(){}}]))
-    const {story,handle,coverQuote,cardText,copyCard,copyStatus,copyFallback,shareLinks}=fields
-    cardText.select=()=>{}
-    cardText.setSelectionRange=(a,b)=>{cardText.selection=cardText.value.slice(a,b)}
-    const events={}, clipboard={writeText:t.mock.fn(async()=>{})}, requests=t.mock.fn()
-    const browser={
-      document:{getElementById:id=>fields[id]},location:{hash:'#share'},
-      window:{addEventListener:(event,fn)=>{events[event]=fn}},
-      navigator:{clipboard},fetch:requests
+  test(lang+' the public tools offer only images and private JSON backups', () => {
+    const dir=en?'en/':''
+    const html=read(dir+'index.html')
+    for(const id of ['mailFile','reissueMail','makeCard','ticket','legacy','downloads'])assert(html.includes('id="'+id+'"'))
+    for(const file of ['index.html','models.html','history.html']){
+      const page=read(dir+file)
+      assert.doesNotMatch(page,/id="(?:copyCard|copyMail|mailFallback|cardText|selectCard|full|startChat)"|href="(?:en\/|\.\.\/)?(?:latest|v[0-9.]+)\.txt"|chatgpt\.com\/\?q=/)
     }
-    for (const [key,value] of Object.entries(browser)) {
-      const previous=Object.getOwnPropertyDescriptor(globalThis,key)
-      Object.defineProperty(globalThis,key,{value,configurable:true})
-      t.after(()=>{if(previous)Object.defineProperty(globalThis,key,previous);else delete globalThis[key]})
-    }
-    const png=t.mock.fn(()=>{throw Error('No image')})
-    let download,downloadsBlocked=false
-    initShare({
-      lang,version:current,readRules:()=>world[lang].validRules(rules[lang]),png,
-      show:(id,text='',error=false)=>Object.assign(fields[id],{textContent:text,error}),
-      release(){download=null;shareLinks.childElementCount=0},
-      asText:text=>new Blob([text]),
-      link(id,blob,label,name){
-        if(downloadsBlocked)throw Error('Downloads unavailable')
-        download={blob,name}
-        shareLinks.childElementCount++
-      }
-    })
-    handle.value=en?'@June 🌙':'@小满 🌙'
-    story.value=stories[lang]
-    coverQuote.value=en?'Stop mailing me':'别再给我寄'
-    const exact=letter+handle.value+'\n'+story.value
-    await copyCard.onclick()
-    assert.equal(clipboard.writeText.mock.callCount(),0)
-    fields.previewStory.onclick()
-    await copyCard.onclick()
-    assert.equal(png.mock.callCount(),0)
-    assert.deepEqual(clipboard.writeText.mock.calls[0].arguments,[exact])
-    assert(copyStatus.textContent&&!copyStatus.error&&copyFallback.hidden)
-    assert.throws(()=>world[lang].readSave(exact),/公开分享卡|shared story/)
-    await fields.makeCard.onclick()
-    assert.equal(png.mock.calls[0].arguments[0],exact)
-    assert.equal(await download.blob.text(),exact)
+    for (const file of [dir+'app.js','share.js','mail.js'])
+      assert.doesNotMatch(read(file),/navigator\.clipboard|asText\(|\.txt['"],(?:true|false|!image)/)
+    assert.match(read(dir+'app.js'),/JSON\.stringify\(after\)/)
+    const ticket=render(rules[lang],{kind:'ticket',lang})
+    assert(!ticket.text.some(line=>/\.txt|full prompt|完整提示词/i.test(line)))
+  })
 
-    clipboard.writeText=async()=>{throw Error('Permission denied')}
-    await copyCard.onclick()
-    assert(copyStatus.error&&!copyFallback.hidden)
-    assert.equal(cardText.value,exact)
-    fields.selectCard.onclick()
-    assert.equal(cardText.selection,exact)
-    for (const field of [handle,coverQuote,story]) {
-      field.oninput()
-      assert(fields.shareReview.hidden&&copyFallback.hidden&&!download)
-      assert.equal(cardText.value+copyStatus.textContent,'')
-      fields.previewStory.onclick()
-      await copyCard.onclick()
-      assert.equal(download.name,'Story.txt')
-      assert.equal(await download.blob.text(),exact)
-    }
-
-    const pending=Promise.withResolvers()
-    clipboard.writeText=()=>pending.promise
-    const stale=copyCard.onclick()
-    handle.value=''
-    handle.oninput()
-    fields.previewStory.onclick()
-    pending.reject(Error('Late denial'))
-    await stale
-    assert(copyFallback.hidden&&!copyStatus.textContent&&!download&&!copyCard.disabled)
-    delete clipboard.writeText
-    await copyCard.onclick()
-    assert.equal(cardText.value,letter+anonymous+'\n'+story.value)
-    assert.equal(await download.blob.text(),cardText.value)
-    story.value+='!'
-    await copyCard.onclick()
-    assert(fields.shareReview.hidden&&copyFallback.hidden&&!download)
-    downloadsBlocked=true
-    fields.previewStory.onclick()
-    await copyCard.onclick()
-    assert(copyStatus.error&&!copyFallback.hidden&&!download)
-    assert.equal(cardText.selection,letter+anonymous+'\n'+story.value)
-    events.pagehide()
-    assert(copyFallback.hidden&&!download&&!cardText.value&&!copyStatus.textContent)
-    assert.equal(requests.mock.callCount(),0)
+  test(lang+' a long game survives raw JSON export and can be loaded with a matching ticket', () => {
+    const data=save('19.11')
+    data.lines[0].facts.push(Array.from({length:16000},(_,i)=>String.fromCodePoint(0x4e00+i)).join(''))
+    const api=world[lang]
+    const currentState=api.upgrade(api.readSave(JSON.stringify(data)))
+    assert.equal(currentState.game,current)
+    assert.throws(()=>encodePacket(api.pack(rules[lang],currentState)))
+    const backup=JSON.stringify(currentState)
+    assert(!backup.includes(rules[lang]))
+    assert.deepEqual(api.readSave(backup),currentState)
+    assert.deepEqual(data.lines,currentState.lines)
+    assert.equal(data.game,'19.11')
   })
 }

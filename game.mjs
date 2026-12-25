@@ -35,13 +35,27 @@ export async function getGame(release,lang,read=localText){
   throw Error('No verified full game')
 }
 
-export function fullTextFile({text}){
-  return new Blob([text],{type:'text/plain;charset=utf-8'})
+// Ship verified PNGs for direct links. If a CDN serves a stale PNG, rebuild
+// it locally from the matching release rather than handing out stale rules.
+export async function getTicket(info,lang){
+  const release=parseRelease(JSON.stringify(info))
+  if(!['zh','en'].includes(lang))throw Error('Unknown language')
+  try{
+    const response=await fetch('tickets/'+lang+'.png?v='+release.version,{
+      credentials:'omit',redirect:'error',signal:AbortSignal.timeout(7000)
+    })
+    if(!response.ok)throw Error('Unavailable')
+    const png=await response.blob()
+    if(png.type!=='image/png'||png.size>3000000)throw Error('Invalid ticket')
+    const bytes=await crypto.subtle.digest('SHA-256',await png.arrayBuffer())
+    if(Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')===info.tickets[lang])return png
+  }catch{}
+  return makeTicket(await getGame(info,lang))
 }
 
 export async function makeTicket({text,lang,version}){
   const [{encodePacket,decodePacket},{drawCard}]=await Promise.all([
-    import('./update/codec.js'),import('./update/art.js')
+    import('./update/codec.js'),import('./update/art.js?v=19.12')
   ])
   const canvas=document.createElement('canvas')
   drawCard(canvas,encodePacket(text),{kind:'ticket',lang,version})

@@ -1,5 +1,5 @@
 // An update never advances a character or reads messages.
-export const VERSION='19.11'
+export const VERSION='19.12'
 // Only these early schema-2 releases and 19.0 allowed an omitted lastAt.
 const earlySchema2=['19.1','19.2','19.3','19.4']
 // A shared state model. The selected page sets the outgoing wrapper and UI only.
@@ -78,7 +78,7 @@ function timeline(s){
 function inspect(s){
  safe(s)
  must(obj(s)&&s.format==='OTHERLINE',local('需要《异时来电》的私人存档。',"Select an OTHERLINE private save."))
- must((s.schema===1&&s.game==='19.0')||(s.schema===2&&[...earlySchema2,'19.5','19.6','19.7','19.8','19.9','19.10',VERSION].includes(s.game)),local('版本未知或与格式不符。请保留原件并检查更新。',"Unknown version or format. Keep the original and check for updates."))
+ must((s.schema===1&&s.game==='19.0')||(s.schema===2&&[...earlySchema2,'19.5','19.6','19.7','19.8','19.9','19.10','19.11',VERSION].includes(s.game)),local('版本未知或与格式不符。请保留原件并检查更新。',"Unknown version or format. Keep the original and check for updates."))
  const allowMissingTime=s.schema===1||earlySchema2.includes(s.game)
  must(str(s.id)&&integer(s.revision)&&s.revision>0&&timestamp(s.savedAt))
  must(obj(s.settings)&&['session','available'].includes(s.settings.memory)&&['story','free'].includes(s.settings.mode)&&typeof s.settings.hidden==='boolean')

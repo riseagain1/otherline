@@ -43,14 +43,11 @@ test('release data is local, typed and versioned',async()=>{
 for(const lang of ['zh','en']){
   const dir=lang==='en'?'update/en/':'update/'
   const url=dir+'v'+version+'.txt',full=text(url)
-  test(lang+' opening downloads the same complete edition the player can copy',async()=>{
-    const {getGame,fullTextFile}=await import('../game.mjs')
+  test(lang+' original PNG backup uses the same complete edition',async()=>{
+    const {getGame}=await import('../game.mjs')
     const requests=[]
     const game=await getGame(info,lang,path=>{requests.push(path);return text(path)})
     assert.equal(game.text,full)
-    const file=fullTextFile(game)
-    assert.equal(file.type,'text/plain;charset=utf-8')
-    assert.deepEqual(Buffer.from(await file.arrayBuffer()),fs.readFileSync(path.join(root,url)))
     assert.equal(game.text,text(dir+'latest.txt'))
     assert.deepEqual(requests,[url])
     assert.equal(game.version,version)
@@ -69,3 +66,9 @@ for(const lang of ['zh','en']){
     await assert.rejects(getGame(info,lang,()=>{throw Error('offline')}))
   })
 }
+
+test('only original images launch games, including no-JavaScript mode',async()=>{
+  assert(!/\.txt|clipboard|copyGame|textarea|复制完整|Copy full/i.test(home+src))
+  for(const lang of ['zh','en'])assert(home.includes('tickets/'+lang+'.png'))
+  await require('./tickets.cjs')()
+})

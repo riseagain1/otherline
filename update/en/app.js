@@ -1,16 +1,15 @@
-import {initMail,storyPNG,verifiedRules} from '../mail.js?v=19.11'
-import {initShare} from '../share.js?v=19.11'
-import {manager} from './manager.js?v=19.11'
-import {readSave,upgrade,pack,legacy,validRules,VERSION} from '../world.js?v=19.11'
-import {encodePacket,decodePacket} from '../codec.js?v=19.11'
-import {drawCard} from '../art.js?v=19.11'
+import {initMail,storyPNG,verifiedRules} from '../mail.js?v=19.12'
+import {initShare} from '../share.js?v=19.12'
+import {manager} from './manager.js?v=19.12'
+import {readSave,upgrade,pack,legacy,validRules,VERSION} from '../world.js?v=19.12'
+import {encodePacket,decodePacket} from '../codec.js?v=19.12'
+import {drawCard} from '../art.js?v=19.12'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='eadefb8174965e9c2cd3bf2bea33b9ded2aa7db08f7227c7d072f43e446e86a0'
+const hash='f65a6c596c933d95b412abd71ce6f869a280c5bd67c73b4c1649e4cc8bc2352a'
 const countLabel=(n,noun)=>n+' '+noun+(n===1?'':'s')
-const asText=t=>new Blob([t],{type:'text/plain;charset=utf-8'})
 function show(id,text='',error=false){
  const node=$(id)
  node.textContent=text
@@ -50,11 +49,13 @@ function clear(){
  release('downloads');show('progress');show('stats')
 }
 $('clear').onclick=clear
+let noteRevision=0
+function cancelNote(){noteRevision++;release('legacy')}
 function wipe(){
- release('legacy');$('summary').value=''
+ cancelNote();$('summary').value=''
 }
 $('wipe').onclick=wipe
-$('summary').oninput=()=>release('legacy')
+$('summary').oninput=cancelNote
 window.addEventListener('pagehide',()=>{clear();wipe();release('ticketOut')})
 // Fetch only fixed public files. Reading a private archive never starts a fetch.
 async function publicText(filename){
@@ -87,7 +88,7 @@ let loading
 $('check').onclick=()=>{loading=check(true)}
 const mailReady=initMail({
  lang:'en',version:VERSION,hash,readRules:()=>rules,loadGame:()=>loading,
- loadSnapshot:()=>publicText('v'+VERSION+'.txt'),link,release,show,asText
+ loadSnapshot:()=>publicText('v'+VERSION+'.txt'),link,release,show
 })
 loading=check(false)
 async function readFile(file){
@@ -158,18 +159,17 @@ $('build').onclick=async()=>{
   }
   const packet=pack(rules,after)
   const name='Save-r'+after.revision
-  let image,error
+  let image
   try{image=await png(packet,{kind:'save',count:after.lines.length,revision:after.revision,version:VERSION})}
-  catch(e){error=e.message}
+  catch{ /* Preserve all timelines in the JSON backup below. */ }
   if(n!==serial)return
   if(image)link('downloads',image,'Download save image',name+'.png',true)
-  link('downloads',asText(packet),'Full text export',name+'.txt',!image)
-  link('downloads',new Blob([JSON.stringify(after)],{type:'application/json'}),'JSON backup',name+'.json')
+  link('downloads',new Blob([JSON.stringify(after)],{type:'application/json'}),'JSON backup',name+'.json',!image)
   $('output').hidden=false
   const estimates=after.lines.filter(l=>l.clock.estimated===true).length
   show('repair',estimates?'Last chat time estimated for '+countLabel(estimates,'contact')+'. Each estimate will update when you next chat.':'')
   if(edited)$('actionNote').textContent='Your copy is ready. Download it to keep your changes.'
-  show('progress',image?'Save image verified. Checked '+countLabel(after.lines.length,'contact')+' and all events.':error+' Download the full text export to keep every timeline.',!image)
+  show('progress',image?'Save image verified. Checked '+countLabel(after.lines.length,'contact')+' and all events.':'The image is too large or could not be verified. Download the complete JSON and send it together with the matching ticket image in a new chat.',!image)
  }catch(e){if(n===serial)show('progress',e.message,true)}
  finally{$('build').disabled=false}
 }
@@ -181,15 +181,21 @@ $('ticket').onclick=async()=>{
   const image=await png(rules,{kind:'ticket',version:VERSION})
   show('ticketOut')
   link('ticketOut',image,'Download ticket PNG','Ticket.png',true).click()
- }catch{show('ticketOut','Couldn’t verify the ticket. Use the full prompt to start your game.',true)}
+ }catch{show('ticketOut','Couldn’t verify the ticket. Refresh and try again.',true)}
  finally{$('ticket').disabled=false}
 }
-$('convert').onclick=()=>{
- release('legacy')
+$('convert').onclick=async()=>{
+ cancelNote()
+ const n=noteRevision
  try{
-  const t=legacy(rules,$('summary').value)
-  link('legacy',asText(t),'Download file for review','Legacy.txt',true)
- }catch(e){show('legacy',e.message,true)}
+  const packet=legacy(rules,$('summary').value)
+  show('legacy','Processing your note…')
+  const image=await png(packet,{kind:'save',version:VERSION}).catch(()=>null)
+  if(n!==noteRevision)return
+  if(!image)throw Error('The image is too large or could not be verified. Keep the complete original note.')
+  show('legacy')
+  link('legacy',image,'Download private PNG','Legacy.png',true)
+ }catch(e){if(n===noteRevision)show('legacy',e.message,true)}
 }
 
-initShare({lang:'en',version:VERSION,readRules:()=>validRules(rules),png,link,release,show,asText})
+initShare({lang:'en',version:VERSION,readRules:()=>validRules(rules),png,link,release,show})

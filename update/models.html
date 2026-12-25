@@ -8,8 +8,8 @@
 <title>选哪个 AI 模型？ · 异时来电 OTHERLINE</title>
 <meta name="description" content="用手边的 AI 开始文字游戏，按产品查看模型按钮和实测记录。了解怎样读图、恢复存档、接通语音和分享故事。">
 <link rel="alternate" hreflang="en" href="en/models.html">
-<link rel="stylesheet" href="page.css?v=19.11">
-<link rel="stylesheet" href="models.css?v=19.11">
+<link rel="stylesheet" href="page.css?v=19.12">
+<link rel="stylesheet" href="models.css?v=19.12">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -30,8 +30,8 @@
    <path d="M109 85a13 13 0 0 0 0 18m6-15a9 9 0 0 0 0 12m24-15a13 13 0 0 1 0 18m-6-15a9 9 0 0 1 0 12" stroke-width="2.8"/>
    <circle cx="124" cy="94" r="2.4" fill="currentColor"/>
   </svg>
-  <p>新局先把完整 TXT 单独发到 AI 新对话，不能上传就粘贴全文。已有订阅、想同时聊几条人生，首选 <b>ChatGPT 的 GPT-6.2 Sol</b>。</p>
-  <div class="links"><a class="action" href="latest.txt" download="OTHERLINE-19.11-Full.txt">下载新局 TXT ↓</a><a href="https://github.com/riseagain1/otherline/blob/main/editions/zh/v19.11.txt">GitHub 备用全文</a><a href="#recover">我有存档或分享卡</a></div>
+  <p>选能上传原图、读取二维码的 AI，把主票 PNG 发到新对话。已有订阅、想同时聊几条人生，首选 <b>ChatGPT 的 GPT-6.2 Sol</b>。</p>
+  <div class="links"><a class="action" href="../#play">领取主票 PNG →</a><a href="#recover">我有存档或分享卡</a></div>
  </section>
  <section id="choose" class="desk">
   <div class="line"><h2>我用哪个 AI？</h2><a href="#tests">所列型号未实测</a></div>
@@ -63,25 +63,25 @@
    </article>
    <article class="option" id="deepseek" tabindex="-1" aria-label="DeepSeek">
     <h3>DeepSeek V4.1 Flash <span>文字对话</span></h3>
-    <p>打开网页或 App 的新对话，直接发完整文字。整理多条线时，如果输入框有<b>「深度思考」</b>，可先开启。官方在 12 月 14 日公布网页和 App 的模型更新，界面可能不显示版本号，无需找型号开关。</p>
+    <p>先确认当前对话能上传主票原图并读码。整理多条线时，如果输入框有<b>「深度思考」</b>，可先开启。官方在 12 月 14 日公布网页和 App 的模型更新，界面可能不显示版本号，无需找型号开关。</p>
     <div class="links"><a href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer">打开 DeepSeek</a><a href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank" rel="noopener noreferrer">DeepSeek 更新记录</a><a href="https://deepseek.com/download/" target="_blank" rel="noopener noreferrer">官方界面</a></div>
    </article>
-   <small class="caveat">型号与工具随账号、客户端和额度变化。没有选择器就用默认聊天。局内单发 <code>/配置</code> 可再看建议。</small>
+   <small class="caveat">下列旧版测试记录不代表当前模型可以读码。型号与工具随账号、客户端和额度变化。没有选择器就用默认聊天。局内单发 <code>/配置</code> 可再看建议。</small>
   </div>
  </section>
  <nav class="jump" aria-label="本页直达"><a href="#recover">断线与续档 ↓</a><a href="#features">功能条件 ↓</a><a href="#tests">实测记录 ↓</a></nav>
  <section class="chapter" id="recover">
   <h2>断了线，怎么接上？</h2>
   <dl class="steps">
-   <div><dt>原图读不出</dt><dd>收到分享卡？把原图发给 AI 并说「拆信」。读不了就<a href="./#receive">在本机拆信</a>，复制来信和完整游戏到新对话。若原图受损，请朋友补发<b>同一张卡的完整 TXT</b>。</dd></div>
-   <div><dt>要接着上次聊</dt><dd>在原对话单发 <code>/导出</code>，保存带【私档】的完整文本。只有私人原图时，到<a href="./#pick">存档页</a>选择文件，生成副本并下载完整文本。新对话里核对联系人和上次聊到的事，再收好旧档。</dd></div>
-   <div><dt>服务暂停或额度用完</dt><dd>有备份就把最近的完整私档发到可用的 AI 新对话。没有备份，保留原对话，等恢复后再导出。<b>新局 TXT 和公开分享卡都找不回进度。</b>私档未加密，只发给你信任的平台。</dd></div>
+   <div><dt>原图读不出</dt><dd>收到分享卡？把原图发给 AI，没打开再说「拆信」。也可<a href="./#receive">在本机拆信或补印新图</a>。若图片受损，请朋友补发未压缩的原图。</dd></div>
+   <div><dt>要接着上次聊</dt><dd>有私人存档图，直接发原图。长局可用 <code>/导出</code> 或<a href="./#pick">存档页</a>取得完整 JSON 备份，同版主票和 JSON 要一起发。新对话里核对联系人和上次聊到的事，再收好旧档。</dd></div>
+   <div><dt>服务暂停或额度用完</dt><dd>可以把最近的存档原图带到能读码的新对话。没有备份，保留原对话，等恢复后再导出。<b>单独的主票和公开分享卡都找不回进度。</b>私档未加密，只发给你信任的平台。</dd></div>
   </dl>
  </section>
  <section class="chapter" id="features">
   <h2>这些功能需要什么？</h2>
   <details><summary>读 PNG、做存档图</summary>
-   <p>分享卡有一个二维码，主票、私档和旧分享卡有四个。AI 需要支持上传原图，能用 Python 等工具读码、按需拼接并解压全文。能看图也可能读不了码。发 <code>/存档</code> 做图还要能生成、验读和提供下载。缺工具或存档太大，改用 <code>/导出</code>。</p>
+   <p>分享卡通常有一个二维码。长信、主票、私档和旧分享卡有四个。AI 需要支持上传原图，能用 Python 等工具读码、按需拼接并解压全文。能看图也可能读不了码。发 <code>/存档</code> 做图还要能生成、验读和提供下载。缺工具或存档太大，改用 <code>/导出</code>。</p>
   </details>
   <details><summary>接通语音来电</summary>
    <p>本作仅在 ChatGPT 实时语音里模拟电话。先开始游戏，在同一对话打开实时语音，说「帮我接通」。说「继续打字」回到文字。听写、打字和其他 AI 都按文字聊。</p>
@@ -90,9 +90,9 @@
    <p>AI 能访问更新站时，单发 <code>/检查更新</code>。看到新版提示再发 <code>/确认升级</code>。查不到可继续用旧版，或自行到<a href="./">更新中心</a>升级副本。若设备断网，保留文件，等联网再用云端 AI。</p>
   </details>
   <details><summary>公开分享卡与视频</summary>
-   <p>发 <code>/分享</code>，核对署名和正文后单发 <code>/确认制作</code>。AI 无法制图时，只把公开定稿粘贴到<a href="./#share">本机制卡页</a>，预览后可制图或复制完整分享卡 TXT。别粘贴私档。</p>
+   <p>发 <code>/分享</code>，核对署名和正文后单发 <code>/确认制作</code>。AI 无法制图时，只把公开定稿粘贴到<a href="./#share">本机制卡页</a>，预览后生成 PNG 原图。别粘贴私档。</p>
    <p>新版分享卡由 Muyan Arcade 在拆信时尝试加载并核对完整版，失败才用轻量版。发 <code>/1</code> 读故事，<code>/5</code> 沿用当前模式开新局。</p>
-   <p>查看来信菜单是否有「完整版 v19.11 · 白鹭台」。完整规则有这行字，单个二维码里的启动器没有。若 AI 显示台名后忘了「/5」等指令，应重新读取同版规则，找到对应段落，保留进度再继续。若台名缺失或 AI 仍无法开局，把原图带到<a href="./#receive">拆信页</a>，将完整来信 TXT 单独发到新对话。</p>
+   <p>查看来信菜单是否有「完整版 v19.12 · 白鹭台」。完整规则有这行字，单个二维码里的启动器没有。若 AI 显示台名后忘了「/5」等指令，应重新读取同版规则，找到对应段落，保留进度再继续。若台名缺失或 AI 仍无法开局，把原图带到<a href="./#receive">拆信页</a>，补印一张新图发到新对话。</p>
    <p>来信菜单始终列出 <code>/4</code> 看短片。轻量版会标明暂不可用。使用完整版时，<code>/4</code> 和 <code>/拍短片</code> 都需要 AI 能生成、验播并交付 MP4。缺少工具时可继续阅读。即使 <code>/4</code> 暂不可用，<code>/5</code> 也应沿用拆信时的模式。</p>
   </details>
  </section>
@@ -103,7 +103,7 @@
    <div><dt class="limited">Limited</dt><dd><b>v19.9 · ChatGPT 访客网页 · 中文来信</b>测试中，来信菜单显示了「白鹭台」，但发 /5 后，AI 有时会照抄轻量版的示例对话。19.10 已移除这段示例。</dd></div>
    <div><dt class="good">Playable</dt><dd><b>v19.7 · ChatGPT 访客网页 · 中文来信</b>分别粘贴解码后的来信和完整版 TXT，都直接进入阅读菜单。轻量版读出全文，取不到游戏文件时可用 /5 文字开局。完整版经 /大厅 和 /继续游戏 返回来信，再发 /5 直接开局。图片由独立读码工具核对，未测试登录后的直接发图。</dd></div>
    <div><dt class="good">Playable</dt><dd><b>v19.6 · ChatGPT 访客网页 · 中文 TXT</b>三个独立对话中，一局从头玩，两局收到同一封来信。两次都保留了署名。直接发 /5 和先读 /1 再发 /5，都只显示新局开场，没有带入来信情节。另一局完成了跨线传话、三天后重拨和署名预览。未测登录后的图片收发。</dd></div>
-   <div><dt class="pending">Untested</dt><dd><b>v19.11 · 上述具体型号</b>访客页面未标明型号。各型号的选用建议仍待逐一实测。</dd></div>
+   <div><dt class="pending">Untested</dt><dd><b>v19.12 · 上述具体型号</b>访客页面未标明型号。各型号的选用建议仍待逐一实测。</dd></div>
    <div><dt class="good">Playable</dt><dd><b>v19.5 · ChatGPT 访客网页 · 完整 TXT</b>文字可以玩。未验证长期多线、原图往返和语音。</dd></div>
    <div><dt class="limited">Unsupported</dt><dd><b>ChatGPT 访客网页 · PNG 原图</b>此前尝试上传时要求登录。仅指当时未登录的上传入口，登录后的读码能力待测。</dd></div>
   </dl>

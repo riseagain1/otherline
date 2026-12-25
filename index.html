@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#061728">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>异时来电 OTHERLINE · 明年的你发来了一条消息</title>
 <meta name="description" content="如果你当时做了另一个决定，今天会过着怎样的生活？在自己的 AI 对话里接通不同时间线上的自己。">
 <meta property="og:title" content="异时来电 · OTHERLINE">
@@ -14,8 +14,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="otherline-hero.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="landing.css?v=2">
-<script type="module" src="landing.js?v=2"></script>
+<link rel="stylesheet" href="landing.css?v=3">
+<script type="module" src="landing.js?v=3"></script>
 </head>
 <body>
 <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -25,7 +25,7 @@
   <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5m-11 0h11v11"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M5 10l7 7 7-7"/></symbol>
   <symbol id="archive" viewBox="0 0 24 24"><path d="M3 4h18v4H3zM5 8v12h14V8m-9 4h4"/></symbol>
-  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 15V5q0-2 2-2h9"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
   <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
   <symbol id="ticket" viewBox="0 0 24 24"><path d="M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6zm13 1v2m0 3v2m0 3v2"/></symbol>
   <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4.5-9v14M12 2v20m4.5-15v10M21 9v6"/></symbol>
@@ -56,7 +56,7 @@
         <div class="caller"><span aria-hidden="true"></span><span class="zh">明年的我</span><span class="en">Me next year</span></div>
         <p class="message"><span class="zh">在吗？<br>我刚给自己发了条消息，<br>怎么显示一年前就送达了？</span><span class="en">Hey, you there?<br>I just sent myself a text. Why does it say it got delivered a year ago?</span></p>
         <div class="actions">
-          <a class="btn primary" href="update/" data-en="update/en/" data-start><svg aria-hidden="true"><use href="#phone"/></svg><span class="zh">开始游戏</span><span class="en">Start game</span></a>
+          <a class="btn primary" href="tickets/zh.png" data-en="tickets/en.png" data-start><svg aria-hidden="true"><use href="#phone"/></svg><span class="zh">开始游戏</span><span class="en">Start game</span></a>
           <a class="btn glass" href="update/#receive" data-en="update/en/#receive"><svg aria-hidden="true"><use href="#letter"/></svg><span class="zh">拆开来信</span><span class="en">Open a letter</span></a>
         </div>
         <p class="hint"><span class="zh">一款在你的 AI 对话里玩的互动小说</span><span class="en">Interactive fiction in your own AI chat</span></p>
@@ -69,7 +69,7 @@
       <audio preload="none" src="ring.mp3" id="audio"></audio>
     </div>
   </section>
-  <noscript><p class="frame fallback"><a href="update/">中文主票与完整 TXT</a> · <a lang="en" href="update/en/">English game &amp; full text</a> · <a href="classic/">Classic</a></p></noscript>
+  <noscript><p class="frame fallback"><a href="tickets/zh.png" download>中文主票 PNG</a> · <a lang="en" href="tickets/en.png" download>English ticket PNG</a> · <a href="classic/">Classic</a></p></noscript>
   <section class="frame story" id="story" aria-labelledby="question">
     <div class="sceneText">
       <p class="index"><span class="dash"></span><span class="zh">一通来电，两种人生</span><span class="en">One call, two lives</span></p>
@@ -101,8 +101,8 @@
         <a class="textlink" href="update/models.html" data-en="update/en/models.html"><span class="zh">选哪个模型</span><span class="en">Choosing an AI</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <ol class="steps">
-        <li><h3><a data-start href="update/" data-en="update/en/"><span class="zh">带上游戏</span><span class="en">Get the game</span><svg aria-hidden="true"><use href="#up"/></svg></a></h3>
-        <span class="zh">点「开始游戏」，复制全文或保存主票。把其中一份单独发到新的 AI 对话。图片读不出就用全文。</span><span class="en">Choose Start game. Send the full text or the original ticket in a fresh AI chat. Use text if the image won’t scan.</span></li>
+        <li><h3><a data-start href="tickets/zh.png" data-en="tickets/en.png"><span class="zh">带上游戏</span><span class="en">Get the game</span><svg aria-hidden="true"><use href="#up"/></svg></a></h3>
+        <span class="zh">点「开始游戏」，保存主票原图。把整张 PNG 发到新的 AI 对话，不用扫码。</span><span class="en">Choose Start game and save the original PNG. Send it in a new AI chat. No scanning needed.</span></li>
         <li><h3><span class="zh">回一句「在」</span><span class="en">Say hello</span></h3>
         <span class="zh">聊一件你正在犹豫的事。发 <code>/分岔</code> 探索另一种选择，发 <code>/联系人</code> 看看还能和谁聊。</span><span class="en">Tell a future you about a decision. Try <code>/fork</code> to explore another choice or <code>/contacts</code> to see who’s there.</span></li>
         <li><h3><a href="update/#share" data-en="update/en/#share"><span class="zh">寄出你的故事</span><span class="en">Send your story</span><svg aria-hidden="true"><use href="#up"/></svg></a></h3>
@@ -110,7 +110,7 @@
       </ol>
       <div class="return">
         <svg aria-hidden="true"><use href="#archive"/></svg>
-        <p><span class="zh"><strong>想接着聊？</strong> 在原对话发 <code>/重拨</code>。换对话时，把 <code>/存档</code> 或 <code>/导出</code> 得到的私档发给 AI。私档未加密，请勿转发。</span><span class="en"><strong>Coming back?</strong> Send <code>/redial</code> in the same chat, or bring your <code>/save</code> or <code>/export</code> into a new chat. Private saves are unencrypted. Keep them to yourself.</span></p>
+        <p><span class="zh"><strong>想接着聊？</strong> 在原对话发 <code>/重拨</code>。换对话时，发 <code>/存档</code> 得到的原图。用 <code>/导出</code> 备份的 JSON 要和同版主票一起发。私档未加密，请勿转发。</span><span class="en"><strong>Coming back?</strong> Send <code>/redial</code> in the same chat, or send your <code>/save</code> PNG to a new one. Pair a JSON backup from <code>/export</code> with its matching ticket. Private saves are unencrypted. Keep them to yourself.</span></p>
         <a class="textlink" href="update/" data-en="update/en/"><span class="zh">管理存档</span><span class="en">Your saves</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
@@ -129,15 +129,13 @@
   <button class="close" id="close" type="button" aria-label="关闭" data-label="Close"><svg aria-hidden="true"><use href="#cross"/></svg></button>
   <div class="stub"><svg aria-hidden="true"><use href="#ticket"/></svg>OTHERLINE　/　<span class="edition"></span></div>
   <h2 id="modalTitle"><span class="zh">接通明年的我</span><span class="en">Reach next year</span></h2>
-  <p id="instruction"><span class="zh">复制完整游戏，粘贴到新的 AI 对话里发送。看到「明年的我」后，直接回消息。</span><span class="en">Copy the full game and send it in a fresh AI chat. Reply when you see “Me next year”.</span></p>
-  <button id="copyGame" class="btn primary" type="button" disabled><svg aria-hidden="true"><use href="#copy"/></svg><span class="zh">复制完整游戏</span><span class="en">Copy full game</span></button>
-  <div class="feedback" id="feedback" role="status"></div>
-  <textarea hidden id="manual" aria-label="完整游戏全文" data-label="Full game text" rows="4" spellcheck="false" readonly></textarea>
-  <div class="downloads">
-    <button id="png" type="button" disabled><span class="zh">保存主票 PNG</span><span class="en">Save ticket PNG</span></button>
-    <a id="txt" href="update/latest.txt" data-en="update/en/latest.txt" download><span class="zh">下载全文 TXT</span><span class="en">Full text TXT</span></a>
+  <div class="ticketBody">
+    <a id="preview" target="_blank" rel="noopener" aria-label="查看主票原图" data-label="View original ticket" hidden><img id="sample" width="2000" height="2500" alt=""></a>
+    <p id="instruction"><span class="zh">把主票原图发到新的 AI 对话。<br>看到「明年的我」，回一句「在」。</span><span class="en">Send the original PNG in a new AI chat. When “Me next year” texts you, say hello.</span></p>
   </div>
-  <p class="sub"><span class="zh">也可以把主票原图或 TXT 单独发给 AI。</span><span class="en">Or send the original ticket or TXT on its own.</span></p>
+  <div class="feedback" id="feedback" role="status"></div>
+  <a id="png" class="btn primary" download hidden><svg aria-hidden="true"><use href="#save"/></svg><span class="zh">保存主票原图</span><span class="en">Save ticket PNG</span></a>
+  <p class="sub"><span class="zh">PNG　·　可点开原图长按保存，请勿截图</span><span class="en">Open the ticket and hold to save. Avoid screenshots.</span></p>
   <div class="modalFoot"><a href="update/models.html" data-en="update/en/models.html"><span class="zh">选哪个模型？</span><span class="en">Which AI?</span></a><a href="https://chatgpt.com/" rel="noopener noreferrer" target="_blank"><span class="zh">打开 ChatGPT</span><span class="en">Open ChatGPT</span><svg aria-hidden="true"><use href="#up"/></svg></a></div>
 </dialog>
 </body>

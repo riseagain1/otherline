@@ -27,22 +27,15 @@ export function letter(rules,draft,lang) {
   return rules+(lang==='en'?'\n【LETTER】\n':'\n【来信】\n')+credit+'\n'+body
 }
 
-export function initShare({lang,version,readRules,png,link,release,show,asText}) {
+export function initShare({lang,version,readRules,png,link,release,show}) {
   const $=id=>document.getElementById(id)
   const t=(zh,en)=>lang==='en'?en:zh
   const name=$('handle'), cover=$('coverQuote'), story=$('story'), panel=$('shareReview'), create=$('makeCard')
-  const copy=$('copyCard'), fallback=$('copyFallback'), cardText=$('cardText')
   let draft=null
-  function clearCopy(){
-    fallback.hidden=true
-    cardText.value=''
-    show('copyStatus')
-  }
   function reset(){
     draft=null
     panel.hidden=true
-    create.disabled=copy.disabled=false
-    clearCopy()
+    create.disabled=false
     release('shareLinks')
     for(const id of ['publicText','publicName','publicQuote','shareStatus'])show(id)
   }
@@ -80,40 +73,6 @@ export function initShare({lang,version,readRules,png,link,release,show,asText})
     try{return letter(readRules(),approved,lang)}
     catch(e){show('shareStatus',e.message,true)}
   }
-  function downloads(packet,image){
-    release('shareLinks')
-    if(image)link('shareLinks',image,t('保存分享卡 PNG','Download card PNG'),'Story.png',true)
-    link('shareLinks',asText(packet),t('下载完整分享卡 TXT','Download full card TXT'),'Story.txt',!image)
-  }
-  function selectAll(){
-    if(fallback.hidden||!stillApproved(draft))return
-    cardText.focus()
-    cardText.select?.()
-    cardText.setSelectionRange?.(0,cardText.value.length)
-  }
-  $('selectCard').onclick=selectAll
-  copy.onclick=async()=>{
-    const approved=draft
-    const packet=approvedPacket(approved)
-    if(!packet||copy.disabled)return
-    clearCopy()
-    copy.disabled=true
-    try{
-      // Keep the clipboard write inside the tap, before any asynchronous image work.
-      await navigator.clipboard.writeText(packet)
-      if(stillApproved(approved))show('copyStatus',t('已复制完整规则、署名和全文。将整段文字粘贴给朋友即可。','Game rules, credit and story copied. Paste the entire card into a message to your friend.'))
-    }catch{
-      if(!stillApproved(approved))return
-      show('copyStatus',t('浏览器未能自动复制。请手动复制下方全文或下载 TXT。','Your browser couldn’t copy the card. Copy the full text below or download the TXT.'),true)
-      cardText.value=packet
-      fallback.hidden=false
-      selectAll()
-      if(!$('shareLinks').childElementCount){
-        try{downloads(packet)}
-        catch{show('copyStatus',t('浏览器无法自动复制或生成下载链接。请手动复制下方全文。','Automatic copying and downloads are unavailable. Copy the full text below manually.'),true)}
-      }
-    }finally{if(draft===approved)copy.disabled=false}
-  }
   create.onclick=async()=>{
     const approved=draft
     const packet=approvedPacket(approved)
@@ -122,13 +81,13 @@ export function initShare({lang,version,readRules,png,link,release,show,asText})
     release('shareLinks')
     show('shareStatus',t('正在本机制作并回读…','Creating and checking the card on this device…'))
     try{
-      let image
-      try{image=await png(packet,{kind:'story',version,alias:approved.alias,quote:approved.quote,lang})}
-      catch{ /* Offer the complete text even if the image cannot be verified. */ }
+      const image=await png(packet,{kind:'story',version,alias:approved.alias,quote:approved.quote,lang})
       if(!stillApproved(approved))return
-      downloads(packet,image)
-      show('shareStatus',image?t('单码已回读。把原图和「拆信」发给 AI。/1 读故事，/5 开新局，/大厅 看游戏。','One code verified. Send the original to AI with “Open letter”. /1 reads, /5 starts fresh, /lobby opens the arcade.'):t('单码装不下或未能核对。请下载 TXT 或复制完整分享卡，启动器、游戏、署名和原文都在。','The story did not fit one code or the image could not be verified. Download the TXT or copy the full card above. Both keep the rules, credit and story.'))
-    }catch(e){if(draft===approved)show('shareStatus',e.message,true)}
-    finally{if(draft===approved)create.disabled=false}
+      if(!image)throw Error('PNG unavailable')
+      link('shareLinks',image,t('保存分享卡 PNG','Download card PNG'),'Story.png',true)
+      show('shareStatus',t('分享卡已回读。把原图发给 AI，没打开就补发「拆信」。/1 读故事，/5 开新局，/大厅 看游戏。','Card verified. Send the original to your AI. If needed, add “Open letter”. Use /1 to read, /5 to play or /lobby for the arcade.'))
+    }catch{
+      if(stillApproved(approved))show('shareStatus',t('故事太长或图片未能通过核验。原稿完整保留在本页，请重试或另选一段公开内容。','The story is too long or the image could not be verified. Your entire draft is still here. Retry or choose a shorter excerpt.'),true)
+    }finally{if(draft===approved)create.disabled=false}
   }
 }

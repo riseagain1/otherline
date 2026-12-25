@@ -7,27 +7,35 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Release notes · OTHERLINE</title>
 <meta name="description" content="Send your ticket to an AI to chat with another version of yourself. Organize your contacts, explore your timelines or update your save on this device.">
-<link rel="stylesheet" href="../page.css?v=19.11">
-<link rel="stylesheet" href="en.css?v=19.11">
-<link rel="stylesheet" href="../history.css?v=19.11">
+<link rel="stylesheet" href="../page.css?v=19.12">
+<link rel="stylesheet" href="en.css?v=19.12">
+<link rel="stylesheet" href="../history.css?v=19.12">
 </head>
 <body>
 <header><div class="wrap bar">
- <a class="brand" href="./" aria-label="OTHERLINE home"><svg viewBox="0 0 56 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M11 4a25 25 0 0 0 0 36M17 10a17 17 0 0 0 0 24M22 16a9 9 0 0 0 0 12M45 4a25 25 0 0 1 0 36M39 10a17 17 0 0 1 0 24M34 16a9 9 0 0 1 0 12"/></g><circle cx="28" cy="22" r="3.5" fill="currentColor"/></svg><span>OTHERLINE</span></a>
+ <a class="brand" href="../../#english" aria-label="OTHERLINE home"><svg viewBox="0 0 56 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M11 4a25 25 0 0 0 0 36M17 10a17 17 0 0 0 0 24M22 16a9 9 0 0 0 0 12M45 4a25 25 0 0 1 0 36M39 10a17 17 0 0 1 0 24M34 16a9 9 0 0 1 0 12"/></g><circle cx="28" cy="22" r="3.5" fill="currentColor"/></svg><span>OTHERLINE</span></a>
  <nav aria-label="Main"><a href="./">Play</a><a href="../history.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></nav>
 </div></header>
 <main class="wrap chronicle">
  <section class="lead"><div class="label">OTHERLINE　/　Time Exchange</div>
   <h1>Release notes<span>.</span></h1>
-  <p>The English and Chinese editions now share a version number and a save format. Each has its own full prompt, ticket and commands.</p>
+  <p>The English and Chinese editions now share a version number and a save format. Each language has its own ticket and commands.</p>
  </section>
- <section class="log current" id="v19-11">
+ <section class="log current" id="v19-12">
+  <div><time datetime="2026-12-26">26 Dec 2026</time><span class="number">v19.12</span></div>
+  <div><h2>Start with a ticket or a letter</h2>
+   <p>Send the original ticket image in a new chat, or open a friend’s card and use <code>/5</code>. The card maker now delivers PNG only. Longer stories can use four codes on one image. A draft that still won’t fit stays intact for editing.</p>
+   <p>Older story images and letter TXT files can be opened and reprinted. A private save PNG works on its own. For a large save, send the complete JSON backup with the matching ticket image.</p>
+   <div class="links"><a href="../../#play-en">Get a ticket</a><a href="./#receive">Open a card</a><a href="./#share">Make a card</a></div>
+  </div>
+ </section>
+ <section class="log" id="v19-11">
   <div><time datetime="2026-12-25">25 Dec 2026</time><span class="number">v19.11</span></div>
   <div><h2>Recover a forgotten command in the same edition</h2>
    <p>When the letter menu shows “Full v19.11 · Egret”, send <code>/5</code> to start your story. If the AI forgets a command, Muyan Arcade 0.2.8 asks it to reopen the same edition, find the relevant section and continue in Full with your progress intact.</p>
    <p>Lite is the fallback if the AI can’t load and check the full game when opening the letter. Both modes keep <code>/4</code> on the menu. If the AI lacks MP4 tools, the film is unavailable and your mode stays the same.</p>
-   <p>If the AI still forgets the rules, open the original card here and send the full letter TXT alone in a new chat. This also works for older cards. Your original stays unchanged. You can upgrade a copy of a private save from v19.0 through v19.10.</p>
-   <div class="links"><a href="./#receive">Open a card</a><a href="./#share">Make a card</a><a href="v19.11.txt">Full rules</a><a href="../v19.11.txt" lang="zh-Hans">中文全文</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.11.txt">GitHub history</a></div>
+   <p>If the AI still forgets the rules, open the original card here and send the new PNG in a fresh chat. This also works for older cards. Your original stays unchanged. You can upgrade a copy of a private save from v19.0 through v19.10.</p>
+   <div class="links"><a href="./#receive">Open a card</a><a href="./#share">Make a card</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.11.txt">GitHub history</a></div>
   </div>
  </section>
  <section class="log" id="v19-10">
@@ -36,8 +44,8 @@
    <p>In a Chinese guest chat, ChatGPT showed the full game’s station name but sometimes copied the sample Lite dialogue after <code>/5</code>. Muyan Arcade 0.2.7 removes that sample.</p>
    <p>When you see “Full v19.10 · Egret” in the English letter menu, <code>/5</code> should use the opening from the full rules. The AI should use Lite only if it can’t load and check those rules when you open the letter.</p>
    <p>The menu keeps <code>/4</code> Watch a short film. If the AI can’t create, check and deliver an MP4, the film is unavailable. That should leave your game mode unchanged.</p>
-   <p>If the mode changes or you have an older card, open it here and send the full letter TXT alone in a new chat. Your original image stays unchanged. You can upgrade a copy of a private save from v19.0 through v19.9.</p>
-   <div class="links"><a href="./#receive">Open a card</a><a href="./#share">Make a card</a><a href="v19.10.txt">Full rules</a><a href="../v19.10.txt" lang="zh-Hans">中文全文</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.10.txt">GitHub history</a></div>
+   <p>If the mode changes or you have an older card, open it here and send the new PNG in a fresh chat. Your original image stays unchanged. You can upgrade a copy of a private save from v19.0 through v19.9.</p>
+   <div class="links"><a href="./#receive">Open a card</a><a href="./#share">Make a card</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.10.txt">GitHub history</a></div>
   </div>
  </section>
  <section class="log" id="v19-9">
@@ -46,18 +54,18 @@
    <p>Some AIs showed “Full” and then started a Lite story with <code>/5</code>. Muyan Arcade 0.2.6 asks the AI to choose the mode once, when the letter opens, and keep it for <code>/5</code>.</p>
    <p>Look for “Full v19.9 · Egret” on the letter menu. The station name comes from the full game and is absent from the launcher inside the QR code. It helps you check what the AI read, but it can’t guarantee the AI will follow the rules.</p>
    <p>If the AI can’t read the full rules, it should show Lite. Both modes keep <code>/4</code> on the menu. A film requires the full game and tools to create, check and deliver an MP4.</p>
-   <p>If the mode changes or you have an older card, open the original here and send the full letter TXT alone in a new chat. Your image stays unchanged. You can upgrade a copy of a private save from v19.0 through v19.8.</p>
-   <div class="links"><a href="./#receive">Open a card</a><a href="./#share">Make a card</a><a href="v19.9.txt">Full rules</a><a href="../v19.9.txt" lang="zh-Hans">中文全文</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.9.txt">GitHub history</a></div>
+   <p>If the mode changes or you have an older card, open the original here and send the new PNG in a fresh chat. Your image stays unchanged. You can upgrade a copy of a private save from v19.0 through v19.8.</p>
+   <div class="links"><a href="./#receive">Open a card</a><a href="./#share">Make a card</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.9.txt">GitHub history</a></div>
   </div>
  </section>
  <section class="log" id="v19-8">
   <div><time datetime="2026-12-25">25 Dec 2026</time><span class="number">v19.8</span></div>
   <div><h2>Open letters with the full game first</h2>
-   <p>Send a new single-code card to your AI with “Open letter”. Muyan Arcade tries to load and verify the full rules before showing the letter menu. Lite takes over only if loading or verification fails. The companion TXT includes the full rules and needs no game download.</p>
+   <p>Send a new single-code card to your AI with “Open letter”. Muyan Arcade tries to load and verify the full rules before showing the letter menu. Lite takes over only if loading or verification fails.</p>
    <p>Send <code>/1</code> to read the original. The menu always lists <code>/4</code> Watch a short film. It appears as unavailable in Lite or if the AI can’t create, verify and deliver an MP4.</p>
    <p>Use <code>/5</code> to start your own story in the same mode. Pause with <code>/lobby</code> and resume with <code>/return</code>.</p>
    <p>Older cards keep their original instructions. Open one here to get the same story with the new rules. You can also upgrade a copy of a private save from v19.0 through v19.7.</p>
-   <div class="links"><a href="./#receive">Open a card</a><a href="./#share">Make a card</a><a href="v19.8.txt">Full rules</a><a href="../v19.8.txt" lang="zh-Hans">中文全文</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.8.txt">GitHub history</a></div>
+   <div class="links"><a href="./#receive">Open a card</a><a href="./#share">Make a card</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.8.txt">GitHub history</a></div>
   </div>
  </section>
  <section class="log" id="v19-7">
@@ -65,9 +73,9 @@
   <div><h2>One card, one letter</h2>
    <p>Send the original image to an AI with “Open letter”. Muyan Arcade takes you straight to your friend’s story. Send <code>/1</code> to read or <code>/5</code> to start your own story in the same chat, without a ticket.</p>
    <p>Use <code>/lobby</code> to visit the arcade and <code>/return</code> to pick up where you left off. Check the lobby with <code>/arcade-check</code>. When a new version is available, send <code>/arcade-upgrade</code> to install it.</p>
-   <p>One QR code carries the launcher, credit and story. If the AI can’t access the game site, you can still read the letter and chat with next year’s you. The companion TXT includes the full game and keeps every word if the letter won’t fit in one code.</p>
-   <p>If the AI can’t read the image, open it on your device to get the full TXT. Older four-code story cards still work. Tickets and private saves retain four codes. Upgrade a copy of a v19.0 through v19.6 save here.</p>
-   <div class="links"><a href="./#receive">Open a card</a><a href="./#share">Make a card</a><a href="v19.7.txt">Full rules</a><a href="../v19.7.txt" lang="zh-Hans">中文全文</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.7.txt">GitHub history</a></div>
+   <p>One QR code carries the launcher, credit and story. If the AI can’t access the game site, you can still read the letter and chat with next year’s you.</p>
+   <p>If the AI can’t read the image, open it on your device to read the story. Older four-code story cards still work. Tickets and private saves retain four codes. Upgrade a copy of a v19.0 through v19.6 save here.</p>
+   <div class="links"><a href="./#receive">Open a card</a><a href="./#share">Make a card</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.7.txt">GitHub history</a></div>
   </div>
  </section>
  <section class="log" id="v19-6">
@@ -76,8 +84,8 @@
    <p>Send <code>/5</code> at any point while reading. You start fresh in the same chat. The sender’s characters, keepsakes, choices and credit stay in their story. The opening now ends with “Why does it say it got delivered a year ago?” and waits for your reply without reciting the rules.</p>
    <p>Send <code>/relay 2 Keep the key</code> and only contact 2 gets the message. Use <code>/switch 2</code> to hear what happened from the person who received it.</p>
    <p>Use <code>/shareall @June</code> to preview your full story in one step. Keep your handle, the words on a keepsake, who got your message and what changed when you called back. Use <code>/anonymous</code> in place of your handle to stay unsigned. Review the story before sending <code>/confirm</code>.</p>
-   <p>Can’t get an image? <a href="./#share">Make a card on your device or copy the full TXT</a> with the rules, credit and story. You can upgrade a copy of an older save and keep the original.</p>
-   <div class="links"><a href="models.html">Which model?</a><a href="v19.6.txt">Full English rules</a><a href="../v19.6.txt" lang="zh-Hans">中文全文</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.6.txt">GitHub history</a></div>
+   <p>Can’t get an image? <a href="./#share">Make a card on your device</a> with the credit and story. You can upgrade a copy of an older save and keep the original.</p>
+   <div class="links"><a href="models.html">Which model?</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.6.txt">GitHub history</a></div>
   </div>
  </section>
  <section class="log" id="v19-5">
@@ -85,7 +93,7 @@
   <div><h2>Tell it in your own words</h2>
    <p>Try <code>/share full credit @June</code>. Keep the question you asked, the words you sent and what changed on the next call. Use <code>/anonymous</code> to remove the credit while keeping the story. Use <code>/cover</code> to put a short line on the card, or keep the plot hidden.</p>
    <p>Use <code>/keep</code>, <code>/edit</code> or <code>/credit</code>. Review the full draft before sending <code>/confirm</code>. You can also <a href="./#share">edit and make the card on this device</a>. Nothing is posted for you.</p>
-   <div class="links"><a href="v19.5.txt">Full English rules</a><a href="../v19.5.txt" lang="zh-Hans">中文全文</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.5.txt">GitHub history</a></div>
+   <div class="links"><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.5.txt">GitHub history</a></div>
   </div>
  </section>
  <section class="log" id="v19-4">
@@ -95,7 +103,7 @@
    <p>Use <code>/contacts</code> to see pinned and recent chats. <code>/archive 2</code> puts a conversation away. <code>/wake 2</code> brings it back with its original number, story and unread messages.</p>
    <p>Use <code>/save</code> for a private image. For a public story, send <code>/share</code>, choose a credit and review the text before confirming. Readers can use <code>/5</code> to start their own game.</p>
    <p>English and Chinese saves open in either update center. Creating a copy changes the rules and interface language while keeping your original conversations. When online, the game checks for updates at launch and on load. You decide when to upgrade.</p>
-   <div class="links"><a href="v19.4.txt">Full English rules</a><a href="../v19.4.txt" lang="zh-Hans">中文全文</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.4.txt">GitHub history</a></div>
+   <div class="links"><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.4.txt">GitHub history</a></div>
   </div>
  </section>
  <aside><p>Earlier English editions used OL2 return notes. Paste a note into the <a href="./#old">import form</a> and check what survived before saving. Missing details cannot be recovered. The earlier numbered releases in the <a href="../history.html">Chinese history</a> were published in Chinese.</p></aside>

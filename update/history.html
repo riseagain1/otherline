@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>版本记录 · 异时来电 OTHERLINE</title>
-<link rel="stylesheet" href="page.css?v=19.11">
-<link rel="stylesheet" href="history.css?v=19.11">
+<link rel="stylesheet" href="page.css?v=19.12">
+<link rel="stylesheet" href="history.css?v=19.12">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -18,15 +18,23 @@
  <section class="lead">
   <div class="label">异时通讯局　/　OTHERLINE</div>
   <h1>版本记录<span>。</span></h1>
-  <p>这里可以读到每次更新的内容、当时的完整规则和对应的 GitHub 提交。想保留原来的故事，请在原对话升级，或把存档带回更新中心。</p>
+  <p>这里记录历次更新和对应的 GitHub 提交。想保留原来的故事，请在原对话升级，或把存档带回更新中心。</p>
  </section>
-<section id="v19-11" class="log current">
+<section id="v19-12" class="log current">
+ <div><time datetime="2026-12-26">2026.12.26</time><span class="number">v19.12</span></div>
+ <div><h2>从一张主票或一封来信开始</h2>
+  <p>把主票原图发给 AI 开局，或拆开朋友的来信后发「/5」。网页制卡只提供 PNG。长信可以用同一张图里的四个码，仍装不下会保留原稿供你调整。</p>
+  <p>旧分享卡和来信 TXT 可在拆信页阅读、补印。私人存档图可以单独续聊，长局可把完整 JSON 备份和同版主票原图一起发给 AI。</p>
+  <div class="links"><a href="../#play">领取主票</a><a href="./#receive">拆信</a><a href="./#share">制作分享卡</a></div>
+ </div>
+</section>
+<section id="v19-11" class="log">
  <div><time datetime="2026-12-25">2026.12.25</time><span class="number">v19.11</span></div>
  <div><h2>拆信后忘了指令，回读同版规则</h2>
   <p>看到「完整版 v19.11 · 白鹭台」后，发「/5」就能开启自己的故事。若 AI 忘了指令，Muyan Arcade 0.2.8 要求它重新读取同一版本，找到对应段落，保留进度并继续按完整版执行。</p>
   <p>只有拆信时无法加载或核对完整规则才用轻量版。两种模式都保留「/4 看短片」。缺少 MP4 工具时，短片暂不可用，游戏模式保持不变。</p>
-  <p>如果 AI 仍记不住规则，可在拆信页打开原图，将完整来信 TXT 单独发到新对话。旧卡也能这样处理，原图保持不变。19.0 至 19.10 的私人存档可升级副本。</p>
-  <div class="links"><a href="./#receive">拆信</a><a href="./#share">制作分享卡</a><a href="v19.11.txt">中文全文</a><a href="en/v19.11.txt" lang="en">English</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/v19.11.txt">GitHub 提交</a></div>
+  <p>如果 AI 仍记不住规则，可在拆信页打开原图，把补印的 PNG 发到新对话。旧卡也能这样处理，原图保持不变。19.0 至 19.10 的私人存档可升级副本。</p>
+  <div class="links"><a href="./#receive">拆信</a><a href="./#share">制作分享卡</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/v19.11.txt">GitHub 提交</a></div>
  </div>
 </section>
 <section id="v19-10" class="log">
@@ -35,8 +43,8 @@
   <p>在 ChatGPT 访客网页测试时，菜单已经显示「白鹭台」，发「/5」后，AI 有时仍会照抄轻量版的示例对话。Muyan Arcade 0.2.7 已移除这段示例。</p>
   <p>拆信时优先加载并核对完整规则，失败才用轻量版。看到「完整版 v19.10 · 白鹭台」后，发「/5」应直接进入完整规则里的新局开场。</p>
   <p>菜单保留「/4 看短片」。如果 AI 无法生成、验播并交付 MP4，只有短片暂不可用，游戏模式应保持不变。</p>
-  <p>若模式仍有变化，或手里是旧卡，可在拆信页打开原图，将完整来信 TXT 单独发到新对话。原图保持不变。19.0 至 19.9 的私人存档可升级副本。</p>
-  <div class="links"><a href="./#receive">拆信</a><a href="./#share">制作分享卡</a><a href="v19.10.txt">中文全文</a><a href="en/v19.10.txt" lang="en">English</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/v19.10.txt">GitHub 提交</a></div>
+  <p>若模式仍有变化，或手里是旧卡，可在拆信页打开原图，把补印的 PNG 发到新对话。原图保持不变。19.0 至 19.9 的私人存档可升级副本。</p>
+  <div class="links"><a href="./#receive">拆信</a><a href="./#share">制作分享卡</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/v19.10.txt">GitHub 提交</a></div>
  </div>
 </section>
 <section id="v19-9" class="log">
@@ -45,18 +53,18 @@
   <p>有时 AI 拆信时显示「完整版」，发「/5」却进入轻量版。Muyan Arcade 0.2.6 要求 AI 在拆信时确定一次模式，「/5」沿用这次结果。</p>
   <p>在来信菜单里找「完整版 v19.9 · 白鹭台」。台名取自完整规则，单码里的启动器不含台名。这能帮你判断 AI 是否读到了规则，但不能保证它每一步都照做。</p>
   <p>读不到完整规则时，菜单应显示「轻量版」。两种模式都保留「/4 看短片」，只有完整版且 AI 能生成、验播和交付 MP4 时才可用。</p>
-  <p>如果开局时模式变了，或手里是旧卡，可在拆信页打开原图，将完整来信 TXT 单独发到新对话。原图保持不变。19.0 至 19.8 的私人存档可升级副本。</p>
-  <div class="links"><a href="./#receive">拆信</a><a href="./#share">制作分享卡</a><a href="v19.9.txt">中文全文</a><a href="en/v19.9.txt" lang="en">English</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/v19.9.txt">GitHub 提交</a></div>
+  <p>如果开局时模式变了，或手里是旧卡，可在拆信页打开原图，把补印的 PNG 发到新对话。原图保持不变。19.0 至 19.8 的私人存档可升级副本。</p>
+  <div class="links"><a href="./#receive">拆信</a><a href="./#share">制作分享卡</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/v19.9.txt">GitHub 提交</a></div>
  </div>
 </section>
 <section id="v19-8" class="log">
  <div><time datetime="2026-12-25">2026.12.25</time><span class="number">v19.8</span></div>
  <div><h2>拆信时优先加载完整版</h2>
-  <p>收到新版单码分享卡，把原图发给 AI，说「拆信」。Muyan Arcade 会先加载并核对《异时来电》完整版，再打开来信菜单。只有加载或核对失败才使用轻量版。配套 TXT 自带完整规则，无需 AI 联网取文件。</p>
+  <p>收到新版单码分享卡，把原图发给 AI，说「拆信」。Muyan Arcade 会先加载并核对《异时来电》完整版，再打开来信菜单。只有加载或核对失败才使用轻量版。</p>
   <p>发「/1」读原文。「/4 看短片」一直保留在菜单中。轻量版或 AI 无法生成、验播和交付 MP4 时，该项会标明暂不可用。</p>
   <p>发「/5」在当前模式开自己的新局。「/大厅」暂停并进入游戏厅，「/继续游戏」原地接回。</p>
-  <p>旧卡保持原样。到拆信页打开旧图，即可复制附带新版完整规则的来信。19.0 至 19.7 的私人存档可在更新中心升级副本。</p>
-  <div class="links"><a href="./#receive">拆信</a><a href="./#share">制作分享卡</a><a href="v19.8.txt">中文全文</a><a href="en/v19.8.txt" lang="en">English</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/v19.8.txt">GitHub 提交</a></div>
+  <p>旧卡保持原样。到拆信页打开旧图，即可补印带有新版启动器的分享卡。19.0 至 19.7 的私人存档可在更新中心升级副本。</p>
+  <div class="links"><a href="./#receive">拆信</a><a href="./#share">制作分享卡</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/v19.8.txt">GitHub 提交</a></div>
  </div>
 </section>
 <section id="v19-7" class="log">
@@ -64,9 +72,9 @@
  <div><h2>一张分享卡，一封来信</h2>
   <p>把原图发给 AI，说「拆信」。卡里的 Muyan Arcade 会直达朋友的故事。发「/1」读信，或直接发「/5」在同一对话里开启自己的故事，无需主票。</p>
   <p>发「/大厅」看看游戏厅，「/继续游戏」回到刚才的位置。用「/检查大厅更新」查版本，确认有新版后发「/升级大厅」。</p>
-  <p>一枚二维码装下启动器、署名和故事。AI 无法访问游戏站时，仍能读信、和明年的自己文字聊天。想玩完整游戏就发配套 TXT。故事超出单码容量时也用 TXT，全文保留。</p>
-  <p>AI 读不出图？在本机打开新卡或旧版四码分享卡，取得完整 TXT。主票和私档继续使用四码，19.0 至 19.6 的存档可升级副本。</p>
-  <div class="links"><a href="./#receive">拆信</a><a href="./#share">制作分享卡</a><a href="v19.7.txt">中文全文</a><a href="en/v19.7.txt" lang="en">English</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/v19.7.txt">GitHub 提交</a></div>
+  <p>一枚二维码装下启动器、署名和故事。AI 无法访问游戏站时，仍能读信、和明年的自己文字聊天。</p>
+  <p>AI 读不出图？在本机打开新卡或旧版四码分享卡，重新生成图片。主票和私档继续使用四码，19.0 至 19.6 的存档可升级副本。</p>
+  <div class="links"><a href="./#receive">拆信</a><a href="./#share">制作分享卡</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/v19.7.txt">GitHub 提交</a></div>
  </div>
 </section>
 <section id="v19-6" class="log">
@@ -75,8 +83,8 @@
   <p>读信时随时发「/5」，就在同一对话里开新局。来信里的角色、信物、选择和署名都留在原故事里。开场问完「怎么显示一年前就送达了？」就等你回答，不再把游戏规则念出来。</p>
   <p>发「/传话 2 留着钥匙」，消息只交给 2 号。等你发「/切换 2」，才由收信的那个自己告诉你，后来发生了什么。</p>
   <p>发「/分享全部 @小满」一步预览整局，保留署名、信物上的字、传话对象和重拨时听到的消息。想匿名就把网名换成「/匿名」。核对完再发「/确认制作」。</p>
-  <p>拿不到图片？<a href="./#share">在本机制卡或复制完整 TXT</a>，规则、署名、原文都在。旧私档可升级副本，原件不变。</p>
-  <div class="links"><a href="models.html">选哪个模型？</a><a href="v19.6.txt">中文全文</a><a href="en/v19.6.txt" lang="en">English</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/v19.6.txt">GitHub 提交</a></div>
+  <p>拿不到图片？<a href="./#share">在本机制卡</a>，保留署名和原文。旧私档可升级副本，原件不变。</p>
+  <div class="links"><a href="models.html">选哪个模型？</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/v19.6.txt">GitHub 提交</a></div>
  </div>
 </section>
 <section id="v19-5" class="log">
@@ -84,13 +92,13 @@
  <div><h2>把你说过的那句话留下来</h2>
   <p>发「/分享 全部 署名 @小满」直接预览整局。你问了什么，把哪句话传给了哪个自己，三天后那边发生了什么，都会写进故事。发「/匿名」可以去掉署名，故事照留。用「/封面」选一句印上卡面，不选就不剧透。</p>
   <p>用「/保留」「/删改」「/改署名」调整，再看一遍全文。发「/确认制作」才会制卡。也可以<a href="./#share">在本机改稿制卡</a>。是否发出去，由你决定。</p>
-  <div class="links"><a href="v19.5.txt">中文全文</a><a href="en/v19.5.txt" lang="en">English</a><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/v19.5.txt">GitHub 提交</a></div>
+  <div class="links"><a href="https://github.com/riseagain1/otherline/commits/gh-pages/update/v19.5.txt">GitHub 提交</a></div>
  </div>
 </section>
-<section id="v19-4" class="log"><div><time datetime="2026-12-25">2026.12.25</time><span class="number">v19.4</span></div><div><h2>时间线与分岔邀请</h2><p>发「/时间线」查看各条路从哪里分开，发「/回顾 2」回忆一位联系人。同一段人生在不同年份的联系会放在一起。收到新邀请后，发「/接入」才会新增联系人。</p><p>置顶、归档和唤醒都保留原编号。最近联系人默认显示五位。更新中心也可以在本机整理存档，确认后另存副本。兼容 19.0 至 19.3 的私人存档。</p><p>英文版现已同步到 19.4，可在中英文入口之间转换存档，保留原始消息和备注。</p><div class="links"><a href="v19.4.txt">中文全文</a><a href="en/v19.4.txt">英文全文</a><a href="en/">英文入口</a><a href="https://github.com/riseagain1/otherline/commit/1ecd5071b2dba219b5c7c7a2906fe6a27e12107f">发布 1ecd507</a></div></div></section>
-<section id="v19-3" class="log"><div><time datetime="2026-12-25">2026.12.25</time><span class="number">v19.3</span></div><div><h2>给不同的自己起个名字</h2><p>联系人用称呼和最近消息来区分。发「/备注」加上昵称可以固定称呼，旧地点名仍可用来切换。系统指令统一以斜杠开头。</p><p>一段人生里也能再次遇到改变生活的选择。升级至新版时，原有联系人、未读、事件和时间记录会保留。</p><div class="links"><a href="v19.3.txt">完整提示词</a><a href="https://github.com/riseagain1/otherline/commit/0dfa7652db86e489ed79283b5afd35cb7d18ae51">发布 0dfa765</a></div></div></section>
-<section id="v19-2" class="log"><div><time datetime="2026-12-25">2026.12.25</time><span class="number">v19.2</span></div><div><h2>每段对话有自己的时间</h2><p>开局和读档显示版本。联网时检查更新，由玩家确认后升级。每位联系人独立计算上一次聊天至今的间隔。</p><p>后续修订增加了备用查询方式，导出前会逐位核对最后交谈时间。如果仍在用 19.2，检查更新和确认升级两条指令不用加斜杠。</p><div class="links"><a href="v19.2.txt">完整提示词</a><a href="https://github.com/riseagain1/otherline/commit/8dfc082ba14b8b235f32937214e42d5770457242">发布 8dfc082</a><a href="https://github.com/riseagain1/otherline/commit/a8a56c5eb1b90e92fbe41786e3ab3a4e87b809ae">修订 a8a56c5</a></div></div></section>
-<section id="v19-1" class="log"><div><time datetime="2026-12-25">2026.12.25</time><span class="number">v19.1</span></div><div><h2>带着通讯录继续玩</h2><p>更新中心上线。私人存档可在本机转换成图片或完整文本，在新对话中继续原来的故事。</p><p>兼容 19.0 测试档，按联系人分别保存年份、快进天数和上次交谈时间。</p><div class="links"><a href="v19.1.txt">完整提示词</a><a href="https://github.com/riseagain1/otherline/commit/851825f7c4484923d51340e2295b57ae65718d79">发布 851825f</a></div></div></section>
+<section id="v19-4" class="log"><div><time datetime="2026-12-25">2026.12.25</time><span class="number">v19.4</span></div><div><h2>时间线与分岔邀请</h2><p>发「/时间线」查看各条路从哪里分开，发「/回顾 2」回忆一位联系人。同一段人生在不同年份的联系会放在一起。收到新邀请后，发「/接入」才会新增联系人。</p><p>置顶、归档和唤醒都保留原编号。最近联系人默认显示五位。更新中心也可以在本机整理存档，确认后另存副本。兼容 19.0 至 19.3 的私人存档。</p><p>英文版现已同步到 19.4，可在中英文入口之间转换存档，保留原始消息和备注。</p><div class="links"><a href="en/">英文入口</a><a href="https://github.com/riseagain1/otherline/commit/1ecd5071b2dba219b5c7c7a2906fe6a27e12107f">发布 1ecd507</a></div></div></section>
+<section id="v19-3" class="log"><div><time datetime="2026-12-25">2026.12.25</time><span class="number">v19.3</span></div><div><h2>给不同的自己起个名字</h2><p>联系人用称呼和最近消息来区分。发「/备注」加上昵称可以固定称呼，旧地点名仍可用来切换。系统指令统一以斜杠开头。</p><p>一段人生里也能再次遇到改变生活的选择。升级至新版时，原有联系人、未读、事件和时间记录会保留。</p><div class="links"><a href="https://github.com/riseagain1/otherline/commit/0dfa7652db86e489ed79283b5afd35cb7d18ae51">发布 0dfa765</a></div></div></section>
+<section id="v19-2" class="log"><div><time datetime="2026-12-25">2026.12.25</time><span class="number">v19.2</span></div><div><h2>每段对话有自己的时间</h2><p>开局和读档显示版本。联网时检查更新，由玩家确认后升级。每位联系人独立计算上一次聊天至今的间隔。</p><p>后续修订增加了备用查询方式，导出前会逐位核对最后交谈时间。如果仍在用 19.2，检查更新和确认升级两条指令不用加斜杠。</p><div class="links"><a href="https://github.com/riseagain1/otherline/commit/8dfc082ba14b8b235f32937214e42d5770457242">发布 8dfc082</a><a href="https://github.com/riseagain1/otherline/commit/a8a56c5eb1b90e92fbe41786e3ab3a4e87b809ae">修订 a8a56c5</a></div></div></section>
+<section id="v19-1" class="log"><div><time datetime="2026-12-25">2026.12.25</time><span class="number">v19.1</span></div><div><h2>带着通讯录继续玩</h2><p>更新中心上线。私人存档可在本机转换成图片或完整文本，在新对话中继续原来的故事。</p><p>兼容 19.0 测试档，按联系人分别保存年份、快进天数和上次交谈时间。</p><div class="links"><a href="https://github.com/riseagain1/otherline/commit/851825f7c4484923d51340e2295b57ae65718d79">发布 851825f</a></div></div></section>
 <aside><p>19.0 为存档测试版。更早的开发提交没有连续的版本编号，部分测试版没有独立的公开发布记录。</p><p><a href="https://github.com/riseagain1/otherline/commits/gh-pages/">浏览 GitHub 提交历史</a></p></aside></main>
 <footer class="wrap"><span>OTHERLINE　/　异时来电</span><a href="./">前往更新中心</a></footer>
 </body></html>

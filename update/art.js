@@ -33,7 +33,7 @@ function cleanAlias(value, en=false) {
   return name;
 }
 export function drawCard(canvas, grids, options={}) {
-  const {kind='save',version='19.11',alias='',quote='',count,revision}=options;
+  const {kind='save',version='19.12',alias='',quote='',count,revision}=options;
   const en=options.lang==='en';
   if (!Object.hasOwn(PALETTES,kind) || grids?.length!==4) throw new Error(en?'Four QR codes are required.':'需要四个完整的二维码');
   const [paper,ink,accent,sub,line,trim]=PALETTES[kind];
@@ -137,8 +137,8 @@ export function drawCard(canvas, grids, options={}) {
     }
     for(let x=75;x<1920;x+=28)box(x,2290,14,3,line);
     if(!save&&!story){
-      text('If a code fails, read the full prompt',74,2347,45,ink,702,'left',EN_SANS);
-      text(center+'v'+sourceVersion+'.txt',1925,2347,36,accent,1102,'right',MONO,500);
+      text('Use the original, uncropped ticket.',74,2347,45,ink,825,'left',EN_SANS);
+      text('riseagain1.github.io/otherline/#play-en',1925,2347,36,accent,935,'right',MONO,500);
     }else{
       text('Keep all four codes together.',74,2347,47,ink,752,'left',EN_SANS);
       text('UPDATES',862,2347,40,accent,182,'left',MONO);
@@ -161,8 +161,8 @@ export function drawCard(canvas, grids, options={}) {
     }
     for(let x=75;x<1920;x+=28)box(x,2290,14,3,line);
     if(!save&&!story){
-      text('AI 请直接开局。读码失败请读取同版全文',74,2345,44,ink,815)
-      text('https://riseagain1.github.io/otherline/update/v'+sourceVersion+'.txt',1925,2345,36,accent,1010,'right',MONO,500)
+      text('保留四个码，原图发送，无需扫码',74,2345,44,ink,815)
+      text('riseagain1.github.io/otherline/#play',1925,2345,36,accent,1010,'right',MONO,500)
     }else{
       text('四码一组，整图发送，无需扫码',74,2344,49,ink,790);
       text('版本更新',963,2344,42,accent,190);

@@ -1,15 +1,14 @@
-import {initMail,storyPNG,verifiedRules} from './mail.js?v=19.11'
-import {initShare} from './share.js?v=19.11'
-import {manager} from './manager.js?v=19.11'
-import {readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js?v=19.11'
-import {encodePacket,decodePacket} from './codec.js?v=19.11'
-import {drawCard} from './art.js?v=19.11'
+import {initMail,storyPNG,verifiedRules} from './mail.js?v=19.12'
+import {initShare} from './share.js?v=19.12'
+import {manager} from './manager.js?v=19.12'
+import {readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js?v=19.12'
+import {encodePacket,decodePacket} from './codec.js?v=19.12'
+import {drawCard} from './art.js?v=19.12'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='936571301df9988e44c562eb4cc3b51b7d7e2f403304ff8ee1b9bfdc17490c97'
-const asText=t=>new Blob([t],{type:'text/plain;charset=utf-8'})
+const hash='c0c4331f3f8c00fa929528d4ae17be55527187ed90660ae9bca17741eac93fb8'
 function show(id,text='',error=false){
  const node=$(id)
  node.textContent=text
@@ -49,11 +48,13 @@ function clear(){
  release('downloads');show('progress');show('stats')
 }
 $('clear').onclick=clear
+let noteRevision=0
+function cancelNote(){noteRevision++;release('legacy')}
 function wipe(){
- release('legacy');$('summary').value=''
+ cancelNote();$('summary').value=''
 }
 $('wipe').onclick=wipe
-$('summary').oninput=()=>release('legacy')
+$('summary').oninput=cancelNote
 window.addEventListener('pagehide',()=>{clear();wipe();release('ticketOut')})
 // Fetch only fixed public files. Reading a private archive never starts a fetch.
 async function publicText(filename){
@@ -86,7 +87,7 @@ let loading
 $('check').onclick=()=>{loading=check(true)}
 const mailReady=initMail({
  lang:'zh',version:VERSION,hash,readRules:()=>rules,loadGame:()=>loading,
- loadSnapshot:()=>publicText('v'+VERSION+'.txt'),link,release,show,asText
+ loadSnapshot:()=>publicText('v'+VERSION+'.txt'),link,release,show
 })
 loading=check(false)
 async function readFile(file){
@@ -150,18 +151,17 @@ $('build').onclick=async()=>{
   }
   const packet=pack(rules,after)
   const name='Save-r'+after.revision
-  let image,error
+  let image
   try{image=await png(packet,{kind:'save',count:after.lines.length,revision:after.revision,version:VERSION})}
-  catch(e){error=e.message}
+  catch{ /* Preserve all timelines in the JSON backup below. */ }
   if(n!==serial)return
   if(image)link('downloads',image,'保存新版存档图',name+'.png',true)
-  link('downloads',asText(packet),'完整续玩文本',name+'.txt',!image)
-  link('downloads',new Blob([JSON.stringify(after)],{type:'application/json'}),'备份 JSON',name+'.json')
+  link('downloads',new Blob([JSON.stringify(after)],{type:'application/json'}),'备份 JSON',name+'.json',!image)
   $('output').hidden=false
   const estimates=after.lines.filter(l=>l.clock.estimated===true).length
   show('repair',estimates?estimates+' 位联系人使用估算时间。下次与该联系人聊天时，以真实消息时间为准。':'')
   if(edited)$('actionNote').textContent='已生成新副本，记得保存到设备。'
-  show('progress',image?'已核对 '+after.lines.length+' 位联系人和全部事件。新版图片已通过回读。':error+' 请保存完整续玩文本。',!image)
+  show('progress',image?'已核对 '+after.lines.length+' 位联系人和全部事件。新版图片已通过回读。':'存档图超出容量或未能通过核验。请保存完整 JSON 备份，连同同版主票原图一起发到新对话。',!image)
  }catch(e){if(n===serial)show('progress',e.message,true)}
  finally{$('build').disabled=false}
 }
@@ -173,15 +173,21 @@ $('ticket').onclick=async()=>{
   const image=await png(rules,{kind:'ticket',version:VERSION})
   show('ticketOut')
   link('ticketOut',image,'下载完整主票 PNG','Ticket.png',true).click()
- }catch{show('ticketOut','未能核对主票图片，请使用完整提示词。',true)}
+ }catch{show('ticketOut','未能核对主票图片，请刷新后再试。',true)}
  finally{$('ticket').disabled=false}
 }
-$('convert').onclick=()=>{
- release('legacy')
+$('convert').onclick=async()=>{
+ cancelNote()
+ const n=noteRevision
  try{
-  const t=legacy(rules,$('summary').value)
-  link('legacy',asText(t),'下载待确认的续玩文本','Legacy.txt',true)
- }catch(e){show('legacy',e.message,true)}
+  const packet=legacy(rules,$('summary').value)
+  show('legacy','正在生成并回读旧摘要图…')
+  const image=await png(packet,{kind:'save',version:VERSION}).catch(()=>null)
+  if(n!==noteRevision)return
+  if(!image)throw Error('旧摘要太长或图片核验失败，请保留完整原件。')
+  show('legacy')
+  link('legacy',image,'保存私人摘要图 PNG','Legacy.png',true)
+ }catch(e){if(n===noteRevision)show('legacy',e.message,true)}
 }
 
-initShare({lang:'zh',version:VERSION,readRules:()=>validRules(rules),png,link,release,show,asText})
+initShare({lang:'zh',version:VERSION,readRules:()=>validRules(rules),png,link,release,show})

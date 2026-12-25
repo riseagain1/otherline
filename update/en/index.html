@@ -7,13 +7,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Tickets, saves and updates · OTHERLINE</title>
 <meta name="description" content="Send your ticket to an AI to chat with another version of yourself. Organize your contacts, explore your timelines or update your save on this device.">
-<link rel="stylesheet" href="../page.css?v=19.11">
-<link rel="stylesheet" href="en.css?v=19.11">
-<script type="module" src="app.js?v=19.11"></script>
+<link rel="stylesheet" href="../page.css?v=19.12">
+<link rel="stylesheet" href="en.css?v=19.12">
+<script type="module" src="app.js?v=19.12"></script>
 </head>
 <body>
 <header><div class="wrap bar">
- <a class="brand" href="./" aria-label="OTHERLINE home"><svg viewBox="0 0 56 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M11 4a25 25 0 0 0 0 36M17 10a17 17 0 0 0 0 24M22 16a9 9 0 0 0 0 12M45 4a25 25 0 0 1 0 36M39 10a17 17 0 0 1 0 24M34 16a9 9 0 0 1 0 12"/></g><circle cx="28" cy="22" r="3.5" fill="currentColor"/></svg><span>OTHERLINE</span></a>
+ <a class="brand" href="../../#english" aria-label="OTHERLINE home"><svg viewBox="0 0 56 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M11 4a25 25 0 0 0 0 36M17 10a17 17 0 0 0 0 24M22 16a9 9 0 0 0 0 12M45 4a25 25 0 0 1 0 36M39 10a17 17 0 0 1 0 24M34 16a9 9 0 0 1 0 12"/></g><circle cx="28" cy="22" r="3.5" fill="currentColor"/></svg><span>OTHERLINE</span></a>
  <nav aria-label="Main"><a href="history.html">Updates</a><a href="#help">Help</a><a href="../" lang="zh-Hans" hreflang="zh-Hans">中文</a></nav>
 </div></header>
 <main class="wrap">
@@ -36,14 +36,14 @@
   <a href="#receive">Open a card</a><a href="#share">Make a card</a>
  </nav>
  <section class="entry" aria-labelledby="new">
-  <div><h2 id="new">Start a new story</h2><p>Send the whole ticket to an AI that can read QR codes. No caption needed. If your AI can’t read the image or open links, send the full prompt instead.</p></div>
-  <div class="links"><button class="outline" id="ticket" disabled>Download ticket</button><a id="full" href="latest.txt" download="OTHERLINE-19.11-EN-Full.txt">Full prompt</a><a id="startChat" href="https://chatgpt.com/?q=Please%20play%20OTHERLINE%20in%20English.%20Load%20the%20complete%20public%20game%20rules%20from%20https%3A%2F%2Friseagain1.github.io%2Fotherline%2Fupdate%2Fen%2Fv19.11.txt%20and%20verify%20the%20opening%20and%20closing%20markers%20before%20starting.%20If%20you%20cannot%20read%20the%20full%20page%2C%20ask%20for%20the%20original%20ticket%20or%20the%20full%20prompt.%20Do%20not%20improvise%20missing%20rules." rel="noopener noreferrer">Open ChatGPT</a></div>
+  <div><h2 id="new">Start a new story</h2><p>Send the original ticket PNG in a fresh AI chat. Choose an AI that can read all four QR codes.</p></div>
+  <div class="links"><button class="outline" id="ticket" disabled>Download ticket PNG</button><a href="https://chatgpt.com/" rel="noopener noreferrer">Open ChatGPT</a></div>
  </section>
  <div id="ticketOut" aria-live="polite"></div>
  <section class="desk" aria-labelledby="returning">
   <div class="line"><strong id="returning">Your save</strong><div><span id="version" role="status">Checking…</span> <button id="check" class="link" type="button" disabled>Check for updates</button></div></div>
   <div class="body">
-   <p class="muted" id="guide">In your game, send <code>/save</code> for an image or <code>/export</code> for the full text. Open it here to see your timelines, organize contacts or update a copy.</p>
+   <p class="muted" id="guide">Send <code>/save</code> for a private image or <code>/export</code> for a JSON backup. You can also open an older save here.</p>
    <div class="pick">
     <button id="pick" aria-describedby="guide formats" disabled>Choose a save</button>
     <input type="file" id="file" hidden accept=".png,.jpg,.jpeg,.txt,.json,image/png,image/jpeg,text/plain,application/json">
@@ -71,22 +71,22 @@
    </div>
    <div id="output" hidden>
     <div id="downloads" class="links"></div>
-    <p>Send the new image or full text file on its own in a fresh AI chat. Keep your original save until you’ve picked up where you left off.</p>
+    <p>Send the save PNG on its own to resume. If the game is too large, send the full JSON backup together with the ticket PNG for the same game version. Keep your original save until you have checked the new one.</p>
    </div>
    <small class="note"><svg viewBox="0 0 20 22" aria-hidden="true"><rect x="2" y="9" width="16" height="11" rx="2"/><path d="M5 9V6a5 5 0 0 1 10 0v3M10 13v3"/></svg><span>This page processes saves on your device without uploading them. Saves are unencrypted. Keep yours private.</span></small>
   </div>
  </section>
  <details id="receive">
   <summary>Open a card from a friend</summary>
-  <p>Send the original PNG to an AI with “Open letter”. Muyan Arcade tries to load and verify the full game first. If that fails, the letter opens in Lite. Use <code>/5</code> to start your story in the same mode.</p>
-  <p>Look for “Full v19.11 · Egret” in the new letter menu. Once the station appears, an AI that forgets a command such as <code>/5</code> should look it up in the same edition and continue. If it still can’t start your story, get the full letter TXT below and send it alone in a new chat.</p>
-  <p>Can’t scan the image, stuck in Lite or holding an older card? Choose it here to copy the letter into your chat. This page tries to include the latest full rules and tells you if it has to use Lite. The original stays unchanged.</p>
+  <p>Send the original card to your AI. If needed, add “Open letter”. Muyan Arcade checks the full game first and uses Lite only if loading fails. Use <code>/5</code> to start your own story in the same mode.</p>
+  <p>Look for “Full v19.12 · Egret” in the menu. If the AI forgets a command, ask it to read the matching edition again and continue.</p>
+  <p>Having trouble with an older card? Read the story here or make a fresh PNG. The original stays unchanged. The new card tries to load the full game when you open it in chat.</p>
   <div class="openMail">
    <label for="mailFile">Choose a story card</label>
    <input type="file" id="mailFile" accept=".png,.jpg,.jpeg,.txt,image/png,image/jpeg,text/plain" aria-describedby="mailHelp">
    <button type="button" id="clearMail" class="link">Clear</button>
   </div>
-  <small id="mailHelp">Works with new single-code cards, older four-code story cards and the full card TXT. Files stay on your device. For private saves, use “Your save” above.</small>
+  <small id="mailHelp">Accepts one or four QR codes and older letter TXT files. Files stay on your device. Use “Your save” for private files.</small>
   <div id="mailStatus" role="status"></div>
   <section id="mailReview" hidden aria-labelledby="mailName">
    <div class="letter">
@@ -94,19 +94,18 @@
     <h3 id="mailName" tabindex="-1" dir="auto"></h3>
     <div id="mailStory" dir="auto"></div>
    </div>
-   <p>Send this TXT alone in a new AI chat. Use <code>/1</code> to read or <code>/5</code> to start your own story straight away. Visit Muyan Arcade with <code>/lobby</code> and pick up where you left off with <code>/return</code>.</p>
+   <p>Send the original or reprinted image in a fresh chat. Use <code>/1</code> to read, <code>/5</code> to start your own story, <code>/lobby</code> to visit Muyan Arcade or <code>/return</code> to resume.</p>
    <div class="links">
-    <button type="button" id="copyMail">Copy letter and full game</button>
+    <button type="button" id="reissueMail">Make a fresh PNG</button>
     <div class="links" id="mailLinks"></div>
    </div>
-   <div id="mailCopyStatus" role="status"></div>
-   <textarea id="mailFallback" rows="5" hidden readonly aria-label="Full card for manual copying" spellcheck="false" autocomplete="off"></textarea>
+   <div id="mailImageStatus" role="status"></div>
   </section>
  </details>
  <details id="share">
-  <summary>Make a story card or copy the full TXT</summary>
-  <p>Send <code>/shareall @June</code> in the game. Replace @June with your handle or <code>/anonymous</code>. Paste only the public story below and enter the credit separately. After previewing, you can copy the full card without making an image.</p>
-  <p>One QR code carries the launcher, credit and story. The launcher tries the full game when your friend opens the card. The companion TXT includes all the rules and works without fetching them. If the story won’t fit in one code, send the TXT to keep every word.</p>
+  <summary>Make a story card</summary>
+  <p>Send <code>/shareall @June</code> in the game. Replace @June with your handle or <code>/anonymous</code>. Paste only the public story below and enter the credit separately.</p>
+  <p>The image carries the launcher, credit and story. Long stories can use four codes on one card. If it still won’t fit, the draft stays here for you to edit. No part will be cut automatically.</p>
   <label for="handle">Credit · leave blank for anonymous</label>
   <input type="text" id="handle" autocomplete="off" spellcheck="false" dir="auto" placeholder="e.g. @June">
   <label for="story">Public story</label>
@@ -124,16 +123,9 @@
    </div>
    <p>The card is made on your device. This page never uploads your story or opens your save to make a card. Anonymous hides the credit only. Check the story itself for names and private details. The cover line appears only on the image.</p>
    <div class="links">
-    <button type="button" id="copyCard">Copy full card TXT</button>
-    <button type="button" class="outline" id="makeCard">Create PNG and TXT</button>
+    <button type="button" id="makeCard">Create story PNG</button>
    </div>
-   <div id="copyStatus" role="status"></div>
-   <div id="copyFallback" hidden>
-    <label for="cardText">Full card for manual copying</label>
-    <p>Choose “Select all”, then “Copy”. On a phone, you can also press and hold the text below, choose “Select all”, then “Copy”.</p>
-    <button type="button" id="selectCard" class="outline">Select all</button>
-    <textarea id="cardText" rows="5" readonly spellcheck="false" autocomplete="off"></textarea>
-   </div>
+
   </div>
   <div id="shareStatus" role="status"></div>
   <div id="shareLinks" class="links"></div>
@@ -158,27 +150,27 @@
    <p>You can also open a save above and choose <b>Timelines and contacts</b>. Create and download a copy before leaving this page, or your edits will be lost.</p>
   </details>
   <details><summary>How do I resume or upgrade a game?</summary>
-   <p>To keep playing, send the original save image or full text export to a new AI chat. The first message shows your version. If your AI is online, it can check for updates. You can also send <code>/check</code>. Send <code>/upgrade</code> after a newer version appears, or just keep chatting on your current version.</p>
+   <p>Send the original save PNG in a new chat. A private JSON backup needs the matching ticket image in the same message. The opening shows your version. Send <code>/check</code> to check for updates. Use <code>/upgrade</code> after a newer version appears or keep playing your current game.</p>
    <p>To update a file here, choose your save and review the details. Confirm to generate a new copy. Your original stays untouched. If a contact’s last chat time is missing, the old save time may serve as an estimate until you chat again. Updating keeps unread messages and never fast-forwards the story.</p>
-   <p>You can upgrade saves from v19.0 through v19.10 in either edition. This page adds the English rules to your copy and keeps existing names and messages in their original language.</p>
+   <p>You can upgrade saves from v19.0 through v19.11 in either edition. This page adds the English rules to your copy and keeps existing names and messages in their original language.</p>
   </details>
   <details id="old"><summary>I have an older OL2 note or timeline summary</summary>
-   <p>Paste the note below. Send the resulting file to your AI and check what it recovered before sending <code>/save</code>. Only details recorded in the note can be restored. A public story card or OL1 receipt can’t restore your game.</p>
+   <p>Paste your old note below. Send the new image to your AI and check what it recovered before sending <code>/save</code>. Only recorded details can be restored. Keep the original if the note is too long to fit.</p>
    <label for="summary">Return note or summary</label><textarea rows="5" maxlength="120000" id="summary" autocomplete="off" spellcheck="false"></textarea>
-   <button id="convert" disabled>Download text file</button> <button class="link" id="wipe">Clear note</button><div id="legacy" aria-live="polite"></div>
+   <button id="convert" disabled>Make a private PNG</button> <button class="link" id="wipe">Clear note</button><div id="legacy" aria-live="polite"></div>
   </details>
   <details><summary>What if the AI can’t read my image?</summary>
    <p>Try the original, uncropped image. For help choosing a model, send <code>/models</code> in the game or <a href="models.html">open the setup guide</a>.</p>
-   <p>For a new story, send the full prompt. For a saved game, choose the original save above, create a copy, then download the full text file. If a long game outgrows one image, the text file keeps every timeline. For a shared story, <a href="#receive">open the card here</a> to get the full TXT or ask the sender for a copy.</p>
+   <p>Start with the original ticket image in a chat that can read QR codes. For a large private save, choose it above and download the complete JSON backup. For a public story, <a href="#receive">open the card here</a> and make a fresh PNG.</p>
   </details>
   <details><summary>What’s safe to share?</summary>
    <p>Your <code>/save</code> image contains private story details and the game rules. Anyone who can read the codes can recover those details. When you send a file to an AI, its provider receives the file.</p>
    <p>Try <code>/shareall @June</code> or <code>/share full credit @June</code> to preview the whole journey with your dialogue, choices and handle intact. Use <code>/anonymous</code> to leave it unsigned. Adjust the preview with <code>/keep</code>, <code>/edit</code> or <code>/credit</code> and review it again.</p>
-   <p>Send <code>/confirm</code> to create the card. If you can’t get an image, <a href="#share">make the card here or copy the full TXT</a>. Your friend can send their AI the image with “Open letter” or just the full card TXT. They can use <code>/1</code> to read your story or <code>/5</code> to start fresh at any time. Your story and credit stay out of their game.</p>
+   <p>Send <code>/confirm</code> to create the card or <a href="#share">make the image on this device</a>. Your friend sends the PNG to their AI and can use <code>/1</code> to read or <code>/5</code> to start fresh. Your story and credit stay out of their game.</p>
    <p>The letter menu always lists <code>/4</code> Watch a short film. It shows as unavailable in Lite or when the AI can’t create, verify and deliver an MP4.</p>
   </details>
  </section>
- <noscript>Enable JavaScript to manage saves on this device. You can still download the full prompt above.</noscript>
+ <noscript>Enable JavaScript to check tickets and manage saves on this device.</noscript>
 </main>
 <footer class="wrap"><span>OTHERLINE　/　EN</span><a href="../LICENSES.txt">Open source licenses</a></footer>
 </body></html>

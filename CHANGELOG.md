@@ -2,7 +2,15 @@
 
 [更新中心](https://riseagain1.github.io/otherline/update/) · [网页版版本记录](https://riseagain1.github.io/otherline/update/history.html) · [全部发布分支提交](https://github.com/riseagain1/otherline/commits/gh-pages/)
 
-以下按版本倒序列出可核实的公开规则。固定版本文件保留当时的全文。升级存档时请从更新中心或旧对话进入，直接打开规则会开始新局。
+新版从主票、卡带或来信原图开始。旧记录中的文字入口仅描述当时的版本，历史文件仍供旧卡与已发布的编码工具读取。
+
+## v19.12 · 拿着原图开局 · 2026-12-26
+
+[中文主票](https://riseagain1.github.io/otherline/#play) · [English ticket](https://riseagain1.github.io/otherline/#play-en) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share)
+
+- 游戏首页、配置指南、存档工具和来信只提供图片开局。Muyan Arcade v0.2.9 的卡带带有官方开机片，打开来信、返回大厅时跳过开机。
+- 保留旧存档和来信导入。超出图片容量的私档可导出完整 JSON，连同同版主票原图一起发给 AI。私档未加密，不要转发。
+- The home page now offers only the original PNG. Old saves and letters remain readable. A private JSON backup contains progress only. Send it with the same edition’s ticket.
 
 ## v19.11 · 拆信后忘了指令，回读同版规则 · 2026-12-25
 

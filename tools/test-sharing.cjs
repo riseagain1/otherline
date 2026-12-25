@@ -24,7 +24,6 @@ function editor(t,lang,rules,png) {
   initShare({
     lang,version,readRules:()=>rules,
     png(packet,options){calls.push({packet,options});return png?png(packet):new Blob(['PNG'])},
-    asText:packet=>new Blob([packet],{type:'text/plain;charset=utf-8'}),
     show(id,value='',error=false){Object.assign(el[id],{textContent:value,error})},
     release(id){assert.equal(id,'shareLinks');links.length=0},
     link(id,blob,label,name,primary){assert.equal(id,'shareLinks');links.push({blob,name,primary})}
@@ -92,8 +91,8 @@ for (const lang of ['zh','en']) {
     assert.equal(calls[0].packet,prefix+handle+'\n'+story+'!')
     const {kind,version:cardVersion,alias,lang:locale} = calls[0].options
     assert.deepEqual([kind,cardVersion,alias,locale],['story',version,handle,lang])
-    assert.deepEqual(links.map(x=>x.name),['Story.png','Story.txt'])
-    assert.equal(await links[1].blob.text(),calls[0].packet)
+    assert.deepEqual(links.map(x=>x.name),['Story.png'])
+    assert.equal(await links[0].blob.text(),'PNG')
     for (const [id,value] of [['handle','/'+anonymous],['story',story],['coverQuote',story.split('\n')[0]]]) {
       input(id,value)
       const before = calls.length
@@ -104,7 +103,8 @@ for (const lang of ['zh','en']) {
       preview()
       await create()
       assert.equal(calls.at(-1).options.alias,'')
-      assert.equal(await links[1].blob.text(),prefix+anonymous+'\n'+el.story.value)
+      assert.deepEqual(links.map(x=>x.name),['Story.png'])
+      assert.equal(calls.at(-1).packet,prefix+anonymous+'\n'+el.story.value)
     }
     hide()
     assert.equal(links.length,0)
@@ -141,16 +141,20 @@ for (const lang of ['zh','en']) {
     assert.equal(el.shareStatus.textContent,'')
   })
 
-  test(lang+' actual QR overflow produces one complete UTF-8 text download', async t => {
+  test(lang+' QR overflow leaves the complete public draft in the editor without exporting rules', async t => {
     const body = story+'\n'+Array.from({length:15000},(_,i)=>String.fromCodePoint(0x4e00+i)).join('')+'\nFin.'
-    const {input,preview,create,links,calls} = editor(t,lang,rules,encodePacket)
+    const {el,input,preview,create,links,calls} = editor(t,lang,rules,encodePacket)
     input('story',body)
     input('handle',handle)
     preview()
     await create()
     assert.equal(calls.length,1)
-    assert.deepEqual(links.map(x=>[x.name,x.primary]),[['Story.txt',true]])
-    assert.equal(await links[0].blob.text(),prefix+handle+'\n'+body)
+    assert.equal(links.length,0)
+    assert(el.shareStatus.error)
+    assert.equal(el.story.value,body)
+    assert.equal(el.publicText.textContent,body)
+    assert.equal(el.handle.value,handle)
+    assert.equal(calls[0].packet,prefix+handle+'\n'+body)
   })
 }
 

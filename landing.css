@@ -59,7 +59,7 @@ html[lang=en] h1 {font-family:Georgia,'Times New Roman',serif;font-size:clamp(55
 .caller>span:first-child {height:8px;width:8px;background:currentColor;border-radius:50%;box-shadow:0 0 0 4px #8be4c316,0 0 14px #70ffd777;margin:0 1px 0 3px}
 .message {font-weight:400;font-size:clamp(19px,1.52vw,27px);line-height:1.72;letter-spacing:.035em;color:#f1f4ec;margin-top:10px;text-shadow:0 2px 10px #021224}
 html[lang=en] .message {max-width:21em;letter-spacing:.004em;line-height:1.55}
-.actions,.downloads {display:flex;align-items:stretch;gap:14px}
+.actions {display:flex;align-items:stretch;gap:14px}
 .actions {margin-top:clamp(29px,4.7vh,56px)}
 .btn {display:inline-flex;align-items:center;justify-content:center;gap:11px;font-size:17px;font-weight:650;letter-spacing:.05em;border-radius:8px;min-height:56px;padding:13px clamp(23px,2.25vw,42px);border:1px solid transparent;line-height:1.2;white-space:nowrap}
 html[lang=en] .btn {letter-spacing:normal}
@@ -130,11 +130,16 @@ dialog .primary {width:100%;margin-top:24px}
 .feedback {color:var(--mint);text-align:center;font-size:14px}
 .feedback:not(:empty) {padding-top:15px}
 .feedback a {text-decoration:underline}
-textarea {width:100%;margin-top:12px;font-size:16px;background:var(--sky);border:1px solid var(--rule);color:var(--ice);resize:vertical}
-.downloads {gap:0;margin-top:24px;border-block:1px solid var(--rule);padding:10px 0}
-.downloads>* {display:flex;align-items:center;justify-content:center;padding:7px 0;color:var(--milk);font-size:14px;flex:1;text-align:center}
-.downloads a {border-left:1px solid var(--rule)}
-.downloads a:hover,.downloads button:enabled:hover {color:var(--coral)}
+[hidden] {display:none!important}
+.ticketBody {display:flex;gap:21px;align-items:center;margin-top:21px}
+#preview {flex:0 0 24%;border-radius:3px;overflow:hidden;box-shadow:0 8px 18px #0005;cursor:zoom-in}
+#preview img {display:block;width:100%;height:auto}
+#preview:hover {transform:translateY(-2px)}
+@media (max-width:385px) {
+  .ticketBody {gap:14px}
+  #instruction {font-size:14px;line-height:1.6}
+  .modalFoot a {font-size:13px}
+}
 .sub {font-size:13px;margin-top:14px;color:var(--muted);text-align:center}
 .modalFoot {margin-top:26px}
 .modalFoot a {font-size:14px}
@@ -197,7 +202,6 @@ textarea {width:100%;margin-top:12px;font-size:16px;background:var(--sky);border
   .message {font-size:16px}
   .brand {font-size:12px;letter-spacing:.08em}
   .bar nav {gap:13px;font-size:13px}
-  .downloads>* {font-size:13px}
 }
 @media (max-height:540px) and (min-aspect-ratio: 4/3) {
   .hero {min-height:540px}

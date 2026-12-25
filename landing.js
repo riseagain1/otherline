@@ -1,9 +1,9 @@
-import {localText,parseRelease,getGame,makeTicket,fullTextFile} from './game.mjs?v=2'
+import {localText,parseRelease,getTicket} from './game.mjs?v=3'
 
 const $=id=>document.getElementById(id)
 const all=selector=>Array.from(document.querySelectorAll(selector))
 const modal=$('launch'),audio=$('audio'),ring=$('listen')
-let lang='zh',game,release,pending,serial=0,download,textURL
+let lang='zh',release,pending,serial=0,download
 const tr=(zh,en)=>lang==='en'?en:zh
 const hasDialog=typeof modal.showModal==='function'
 const paths=all('[data-en]')
@@ -29,42 +29,41 @@ function manifest(){
 }
 function clearDialog(){
   serial++
-  game=null
   if(download)URL.revokeObjectURL(download)
   download=null
-  if(textURL)URL.revokeObjectURL(textURL)
-  textURL=null
-  $('manual').hidden=true
-  $('manual').value=''
+  $('sample').removeAttribute('src')
+  for(const a of [$('preview'),$('png')]){
+    a.removeAttribute('href')
+    a.hidden=true
+  }
   $('feedback').replaceChildren()
-  $('copyGame').disabled=$('png').disabled=true
-  $('txt').href=tr('update/latest.txt','update/en/latest.txt')
-  $('txt').download=''
 }
-const filename=(g,ext)=>'OTHERLINE-'+g.version+(g.lang==='en'?'-EN':'')+'-'+ext
 async function start(){
-  if(!hasDialog){location.href=tr('update/','update/en/');return}
+  const fallback=tr('tickets/zh.png','tickets/en.png')
+  if(!hasDialog){location.href=fallback;return}
   audio.pause()
   clearDialog()
   const n=serial,chosen=lang
   if(!modal.open)modal.showModal()
-  $('feedback').textContent=tr('正在核对完整游戏…','Checking the full game…')
+  $('feedback').textContent=tr('正在核对主票…','Checking your ticket…')
   try{
-    const g=await getGame(release||await manifest(),chosen)
+    const info=release||await manifest()
+    const png=await getTicket(info,chosen)
     if(n!==serial)return
-    game=g
-    // Reuse the exact verified bytes without a second network request.
-    try{textURL=URL.createObjectURL(fullTextFile(g))}catch{textURL=null}
-    $('txt').href=textURL||g.src
-    $('txt').download=filename(g,'Full.txt')
-    $('copyGame').disabled=$('png').disabled=false
+    download=URL.createObjectURL(png)
+    $('sample').src=download
+    $('png').download='OTHERLINE-'+info.version+(chosen==='en'?'-EN':'')+'-Ticket.png'
+    for(const a of [$('preview'),$('png')]){
+      a.href=download
+      a.hidden=false
+    }
     $('feedback').textContent=''
   }catch{
     if(n!==serial)return
-    $('feedback').textContent=tr('暂时无法核对游戏。请下载 TXT 或前往','Could not verify the game. Download the TXT or visit ')
+    $('feedback').textContent=tr('暂时无法核对。','Unable to check the ticket. ')
     const link=document.createElement('a')
-    link.href=tr('update/','update/en/')
-    link.textContent=tr('更新中心','the update center')
+    link.href=fallback
+    link.textContent=tr('打开官方主票原图','Open the official ticket PNG')
     $('feedback').append(link)
   }
 }
@@ -87,46 +86,6 @@ modal.addEventListener('close',()=>{
   clearDialog()
   if(isPlay())history.replaceState(null,'',location.pathname+location.search+tr('','#english'))
 })
-$('copyGame').onclick=async()=>{
-  if(!game)return
-  const n=serial
-  $('manual').hidden=true
-  try{
-    await navigator.clipboard.writeText(game.text)
-    if(n!==serial)return
-    $('feedback').textContent=tr('已复制，粘贴到 AI 新对话后发送。','Copied. Paste and send it in a new AI chat.')
-  }catch{
-    if(n!==serial)return
-    const box=$('manual')
-    box.hidden=false
-    box.value=game.text
-    box.focus()
-    box.select()
-    $('feedback').textContent=tr('请手动复制下方已选中的全文。','Copy the selected text below.')
-  }
-}
-$('png').onclick=async()=>{
-  if(!game||$('png').disabled)return
-  const n=serial
-  $('png').disabled=true
-  $('feedback').textContent=tr('正在生成主票并检查二维码…','Making your ticket and checking the codes…')
-  try{
-    const png=await makeTicket(game)
-    if(n!==serial)return
-    if(download)URL.revokeObjectURL(download)
-    download=URL.createObjectURL(png)
-    const a=document.createElement('a')
-    a.href=download
-    a.download=filename(game,'Ticket.png')
-    a.textContent=tr('主票已核验，点此再次下载','Ticket verified. Download again')
-    $('feedback').replaceChildren(a)
-    a.click()
-  }catch{
-    if(n===serial)$('feedback').textContent=tr('没有生成可读的主票，请复制全文或下载 TXT。','Use Copy full game or download the TXT. The ticket could not be verified.')
-  }finally{
-    if(n===serial)$('png').disabled=false
-  }
-}
 const tabs=all('[data-path]')
 function selectPath(active){
   tabs.forEach((tab,i)=>{

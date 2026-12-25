@@ -1,9 +1,10 @@
 // Public mail carries a reader and public data. A recipient always gets a
 // fresh trusted rule set from this installation, never code from an upload.
-import {readers} from './readers.js?v=19.11'
-import {publicDraft,letter} from './share.js?v=19.11'
-import {decodePacket,mailMatrix,unpackMailCode,readMailBits,findMailCode} from './codec.js?v=19.11'
-import {drawPostcard,POSTCARD} from './postcard.js?v=19.11'
+import {readers} from './readers.js?v=19.12'
+import {publicDraft,letter} from './share.js?v=19.12'
+import {drawCard} from './art.js?v=19.12'
+import {encodePacket,decodePacket,mailMatrix,unpackMailCode,readMailBits,findMailCode} from './codec.js?v=19.12'
+import {drawPostcard,POSTCARD} from './postcard.js?v=19.12'
 
 const start=lang=>lang==='en'?'【Muyan Arcade · 001 · LETTER】':'【Muyan Arcade · 001 · 来信】'
 const sep=lang=>lang==='en'?'\n【LETTER】\n':'\n【来信】\n'
@@ -33,6 +34,8 @@ export function readPublicMail(raw) {
 
 export function compactLetter(full) {
   const {lang,draft}=readPublicMail(full)
+  // Offline reprints use the installed reader, never the uploaded instructions.
+  if(full.startsWith(start(lang)))return letter(readers[lang],draft,lang)
   const offset=full.indexOf('\n'+start(lang)+'\n')
   const last=full.indexOf(close+'\n',offset)
   requireMail(offset>0&&last>offset)
@@ -44,7 +47,17 @@ export function drawMail(canvas,full,options) {
   const compact=compactLetter(full)
   const {draft,lang}=readPublicMail(compact)
   const {quote}=publicDraft(draft.alias,draft.body,lang,options?.quote||'')
-  drawPostcard(canvas,mailMatrix(compact),{...options,alias:draft.alias,quote,lang})
+  const label={...options,alias:draft.alias,quote,lang}
+  // Keep the original single-code design. A long story can use the older
+  // four-tile layout, still carrying the same compact reader and complete draft.
+  let grid
+  try{grid=mailMatrix(compact)}
+  catch(error){
+    if(!(error instanceof RangeError))throw error
+    drawCard(canvas,encodePacket(compact),{...label,kind:'story'})
+    return compact
+  }
+  drawPostcard(canvas,grid,label)
   return compact
 }
 
@@ -141,19 +154,19 @@ export async function resolveMail(raw,{lang,hash,readRules,loadGame,loadSnapshot
 }
 
 export function initMail(options){
-  const {lang,version,link,release,show,asText}=options
+  const {lang,version,link,release,show}=options
   const $=id=>document.getElementById(id)
   const t=(a,b)=>lang==='en'?b:a
   let serial=0, current=null
-  const pick=$('mailFile'),fallback=$('mailFallback'),copy=$('copyMail')
+  const pick=$('mailFile'),make=$('reissueMail')
   function clear(){
     serial++
     current=null
-    pick.value=fallback.value=''
-    $('mailReview').hidden=fallback.hidden=true
-    copy.disabled=true
+    pick.value=''
+    $('mailReview').hidden=true
+    make.disabled=true
     release('mailLinks')
-    for(const id of ['mailName','mailStory','mailStatus','mailCopyStatus'])show(id)
+    for(const id of ['mailName','mailStory','mailStatus','mailImageStatus'])show(id)
   }
   function open(){if(location.hash==='#receive')$('receive').open=true}
   window.addEventListener('hashchange',open)
@@ -164,18 +177,12 @@ export function initMail(options){
   // retain their original spelling. Anonymous credits stay anonymous.
   function ready(result){
     current=result
-    const {full,packet}=result
     release('mailLinks')
-    fallback.hidden=true
-    fallback.value=''
-    show('mailCopyStatus')
-    const label=full?t('下载完整版来信 TXT','Download full letter TXT'):t('下载轻量来信 TXT','Download lightweight letter TXT')
-    link('mailLinks',asText(packet),label,full?'Letter.txt':'Letter-Lite.txt',true)
-    copy.textContent=full?t('复制来信和完整游戏','Copy letter and full game'):t('复制来信和启动器','Copy letter and launcher')
-    copy.disabled=false
-    show('mailStatus',full
-      ? t('已拆信 · 完整版 v'+version+' 已核验。','Opened · Full v'+version+' verified.')
-      : t('已拆信 · 轻量版。未取得可核验的完整版，启动器会在 AI 中重试。','Opened · Lite. The full game could not be verified. The launcher will retry in your AI chat.'))
+    show('mailImageStatus')
+    make.disabled=false
+    show('mailStatus',result.full
+      ? t('已在本机拆信。','Letter opened on this device.')
+      : t('已在本机拆信。暂未取得完整版，新卡会在拆信时重试。','Opened on this device. The full game is unavailable here. The new card will retry in chat.'))
   }
   pick.onchange=async()=>{
     const file=pick.files?.[0]
@@ -195,23 +202,23 @@ export function initMail(options){
       ready(result)
       $('mailName').focus()
     }catch{
-      if(n===serial)show('mailStatus',t('未读到完整来信。请选择分享卡原图或配套 TXT，私人存档请用存档入口。','Select an original public story PNG or its full TXT. Use the save tool for private files.'),true)
+      if(n===serial)show('mailStatus',t('未读到完整来信。请选择分享卡原图或旧版来信 TXT，私人存档请用存档入口。','Select an original public story PNG or a legacy letter TXT. Use the save tool for private files.'),true)
     }
   }
-  copy.onclick=async()=>{
-    if(!current||copy.disabled)return
-    const n=serial
-    const {packet}=current
-    fallback.value='';fallback.hidden=true
+  make.onclick=async()=>{
+    const selected=current
+    if(!selected||make.disabled)return
+    make.disabled=true
+    release('mailLinks')
+    show('mailImageStatus',t('正在核对新图…','Checking the new image…'))
     try{
-      await navigator.clipboard.writeText(packet)
-      if(n===serial&&current?.packet===packet)show('mailCopyStatus',t('已复制。直接粘贴到新的 AI 对话即可。','Copied. Paste into a fresh AI chat.'))
+      const image=await storyPNG(selected.packet,{lang,version})
+      if(current!==selected)return
+      link('mailLinks',image,t('保存分享卡 PNG','Download card PNG'),'Letter.png',true)
+      show('mailImageStatus',t('已核对署名和完整原文。把新图发到 AI 新对话中拆信。','Credit and story verified. Send the new image in a fresh AI chat.'))
     }catch{
-      if(n!==serial||current?.packet!==packet)return
-      fallback.hidden=false;fallback.value=packet
-      fallback.focus();fallback.select()
-      show('mailCopyStatus',t('请手动复制选中的完整文字。','Copy the selected text manually.'))
-    }
+      if(current===selected)show('mailImageStatus',t('未能核对图片，可能是来信过长。原件未变，仍可在这里读完整故事。','Could not verify the image. This story may be too long. The original is unchanged and the entire story is still available here.'),true)
+    }finally{if(current===selected)make.disabled=false}
   }
   // A successful manual update can promote a previously opened lite letter.
   return rules=>{

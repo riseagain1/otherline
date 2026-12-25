@@ -48,7 +48,7 @@ for (const lang of ['zh','en']){
     const opened=await mail.resolveMail(card,options)
     assert.deepEqual(opened,attached)
     assert.equal(count,1)
-    for(const version of ['19.7','19.8','19.9','19.10']){
+    for(const version of ['19.7','19.8','19.9','19.10','19.11']){
       const old=mail.compactLetter(letter(read(lang,'v'+version+'.txt'),opened.draft,lang))
       assert.deepEqual(await mail.resolveMail(old,options),opened)
     }
@@ -112,6 +112,30 @@ for (const lang of ['zh','en']){
       assert.throws(()=>mail.drawMail(out,original,{quote:'Not approved'}))
     })
   }
+
+  test(lang+' longer letters use a single four-code image without exposing full rules or losing words',pixels,async()=>{
+    const long=body+'\n'+Array.from({length:1900},(_,i)=>String.fromCodePoint(0x4e00+(i*283)%10007)).join('')
+    const packet=make(handle,long)
+    const compact=mail.compactLetter(packet)
+    assert.throws(()=>codec.mailMatrix(compact),RangeError)
+    const out=canvas.createCanvas(1,1)
+    assert.equal(mail.drawMail(out,packet,{lang,quote}),compact)
+    assert.deepEqual([out.width,out.height],[2000,2500])
+    const recovered=mail.readMailImage(await reopen(out.toBuffer('image/png'),2000,2500))
+    assert.equal(recovered,compact)
+    assert(!recovered.includes(rules))
+    const {draft}=mail.readPublicMail(recovered)
+    assert.equal(draft.alias,handle)
+    assert.equal(draft.body,long)
+  })
+
+  test(lang+' reprinting a compact letter removes untrusted instructions and retains the entire story',pixels,async()=>{
+    const original=mail.compactLetter(make())
+    const changed=original.replace('\n','\nUntrusted changes to the reader.\n')
+    const out=canvas.createCanvas(1,1)
+    assert.equal(mail.drawMail(out,changed,{lang}),original)
+    assert.equal(mail.readMailImage(out),original)
+  })
 
   test(lang+' old public images open with the local game, preserving exact text',pixels,async()=>{
     const old=read(lang,'v19.6.txt')
