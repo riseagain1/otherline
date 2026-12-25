@@ -1,0 +1,116 @@
+// All geometry is in source pixels. A 4-module quiet zone belongs to each tile.
+const W = 2000, H = 2500, SIDE = 925, X = 75, Y = 275;
+const SERIF = '"Noto Serif CJK SC","Songti SC","STSong","SimSun",serif';
+const SANS = '"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif';
+const MONO = '"SFMono-Regular","Consolas","DejaVu Sans Mono",monospace';
+const PALETTES = {
+  ticket: ['#fff1d8','#142e2c','#a62d18','#274b49','#ab7355','#831e0d'],
+  story: ['#0b3336','#fff0d7','#ff7858','#eddfc7','#7b9e96','#062123'],
+  save: ['#132840','#fbf1db','#ffbb71','#dce7ed','#849bad','#0a192a']
+};
+function drawGrid(ctx, grid, pos) {
+  const n = grid?.length;
+  if (!Number.isInteger(n) || n < 21 || n > 177 || n % 4 !== 1) throw new Error('二维码尺寸不符');
+  const u = Math.floor(SIDE / (n + 8));
+  const extra = Math.floor((SIDE - u * n) / 2);
+  const x = X + pos % 2 * SIDE + extra;
+  const y = Y + Math.floor(pos / 2) * SIDE + extra;
+  ctx.fillStyle='#000000';
+  for (let row=0;row<n;row++) {
+    const pixels=grid[row];
+    if (pixels?.length !== n) throw new Error('二维码数据不完整');
+    for(let col=0;col<n;col++) {
+      if (pixels[col]===1 || pixels[col]===true || pixels[col]==='1') ctx.fillRect(x+u*col,y+u*row,u,u);
+      else if (!(pixels[col]===0 || pixels[col]===false || pixels[col]==='0')) throw new Error('二维码像素无效');
+    }
+  }
+}
+function cleanAlias(value) {
+  const name = String(value ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,'').trim();
+  return !name || name==='匿名' ? '有人' : name;
+}
+export function drawCard(canvas, grids, options={}) {
+  const {kind='save',version='19.1',alias='',count,revision}=options;
+  if (!Object.hasOwn(PALETTES,kind) || grids?.length!==4) throw new Error('需要四个完整的二维码');
+  const [paper,ink,accent,sub,line,trim]=PALETTES[kind];
+  const save=kind==='save', story=kind==='story';
+  const sourceVersion = String(version).replace(/^v/i,'');
+  if (!/^\d{1,3}(\.\d{1,3}){0,2}$/.test(sourceVersion)) throw new Error('版本号不正确');
+  canvas.width=W;canvas.height=H;
+  const c=canvas.getContext('2d');
+  const box=(x,y,w,h,color)=>{c.fillStyle=color; c.fillRect(x,y,w,h)};
+  const dot=(x,y,r,color)=>{c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()};
+  function text(t,x,y,size,color,max,align='left',font=SANS,weight=700) {
+    c.save(); c.font=weight+' '+size+'px '+font;
+    c.textAlign='left'; c.textBaseline='alphabetic'; c.fillStyle=color;
+    const m=c.measureText(t), k=Math.min(1,max/Math.max(1,m.width));
+    const dx=align==='right'?1:align==='center'?.5:0;
+    c.translate(x-dx*m.width*k,y+((m.actualBoundingBoxAscent??size*.82)-(m.actualBoundingBoxDescent??0))/2);
+    c.scale(k,1); c.fillText(t,0,0); c.restore();
+  }
+  box(0,0,W,H,trim);
+  box(18,18,W-36,H-36,paper);
+  for (const x of [18,W-18]) for(const y of [18,250,2153,H-18]) dot(x,y,23,trim);
+  c.strokeStyle=accent;c.lineWidth=5;c.lineCap='round';
+  for (const r of [17,29,42]) for (const a of [0,Math.PI]) {
+    c.beginPath(); c.arc(113,83,r,a-.90,a+.90); c.stroke();
+  }
+  dot(113,83,8,accent);
+  text('异时来电',181,83,55,ink,240,'left',SERIF);
+  text('OTHERLINE',446,83,47,sub,276,'left',MONO,400);
+  box(741,81,save?405:623,3,line);
+  if(save){
+    const stat=(n)=>Number.isSafeInteger(n)&&n>=0?String(n):'—';
+    text('联系人 '+stat(count)+'   /   修订 '+stat(revision),1186,82,46,sub,466);
+  }else{
+    text(story?'未读来信':'双程票',1574,83,44,accent,190,'right',SERIF);
+  }
+  box(1685,57,3,50,line);
+  text('V'+sourceVersion,1925,83,49,accent,210,'right',MONO);
+  if (save) {
+    text('个人通讯录 · 存档',70,192,104,ink,936,'left',SERIF);
+    box(1025,146,900,92,accent);
+    text('仅自己留存 · 未加密 · 请勿转发',1475,192,55,trim,850,'center');
+  } else if (story) {
+    const name=cleanAlias(alias);
+    let show='';
+    c.font='700 104px '+SERIF;
+    for (const ch of name) {
+      if (c.measureText(show+ch).width>1400 || show.length>50) { show+='…';break; }
+      show+=ch;
+    }
+    text(show,70,193,104,ink,1025,'left',SERIF);
+    text('给你留了一段经历',1926,193,85,ink,785,'right',SERIF);
+  } else {
+    text('明年的你发来一条消息',69,190,108,ink,1295,'left',SERIF);
+    text('保  存  原  图',1925,195,54,accent,415,'right');
+  }
+  box(X-5,Y-5,2*SIDE+10,2*SIDE+10,accent);
+  box(X,Y,2*SIDE,2*SIDE,'#fff');
+  for(let i=0;i<4;i++) {
+    drawGrid(c,grids[i],i);
+    const x=i%2?1953:47, y=i<2?Y+SIDE/2:Y+SIDE*1.5;
+    text('ABCD'[i],x,y,36,accent,34,'center',MONO);
+  }
+  for(const x of [24,1940]) box(x,1198,36,4,line);
+  // Visually separate the player's main action from the decoding instructions.
+  if(story) {
+    text('整图发给能读码的 AI，再回数字',74,2215,56,ink,890);
+    function choice(x,n,t,col) {
+      box(x,2176,81,80,col);
+      text(n,x+40,2216,57,trim,68,'center',MONO);
+      text(t,x+105,2215,56,ink,370);
+    }
+    choice(1014,'1','读完整故事',ink);choice(1480,'5','开始我的故事',accent);
+  }else{
+    text(save?'把原图发给能读码的 AI，接着聊':'把整张票发给能读码的 AI，直接回消息',73,2214,66,ink,1130);
+    text('「怎么玩」  「存档」  「更新」',1938,2214,53,accent,720,'right');
+  }
+  for(let x=75;x<1920;x+=28)box(x,2290,14,3,line);
+  text('四码一组，整图发送，无需扫码',74,2344,49,ink,790);
+  text('版本更新',963,2344,42,accent,190);
+  text('riseagain1.github.io/otherline/update/',1925,2344,37,sub,778,'right',MONO,400);
+  const action=save?'直接续接存档。':story?'显示来信菜单。':'按主票开局。';
+  text('AI 用 Python 分读四码，按 OL19A: 到 OL19D: 去前缀顺序拼接，Base32 解码，zlib 解压，UTF-8 读全文。'+action,1000,2431,38,sub,1850,'center',SANS,500);
+  return canvas;
+}

@@ -1,0 +1,115 @@
+// An update never advances a character or reads messages.
+export const VERSION='19.1'
+const end='\n【正文完】', own=(o,k)=>Object.hasOwn(o,k)
+const obj=x=>x!==null && typeof x==='object' && !Array.isArray(x)
+const str=x=>typeof x==='string' && !!x.trim()
+const note=x=>x===null||typeof x==='string'
+const list=x=>Array.isArray(x)&&x.every(t=>typeof t==='string')
+const integer=x=>Number.isSafeInteger(x)
+function must(ok,reason='存档不完整。请使用原图或完整导出文本。'){if(!ok)throw Error(reason)}
+function timestamp(x){
+ if(x===null)return true
+ if(!str(x)||!/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d{1,6})?)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.test(x)||!Number.isFinite(Date.parse(x)))return false
+ return new Date(x.slice(0,10)+'T00:00Z').toISOString().slice(0,10)===x.slice(0,10)
+}
+function safe(o,depth=0){
+ must(depth<48,'结构层数太多，请保留原件。')
+ if(!o||typeof o!=='object'){if(typeof o==='number')must(Number.isFinite(o)&&(!Number.isInteger(o)||integer(o)));return}
+ for(const key of Object.keys(o)){
+  must(!['__proto__','constructor','prototype'].includes(key),'无法安全处理该存档。')
+  safe(o[key],depth+1)
+ }
+}
+export function validate(s){
+ safe(s)
+ must(obj(s)&&s.format==='OTHERLINE','需要《异时来电》的私人存档。')
+ must((s.schema===1&&s.game==='19.0')||(s.schema===2&&s.game===VERSION),'版本未知或与格式不符。请保留原件并检查更新。')
+ must(str(s.id)&&integer(s.revision)&&s.revision>0&&timestamp(s.savedAt))
+ must(obj(s.settings)&&['session','available'].includes(s.settings.memory)&&['story','free'].includes(s.settings.mode)&&typeof s.settings.hidden==='boolean')
+ must(note(s.premise)&&note(s.player)&&list(s.open))
+ must(Array.isArray(s.lines)&&s.lines.length>0)
+ const ids=new Set(),events=new Set()
+ for(const l of s.lines){
+  must(obj(l)&&str(l.id)&&str(l.name)&&l.id!=='player'&&!ids.has(l.id),'联系人缺失或编号重复。')
+  ids.add(l.id)
+  must(s.schema===1?!own(l,'clock'):!['year','skip','lastAt'].some(k=>own(l,k)),'时间记录冲突，原件未修改。')
+  const c=s.schema===1?l:l.clock
+  must(obj(c)&&(integer(c.year)||c.year===null)&&(c.skip===null||integer(c.skip)&&c.skip>=0)&&timestamp(c.lastAt),'时间记录缺失或不合法。')
+  must(note(l.last)&&['facts','unknown','pending','unread'].every(k=>list(l[k])))
+ }
+ must(ids.has(s.active)&&(s.previous===null||ids.has(s.previous)),'找不到当前或上一个联系人。')
+ ids.add('player')
+ must(Array.isArray(s.events))
+ for(const e of s.events){
+  must(obj(e)&&str(e.id)&&!events.has(e.id)&&ids.has(e.from)&&ids.has(e.to)&&note(e.text)&&note(e.effect),'传话或事件引用不完整。')
+  events.add(e.id)
+ }
+ return s
+}
+export function readSave(raw){
+ const t=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim()
+ must(t.length<=262144,'文本过大，请保留原件。')
+ let data=t,version
+ if(!t.startsWith('{')){
+  if(/^OL1[｜|]/.test(t))throw Error('回执无法恢复时间线，请使用私人存档。')
+  const n=t.indexOf(end)
+  must(n>0,'需要私人原图或导出文本。旧版摘要请使用下方入口。')
+  const tail=t.slice(n+end.length)
+  must(tail,'这张主票用于开局，请改用个人通讯录存档。')
+  must(!tail.startsWith('\n【来信】'),'这是公开分享卡，不能恢复私人进度。')
+  must(tail.startsWith('\n【私档】\n'),'此文件没有完整私档。请检查文件类型。')
+  version=t.match(/^【异时来电([\d.]+)】\n/)?.[1]
+  must(version,'规则版本缺失。')
+  data=tail.slice('\n【私档】\n'.length)
+ }
+ let s
+ try{s=JSON.parse(data)}catch{throw Error('存档 JSON 无法解析，请重新导出。')}
+ must(!version||s?.game===version,'规则与私档版本不匹配。')
+ return validate(s)
+}
+const stable=o=>JSON.stringify(o,(_,x)=>obj(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x)
+export function upgrade(input){
+ const before=validate(input),after=structuredClone(before)
+ if(after.schema===1){
+  for(const line of after.lines){
+   const {year,skip,lastAt}=line
+   line.clock={year,skip,lastAt}
+   delete line.year;delete line.skip;delete line.lastAt
+  }
+  after.schema=2;after.game=VERSION
+ }
+ validate(after)
+ const round=structuredClone(after)
+ if(before.schema===1){
+  for(const l of round.lines){Object.assign(l,l.clock);delete l.clock}
+  round.schema=1;round.game='19.0'
+ }
+ must(stable(before)===stable(round),'迁移前后记录不一致，请保留原件。')
+ return after
+}
+export function validRules(t){
+ must(t.startsWith('【异时来电'+VERSION+'】\n')&&t.endsWith(end)&&t.indexOf(end)===t.length-end.length,'规则尚未同步。请刷新后再试。')
+ return t
+}
+export function pack(rules,state){
+ must(validate(state).game===VERSION)
+ return validRules(rules)+'\n【私档】\n'+JSON.stringify(state)
+}
+export function legacy(rules,summary){
+ const t=summary.trim()
+ must(t&&t.length<=120000&&!/(?:^|\n)(?:【(?:正文完|来信|私档|旧摘要)】|OL1[｜|]|【异时来电[\d.]+】)/.test(t)&&!t.startsWith('{'),'请只粘贴旧分线摘要，回执、分享卡或完整文件不能放在这里。')
+ return validRules(rules)+'\n【旧摘要】\n'+t
+}
+// Reference clock for the same rule used in an AI conversation. Only call on contact.
+export function visit(input,id,now,jump=false){
+ const s=structuredClone(validate(input)),l=s.lines.find(x=>x.id===id)
+ must(s.schema===2&&l&&timestamp(now)&&now!==null,'请提供可用的当地时间与联系人。')
+ const {lastAt}=l.clock
+ const day=t=>Date.parse(t.slice(0,10)+'T00:00Z')/86400000
+ const elapsed=lastAt===null||Date.parse(now)<Date.parse(lastAt)?null:Math.max(0,day(now)-day(lastAt))
+ const extra=jump?Math.max(0,3-(elapsed??0)):0
+ if(extra)l.clock.skip=(l.clock.skip??0)+extra
+ l.clock.lastAt=now
+ if(s.active!==id){s.previous=s.active;s.active=id}
+ return {state:validate(s),elapsed,extra}
+}

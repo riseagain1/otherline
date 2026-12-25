@@ -1,0 +1,144 @@
+import {readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js'
+import {encodePacket,decodePacket} from './codec.js'
+import {drawCard} from './art.js'
+
+const $=id=>document.getElementById(id)
+const urls=new Map()
+let rules='',state=null,serial=0
+const hash='1e03c927c02e48cdfd40d1b5b01ffd1e7929acfde2c3fe2ed6f65309b4ad9f14'
+const utf8=new TextEncoder()
+const asText=t=>new Blob([t],{type:'text/plain;charset=utf-8'})
+function show(id,text='',error=false){
+ const node=$(id)
+ node.textContent=text
+ node.classList.toggle('error',error)
+}
+function release(id){
+ for(const url of urls.get(id)||[])URL.revokeObjectURL(url)
+ urls.delete(id)
+ $(id).replaceChildren()
+}
+function link(id,blob,label,name,primary=false){
+ const a=document.createElement('a'),url=URL.createObjectURL(blob)
+ if(!urls.has(id))urls.set(id,[])
+ urls.get(id).push(url)
+ a.href=url;a.download='OTHERLINE-'+VERSION+'-'+name
+ if(primary)a.className='action'
+ a.textContent=label
+ $(id).append(a)
+ return a
+}
+function clear(){
+ serial++;state=null
+ $('file').value=''
+ $('review').hidden=$('output').hidden=true
+ release('downloads');show('progress');show('stats')
+}
+$('clear').onclick=clear
+function wipe(){
+ release('legacy');$('summary').value=''
+}
+$('wipe').onclick=wipe
+$('summary').oninput=()=>release('legacy')
+window.addEventListener('pagehide',()=>{clear();wipe();release('ticketOut')})
+async function check(manual){
+ $('check').disabled=true
+ show('version','核对中…')
+ try{
+  const r=await fetch('latest.txt',{cache:'no-store',credentials:'omit',redirect:'error'})
+  if(!r.ok)throw Error('无法联网')
+  const t=await r.text()
+  if(!t.startsWith('【异时来电'+VERSION+'】\n')){show('version','版本有变，请刷新页面',true);return}
+  const digest=await crypto.subtle.digest('SHA-256',utf8.encode(t))
+  if(Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')!==hash)throw Error('文件不完整')
+  rules=validRules(t)
+  show('version','V'+VERSION+(manual?' · 已是最新':''))
+  for(const id of ['pick','ticket','convert'])$(id).disabled=false
+ }catch{
+  show('version',rules?'离线 · V'+VERSION:'暂未取得完整规则，请重试',true)
+ }finally{$('check').disabled=false}
+}
+$('check').onclick=()=>check(true)
+check(false)
+async function readFile(file){
+ if(file.size>12000000)throw Error('文件太大。请用存档原图或完整导出文本。')
+ const bytes=new Uint8Array(await file.arrayBuffer())
+ if((bytes[0]===137&&bytes[1]===80&&bytes[2]===78&&bytes[3]===71)||(bytes[0]===255&&bytes[1]===216)){
+  const im=await createImageBitmap(file)
+  try{
+   const w=im.width,h=im.height
+   if(w*h>24000000||Math.max(w,h)>8192)throw Error('图片尺寸过大。请使用存档原图。')
+   const c=document.createElement('canvas')
+   c.width=w;c.height=h
+   c.getContext('2d',{willReadFrequently:true}).drawImage(im,0,0)
+   return decodePacket(c)
+  }finally{im.close()}
+ }
+ if(bytes.length>262144)throw Error('请使用存档原图或完整导出文本。')
+ try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes)}
+ catch{throw Error('文件无法识别，请选取存档原图或 UTF-8 文本。')}
+}
+$('pick').onclick=()=>$('file').click()
+$('file').onchange=async()=>{
+ const file=$('file').files[0]
+ if(!file)return
+ clear()
+ const n=serial
+ show('progress','正在本机检查存档…')
+ try{
+  const input=readSave(await readFile(file))
+  if(n!==serial)return
+  state=input
+  const current=state.game===VERSION
+  show('progress',current?'这份存档已经是 V'+VERSION+'，可以重新制图。':'可以升级　V'+state.game+' → V'+VERSION)
+  show('stats',state.lines.length+' 位联系人　·　'+state.events.length+' 条事件　·　'+state.lines.reduce((v,l)=>v+l.unread.length,0)+' 条未读　·　修订 '+state.revision)
+  $('build').textContent=current?'重新生成副本':'生成新版副本'
+  $('review').hidden=false
+ }catch(e){if(n===serial)show('progress',e.message,true)}
+}
+async function png(t,options){
+ const canvas=document.createElement('canvas')
+ drawCard(canvas,encodePacket(t),options)
+ const file=await new Promise(r=>canvas.toBlob(r,'image/png'))
+ if(!file||await readFile(file)!==t)throw Error('制图回读失败。')
+ return file
+}
+$('build').onclick=async()=>{
+ if(!state)return
+ const n=serial
+ $('build').disabled=true
+ release('downloads');$('output').hidden=true
+ show('progress','正在核对每条时间线…')
+ try{
+  const after=upgrade(state),packet=pack(rules,after)
+  const name='Save-r'+after.revision
+  let image,error
+  try{image=await png(packet,{kind:'save',count:after.lines.length,revision:after.revision,version:VERSION})}
+  catch(e){error=e.message}
+  if(n!==serial)return
+  if(image)link('downloads',image,'保存新版存档图',name+'.png',true)
+  link('downloads',asText(packet),'完整续玩文本',name+'.txt',!image)
+  link('downloads',new Blob([JSON.stringify(after)],{type:'application/json'}),'备份 JSON',name+'.json')
+  $('output').hidden=false
+  show('progress',image?'已核对 '+after.lines.length+' 条时间线和全部事件。新版图片已通过回读。':error+' 请保存完整续玩文本。',!image)
+ }catch(e){if(n===serial)show('progress',e.message,true)}
+ finally{$('build').disabled=false}
+}
+$('ticket').onclick=async()=>{
+ $('ticket').disabled=true
+ release('ticketOut')
+ show('ticketOut','正在生成并核对主票…')
+ try{
+  const image=await png(rules,{kind:'ticket',version:VERSION})
+  show('ticketOut')
+  link('ticketOut',image,'下载完整主票 PNG','Ticket.png',true).click()
+ }catch{show('ticketOut','未能核对主票图片，请使用完整提示词。',true)}
+ finally{$('ticket').disabled=false}
+}
+$('convert').onclick=()=>{
+ release('legacy')
+ try{
+  const t=legacy(rules,$('summary').value)
+  link('legacy',asText(t),'下载待确认的续玩文本','Legacy.txt',true)
+ }catch(e){show('legacy',e.message,true)}
+}
