@@ -1,9 +1,9 @@
-import {localText,parseRelease,getGame,makeTicket} from './game.mjs'
+import {localText,parseRelease,getGame,makeTicket,fullTextFile} from './game.mjs?v=2'
 
 const $=id=>document.getElementById(id)
 const all=selector=>Array.from(document.querySelectorAll(selector))
 const modal=$('launch'),audio=$('audio'),ring=$('listen')
-let lang='zh',game,release,pending,serial=0,download
+let lang='zh',game,release,pending,serial=0,download,textURL
 const tr=(zh,en)=>lang==='en'?en:zh
 const hasDialog=typeof modal.showModal==='function'
 const paths=all('[data-en]')
@@ -32,6 +32,8 @@ function clearDialog(){
   game=null
   if(download)URL.revokeObjectURL(download)
   download=null
+  if(textURL)URL.revokeObjectURL(textURL)
+  textURL=null
   $('manual').hidden=true
   $('manual').value=''
   $('feedback').replaceChildren()
@@ -51,7 +53,9 @@ async function start(){
     const g=await getGame(release||await manifest(),chosen)
     if(n!==serial)return
     game=g
-    $('txt').href=g.src
+    // Reuse the exact verified bytes without a second network request.
+    try{textURL=URL.createObjectURL(fullTextFile(g))}catch{textURL=null}
+    $('txt').href=textURL||g.src
     $('txt').download=filename(g,'Full.txt')
     $('copyGame').disabled=$('png').disabled=false
     $('feedback').textContent=''
@@ -151,7 +155,7 @@ const isPlay=()=>['#play','#play-en'].includes(location.hash)
 function route(){
   const hash=location.hash
   const english=hash==='#english'||hash==='#play-en'||
-    (!['#play','#chinese'].includes(hash)&&(lang==='en'||new URLSearchParams(location.search).get('lang')==='en'))
+    (!['#play','#chinese'].includes(hash)&&new URLSearchParams(location.search).get('lang')==='en')
   translate(english)
   if(isPlay())start()
   else if(modal.open)modal.close()

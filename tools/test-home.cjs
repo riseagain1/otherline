@@ -25,7 +25,8 @@ test('the new opening routes to the current edition and a separate Classic archi
   for(const m of src.matchAll(/\$\('([^']+)'\)/g))assert(ids.includes(m[1]),m[1])
   for(const m of home.matchAll(/(?:href|data-en|src)="([^"]+)"/g)){
     if(m[1].startsWith('https://'))continue
-    const [file,hash]=m[1].split('#')
+    const [url,hash]=m[1].split('#')
+    const file=url.split('?')[0]
     if(!file&&hash==='english')continue
     const target=file?text(file.endsWith('/')?file+'index.html':file):home
     if(hash)assert(target.includes('id="'+hash+'"'),m[1])
@@ -43,10 +44,13 @@ for(const lang of ['zh','en']){
   const dir=lang==='en'?'update/en/':'update/'
   const url=dir+'v'+version+'.txt',full=text(url)
   test(lang+' opening downloads the same complete edition the player can copy',async()=>{
-    const {getGame}=await import('../game.mjs')
+    const {getGame,fullTextFile}=await import('../game.mjs')
     const requests=[]
     const game=await getGame(info,lang,path=>{requests.push(path);return text(path)})
     assert.equal(game.text,full)
+    const file=fullTextFile(game)
+    assert.equal(file.type,'text/plain;charset=utf-8')
+    assert.deepEqual(Buffer.from(await file.arrayBuffer()),fs.readFileSync(path.join(root,url)))
     assert.equal(game.text,text(dir+'latest.txt'))
     assert.deepEqual(requests,[url])
     assert.equal(game.version,version)

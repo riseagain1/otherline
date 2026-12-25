@@ -121,7 +121,8 @@ dialog:not([open]) {display:none}
 dialog::backdrop {background:#000f1bba;backdrop-filter:blur(9px)}
 .stub {color:var(--mint);gap:7px}
 .stub svg {width:22px;height:22px}
-.close {position:absolute;right:16px;top:18px;width:44px;height:44px}
+.close {position:absolute;right:16px;top:18px;width:44px;height:44px;border-radius:50%}
+.close:focus-visible {outline:2px solid var(--mint);outline-offset:-4px}
 .close svg {width:24px;height:24px}
 dialog h2 {font-size:34px;margin:24px 0 12px}
 dialog p {line-height:1.8;color:#bdd2dd;font-size:15px}

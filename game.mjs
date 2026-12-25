@@ -35,6 +35,10 @@ export async function getGame(release,lang,read=localText){
   throw Error('No verified full game')
 }
 
+export function fullTextFile({text}){
+  return new Blob([text],{type:'text/plain;charset=utf-8'})
+}
+
 export async function makeTicket({text,lang,version}){
   const [{encodePacket,decodePacket},{drawCard}]=await Promise.all([
     import('./update/codec.js'),import('./update/art.js')
