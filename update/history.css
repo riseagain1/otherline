@@ -1,0 +1,23 @@
+.chronicle{max-width:740px;margin-bottom:4em}
+.chronicle .lead{padding:3.1em 0 2.1em}
+.lead p{max-width:38em}
+.log{padding:26px 0 30px;display:grid;grid-template-columns:144px minmax(0,1fr);gap:24px;border-top:1px solid var(--rule)}
+.log .number{font:600 28px/1.25 ui-monospace,monospace;letter-spacing:-.03em}
+.log time{display:block;margin-top:6px;color:var(--soft);font-size:13px}
+.log h2{font-size:23px;margin-bottom:9px;line-height:1.5}
+.log p+p{margin-top:9px}
+.log .links{font-size:14px;color:var(--rust);margin:16px 0 0;line-height:1.9;gap:8px 20px}
+.log .links a{display:block;text-decoration-thickness:1px}
+.log .links a:hover{color:var(--ink)}
+.current .number{color:var(--rust)}
+.chronicle aside{padding:21px 0;border-top:1px solid var(--ink);font-size:14px}
+.chronicle aside p+p{margin-top:9px}
+.chronicle h1{margin-bottom:15px}
+@media(max-width:620px){
+ .chronicle .lead{padding:30px 0 22px}
+ .log{grid-template-columns:1fr;gap:12px;padding:20px 0 23px}
+ .log .number{font-size:20px}
+ .log h2{font-size:21px;margin:0 0 7px}
+ .log time{float:right;margin-top:1px}
+ .log .links{gap:7px 14px}
+}
