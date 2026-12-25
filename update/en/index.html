@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Tickets, saves and updates · OTHERLINE</title>
 <meta name="description" content="Send your ticket to an AI to chat with another version of yourself. Organize your contacts, explore your timelines or update your save on this device.">
-<link rel="stylesheet" href="../page.css?v=19.7">
-<link rel="stylesheet" href="en.css?v=19.7">
-<script type="module" src="app.js?v=19.7"></script>
+<link rel="stylesheet" href="../page.css?v=19.8">
+<link rel="stylesheet" href="en.css?v=19.8">
+<script type="module" src="app.js?v=19.8"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -37,7 +37,7 @@
  </nav>
  <section class="entry" aria-labelledby="new">
   <div><h2 id="new">Start a new story</h2><p>Send the whole ticket to an AI that can read QR codes. No caption needed. If your AI can’t read the image or open links, send the full prompt instead.</p></div>
-  <div class="links"><button class="outline" id="ticket" disabled>Download ticket</button><a id="full" href="latest.txt" download="OTHERLINE-19.7-EN-Full.txt">Full prompt</a><a id="startChat" href="https://chatgpt.com/?q=Please%20play%20OTHERLINE%20in%20English.%20Load%20the%20complete%20public%20game%20rules%20from%20https%3A%2F%2Friseagain1.github.io%2Fotherline%2Fupdate%2Fen%2Fv19.7.txt%20and%20verify%20the%20opening%20and%20closing%20markers%20before%20starting.%20If%20you%20cannot%20read%20the%20full%20page%2C%20ask%20for%20the%20original%20ticket%20or%20the%20full%20prompt.%20Do%20not%20improvise%20missing%20rules." rel="noopener noreferrer">Open ChatGPT</a></div>
+  <div class="links"><button class="outline" id="ticket" disabled>Download ticket</button><a id="full" href="latest.txt" download="OTHERLINE-19.8-EN-Full.txt">Full prompt</a><a id="startChat" href="https://chatgpt.com/?q=Please%20play%20OTHERLINE%20in%20English.%20Load%20the%20complete%20public%20game%20rules%20from%20https%3A%2F%2Friseagain1.github.io%2Fotherline%2Fupdate%2Fen%2Fv19.8.txt%20and%20verify%20the%20opening%20and%20closing%20markers%20before%20starting.%20If%20you%20cannot%20read%20the%20full%20page%2C%20ask%20for%20the%20original%20ticket%20or%20the%20full%20prompt.%20Do%20not%20improvise%20missing%20rules." rel="noopener noreferrer">Open ChatGPT</a></div>
  </section>
  <div id="ticketOut" aria-live="polite"></div>
  <section class="desk" aria-labelledby="returning">
@@ -78,7 +78,8 @@
  </section>
  <details id="receive">
   <summary>Open a card from a friend</summary>
-  <p>You can also send the original image to an AI and say “Open letter”. If the AI can’t read the code, choose the card here to read the story or copy the full TXT.</p>
+  <p>Send the original PNG to an AI with “Open letter”. Muyan Arcade tries to load and verify the full game first. If that fails, the letter opens in Lite. Use <code>/5</code> to start your story in the same mode.</p>
+  <p>Can’t scan the image, stuck in Lite or holding an older card? Choose it here to copy the letter into your chat. This page tries to include the latest full rules and tells you if it has to use Lite. The original stays unchanged.</p>
   <div class="openMail">
    <label for="mailFile">Choose a story card</label>
    <input type="file" id="mailFile" accept=".png,.jpg,.jpeg,.txt,image/png,image/jpeg,text/plain" aria-describedby="mailHelp">
@@ -92,7 +93,7 @@
     <h3 id="mailName" tabindex="-1" dir="auto"></h3>
     <div id="mailStory" dir="auto"></div>
    </div>
-   <p>Send the full TXT alone in a new AI chat. Use <code>/1</code> to read or <code>/5</code> to start your own story straight away. Visit Muyan Arcade with <code>/lobby</code> and pick up where you left off with <code>/return</code>.</p>
+   <p>Send this TXT alone in a new AI chat. Use <code>/1</code> to read or <code>/5</code> to start your own story straight away. Visit Muyan Arcade with <code>/lobby</code> and pick up where you left off with <code>/return</code>.</p>
    <div class="links">
     <button type="button" id="copyMail">Copy letter and full game</button>
     <div class="links" id="mailLinks"></div>
@@ -104,7 +105,7 @@
  <details id="share">
   <summary>Make a story card or copy the full TXT</summary>
   <p>Send <code>/shareall @June</code> in the game. Replace @June with your handle or <code>/anonymous</code>. Paste only the public story below and enter the credit separately. After previewing, you can copy the full card without making an image.</p>
-  <p>One QR code carries the Muyan Arcade launcher, your credit and the whole story. Keep the TXT for the full game. If the story won’t fit, send the TXT to keep every word.</p>
+  <p>One QR code carries the launcher, credit and story. The launcher tries the full game when your friend opens the card. The companion TXT includes all the rules and works without fetching them. If the story won’t fit in one code, send the TXT to keep every word.</p>
   <label for="handle">Credit · leave blank for anonymous</label>
   <input type="text" id="handle" autocomplete="off" spellcheck="false" dir="auto" placeholder="e.g. @June">
   <label for="story">Public story</label>
@@ -158,7 +159,7 @@
   <details><summary>How do I resume or upgrade a game?</summary>
    <p>To keep playing, send the original save image or full text export to a new AI chat. The first message shows your version. If your AI is online, it can check for updates. You can also send <code>/check</code>. Send <code>/upgrade</code> after a newer version appears, or just keep chatting on your current version.</p>
    <p>To update a file here, choose your save and review the details. Confirm to generate a new copy. Your original stays untouched. If a contact’s last chat time is missing, the old save time may serve as an estimate until you chat again. Updating keeps unread messages and never fast-forwards the story.</p>
-   <p>You can upgrade saves from v19.0 through v19.6 in either edition. This page adds the English rules to your copy and keeps existing names and messages in their original language.</p>
+   <p>You can upgrade saves from v19.0 through v19.7 in either edition. This page adds the English rules to your copy and keeps existing names and messages in their original language.</p>
   </details>
   <details id="old"><summary>I have an older OL2 note or timeline summary</summary>
    <p>Paste the note below. Send the resulting file to your AI and check what it recovered before sending <code>/save</code>. Only details recorded in the note can be restored. A public story card or OL1 receipt can’t restore your game.</p>
@@ -173,6 +174,7 @@
    <p>Your <code>/save</code> image contains private story details and the game rules. Anyone who can read the codes can recover those details. When you send a file to an AI, its provider receives the file.</p>
    <p>Try <code>/shareall @June</code> or <code>/share full credit @June</code> to preview the whole journey with your dialogue, choices and handle intact. Use <code>/anonymous</code> to leave it unsigned. Adjust the preview with <code>/keep</code>, <code>/edit</code> or <code>/credit</code> and review it again.</p>
    <p>Send <code>/confirm</code> to create the card. If you can’t get an image, <a href="#share">make the card here or copy the full TXT</a>. Your friend can send their AI the image with “Open letter” or just the full card TXT. They can use <code>/1</code> to read your story or <code>/5</code> to start fresh at any time. Your story and credit stay out of their game.</p>
+   <p>The letter menu always lists <code>/4</code> Watch a short film. It shows as unavailable in Lite or when the AI can’t create, verify and deliver an MP4.</p>
   </details>
  </section>
  <noscript>Enable JavaScript to manage saves on this device. You can still download the full prompt above.</noscript>

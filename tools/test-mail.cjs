@@ -35,6 +35,50 @@ for (const lang of ['zh','en']){
   const delimiter=en?'\n【LETTER】\n':'\n【来信】\n'
   const save=en?'\n【SAVE】\n':'\n【私档】\n'
   const make=(alias=handle,text=body)=>letter(rules,publicDraft(alias,text,lang),lang)
+  const hash=require('node:crypto').createHash('sha256').update(rules).digest('hex')
+  test(lang+' open waits for full rules and reuses a verified attachment without a fetch',async()=>{
+    const full=make(), card=mail.compactLetter(full)
+    let current='', count=0
+    const options={lang,hash,readRules:()=>current,loadGame:async()=>{count++;current=rules},
+      loadSnapshot:async()=>{count++;throw Error('offline')}}
+    const attached=await mail.resolveMail(full.replaceAll('\n','\r\n'),options)
+    assert.equal(attached.full,true)
+    assert.equal(attached.packet,full)
+    assert.equal(count,0)
+    const opened=await mail.resolveMail(card,options)
+    assert.deepEqual(opened,attached)
+    assert.equal(count,1)
+    const old=mail.compactLetter(letter(read(lang,'v19.7.txt'),opened.draft,lang))
+    assert.deepEqual(await mail.resolveMail(old,options),opened)
+    assert.equal(count,1)
+  })
+  test(lang+' use the fixed snapshot for damaged or missing rules before falling back',async()=>{
+    const full=make(), card=mail.compactLetter(full)
+    const damaged=rules.slice(0,100)+rules.slice(350)
+    let count=0
+    const options={lang,hash,readRules:()=>damaged,loadGame:async()=>{},
+      loadSnapshot:async(...args)=>{count++;assert.equal(args.length,0);return rules}}
+    const result=await mail.resolveMail(full.replace(rules,damaged),options)
+    assert.equal(count,1)
+    assert.equal(result.packet,full)
+    assert.equal(result.full,true)
+    for(const invalid of [damaged,rules.slice(0,100),read(lang,'v19.7.txt'),'']){
+      const lite=await mail.resolveMail(card.replace('/4 ','/9 '),{...options,loadSnapshot:async()=>invalid})
+      assert.equal(lite.full,false)
+      assert.equal(lite.packet,card)
+    }
+    await assert.rejects(mail.resolveMail(rules+save+'{}',options))
+    assert.equal(count,1)
+  })
+  test(lang+' offline preserves the letter and the entire menu in the built-in launcher',async()=>{
+    const card=mail.compactLetter(make())
+    const offline=async()=>{throw Error('offline')}
+    const result=await mail.resolveMail(card,{lang,hash,readRules:()=>'',loadGame:offline,loadSnapshot:offline})
+    assert.equal(result.full,false)
+    assert.equal(result.packet,card)
+    assert.deepEqual(Array.from(result.packet.matchAll(/^\/([1-5]) /gm),m=>m[1]).slice(0,5),['1','2','3','4','5'])
+    assert(result.packet.includes(en?'Currently unavailable':'当前暂不可用'))
+  })
   for (const alias of [handle,'']){
     test(lang+' full letter to one verified MA1 PNG and back · '+(alias?'signed with quote':'anonymous'),pixels,async()=>{
       const original=make(alias)

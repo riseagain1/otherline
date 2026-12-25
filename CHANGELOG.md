@@ -4,6 +4,17 @@
 
 以下按版本倒序列出可核实的公开规则。固定版本文件保留当时的全文。升级存档时请从更新中心或旧对话进入，直接打开规则会开始新局。
 
+## v19.8 · 拆信时优先加载完整版 · 2026-12-25
+
+[拆信](https://riseagain1.github.io/otherline/update/#receive) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share) · [中文全文](https://riseagain1.github.io/otherline/update/v19.8.txt) · [Open a card](https://riseagain1.github.io/otherline/update/en/#receive) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share) · [English rules](https://riseagain1.github.io/otherline/update/en/v19.8.txt)
+
+- 新版单码分享卡在拆信时由 Muyan Arcade 先载入并核对完整规则，失败才用轻量版。配套 TXT 已含完整版，无需额外下载。
+- 来信菜单一直保留 `/4 看短片`。轻量版或 AI 无法制作、验播和交付 MP4 时，标明暂不可用。
+- 发 `/1` 读原文，`/5` 沿用当前模式开自己的新局。`/大厅` 暂停进厅，`/继续游戏` 原地返回。
+- 旧图不变，拆信页可把旧卡原文与新版完整规则打包成 TXT。私人存档可从 19.0 至 19.7 升级副本。
+
+When you open a new single-code card, Muyan Arcade tries to load and verify the full game first. Lite takes over only if that fails. The companion TXT includes all rules. The reader keeps `/4` Watch a short film visible and marks it unavailable in Lite or when MP4 creation, verification or delivery is unavailable. Use `/1` to read, `/5` to start fresh in the same mode, `/lobby` to pause and `/return` to resume. Reopen older cards on the site for a copy with the current rules. Private saves from v19.0 through v19.7 can be upgraded as copies.
+
 ## v19.7 · 一张分享卡，一封来信 · 2026-12-25
 
 [拆信](https://riseagain1.github.io/otherline/update/#receive) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share) · [中文全文](https://riseagain1.github.io/otherline/update/v19.7.txt) · [Open a card](https://riseagain1.github.io/otherline/update/en/#receive) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share) · [English rules](https://riseagain1.github.io/otherline/update/en/v19.7.txt)

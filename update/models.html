@@ -8,8 +8,8 @@
 <title>选哪个 AI 模型？ · 异时来电 OTHERLINE</title>
 <meta name="description" content="用手边的 AI 开始文字游戏，按产品查看模型按钮和实测记录。了解怎样读图、恢复存档、接通语音和分享故事。">
 <link rel="alternate" hreflang="en" href="en/models.html">
-<link rel="stylesheet" href="page.css?v=19.7">
-<link rel="stylesheet" href="models.css?v=19.7">
+<link rel="stylesheet" href="page.css?v=19.8">
+<link rel="stylesheet" href="models.css?v=19.8">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -31,7 +31,7 @@
    <circle cx="124" cy="94" r="2.4" fill="currentColor"/>
   </svg>
   <p>新局先把完整 TXT 单独发到 AI 新对话，不能上传就粘贴全文。已有订阅、想同时聊几条人生，首选 <b>ChatGPT 的 GPT-6.2 Sol</b>。</p>
-  <div class="links"><a class="action" href="latest.txt" download="OTHERLINE-19.7-Full.txt">下载新局 TXT ↓</a><a href="https://github.com/riseagain1/otherline/blob/main/editions/zh/v19.7.txt">GitHub 备用全文</a><a href="#recover">我有存档或分享卡</a></div>
+  <div class="links"><a class="action" href="latest.txt" download="OTHERLINE-19.8-Full.txt">下载新局 TXT ↓</a><a href="https://github.com/riseagain1/otherline/blob/main/editions/zh/v19.8.txt">GitHub 备用全文</a><a href="#recover">我有存档或分享卡</a></div>
  </section>
  <section id="choose" class="desk">
   <div class="line"><h2>我用哪个 AI？</h2><a href="#tests">所列型号未实测</a></div>
@@ -91,8 +91,8 @@
   </details>
   <details><summary>公开分享卡与视频</summary>
    <p>发 <code>/分享</code>，核对署名和正文后单发 <code>/确认制作</code>。AI 无法制图时，只把公开定稿粘贴到<a href="./#share">本机制卡页</a>，预览后可制图或复制完整分享卡 TXT。别粘贴私档。</p>
-   <p>分享卡里的 Muyan Arcade 直接打开来信。发 <code>/1</code> 读故事，发 <code>/5</code> 开新局。AI 不用访问游戏站就能读信，取不到完整版时可以先和明年的自己文字聊天。想体验分岔和存档，推荐用配套 TXT。</p>
-   <p><code>/拍短片</code> 还需要能生成、验播并交付 MP4 的工具。没有视频工具就保留文字稿或分享卡。</p>
+   <p>新版分享卡由 Muyan Arcade 在拆信时加载并核对完整版，失败才用轻量版。发 <code>/1</code> 读故事，<code>/5</code> 沿用当前模式开新局。若 AI 无法访问游戏站，把原图带到<a href="./#receive">拆信页</a>，复制自带完整游戏的 TXT。</p>
+   <p>来信菜单始终列出 <code>/4</code> 看短片。轻量版会标明暂不可用。使用完整版时，<code>/4</code> 和 <code>/拍短片</code> 都需要 AI 能生成、验播并交付 MP4。缺少工具时可继续阅读。</p>
   </details>
  </section>
  <section id="tests" class="chapter">
@@ -101,7 +101,7 @@
   <dl class="steps">
    <div><dt class="good">Playable</dt><dd><b>v19.7 · ChatGPT 访客网页 · 中文来信</b>分别粘贴解码后的来信和完整版 TXT，都直接进入阅读菜单。轻量版读出全文，取不到游戏文件时可用 /5 文字开局。完整版经 /大厅 和 /继续游戏 返回来信，再发 /5 直接开局。图片由独立读码工具核对，未测试登录后的直接发图。</dd></div>
    <div><dt class="good">Playable</dt><dd><b>v19.6 · ChatGPT 访客网页 · 中文 TXT</b>三个独立对话中，一局从头玩，两局收到同一封来信。两次都保留了署名。直接发 /5 和先读 /1 再发 /5，都只显示新局开场，没有带入来信情节。另一局完成了跨线传话、三天后重拨和署名预览。未测登录后的图片收发。</dd></div>
-   <div><dt class="pending">Untested</dt><dd><b>v19.7 · 上述具体型号</b>访客页面未标明型号。各型号的选用建议仍待逐一实测。</dd></div>
+   <div><dt class="pending">Untested</dt><dd><b>v19.8 · 上述具体型号</b>访客页面未标明型号。各型号的选用建议仍待逐一实测。</dd></div>
    <div><dt class="good">Playable</dt><dd><b>v19.5 · ChatGPT 访客网页 · 完整 TXT</b>文字可以玩。未验证长期多线、原图往返和语音。</dd></div>
    <div><dt class="limited">Unsupported</dt><dd><b>ChatGPT 访客网页 · PNG 原图</b>此前尝试上传时要求登录。仅指当时未登录的上传入口，登录后的读码能力待测。</dd></div>
   </dl>

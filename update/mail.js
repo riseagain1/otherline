@@ -1,8 +1,9 @@
 // Public mail carries a reader and public data. A recipient always gets a
 // fresh trusted rule set from this installation, never code from an upload.
-import {publicDraft,letter} from './share.js?v=19.7'
-import {decodePacket,mailMatrix,unpackMailCode,readMailBits,findMailCode} from './codec.js?v=19.7'
-import {drawPostcard,POSTCARD} from './postcard.js?v=19.7'
+import {readers} from './readers.js?v=19.8'
+import {publicDraft,letter} from './share.js?v=19.8'
+import {decodePacket,mailMatrix,unpackMailCode,readMailBits,findMailCode} from './codec.js?v=19.8'
+import {drawPostcard,POSTCARD} from './postcard.js?v=19.8'
 
 const start=lang=>lang==='en'?'【Muyan Arcade · 001 · LETTER】':'【Muyan Arcade · 001 · 来信】'
 const sep=lang=>lang==='en'?'\n【LETTER】\n':'\n【来信】\n'
@@ -112,7 +113,35 @@ export async function storyPNG(full,options) {
   return file
 }
 
-export function initMail({lang,readRules,link,release,show,asText}){
+// Check the exact UTF-8 edition, including the body between the two markers.
+export async function verifiedRules(text,hash){
+  const bytes=new TextEncoder().encode(text)
+  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
+  requireMail(Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('')===hash)
+  return text
+}
+
+// Never fetch a URL from a letter. The page supplies the official hash,
+// the in-flight edition check and the fixed, same-origin recovery path.
+export async function resolveMail(raw,{lang,hash,readRules,loadGame,loadSnapshot}){
+  const parsed=readPublicMail(raw), draft=parsed.draft
+  const wrap=(rules,full)=>({draft,full,packet:letter(rules,draft,lang)})
+  if(parsed.lang===lang&&!raw.startsWith(start(lang))){
+    const text=raw.replace(/\r\n?/g,'\n')
+    const attached=text.slice(0,text.indexOf(end(lang)+sep(lang))+end(lang).length)
+    try{return wrap(await verifiedRules(attached,hash),true)}catch{}
+  }
+  try{
+    if(!readRules())await loadGame()
+    const rules=readRules()
+    if(rules)return wrap(await verifiedRules(rules,hash),true)
+  }catch{}
+  try{return wrap(await verifiedRules(await loadSnapshot(),hash),true)}
+  catch{return wrap(readers[lang],false)}
+}
+
+export function initMail(options){
+  const {lang,version,link,release,show,asText}=options
   const $=id=>document.getElementById(id)
   const t=(a,b)=>lang==='en'?b:a
   let serial=0, current=null
@@ -133,18 +162,20 @@ export function initMail({lang,readRules,link,release,show,asText}){
   open()
   // The page language selects the trusted wrapper. The credit and story
   // retain their original spelling. Anonymous credits stay anonymous.
-  function ready(){
-    if(!current)return
-    try{
-      const full=letter(readRules(),current,lang)
-      release('mailLinks')
-      link('mailLinks',asText(full),t('下载完整版来信 TXT','Download full letter TXT'),'Letter.txt',true)
-      copy.disabled=false
-      show('mailStatus',t('已拆信。把完整 TXT 单独发到 AI 新对话。/1 读信，/5 开新局，/大厅 看游戏。','Ready. Send the full TXT alone in a new AI chat. /1 reads, /5 starts fresh, /lobby opens the arcade.'))
-    }catch{
-      copy.disabled=true
-      show('mailStatus',t('原文已在本机打开。暂未取得完整游戏，检查更新后可再复制。','Story opened locally. Check for updates to enable a full game copy.'),true)
-    }
+  function ready(result){
+    current=result
+    const {full,packet}=result
+    release('mailLinks')
+    fallback.hidden=true
+    fallback.value=''
+    show('mailCopyStatus')
+    const label=full?t('下载完整版来信 TXT','Download full letter TXT'):t('下载轻量来信 TXT','Download lightweight letter TXT')
+    link('mailLinks',asText(packet),label,full?'Letter.txt':'Letter-Lite.txt',true)
+    copy.textContent=full?t('复制来信和完整游戏','Copy letter and full game'):t('复制来信和启动器','Copy letter and launcher')
+    copy.disabled=false
+    show('mailStatus',full
+      ? t('已拆信 · 完整版 v'+version+' 已核验。','Opened · Full v'+version+' verified.')
+      : t('已拆信 · 轻量版。未取得可核验的完整版，启动器会在 AI 中重试。','Opened · Lite. The full game could not be verified. The launcher will retry in your AI chat.'))
   }
   pick.onchange=async()=>{
     const file=pick.files?.[0]
@@ -153,13 +184,15 @@ export function initMail({lang,readRules,link,release,show,asText}){
     const n=serial
     show('mailStatus',t('正在本机拆信…','Opening on this device…'))
     try{
-      const {draft}=readPublicMail(await mailFile(file))
+      const raw=await mailFile(file)
       if(n!==serial)return
-      current=draft
+      const result=await resolveMail(raw,options)
+      const {draft}=result
+      if(n!==serial)return
       show('mailName',draft.alias||t('匿名','Anonymous'))
       show('mailStory',draft.body)
       $('mailReview').hidden=false
-      ready()
+      ready(result)
       $('mailName').focus()
     }catch{
       if(n===serial)show('mailStatus',t('未读到完整来信。请选择分享卡原图或配套 TXT，私人存档请用存档入口。','Select an original public story PNG or its full TXT. Use the save tool for private files.'),true)
@@ -168,17 +201,23 @@ export function initMail({lang,readRules,link,release,show,asText}){
   copy.onclick=async()=>{
     if(!current||copy.disabled)return
     const n=serial
-    const packet=letter(readRules(),current,lang)
+    const {packet}=current
     fallback.value='';fallback.hidden=true
     try{
       await navigator.clipboard.writeText(packet)
-      if(n===serial)show('mailCopyStatus',t('已复制。直接粘贴到新的 AI 对话即可。','Copied. Paste into a fresh AI chat.'))
+      if(n===serial&&current?.packet===packet)show('mailCopyStatus',t('已复制。直接粘贴到新的 AI 对话即可。','Copied. Paste into a fresh AI chat.'))
     }catch{
-      if(n!==serial)return
+      if(n!==serial||current?.packet!==packet)return
       fallback.hidden=false;fallback.value=packet
       fallback.focus();fallback.select()
       show('mailCopyStatus',t('请手动复制选中的完整文字。','Copy the selected text manually.'))
     }
   }
-  return ready
+  // A successful manual update can promote a previously opened lite letter.
+  return rules=>{
+    if(current&&!current.full){
+      const {draft}=current
+      ready({draft,full:true,packet:letter(rules,draft,lang)})
+    }
+  }
 }

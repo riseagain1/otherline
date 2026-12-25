@@ -1,15 +1,14 @@
-import {initMail,storyPNG} from './mail.js?v=19.7'
-import {initShare} from './share.js?v=19.7'
-import {manager} from './manager.js?v=19.7'
-import {readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js?v=19.7'
-import {encodePacket,decodePacket} from './codec.js?v=19.7'
-import {drawCard} from './art.js?v=19.7'
+import {initMail,storyPNG,verifiedRules} from './mail.js?v=19.8'
+import {initShare} from './share.js?v=19.8'
+import {manager} from './manager.js?v=19.8'
+import {readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js?v=19.8'
+import {encodePacket,decodePacket} from './codec.js?v=19.8'
+import {drawCard} from './art.js?v=19.8'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='8537d0bb7a06671436b1b5ab81a3732218cde1243560a99a86ec3a614927cf38'
-const utf8=new TextEncoder()
+const hash='df9d8f871206f132d4852cfb66d5b5d234180ed1866d317dcd9109c9fa9b1516'
 const asText=t=>new Blob([t],{type:'text/plain;charset=utf-8'})
 function show(id,text='',error=false){
  const node=$(id)
@@ -74,10 +73,8 @@ async function check(manual){
   if(body.status!=='fulfilled')throw Error('没有取得规则')
   const t=body.value
   if(!t.startsWith('【异时来电'+VERSION+'】\n')){show('version','版本有变，请刷新页面',true);return}
-  const digest=await crypto.subtle.digest('SHA-256',utf8.encode(t))
-  if(Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')!==hash)throw Error('文件不完整')
-  rules=validRules(t)
- mailReady()
+  rules=validRules(await verifiedRules(t,hash))
+  mailReady(rules)
   const confirmed=meta.status==='fulfilled'&&meta.value.trim()==='OTHERLINE '+VERSION
   show('version','V'+VERSION+(confirmed?(manual?' · 已是最新':''):' · 版本未核实'),!confirmed)
   for(const id of ['pick','ticket','convert','previewStory'])$(id).disabled=false
@@ -85,9 +82,13 @@ async function check(manual){
   show('version',rules?'V'+VERSION+' · 检查失败':'暂未取得完整规则，请重试',true)
  }finally{$('check').disabled=false}
 }
-$('check').onclick=()=>check(true)
-const mailReady=initMail({lang:'zh',version:VERSION,readRules:()=>validRules(rules),png,link,release,show,asText})
-check(false)
+let loading
+$('check').onclick=()=>{loading=check(true)}
+const mailReady=initMail({
+ lang:'zh',version:VERSION,hash,readRules:()=>rules,loadGame:()=>loading,
+ loadSnapshot:()=>publicText('v'+VERSION+'.txt'),link,release,show,asText
+})
+loading=check(false)
 async function readFile(file){
  if(file.size>12000000)throw Error('文件太大。请用存档原图或完整导出文本。')
  const bytes=new Uint8Array(await file.arrayBuffer())

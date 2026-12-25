@@ -1,15 +1,14 @@
-import {initMail,storyPNG} from '../mail.js?v=19.7'
-import {initShare} from '../share.js?v=19.7'
-import {manager} from './manager.js?v=19.7'
-import {readSave,upgrade,pack,legacy,validRules,VERSION} from '../world.js?v=19.7'
-import {encodePacket,decodePacket} from '../codec.js?v=19.7'
-import {drawCard} from '../art.js?v=19.7'
+import {initMail,storyPNG,verifiedRules} from '../mail.js?v=19.8'
+import {initShare} from '../share.js?v=19.8'
+import {manager} from './manager.js?v=19.8'
+import {readSave,upgrade,pack,legacy,validRules,VERSION} from '../world.js?v=19.8'
+import {encodePacket,decodePacket} from '../codec.js?v=19.8'
+import {drawCard} from '../art.js?v=19.8'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='8fb10d49dee22081b21f950345e32e7db96a46ba1f76b81c6f095d13cae70609'
-const utf8=new TextEncoder()
+const hash='b8772248cc16d9aa7c8c218b63a4bd593ef85f28f7b75bcd951ff4987a0c06ea'
 const countLabel=(n,noun)=>n+' '+noun+(n===1?'':'s')
 const asText=t=>new Blob([t],{type:'text/plain;charset=utf-8'})
 function show(id,text='',error=false){
@@ -75,10 +74,8 @@ async function check(manual){
   if(body.status!=='fulfilled')throw Error('Rules unavailable.')
   const t=body.value
   if(!t.startsWith('【OTHERLINE '+VERSION+'】\n')){show('version','New version available. Refresh this page.',true);return}
-  const digest=await crypto.subtle.digest('SHA-256',utf8.encode(t))
-  if(Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')!==hash)throw Error('Incomplete rules.')
-  rules=validRules(t)
- mailReady()
+  rules=validRules(await verifiedRules(t,hash))
+  mailReady(rules)
   const confirmed=meta.status==='fulfilled'&&meta.value.trim()==='OTHERLINE '+VERSION
   show('version','v'+VERSION+(confirmed?(manual?' · Up to date':''):' · Unverified'),!confirmed)
   for(const id of ['pick','ticket','convert','previewStory'])$(id).disabled=false
@@ -86,9 +83,13 @@ async function check(manual){
   show('version',rules?'v'+VERSION+' · Check failed':'Couldn’t load the full rules. Try again.',true)
  }finally{$('check').disabled=false}
 }
-$('check').onclick=()=>check(true)
-const mailReady=initMail({lang:'en',version:VERSION,readRules:()=>validRules(rules),png,link,release,show,asText})
-check(false)
+let loading
+$('check').onclick=()=>{loading=check(true)}
+const mailReady=initMail({
+ lang:'en',version:VERSION,hash,readRules:()=>rules,loadGame:()=>loading,
+ loadSnapshot:()=>publicText('v'+VERSION+'.txt'),link,release,show,asText
+})
+loading=check(false)
 async function readFile(file){
  if(file.size>12000000)throw Error('File too large. Choose the original image or full text export.')
  const bytes=new Uint8Array(await file.arrayBuffer())
