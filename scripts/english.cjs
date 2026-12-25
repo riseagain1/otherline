@@ -5,7 +5,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const file = name => path.join(__dirname,'..',name)
 const center='https://riseagain1.github.io/otherline/update/en/'
-const version='19.6'
+const version='19.7'
 const prompt=fs.readFileSync(file('editions/en/v'+version+'.txt'),'utf8')
 if(!prompt.startsWith('【OTHERLINE '+version+'】\n') || !prompt.endsWith('\n【END】')) throw Error('Wrong English release')
 const full=center+'v'+version+'.txt'
@@ -18,7 +18,7 @@ const home=[
  '[Which model should I use?]('+center+'models.html) Try GPT-6 Luna on ChatGPT Free. For multiple timelines, try GPT-6.2 Sol with High if available. These are suggested settings. Send `/models` for help. If the site is unavailable, copy the [complete English file](editions/en/v'+version+'.txt).',
  'Reply normally to keep chatting. Send a command on its own when you want to do something else.',
  '| What you want to do | What to send |\n| --- | --- |\n| See your chats and pick one | `/contacts`, then `/switch 2` |\n| Meet another version of you | `/accept` when invited, or `/skip` to pass |\n| See where things changed | `/timeline` or `/recap 2` |\n| Keep playing in a new chat | `/save` for a private image or `/export` for text |\n| Make a public story with a credit you choose | `/share` |\n| Check for updates | `/check`, then `/upgrade` only if you want the offered version |',
- 'Use `/shareall @June` to preview a full story with your byline. A reader can send `/1` to read or `/5` to start a new game right away. Use `/anonymous` to remove the credit. Review each edit before `/confirm`, or [make the card on your device]('+center+'#share).',
+ 'Use `/shareall @June` to preview a full story with your byline. Send the image to an AI with “Open letter”. One QR opens your story inside Muyan Arcade. Use `/1` to read, `/5` to start fresh, `/lobby` to browse games and `/return` to resume. [Open a card locally]('+center+'#receive) for the full TXT if scanning fails. Use `/anonymous` to remove the credit. Review each edit before `/confirm`, or [make the card on your device]('+center+'#share).',
  'A private save is unencrypted. Keep it to yourself. Use the [update center]('+center+') to organize contacts or move a save between English and Chinese. An older OL2 note can recover only what it recorded.',
  'For an old printed card or the standalone phone game, see the classic edition below.'
 ].join('\n\n')
