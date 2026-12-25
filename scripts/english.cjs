@@ -5,7 +5,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const file = name => path.join(__dirname,'..',name)
 const center='https://riseagain1.github.io/otherline/update/en/'
-const version='19.8'
+const version='19.9'
 const prompt=fs.readFileSync(file('editions/en/v'+version+'.txt'),'utf8')
 if(!prompt.startsWith('【OTHERLINE '+version+'】\n') || !prompt.endsWith('\n【END】')) throw Error('Wrong English release')
 const full=center+'v'+version+'.txt'

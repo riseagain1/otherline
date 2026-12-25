@@ -6,9 +6,9 @@
 
 **同一天，两个一年后的你打来电话。一个去了，一个留下了。**
 
-**[新版主票 · v19.8](https://riseagain1.github.io/otherline/update/)**　·　[本机制卡](https://riseagain1.github.io/otherline/update/#share)　·　[版本记录](https://riseagain1.github.io/otherline/update/history.html)
+**[新版主票 · v19.9](https://riseagain1.github.io/otherline/update/)**　·　[本机制卡](https://riseagain1.github.io/otherline/update/#share)　·　[版本记录](https://riseagain1.github.io/otherline/update/history.html)
 
-**[选哪个模型？](https://riseagain1.github.io/otherline/update/models.html)** 在 ChatGPT 免费版试试默认的 GPT-6 Luna。想同时聊几条时间线，建议选 GPT-6.2 Sol，有 High 档可以试试。游戏里发「/配置」查看建议和实测范围。更新站打不开时，可以复制[中文新局全文](editions/zh/v19.8.txt)。
+**[选哪个模型？](https://riseagain1.github.io/otherline/update/models.html)** 在 ChatGPT 免费版试试默认的 GPT-6 Luna。想同时聊几条时间线，建议选 GPT-6.2 Sol，有 High 档可以试试。游戏里发「/配置」查看建议和实测范围。更新站打不开时，可以复制[中文新局全文](editions/zh/v19.9.txt)。
 
 发「/分享全部 @小满」一次预览完整故事和署名。用「/匿名」去掉署名，或用「/保留」「/删改」调整细节。核对全文后发「/确认制作」。是否转发由你决定。
 
@@ -182,15 +182,15 @@ ChatGPT [接通一年前的我][past]　·　[看番外《三天后》· 49 秒]
 
 ## English
 
-**[Play OTHERLINE in English · v19.8](https://riseagain1.github.io/otherline/update/en/)** · [Full text](PLAY.en.md) · [ChatGPT Voice](LIVE.en.md) · [Updates](https://riseagain1.github.io/otherline/update/en/history.html)
+**[Play OTHERLINE in English · v19.9](https://riseagain1.github.io/otherline/update/en/)** · [Full text](PLAY.en.md) · [ChatGPT Voice](LIVE.en.md) · [Updates](https://riseagain1.github.io/otherline/update/en/history.html)
 
 > **Me next year**  
 > Hey, you there?  
 > I just sent myself a text. Why does it say it got delivered a year ago?
 
-Download the ticket and send the whole image to an AI that can read QR codes. No caption needed. If the image is hard to read, send the [full English prompt](https://riseagain1.github.io/otherline/update/en/v19.8.txt).
+Download the ticket and send the whole image to an AI that can read QR codes. No caption needed. If the image is hard to read, send the [full English prompt](https://riseagain1.github.io/otherline/update/en/v19.9.txt).
 
-[Which model should I use?](https://riseagain1.github.io/otherline/update/en/models.html) Try GPT-6 Luna on ChatGPT Free. For multiple timelines, try GPT-6.2 Sol with High if available. These are suggested settings. Send `/models` for help. If the site is unavailable, copy the [complete English file](editions/en/v19.8.txt).
+[Which model should I use?](https://riseagain1.github.io/otherline/update/en/models.html) Try GPT-6 Luna on ChatGPT Free. For multiple timelines, try GPT-6.2 Sol with High if available. These are suggested settings. Send `/models` for help. If the site is unavailable, copy the [complete English file](editions/en/v19.9.txt).
 
 Reply normally to keep chatting. Send a command on its own when you want to do something else.
 
