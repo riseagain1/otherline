@@ -1,12 +1,13 @@
-import {manager} from './manager.js?v=19.4en1'
-import {readSave,upgrade,pack,legacy,validRules,VERSION} from '../world.js?v=19.4en1'
-import {encodePacket,decodePacket} from '../codec.js'
-import {drawCard} from '../art.js?v=19.4en1'
+import {initShare} from '../share.js?v=19.5'
+import {manager} from './manager.js?v=19.5'
+import {readSave,upgrade,pack,legacy,validRules,VERSION} from '../world.js?v=19.5'
+import {encodePacket,decodePacket} from '../codec.js?v=19.5'
+import {drawCard} from '../art.js?v=19.5'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='4332fb1084f5aac9234f05e36460df72f012057ac72ec53162093e1534617bdd'
+const hash='7c0aaff1f527466c97ff598539e52cd2bb553e81f9960bdf24aa28523836f8c8'
 const utf8=new TextEncoder()
 const countLabel=(n,noun)=>n+' '+noun+(n===1?'':'s')
 const asText=t=>new Blob([t],{type:'text/plain;charset=utf-8'})
@@ -78,7 +79,7 @@ async function check(manual){
   rules=validRules(t)
   const confirmed=meta.status==='fulfilled'&&meta.value.trim()==='OTHERLINE '+VERSION
   show('version','v'+VERSION+(confirmed?(manual?' · Up to date':''):' · Unverified'),!confirmed)
-  for(const id of ['pick','ticket','convert'])$(id).disabled=false
+  for(const id of ['pick','ticket','convert','previewStory'])$(id).disabled=false
  }catch{
   show('version',rules?'v'+VERSION+' · Check failed':'Couldn’t load the full rules. Try again.',true)
  }finally{$('check').disabled=false}
@@ -185,3 +186,5 @@ $('convert').onclick=()=>{
   link('legacy',asText(t),'Download file for review','Legacy.txt',true)
  }catch(e){show('legacy',e.message,true)}
 }
+
+initShare({lang:'en',version:VERSION,readRules:()=>validRules(rules),png,link,release,show,asText})

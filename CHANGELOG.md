@@ -4,6 +4,14 @@
 
 以下按版本倒序列出可核实的公开规则。固定版本文件保留当时的全文。升级存档时请从更新中心或旧对话进入，直接打开规则会开始新局。
 
+## v19.5 · 署名和故事分开选 · 2026-12-25
+
+[中文全文](https://riseagain1.github.io/otherline/update/v19.5.txt) · [English rules](https://riseagain1.github.io/otherline/update/en/v19.5.txt) · [本机制卡](https://riseagain1.github.io/otherline/update/#share) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share)
+
+- 发 `/分享 全部 署名 @小满` 直接预览。默认保留关键对白、选择和后果。可用 `/保留` 指定自己的细节，`/删改` 调整，`/匿名` 去署名。改后看全文，再 `/确认制作`。
+- 更新中心能用公开定稿生成分享卡，不读取私档。图片回读失败时提供完整文本。原有卡带、私档和旧版规则不变。
+- Use `/share full credit @June` to preview your journey. Keep the dialogue and the effects of your choices. Change the credit independently, review the text and confirm before making a card. You choose who gets it.
+
 ## v19.4 · 时间线与分岔邀请 · 2026-12-25
 
 **English edition** · [Play in English](https://riseagain1.github.io/otherline/update/en/) · [Full rules](https://riseagain1.github.io/otherline/update/en/v19.4.txt) · [English release notes](https://riseagain1.github.io/otherline/update/en/history.html) · [Commit history](https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.4.txt)

@@ -28,12 +28,12 @@ function drawGrid(ctx, grid, pos, en) {
   }
 }
 function cleanAlias(value, en=false) {
-  const name = String(value ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,'').trim();
-  if(en)return !name || /^(?:匿名|anonymous|\/anonymous)$/i.test(name)?'Someone':name;
-  return !name || name==='匿名' ? '有人' : name;
+  const name = String(value ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/g,'').trim();
+  if (!name || /^\/?(?:匿名|anonymous)$/i.test(name)) return en?'Someone':'有人';
+  return name;
 }
 export function drawCard(canvas, grids, options={}) {
-  const {kind='save',version='19.4',alias='',count,revision}=options;
+  const {kind='save',version='19.5',alias='',quote='',count,revision}=options;
   const en=options.lang==='en';
   if (!Object.hasOwn(PALETTES,kind) || grids?.length!==4) throw new Error(en?'Four QR codes are required.':'需要四个完整的二维码');
   const [paper,ink,accent,sub,line,trim]=PALETTES[kind];
@@ -72,15 +72,11 @@ export function drawCard(canvas, grids, options={}) {
       text('Private save',69,187,111,ink,740,'left',EN_DISPLAY);
       box(869,148,1056,84,accent);
       text('UNENCRYPTED   /   DO NOT SHARE',1397,190,50,trim,980,'center',EN_SANS);
+    }else if(story && quote){
+      text(cleanAlias(alias,true),69,190,70,accent,450,'left',EN_DISPLAY);
+      text(quote,1925,190,81,ink,1330,'right',EN_DISPLAY);
     }else if(story){
-      const name=cleanAlias(alias,true);
-      let shown='';
-      c.font='700 111px '+EN_DISPLAY;
-      for(const ch of name){
-        if(c.measureText(shown+ch).width>1190 || shown.length>48){shown+='…';break;}
-        shown+=ch;
-      }
-      text(shown,69,190,111,ink,1040,'left',EN_DISPLAY);
+      text(cleanAlias(alias,true),69,190,111,ink,1040,'left',EN_DISPLAY);
       text('left you a story.',1925,190,92,ink,765,'right',EN_DISPLAY);
     }else{
       text('A text from your future self.',69,188,107,ink,1410,'left',EN_DISPLAY);
@@ -104,15 +100,11 @@ export function drawCard(canvas, grids, options={}) {
       text('个人通讯录 · 存档',70,192,104,ink,936,'left',SERIF);
       box(1025,146,900,92,accent);
       text('仅自己留存 · 未加密 · 请勿转发',1475,192,55,trim,850,'center');
+    } else if (story && quote) {
+      text(cleanAlias(alias),70,193,76,accent,450,'left',SERIF);
+      text(quote,1926,193,88,ink,1330,'right',SERIF);
     } else if (story) {
-      const name=cleanAlias(alias);
-      let show='';
-      c.font='700 104px '+SERIF;
-      for (const ch of name) {
-        if (c.measureText(show+ch).width>1400 || show.length>50) { show+='…';break; }
-        show+=ch;
-      }
-      text(show,70,193,104,ink,1025,'left',SERIF);
+      text(cleanAlias(alias),70,193,104,ink,1025,'left',SERIF);
       text('给你留了一段经历',1926,193,85,ink,785,'right',SERIF);
     } else {
       text('明年的你发来一条消息',69,190,108,ink,1295,'left',SERIF);

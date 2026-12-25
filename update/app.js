@@ -1,12 +1,13 @@
-import {manager} from './manager.js?v=19.4en1'
-import {readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js?v=19.4en1'
-import {encodePacket,decodePacket} from './codec.js'
-import {drawCard} from './art.js?v=19.4en1'
+import {initShare} from './share.js?v=19.5'
+import {manager} from './manager.js?v=19.5'
+import {readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js?v=19.5'
+import {encodePacket,decodePacket} from './codec.js?v=19.5'
+import {drawCard} from './art.js?v=19.5'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='480ae91206ca74fdc521f1826e062ba5168cf28468cb960289f46f915459b14c'
+const hash='3d7298e009c605cf5c4ad38afc63fa752d94c70e64738ff894045ba431a2943e'
 const utf8=new TextEncoder()
 const asText=t=>new Blob([t],{type:'text/plain;charset=utf-8'})
 function show(id,text='',error=false){
@@ -77,7 +78,7 @@ async function check(manual){
   rules=validRules(t)
   const confirmed=meta.status==='fulfilled'&&meta.value.trim()==='OTHERLINE '+VERSION
   show('version','V'+VERSION+(confirmed?(manual?' · 已是最新':''):' · 版本未核实'),!confirmed)
-  for(const id of ['pick','ticket','convert'])$(id).disabled=false
+  for(const id of ['pick','ticket','convert','previewStory'])$(id).disabled=false
  }catch{
   show('version',rules?'V'+VERSION+' · 检查失败':'暂未取得完整规则，请重试',true)
  }finally{$('check').disabled=false}
@@ -177,3 +178,5 @@ $('convert').onclick=()=>{
   link('legacy',asText(t),'下载待确认的续玩文本','Legacy.txt',true)
  }catch(e){show('legacy',e.message,true)}
 }
+
+initShare({lang:'zh',version:VERSION,readRules:()=>validRules(rules),png,link,release,show,asText})

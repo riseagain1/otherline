@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Tickets, saves and updates · OTHERLINE</title>
 <meta name="description" content="Send your ticket to an AI to chat with another version of yourself. Organize your contacts, explore your timelines or update your save on this device.">
-<link rel="stylesheet" href="../page.css?v=19.4en1">
-<link rel="stylesheet" href="en.css?v=19.4en1">
-<script type="module" src="app.js?v=19.4en1"></script>
+<link rel="stylesheet" href="../page.css?v=19.5">
+<link rel="stylesheet" href="en.css?v=19.5">
+<script type="module" src="app.js?v=19.5"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -32,7 +32,7 @@
  </section>
  <section class="entry" aria-labelledby="new">
   <div><h2 id="new">Start a new story</h2><p>Send the whole ticket to an AI that can read QR codes. No caption needed. If your AI can’t read the image or open links, send the full prompt instead.</p></div>
-  <div class="links"><button class="outline" id="ticket" disabled>Download ticket</button><a id="full" href="latest.txt" download="OTHERLINE-19.4-EN-Full.txt">Full prompt</a><a id="startChat" href="https://chatgpt.com/?q=Please%20play%20OTHERLINE%20in%20English.%20Load%20the%20complete%20public%20game%20rules%20from%20https%3A%2F%2Friseagain1.github.io%2Fotherline%2Fupdate%2Fen%2Fv19.4.txt%20and%20verify%20the%20opening%20and%20closing%20markers%20before%20starting.%20If%20you%20cannot%20read%20the%20full%20page%2C%20ask%20for%20the%20original%20ticket%20or%20the%20full%20prompt.%20Do%20not%20improvise%20missing%20rules." rel="noopener noreferrer">Open ChatGPT</a></div>
+  <div class="links"><button class="outline" id="ticket" disabled>Download ticket</button><a id="full" href="latest.txt" download="OTHERLINE-19.5-EN-Full.txt">Full prompt</a><a id="startChat" href="https://chatgpt.com/?q=Please%20play%20OTHERLINE%20in%20English.%20Load%20the%20complete%20public%20game%20rules%20from%20https%3A%2F%2Friseagain1.github.io%2Fotherline%2Fupdate%2Fen%2Fv19.5.txt%20and%20verify%20the%20opening%20and%20closing%20markers%20before%20starting.%20If%20you%20cannot%20read%20the%20full%20page%2C%20ask%20for%20the%20original%20ticket%20or%20the%20full%20prompt.%20Do%20not%20improvise%20missing%20rules." rel="noopener noreferrer">Open ChatGPT</a></div>
  </section>
  <div id="ticketOut" aria-live="polite"></div>
  <section class="desk" aria-labelledby="returning">
@@ -71,6 +71,30 @@
    <small class="note"><svg viewBox="0 0 20 22" aria-hidden="true"><rect x="2" y="9" width="16" height="11" rx="2"/><path d="M5 9V6a5 5 0 0 1 10 0v3M10 13v3"/></svg><span>This page processes saves on your device without uploading them. Saves are unencrypted. Keep yours private.</span></small>
   </div>
  </section>
+ <details id="share">
+  <summary>Turn your story into a card</summary>
+  <p>Send /share in the game. Paste just the public story and edit it here. Cards are made on your device. This tool never opens your save or posts your story.</p>
+  <label for="handle">Credit · leave blank for anonymous</label>
+  <input type="text" id="handle" autocomplete="off" spellcheck="false" dir="auto" placeholder="e.g. @June">
+  <label for="story">Public story</label>
+  <textarea id="story" rows="8" spellcheck="false" autocomplete="off" dir="auto"></textarea>
+  <label for="coverQuote">Optional cover line · copy up to 48 characters from the story. Leave blank to hide the plot.</label>
+  <input type="text" id="coverQuote" autocomplete="off" spellcheck="false" dir="auto">
+  <button id="previewStory" class="outline" disabled>Preview story</button>
+  <button class="link" id="clearStory">Clear</button>
+  <div id="shareReview" hidden>
+   <div class="letter">
+    <small>OTHERLINE　/　SHARED BY</small>
+    <h3 id="publicName" tabindex="-1" dir="auto"></h3>
+    <div id="publicQuote" dir="auto"></div>
+    <div id="publicText" dir="auto"></div>
+   </div>
+   <p>Anyone with the card can read this credit and every word above. Anonymous hides the credit only. Check the story itself for names and private details.</p>
+   <button id="makeCard">Confirm and create card</button>
+  </div>
+  <div id="shareStatus" role="status"></div>
+  <div id="shareLinks" class="links"></div>
+ </details>
  <section id="help">
   <h2>How to play</h2>
   <details><summary>How do I switch chats or follow another path?</summary>
@@ -104,7 +128,8 @@
   </details>
   <details><summary>What’s safe to share?</summary>
    <p>Your <code>/save</code> image contains private story details and the game rules. Anyone who can read the codes can recover those details. When you send a file to an AI, its provider receives the file.</p>
-   <p>Use <code>/share</code> for a public story card. Check the preview, remove identifying details and confirm before sharing. A friend can send the card to their AI and choose <code>/5</code> to start their own story.</p>
+   <p>Try <code>/share full credit @June</code> to preview the whole journey with your dialogue, choices and handle intact. Use <code>/anonymous</code> to leave it unsigned. Adjust the preview with <code>/keep</code>, <code>/edit</code> or <code>/credit</code> and review it again.</p>
+   <p>Send <code>/confirm</code> to create the card. You can also <a href="#share">make the card here</a>. You decide who gets it. A friend can send it to their AI and choose <code>/5</code> to start their own story.</p>
   </details>
  </section>
  <noscript>Enable JavaScript to manage saves on this device. You can still download the full prompt above.</noscript>

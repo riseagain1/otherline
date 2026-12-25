@@ -1,0 +1,186 @@
+'use strict'
+// From gh-pages run node --test tools/test-migration.cjs (Node 22+).
+const {test, before} = require('node:test')
+const assert = require('node:assert/strict')
+const {readFileSync} = require('node:fs')
+const path = require('node:path')
+const read = file => readFileSync(path.join(__dirname, '../update', file), 'utf8')
+const current = '19.5'
+const rules = {zh:read('latest.txt'), en:read('en/latest.txt')}
+const stories = {
+  zh:`“别再给我寄那把钥匙了。”明年今天的我发来一张照片，钥匙上还系着我昨天才打的红绳。今晚九点前，我得决定要不要把外婆留下的修表铺交给房东。可在照片里，店门半掩着，玻璃上贴着一张手写的招工启事。
+
+明年今天·守店的我
+她接下了店，每月先交房租，再看自己能剩多少。她说钥匙已经有了三把，每次我妈路过都要配一把给她，怕她又把自己锁在外面。我问她为什么招人。她把手机转过去，柜台后面坐着我妈，正低头穿一条细得几乎看不见的表带。
+
+另一个明年·离开的我
+他把铺子退了，进了城里的钟表厂。第一次发工资那天，他给我妈买了块新表。她戴了两天，就把旧表换回来了。“她说新表太准，抬手看一眼就走，想不起去找谁说两句话。”
+
+今天·我
+我给守店的自己传了这句话，又问我妈，要是店还开着，她最想干什么。她没谈修表。她从抽屉里翻出一副扑克牌，抽出夹在里面的半张旧收据，背面还记着上回的分数。她说，后屋那张桌子够六个人打牌，别急着扔。
+
+三天后重拨·守店的我
+招工启事还在，下面多了一张牌局报名表。第一行是我妈的名字。守店的我说，周三终于能早点关门了。
+
+房东又发来消息，问我九点来不来交钥匙。要是留住那张桌子就够了，我还要不要把整间铺子租下来？`,
+  en:`“Stop mailing me that key.” The photo came from me a year from today. I could see the red thread I’d tied around the key last night. I had until nine to give the landlord the keys to Grandma’s watch shop. In the photo the door was open, with a handwritten HELP WANTED sign in the window.
+
+Next year · Me at the shop
+She’d kept it. Each month she paid the rent first and lived on whatever was left. There were three spare keys now. Mum kept cutting her new ones in case she locked herself out again. I asked why she needed help. She turned the phone around. Mum was behind the counter threading a tiny pin through a watch strap.
+
+Another next year · Me in the city
+He’d given up the lease and taken a job at a watch factory. With his first paycheck he’d bought Mum a new watch. Two days later she was wearing the old one again. “She says the new one keeps perfect time. She checks it and walks right past the place where she used to stop for a chat.”
+
+Today · Me
+I passed that along to the shop. Then I asked Mum what she’d do if we kept the place. “Six people can play cards at that table out back,” she said. “Hang on to it.”
+
+Three days later · Back at the shop
+The sign was still there. Under it was a signup sheet for a card game. Mum was first on the list. The other me could finally close early on Wednesdays.
+
+The landlord wants to know if I’m coming by at nine. If all Mum wants is that table, do I still sign a lease for the whole shop?`
+}
+const world = {}
+let drawCard, encodePacket, decodePacket
+before(async () => {
+  for (const lang of ['zh','en']) {
+    globalThis.document = {documentElement:{lang}}
+    try { world[lang] = await import('../update/world.js?lang='+lang) }
+    finally { delete globalThis.document }
+    assert.equal(world[lang].VERSION,current)
+  }
+  ;({drawCard} = await import('../update/art.js'))
+  ;({encodePacket,decodePacket} = await import('../update/codec.js'))
+})
+
+function save(game) {
+  const lastAt = '2026-11-02T22:30:00+08:00'
+  const line = (id,extra) => ({
+    id, name:'旧称 '+id, last:'Later?', facts:['留了票'], unknown:['去哪儿'],
+    pending:['回电'], unread:[], clock:{year:1,skip:3,lastAt}, ...extra
+  })
+  const lines = [
+    line('a',{pinned:true,branchId:'home',nick:'青岚 ✨',aliases:['a1','a2']}),
+    line('b',{parentId:'a',branchId:'trip',forkLabel:'出发',note:'Lee',archived:true,unread:['One','二']})
+  ]
+  if (game==='19.0') for (const l of lines) {
+    Object.assign(l,l.clock)
+    delete l.clock
+  }
+  return {
+    format:'OTHERLINE', schema:game==='19.0'?1:2, game, id:'session-A', revision:7,
+    savedAt:'2026-11-07T03:28:00Z', active:'a', previous:'b', lines,
+    settings:{memory:'session',mode:'story',hidden:true}, premise:'车站', player:'undecided',
+    open:['Ticket?'], invite:{from:'b',label:'回家'},
+    events:[{id:'e1',from:'player',to:'b',text:'等我',effect:null}],
+    extension:{saved:['原样',0,false]}
+  }
+}
+
+for (const game of ['19.0','19.1','19.2','19.3','19.4','19.5']) {
+  test(game+' saves retain all data when upgraded and rewrapped in either language', () => {
+    const original = save(game)
+    const data = JSON.stringify(original)
+    // No historical 19.0 snapshot exists here. Exercise its wrapper with the full current body.
+    const zh = game==='19.0'?rules.zh.replace('【异时来电'+current+'】','【异时来电19.0】'):game===current?rules.zh:read('v'+game+'.txt')
+    const samples = [data,'\uFEFF'+(zh+'\n【私档】\n'+data).replaceAll('\n','\r\n')]
+    if (game==='19.4') samples.push(read('en/v19.4.txt')+'\n【SAVE】\n'+data)
+    for (const sample of samples) for (const [lang,api] of Object.entries(world)) {
+      const source = api.readSave(sample)
+      const result = api.upgrade(source)
+      assert.deepEqual(source,original)
+      assert.deepEqual(result,save(current))
+      assert.deepEqual(api.upgrade(result),result)
+      const packet = api.pack(rules[lang],result)
+      for (const reader of Object.values(world)) assert.deepEqual(reader.readSave(packet),result)
+    }
+  })
+}
+
+test('missing timestamps use the old save time only after an actual exchange', () => {
+  for (const game of ['19.0','19.4']) {
+    const source = save(game)
+    const [a,b] = source.lines
+    delete (source.schema===1?a:a.clock).lastAt
+    delete (source.schema===1?b:b.clock).lastAt
+    b.last = b.unread.at(-1)
+    const expected = save(current)
+    expected.lines[1].last = b.last
+    expected.lines[0].clock = {year:1,skip:3,lastAt:source.savedAt,estimated:true}
+    expected.lines[1].clock.lastAt = null
+    assert.deepEqual(world.zh.upgrade(source),expected)
+    source.savedAt = null
+    assert.equal(world.en.upgrade(source).lines[0].clock.lastAt,null)
+  }
+})
+
+test('inconsistent versions, unsupported schemas and missing contacts fail closed', () => {
+  const s = save(current)
+  for (const api of Object.values(world)) {
+    assert.throws(()=>api.readSave(rules.en+'\n【SAVE】\n'+JSON.stringify(save('19.4'))))
+    for (const change of [{game:'19.6'},{schema:1},{schema:3},{active:'missing'}])
+      assert.throws(()=>api.upgrade({...s,...change}))
+  }
+})
+
+// Keep real QR pixels and capture every text draw without a browser or native canvas.
+function render(packet, options) {
+  const text = []
+  const pixels = new Uint32Array(2000*2500)
+  const ctx = {
+    save(){},restore(){},translate(){},scale(){},beginPath(){},arc(){},fill(){},stroke(){},strokeRect(){},
+    fillText(t){text.push(t)},
+    measureText(t){return {width:104*Array.from(t).length}},
+    fillRect(x,y,w,h){
+      if (!['#fff','#000000'].includes(this.fillStyle)) return
+      const color = this.fillStyle==='#fff'?0xffffffff:0xff000000
+      for (let i=y;i<y+h;i++) pixels.fill(color,2000*i+x,2000*i+x+w)
+    },
+    getImageData(x,y,width,height){
+      const copy = new Uint32Array(width*height)
+      for (let i=0;i<height;i++) {
+        const start = 2000*(y+i)+x
+        copy.set(pixels.subarray(start,start+width),i*width)
+      }
+      return {width,height,data:new Uint8ClampedArray(copy.buffer)}
+    }
+  }
+  const canvas = drawCard({getContext:()=>ctx},encodePacket(packet),options)
+  return {canvas,text}
+}
+
+for (const lang of ['zh','en']) {
+  const en = lang==='en'
+  const letter = rules[lang]+(en?'\n【LETTER】\n':'\n【来信】\n')
+  const anonymous = en?'Anonymous':'匿名'
+  test(lang+' public QR stories cannot restore a private game, even with a nested save marker', () => {
+    const packet = letter+anonymous+'\n'+(en?'Question?':'问题？')
+    const result = render(packet,{kind:'story',lang,alias:'/'+anonymous})
+    assert.equal(decodePacket(result.canvas),packet)
+    const nested = packet+(en?'\n【SAVE】\n':'\n【私档】\n')+JSON.stringify(save(current))
+    for (const [locale,api] of Object.entries(world)) for (const sample of [packet,nested]) {
+      assert.throws(()=>api.readSave(sample),/公开分享卡|shared story/)
+      assert.throws(()=>api.legacy(rules[locale],sample))
+    }
+    const privatePacket = world[lang].pack(rules[lang],save(current))
+    const image = render(privatePacket,{kind:'save',lang,count:2,revision:7})
+    assert.deepEqual(world[lang].readSave(decodePacket(image.canvas)),save(current))
+    assert(!image.text.includes('青岚 ✨'))
+  })
+
+  test(lang+' story labels honor anonymity and keep complete display names', () => {
+    const story = stories[lang]
+    const bytes = Buffer.byteLength(story)
+    assert(bytes>=1300 && bytes<=1700,lang+' story '+bytes+' bytes')
+    for (const alias of ['/匿名','匿名','/anonymous','Anonymous','', '匿名小熊', '@Anonymous_7 👩🏽‍🚀','AnonymousByTheRiver 🌙','@小满 ✨','河边一起等第三班夜车的咖啡店老板 👩🏽‍🚀']) {
+      const name = !alias || ['匿名','/匿名','Anonymous','/anonymous'].includes(alias)?null:alias
+      const packet = letter+(name??anonymous)+'\n'+story
+      const {text,canvas} = render(packet,{kind:'story',lang,alias})
+      const recovered = decodePacket(canvas)
+      assert.equal(recovered,packet)
+      assert.throws(()=>world[lang].readSave(recovered),/公开分享卡|shared story/)
+      assert(text.includes(name??(en?'Someone':'有人')))
+      if (!name) assert(!text.includes(alias))
+      assert(text.includes((en?'v':'V')+current))
+    }
+  })
+}

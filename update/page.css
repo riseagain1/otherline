@@ -53,7 +53,7 @@ summary:after{content:'＋';position:absolute;right:3px;color:var(--rust)}
 details[open]>summary:after{content:'−'}
 details p{margin-bottom:14px}
 #old[open]{padding-bottom:18px}
-textarea{display:block;padding:12px;resize:vertical;font:inherit;color:var(--ink);width:100%;background:#fffaf1;border:1px solid var(--rule);border-radius:4px;margin:8px 0 15px}
+#handle,#coverQuote,textarea{display:block;padding:12px;resize:vertical;font:inherit;color:var(--ink);width:100%;background:#fffaf1;border:1px solid var(--rule);border-radius:4px;margin:8px 0 15px}
 #help h2{margin-bottom:15px}
 footer{border-top:3px double var(--rule);padding:22px 0 40px;color:var(--soft)}
 @media(max-width:650px){
@@ -110,3 +110,16 @@ footer{border-top:3px double var(--rule);padding:22px 0 40px;color:var(--soft)}
 
 @media(max-width:480px){html[lang="zh-Hans"] .brand span{display:none}html[lang="zh-Hans"] .bar nav{gap:13px;font-size:13px}}
 @media(max-width:350px){html[lang="zh-Hans"] .bar nav{gap:8px;font-size:12px}}
+
+#share{margin-top:32px;border-bottom:1px solid var(--rule);scroll-margin-top:22px}
+#share[open]{padding-bottom:20px}
+#share label{font-weight:600}
+#publicQuote:not(:empty){font-weight:600;color:var(--rust);margin-bottom:14px}
+#coverQuote{resize:none}
+#handle{max-width:30rem;resize:none}
+#share .letter{margin:24px 0 16px;border-left:3px solid var(--rust);padding:18px 22px;background:#fffaf1;overflow-wrap:anywhere}
+#share .letter small{color:var(--rust);letter-spacing:.08em}
+#share .letter h3{margin:3px 0 16px}
+#publicText{white-space:pre-wrap;line-height:1.8}
+#shareStatus:not(:empty){margin-top:14px}
+#shareLinks:empty{display:none}
