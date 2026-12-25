@@ -1,5 +1,7 @@
 // An update never advances a character or reads messages.
-export const VERSION='19.5'
+export const VERSION='19.6'
+// Only these early schema-2 releases and 19.0 allowed an omitted lastAt.
+const earlySchema2=['19.1','19.2','19.3','19.4']
 // A shared state model. The selected page sets the outgoing wrapper and UI only.
 // Never translate a player's text, stored identifiers, facts or event log.
 const english=globalThis.document?.documentElement?.lang?.split('-')[0]==='en'
@@ -76,7 +78,8 @@ function timeline(s){
 function inspect(s){
  safe(s)
  must(obj(s)&&s.format==='OTHERLINE',local('需要《异时来电》的私人存档。',"Select an OTHERLINE private save."))
- must((s.schema===1&&s.game==='19.0')||(s.schema===2&&['19.1','19.2','19.3','19.4',VERSION].includes(s.game)),local('版本未知或与格式不符。请保留原件并检查更新。',"Unknown version or format. Keep the original and check for updates."))
+ must((s.schema===1&&s.game==='19.0')||(s.schema===2&&[...earlySchema2,'19.5',VERSION].includes(s.game)),local('版本未知或与格式不符。请保留原件并检查更新。',"Unknown version or format. Keep the original and check for updates."))
+ const allowMissingTime=s.schema===1||earlySchema2.includes(s.game)
  must(str(s.id)&&integer(s.revision)&&s.revision>0&&timestamp(s.savedAt))
  must(obj(s.settings)&&['session','available'].includes(s.settings.memory)&&['story','free'].includes(s.settings.mode)&&typeof s.settings.hidden==='boolean')
  must(note(s.premise)&&note(s.player)&&list(s.open))
@@ -92,7 +95,7 @@ function inspect(s){
   must(s.schema===1?!own(l,'clock'):!['year','skip','lastAt'].some(k=>own(l,k)),local('时间记录冲突，原件未修改。',"Conflicting clocks. Your original is untouched."))
   const c=s.schema===1?l:l.clock
   must(obj(c)&&(integer(c.year)||c.year===null)&&(c.skip===null||integer(c.skip)&&c.skip>=0),local('时间记录缺失或不合法。',"A clock is missing or invalid."))
-  must(timestamp(c.lastAt)||(!own(c,'lastAt')&&s.game!==VERSION),local('最后交谈时间不合法。',"Invalid time of last contact."))
+  must(timestamp(c.lastAt)||(!own(c,'lastAt')&&allowMissingTime),local('最后交谈时间不合法。',"Invalid time of last contact."))
   if(s.schema===2&&own(c,'estimated'))must(typeof c.estimated==='boolean'&&(!c.estimated||str(c.lastAt)),local('时间估计标记不合法。',"Invalid estimated time."))
   must(note(l.last)&&['facts','unknown','pending','unread'].every(k=>list(l[k])))
  }

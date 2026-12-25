@@ -4,6 +4,18 @@
 
 以下按版本倒序列出可核实的公开规则。固定版本文件保留当时的全文。升级存档时请从更新中心或旧对话进入，直接打开规则会开始新局。
 
+## v19.6 · 读完别人的故事，从头开始自己的 · 2026-12-25
+
+[中文全文](https://riseagain1.github.io/otherline/update/v19.6.txt) · [English rules](https://riseagain1.github.io/otherline/update/en/v19.6.txt) · [选哪个模型？](https://riseagain1.github.io/otherline/update/models.html) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)
+
+- 读来信时随时发 `/5`，在同一对话里开新局。来信中的人物、选择、信物和署名都留在原故事里。开场问完就等你回答，不再带出规则。
+- `/传话 2 留着钥匙` 只发给 2 号。发 `/切换 2` 后由收信人说出结果。整局分享保留信物上的字、实际收信人和重拨时听到的消息。
+- 发 `/分享全部 @小满` 一步预览署名稿，核对后再确认。拿不到图片时可[本机制卡或复制完整 TXT](https://riseagain1.github.io/otherline/update/#share)。文本包含规则、署名和原稿。兼容 19.0 至 19.5 的私人存档。
+
+Send `/5` while reading a friend’s story to start fresh in the same chat. Their characters, keepsakes, choices and credit stay behind. The opening stops at the question without reciting the rules.
+
+`/relay 2 Keep the key` goes only to contact 2. Use `/switch 2` to hear the result from that contact. Try `/shareall @June` for a one-step preview with your credit, the inscription on the keepsake, the recipient and the news from your next call. If the image fails, [make a card or copy the full TXT](https://riseagain1.github.io/otherline/update/en/#share) on your device. It includes the rules, credit and story. Private saves from v19.0 through v19.5 can still be upgraded.
+
 ## v19.5 · 署名和故事分开选 · 2026-12-25
 
 [中文全文](https://riseagain1.github.io/otherline/update/v19.5.txt) · [English rules](https://riseagain1.github.io/otherline/update/en/v19.5.txt) · [本机制卡](https://riseagain1.github.io/otherline/update/#share) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share)

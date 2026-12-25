@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Choosing an AI model · OTHERLINE</title>
+<meta name="description" content="Pick a chat model for OTHERLINE, check test results and see how to resume from a save, read a ticket, take a voice call or share a story.">
+<link rel="alternate" hreflang="zh-Hans" href="../models.html">
+<link rel="stylesheet" href="../page.css?v=19.6">
+<link rel="stylesheet" href="en.css?v=19.6">
+<link rel="stylesheet" href="../models.css?v=19.6">
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="brand" href="./" aria-label="OTHERLINE home"><svg viewBox="0 0 56 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M11 4a25 25 0 0 0 0 36M17 10a17 17 0 0 0 0 24M22 16a9 9 0 0 0 0 12M45 4a25 25 0 0 1 0 36M39 10a17 17 0 0 1 0 24M34 16a9 9 0 0 1 0 12"/></g><circle cx="28" cy="22" r="3.5" fill="currentColor"/></svg><span>OTHERLINE</span></a>
+ <nav aria-label="Main"><a href="./">Saves</a><a href="#tests">Tests</a><a href="../models.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></nav>
+</div></header>
+<main class="wrap guide">
+ <section class="lead">
+  <div class="label">Time Exchange　/　Model guide</div>
+  <h1>Start free.<br>Pick your AI<span>.</span></h1>
+  <svg class="dial" viewBox="0 0 248 188" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+   <path d="M3 75h51M12 84h40M22 93h35M7 102h52M22 111h35M193 75h34M187 84h50M190 93h34M192 102h52M193 111h34"/>
+   <circle cx="124" cy="94" r="85" stroke-width="2.7" fill="var(--paper)"/><circle cx="124" cy="94" r="79"/>
+   <circle cx="124" cy="94" r="73" stroke-dasharray="1 6.17" stroke-width="3.5"/>
+   <circle cx="124" cy="94" r="66"/><circle cx="124" cy="94" r="32"/><circle cx="124" cy="94" r="27" stroke-width="2.5"/>
+   <g stroke-width="2.1"><circle cx="172.3" cy="85.5" r="9.5"/><circle cx="161.5" cy="62.5" r="9.5"/><circle cx="140.8" cy="48.0" r="9.5"/><circle cx="115.5" cy="45.7" r="9.5"/><circle cx="92.5" cy="56.5" r="9.5"/><circle cx="78.0" cy="77.2" r="9.5"/><circle cx="75.7" cy="102.5" r="9.5"/><circle cx="86.5" cy="125.5" r="9.5"/><circle cx="107.2" cy="140.0" r="9.5"/><circle cx="132.5" cy="142.3" r="9.5"/></g>
+   <path d="M194 126l-26-18c-4-2-7 2-5 5l12 19 19 5Z" fill="currentColor"/>
+   <path d="M109 85a13 13 0 0 0 0 18m6-15a9 9 0 0 0 0 12m24-15a13 13 0 0 1 0 18m-6-15a9 9 0 0 1 0 12" stroke-width="2.8"/>
+   <circle cx="124" cy="94" r="2.4" fill="currentColor"/>
+  </svg>
+  <p>Send the full TXT in a fresh chat or paste the entire text. Already subscribed and following several timelines? Try <b>GPT-6.2 Sol in ChatGPT</b> first.</p>
+  <div class="links"><a class="action" href="latest.txt" download="OTHERLINE-19.6-EN-Full.txt">New story TXT ↓</a><a href="https://github.com/riseagain1/otherline/blob/main/editions/en/v19.6.txt">GitHub backup</a><a href="#recover">I have a save or card</a></div>
+ </section>
+ <section id="choose" class="desk">
+  <div class="line"><h2>Which AI do you use?</h2><a href="#tests">Model tests pending</a></div>
+  <div class="picks">
+   <nav class="services" aria-label="Settings by app"><a href="#chatgpt">ChatGPT</a><a href="#claude">Claude</a><a href="#gemini">Gemini</a><a href="#kimi">Kimi</a><a href="#deepseek">DeepSeek</a></nav>
+   <article class="option" id="chatgpt" tabindex="-1" aria-label="ChatGPT">
+    <h3>GPT-6 Luna <span>Free start</span></h3>
+    <p>On Free or Go, use the default chat. For more thinking time on one message, select <b>Think</b> on the web or <b>+ → Think harder</b> on mobile before sending.</p>
+    <h3>GPT-6.2 Sol <span>First pick for multiple timelines</span></h3>
+    <p>Tap the model or thinking level in the message box, then the name or arrow above the slider. Choose <b>GPT-6.2 Sol</b>. A separate Chat picker may call it <b>GPT-6.2</b>. Try <b>High</b> if available when switching timelines or loading a save.</p>
+    <div class="links"><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT</a><a href="https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI model guide</a></div>
+   </article>
+   <article class="option" id="claude" tabindex="-1" aria-label="Claude">
+    <h3>Claude Sonnet 5.5 <span>Text conversations</span></h3>
+    <p>Tap the model name next to Send and choose <b>Sonnet 5.5</b>. On mobile, tap the message box first. Check <b>More models</b> if needed. You can still try text with your default model.</p>
+    <div class="links"><a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Open Claude</a><a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings" target="_blank" rel="noopener noreferrer">Claude model menu</a><a href="https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-was-removed-from-the-model-selector-and-model-list" target="_blank" rel="noopener noreferrer">Sonnet 5.5 guidance</a></div>
+   </article>
+   <article class="option" id="gemini" tabindex="-1" aria-label="Gemini">
+    <h3>Gemini Helium <span>Text conversations</span></h3>
+    <p>In Chat, tap the model at the bottom of the message box. Pick <b>Helium</b> if available. If it’s locked or missing, stay on <b>Auto</b>. Auto can choose a different model for each message, so Helium isn’t guaranteed.</p>
+    <div class="links"><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Open Gemini</a><a href="https://support.google.com/gemini/answer/18648722?hl=en" target="_blank" rel="noopener noreferrer">Google model guide</a></div>
+   </article>
+   <article class="option" id="kimi" tabindex="-1" aria-label="Kimi">
+    <h3>Kimi K3.2 Flash <span>Everyday chat</span></h3>
+    <p>In the message box, tap the model name and choose <b>K3.2 Flash → Standard</b>. If it’s missing, update the app or try the web. <b>Instant</b> is the basic free chat option.</p>
+    <h3>Kimi K3.1 Pro <span>Multiple timelines</span></h3>
+    <p>To keep track of contacts, forks and unread messages, try <b>K3.1 Pro → High</b>. Both K3 models use shared membership credits.</p>
+    <div class="links"><a href="https://www.kimi.com/" target="_blank" rel="noopener noreferrer">Open Kimi</a><a href="https://www.kimi.com/en/help/others/model-mode-selection" target="_blank" rel="noopener noreferrer">Kimi model guide</a></div>
+   </article>
+   <article class="option" id="deepseek" tabindex="-1" aria-label="DeepSeek">
+    <h3>DeepSeek V4.1 Flash <span>Text conversations</span></h3>
+    <p>Start a new web or app chat and send the full text. Try <b>DeepThink</b> if shown when sorting through several timelines. DeepSeek announced the web and app model update on December 14. You may see no version number or model picker.</p>
+    <div class="links"><a href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer">Open DeepSeek</a><a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener noreferrer">DeepSeek release notes</a><a href="https://deepseek.com/download/" target="_blank" rel="noopener noreferrer">App preview</a></div>
+   </article>
+   <small class="caveat">Menus and tools depend on your account, app and usage limits. No picker? Use the default chat. In the game, send <code>/models</code> on its own for a reminder.</small>
+  </div>
+ </section>
+ <nav class="jump" aria-label="On this page"><a href="#recover">Resume ↓</a><a href="#features">Features ↓</a><a href="#tests">Test results ↓</a></nav>
+ <section class="chapter" id="recover">
+  <h2>Pick up where you left off</h2>
+  <dl class="steps">
+   <div><dt>Unreadable image</dt><dd>Send the original, uncropped PNG alone in a new chat. If that fails, send <b>the full TXT for that exact card</b> or paste all of it. For a shared story, ask the sender for its matching TXT.</dd></div>
+   <div><dt>Returning to a game</dt><dd>Send <code>/export</code> in the original chat and keep the full text including 【SAVE】. Only have the private PNG? <a href="./#pick">Choose your save</a>, upgrade a copy and download the full text. Check your contacts and last exchange in the new chat. Keep the original.</dd></div>
+   <div><dt>Outage or usage limit</dt><dd>Send your latest complete save to a fresh chat with another available AI. No backup? Keep the original chat and export when it’s back. <b>A new story prompt or public card can’t restore your progress.</b> Saves are unencrypted. Only send them to a provider you trust.</dd></div>
+  </dl>
+ </section>
+ <section class="chapter" id="features">
+  <h2>What do the extras need?</h2>
+  <details><summary>Read a PNG or make a save image</summary>
+   <p>The app needs image uploads and a tool such as Python to read all four QR codes, combine them in order and decompress the text. Image recognition alone may miss the codes. For <code>/save</code>, the AI also needs to create, check and attach the PNG. Try <code>/export</code> if tools are missing or the save is too large.</p>
+  </details>
+  <details><summary>Take a voice call</summary>
+   <p>The game simulates calls only in live ChatGPT Voice. Start the game, open Voice in the same chat and say “Operator, connect me.” Say “Back to text” to keep typing. Dictation, typed messages and other assistants stay in text mode.</p>
+  </details>
+  <details><summary>Check for updates</summary>
+   <p>If the AI can reach the update site, send <code>/check</code>. Send <code>/upgrade</code> only after a newer version is offered. If the check fails, keep playing your version or <a href="./">upgrade a copy here</a>. If your device is offline, keep your files and reconnect before using a cloud AI.</p>
+  </details>
+  <details><summary>Share a story card or video</summary>
+   <p>Send <code>/share</code>, review your credit and story, then send <code>/confirm</code> separately. If the AI can’t make an image, paste only the approved public story into the <a href="./#share">local card maker</a>. Preview it, then make the image or copy the full card TXT. Keep saves private.</p>
+   <p><code>/film</code> needs tools that can create, play back and deliver an MP4. If they’re unavailable, keep the text or story card.</p>
+  </details>
+ </section>
+ <section id="tests" class="chapter">
+  <div class="line"><h2>Game test results</h2><time datetime="2026-12-25">2026-12-25</time></div>
+  <p>Provider guides explain the menus. The guest web chat showed no model name. These results apply only to the game version and access method tested.</p>
+  <dl class="steps">
+   <div><dt class="good">Playable</dt><dd><b>v19.6 · ChatGPT guest web chat · Chinese TXT</b>Three separate chats. Two received the same story and preserved its byline. Both /5 directly and /1 followed by /5 opened a clean new game. The third chat tested a relay, a three-day redial and a credited preview. Signed-in image sharing remains untested.</dd></div>
+   <div><dt class="pending">Untested</dt><dd><b>v19.6 · All named models</b>The guest page did not display a model name. Each model recommendation still needs a separate playtest.</dd></div>
+   <div><dt class="good">Playable</dt><dd><b>v19.5 · ChatGPT guest web chat · Full TXT</b>Text play worked. Long games with several timelines, PNG round trips and Voice remain unverified.</dd></div>
+   <div><dt class="limited">Unsupported</dt><dd><b>ChatGPT guest web chat · Original PNG</b>An earlier upload attempt required sign-in. This applies only to that signed-out upload. Decoding after sign-in remains untested.</dd></div>
+  </dl>
+  <details><summary>How are results classified?</summary>
+   <dl>
+    <dt>Verified</dt><dd>Repeated checks with the recorded game version, access method and model passed the opening, switching between forks, keeping unread messages and reloading an export. Extras need their own tests.</dd>
+    <dt>Playable</dt><dd>A text game started and continued. The full sequence remains unverified.</dd>
+    <dt>Unsupported</dt><dd>A specific action was blocked on the tested interface, for example by a sign-in requirement.</dd>
+    <dt>Untested</dt><dd>Insufficient evidence for that version and access method.</dd>
+   </dl>
+  </details>
+ </section>
+</main>
+<footer class="wrap"><a href="./">← Tickets and saves</a><a href="history.html">Release notes</a><a href="#choose">Pick a model ↑</a></footer>
+</body>
+</html>

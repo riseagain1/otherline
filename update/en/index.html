@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Tickets, saves and updates · OTHERLINE</title>
 <meta name="description" content="Send your ticket to an AI to chat with another version of yourself. Organize your contacts, explore your timelines or update your save on this device.">
-<link rel="stylesheet" href="../page.css?v=19.5">
-<link rel="stylesheet" href="en.css?v=19.5">
-<script type="module" src="app.js?v=19.5"></script>
+<link rel="stylesheet" href="../page.css?v=19.6">
+<link rel="stylesheet" href="en.css?v=19.6">
+<script type="module" src="app.js?v=19.6"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -22,6 +22,7 @@
    <div class="label">Time Exchange　/　English</div>
    <h1>A message<br>from next year<span>.</span></h1>
    <p>It’s you, one year from today. What would you say back?</p>
+   <a class="modelGuide" href="models.html">Which model should I use? <span aria-hidden="true">→</span></a>
   </div>
   <div class="stamp" aria-hidden="true"><svg viewBox="0 0 320 195"><g fill="none" stroke="currentColor"><g stroke-width="1.6">
    <path d="M18 75H125 Q170 75 197 45T266 15H300M18 86H170Q209 86 234 68T302 50M18 97H300M18 108H180Q217 108 239 129T301 151M18 119H123Q157 119 195 151T300 179"/>
@@ -32,7 +33,7 @@
  </section>
  <section class="entry" aria-labelledby="new">
   <div><h2 id="new">Start a new story</h2><p>Send the whole ticket to an AI that can read QR codes. No caption needed. If your AI can’t read the image or open links, send the full prompt instead.</p></div>
-  <div class="links"><button class="outline" id="ticket" disabled>Download ticket</button><a id="full" href="latest.txt" download="OTHERLINE-19.5-EN-Full.txt">Full prompt</a><a id="startChat" href="https://chatgpt.com/?q=Please%20play%20OTHERLINE%20in%20English.%20Load%20the%20complete%20public%20game%20rules%20from%20https%3A%2F%2Friseagain1.github.io%2Fotherline%2Fupdate%2Fen%2Fv19.5.txt%20and%20verify%20the%20opening%20and%20closing%20markers%20before%20starting.%20If%20you%20cannot%20read%20the%20full%20page%2C%20ask%20for%20the%20original%20ticket%20or%20the%20full%20prompt.%20Do%20not%20improvise%20missing%20rules." rel="noopener noreferrer">Open ChatGPT</a></div>
+  <div class="links"><button class="outline" id="ticket" disabled>Download ticket</button><a id="full" href="latest.txt" download="OTHERLINE-19.6-EN-Full.txt">Full prompt</a><a id="startChat" href="https://chatgpt.com/?q=Please%20play%20OTHERLINE%20in%20English.%20Load%20the%20complete%20public%20game%20rules%20from%20https%3A%2F%2Friseagain1.github.io%2Fotherline%2Fupdate%2Fen%2Fv19.6.txt%20and%20verify%20the%20opening%20and%20closing%20markers%20before%20starting.%20If%20you%20cannot%20read%20the%20full%20page%2C%20ask%20for%20the%20original%20ticket%20or%20the%20full%20prompt.%20Do%20not%20improvise%20missing%20rules." rel="noopener noreferrer">Open ChatGPT</a></div>
  </section>
  <div id="ticketOut" aria-live="polite"></div>
  <section class="desk" aria-labelledby="returning">
@@ -72,8 +73,9 @@
   </div>
  </section>
  <details id="share">
-  <summary>Turn your story into a card</summary>
-  <p>Send /share in the game. Paste just the public story and edit it here. Cards are made on your device. This tool never opens your save or posts your story.</p>
+  <summary>Make a story card or copy the full TXT</summary>
+  <p>Send <code>/shareall @June</code> in the game. Replace @June with your handle or <code>/anonymous</code>. Paste only the public story below and enter the credit separately. After previewing, you can copy the full card without making an image.</p>
+  <p>This editor works on your device. It never opens your save, uploads your story or sends it to anyone.</p>
   <label for="handle">Credit · leave blank for anonymous</label>
   <input type="text" id="handle" autocomplete="off" spellcheck="false" dir="auto" placeholder="e.g. @June">
   <label for="story">Public story</label>
@@ -89,8 +91,18 @@
     <div id="publicQuote" dir="auto"></div>
     <div id="publicText" dir="auto"></div>
    </div>
-   <p>Anyone with the card can read this credit and every word above. Anonymous hides the credit only. Check the story itself for names and private details.</p>
-   <button id="makeCard">Confirm and create card</button>
+   <p>The card includes the game rules, this credit and every word above. Anonymous hides the credit only. Check the story itself for names and private details. The cover line appears only on the image.</p>
+   <div class="links">
+    <button type="button" id="copyCard">Copy full card TXT</button>
+    <button type="button" class="outline" id="makeCard">Create PNG and TXT</button>
+   </div>
+   <div id="copyStatus" role="status"></div>
+   <div id="copyFallback" hidden>
+    <label for="cardText">Full card for manual copying</label>
+    <p>Choose “Select all”, then “Copy”. On a phone, you can also press and hold the text below, choose “Select all”, then “Copy”.</p>
+    <button type="button" id="selectCard" class="outline">Select all</button>
+    <textarea id="cardText" rows="5" readonly spellcheck="false" autocomplete="off"></textarea>
+   </div>
   </div>
   <div id="shareStatus" role="status"></div>
   <div id="shareLinks" class="links"></div>
@@ -99,6 +111,7 @@
   <h2>How to play</h2>
   <details><summary>How do I switch chats or follow another path?</summary>
    <p>Type normally to talk to the current version of you. Send each command as a separate message. Try <code>/contacts</code> to see recent chats, <code>/switch 2</code> to open contact 2, or <code>/back</code> to return. Numbers stay the same even when the list moves.</p>
+   <p>Send <code>/relay 2 Keep the key</code> to get a message to contact 2 without leaving the current chat. Only contact 2 receives it. Use <code>/switch 2</code> to read the result.</p>
    <p>Give the current contact a nickname with <code>/name Sam</code>. Use <code>/name -</code> to remove it. Old names still work for switching.</p>
    <p>When a new path appears, send <code>/accept</code> to meet that version of you or <code>/skip</code> to decline. Keep chatting to leave the invitation open. You can also try <code>/fork What if I’d missed the ferry?</code></p>
    <p>Send <code>/free</code> to pause the plot, <code>/resume</code> to pick it up again, or <code>/help</code> for more commands.</p>
@@ -116,7 +129,7 @@
   <details><summary>How do I resume or upgrade a game?</summary>
    <p>To keep playing, send the original save image or full text export to a new AI chat. The first message shows your version. If your AI is online, it can check for updates. You can also send <code>/check</code>. Send <code>/upgrade</code> after a newer version appears, or just keep chatting on your current version.</p>
    <p>To update a file here, choose your save and review the details. Confirm to generate a new copy. Your original stays untouched. If a contact’s last chat time is missing, the old save time may serve as an estimate until you chat again. Updating keeps unread messages and never fast-forwards the story.</p>
-   <p>Compatible English and Chinese saves work in either edition. This page adds the English rules to your copy and keeps existing names and messages in their original language.</p>
+   <p>You can upgrade saves from v19.0 through v19.5 in either edition. This page adds the English rules to your copy and keeps existing names and messages in their original language.</p>
   </details>
   <details id="old"><summary>I have an older OL2 note or timeline summary</summary>
    <p>Paste the note below. Send the resulting file to your AI and check what it recovered before sending <code>/save</code>. Only details recorded in the note can be restored. A public story card or OL1 receipt can’t restore your game.</p>
@@ -124,12 +137,13 @@
    <button id="convert" disabled>Download text file</button> <button class="link" id="wipe">Clear note</button><div id="legacy" aria-live="polite"></div>
   </details>
   <details><summary>What if the AI can’t read my image?</summary>
-   <p>Try the original, uncropped image. For a new story, you can send the full prompt instead. For a saved game, choose the original save above, create a copy, then download the full text file. If a long game outgrows one image, the text file keeps every timeline.</p>
+   <p>Try the original, uncropped image. For help choosing a model, send <code>/models</code> in the game or <a href="models.html">open the setup guide</a>.</p>
+   <p>For a new story, send the full prompt. For a saved game, choose the original save above, create a copy, then download the full text file. If a long game outgrows one image, the text file keeps every timeline. To read a friend’s story, ask for the full card TXT.</p>
   </details>
   <details><summary>What’s safe to share?</summary>
    <p>Your <code>/save</code> image contains private story details and the game rules. Anyone who can read the codes can recover those details. When you send a file to an AI, its provider receives the file.</p>
-   <p>Try <code>/share full credit @June</code> to preview the whole journey with your dialogue, choices and handle intact. Use <code>/anonymous</code> to leave it unsigned. Adjust the preview with <code>/keep</code>, <code>/edit</code> or <code>/credit</code> and review it again.</p>
-   <p>Send <code>/confirm</code> to create the card. You can also <a href="#share">make the card here</a>. You decide who gets it. A friend can send it to their AI and choose <code>/5</code> to start their own story.</p>
+   <p>Try <code>/shareall @June</code> or <code>/share full credit @June</code> to preview the whole journey with your dialogue, choices and handle intact. Use <code>/anonymous</code> to leave it unsigned. Adjust the preview with <code>/keep</code>, <code>/edit</code> or <code>/credit</code> and review it again.</p>
+   <p>Send <code>/confirm</code> to create the card. If you can’t get an image, <a href="#share">make the card here or copy the full TXT</a>. A friend can send the image or full text to their AI, choose <code>/1</code> to read your story and then send <code>/5</code> to start fresh. Your story and credit stay out of their game.</p>
   </details>
  </section>
  <noscript>Enable JavaScript to manage saves on this device. You can still download the full prompt above.</noscript>

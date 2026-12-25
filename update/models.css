@@ -1,0 +1,129 @@
+/* The guide shares the update desk's typography and paper colours. */
+html{scroll-padding-top:18px}
+.guide{padding-bottom:40px;overflow-wrap:anywhere}
+.guide a:not(.action):hover{color:var(--rust)}
+.guide code{font:600 .93em ui-monospace,monospace;color:var(--ink)}
+.guide b{color:var(--ink)}
+.guide h2{line-height:1.32}
+.guide p{text-wrap:pretty}
+.bar{height:auto;min-height:64px;padding:11px 0}
+.bar nav a{padding-block:8px}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) 29%;align-items:center;padding:30px 0 24px}
+.lead .label{grid-column:1/-1;letter-spacing:.05em;font-size:12px}
+.lead h1{font-size:clamp(29px,8.7vw,47px);line-height:1.2;margin:12px 0}
+:lang(en) .lead h1{font-size:clamp(32px,9.7vw,52px);line-height:1.03}
+.dial{width:110%;margin-left:-8%;display:block;color:var(--rust);transform:rotate(-10deg)}
+.lead p,.lead .links{grid-column:1/-1}
+.lead .links{margin:14px 0 0;gap:10px 16px}
+.lead .links a{min-height:44px;display:inline-flex;align-items:center;font-size:15px}
+.lead a.action{padding-inline:15px}
+.guide .line{display:flex;align-items:baseline;gap:5px 14px;padding:15px 16px}
+.guide .line a,.guide .line time{font-size:13px;color:var(--rust)}
+.guide .line time{font-family:ui-monospace,monospace}
+.guide .line h2{font-size:21px}
+.picks{padding:14px 15px 16px}
+.services{display:flex;flex-wrap:wrap;gap:5px;background:#eee7d8;padding:4px;border-radius:6px}
+.services a{flex:1 0 30%;display:grid;place-items:center;min-height:42px;white-space:nowrap;text-decoration:none;font-size:14px;border-radius:4px;font-weight:650}
+.guide .services a:hover{background:#fffaf0}
+.option{padding:17px 1px 0;scroll-margin-top:172px}
+.option+.option{margin-top:15px;border-top:1px dashed var(--rule)}
+.option h3{margin:0 0 3px;font-size:16px;display:flex;align-items:baseline;gap:1px 10px;flex-wrap:wrap;line-height:1.55}
+.option h3 span{font-size:14px;color:var(--rust)}
+.option p+h3,.option p+p{margin-top:12px}
+.option p{line-height:1.7}
+.option .links{margin:7px 0 0;font-size:14px;gap:0 18px}
+.option .links a{padding:9px 0}
+.option .links a:first-child{color:var(--rust);font-weight:650}
+.option .links a:first-child:after{content:' ↗'}
+.caveat{border-top:1px dashed var(--rule);display:block;padding-top:11px;margin-top:5px;font-size:13px;line-height:1.65}
+/* Fragment links open a single entry. Older browsers show all five together. */
+@supports selector(:has(*)){
+ .option{display:none}
+ .option+.option{margin-top:0;border:0}
+ .picks:not(:has(.option:target)) #chatgpt,.option:target{display:block}
+ .picks:not(:has(.option:target)) a[href="#chatgpt"],
+ .picks:has(#chatgpt:target) a[href="#chatgpt"],
+ .picks:has(#claude:target) a[href="#claude"],
+ .picks:has(#gemini:target) a[href="#gemini"],
+ .picks:has(#kimi:target) a[href="#kimi"],
+ .picks:has(#deepseek:target) a[href="#deepseek"]{background:var(--ink);color:#fffaf0}
+}
+.guide .jump{display:flex;justify-content:space-between;gap:0 12px;flex-wrap:wrap;font-size:14px;margin:16px 0 0}
+.jump a{min-height:44px;display:flex;align-items:center}
+.chapter{margin-top:30px}
+.chapter>h2{margin-bottom:12px}
+.steps{margin:0}
+.steps>div{padding:13px 0 14px;border-top:1px solid var(--rule)}
+.steps dt{font-weight:650}
+.steps dd{margin:4px 0 0;color:var(--soft);font-size:15px;line-height:1.75}
+.steps dd a,details a{color:var(--rust)}
+.guide summary{line-height:1.48}
+.guide summary:after{top:16px}
+.guide details p{max-width:46em}
+.guide summary:hover{color:var(--rust)}
+.guide #tests .line{padding:0 0 12px;border-bottom:1px solid var(--rule)}
+#tests>p{margin:13px 0}
+#tests .steps>div{border-top:1px dashed var(--rule)}
+#tests .steps dt{font:650 14px/1.5 ui-monospace,monospace;letter-spacing:.01em}
+#tests .steps dd b{display:block;font-weight:600}
+#tests .good{color:#165b4d}
+#tests .limited{color:var(--rust)}
+#tests .pending{color:var(--soft)}
+.guide details dl{margin:0 0 16px}
+.guide details dt{font-weight:650;margin-top:9px}
+.guide details dd{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:379px){
+ .services a{font-size:13px}
+ .picks{padding-inline:10px}
+ .guide .line{padding-inline:11px}
+ .lead a.action{padding-inline:11px}
+ .lead .links{column-gap:12px}
+ .lead .links a,.guide .jump{font-size:13px}
+}
+@media(min-width:565px){
+ .services a{flex:1 0 auto}
+ .option{scroll-margin-top:147px}
+ .picks{padding:17px 24px 21px}
+ .guide .line{padding-inline:24px}
+ .guide .line h2{font-size:24px}
+ .guide .line a,.caveat{font-size:14px}
+ .option h3{font-size:18px;gap:13px}
+ .option .links{gap:0 23px}
+ .guide .jump{justify-content:flex-start;gap:32px}
+ .steps>div{display:grid;grid-template-columns:24% minmax(0,1fr);gap:16px}
+ .steps dd{margin:0;font-size:16px}
+ #tests .steps dt{padding-top:3px}
+ .guide details dl{display:grid;grid-template-columns:24% minmax(0,1fr);gap:7px 16px}
+ .guide details dt{margin:0}
+ .guide details dd{font-size:16px}
+ .chapter{margin-top:38px}
+}
+@media(min-width:651px){
+ .bar{min-height:78px}
+ .lead{padding:44px 0 33px;grid-template-columns:64% minmax(0,1fr)}
+ .lead .label,.lead p,.lead .links{grid-column:1}
+ .lead h1{font-size:clamp(48px,6.5vw,60px);margin:14px 0 16px}
+ :lang(en) .lead h1{font-size:clamp(54px,7.1vw,69px)}
+ .dial{grid-row:1/5;grid-column:2;width:96%;margin:0 0 0 4%}
+ .lead .links{margin-top:17px;gap:20px}
+ .lead .links a{font-size:16px}
+ .lead a.action{padding-inline:23px}
+ .guide .line{padding:18px 29px}
+ .picks{padding:19px 29px 20px}
+ .services a{font-size:15px}
+ .option{padding-top:20px}
+ .option p+h3{margin-top:16px}
+ .guide .jump{font-size:15px}
+ .steps>div{padding-block:16px}
+ .chapter{margin-top:43px}
+ .chapter>h2{margin-bottom:17px}
+ .guide{padding-bottom:58px}
+}
+@media print{
+ .picks .option{display:block}
+ .option+.option{margin-top:12px;border-top:1px dashed var(--rule)}
+ .services,.jump,.lead .links,.dial,header,footer{display:none!important}
+ .lead{display:block}
+ .desk{box-shadow:none}
+ .option,.steps>div{break-inside:avoid}
+}

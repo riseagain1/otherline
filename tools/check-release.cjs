@@ -18,7 +18,7 @@ const commands = [
  ['接入','accept'], ['跳过','skip'], ['分岔','fork'], ['传话','relay'],
  ['重拨','redial'], ['三天后重拨','three'], ['分享','share'], ['匿名','anonymous'],
  ['确认制作','confirm'], ['存档','save'], ['导出','export'], ['检查更新','check'],
- ['确认升级','upgrade'], ['帮助','help']
+ ['确认升级','upgrade'], ['帮助','help'], ['配置','models'], ['分享全部','shareall']
 ]
 function check(lang, dir, title, end, index) {
  const get = name => read('update/' + dir + name)
@@ -26,6 +26,14 @@ function check(lang, dir, title, end, index) {
  assert(rules === get(snapshot), lang + ' latest and snapshot differ')
  assert(rules.startsWith('【' + title + version + '】\n'), lang + ' wrong header')
  assert(rules.endsWith('\n' + end) && rules.split('\n' + end).length === 2, lang + ' wrong ending')
+ assert(get('index.html').includes('href="models.html"'), lang + ' missing model guide')
+ const guide=get('models.html')
+ for(const key of ['GPT-6 Luna','GPT-6.2 Sol','Claude Sonnet 5.5','Gemini Helium','Kimi K3.2 Flash','DeepSeek V4.1 Flash','id="tests"','Playable','Untested','v'+version,'/editions/'+lang.toLowerCase()+'/'+snapshot])
+   assert(guide.includes(key), lang+' incomplete model guide: '+key)
+ const opening=index
+   ? ['*Time Exchange · OTHERLINE v'+version+'*','**Me next year**','','Hey, you there?','','I just sent myself a text. Why does it say it got delivered a year ago?',end]
+   : ['*异时通讯局 · OTHERLINE v'+version+'*','**明年的我**','','在吗？','','我刚给自己发了条消息，怎么显示一年前就送达了？',end]
+ assert(rules.endsWith(opening.join('\n')),lang+' unexpected text in opening')
  const hash = createHash('sha256').update(rules).digest('hex')
  assert(get('app.js').includes("const hash='" + hash + "'"), lang + ' integrity check failed')
  assert(get('index.html').includes('download="OTHERLINE-' + version + (index ? '-EN' : '') + '-Full.txt"'), lang + ' download name')
@@ -41,12 +49,13 @@ function check(lang, dir, title, end, index) {
  console.log(lang, version, bytes + ' compressed bytes', hash)
  return rules
 }
-check('ZH','','异时来电','【正文完】',0)
+const zh = check('ZH','','异时来电','【正文完】',0)
 const en = check('EN','en/','OTHERLINE ','【END】',1)
 assert(read('index.html').includes('href="update/en/"'))
 assert(read('CHANGELOG.md').includes('/update/en/' + snapshot), 'Missing English release record')
 if (process.argv[2]) {
  const main = name => fs.readFileSync(path.resolve(process.argv[2], name), 'utf8')
+ assert(main('editions/zh/'+snapshot)===zh, 'Divergent Chinese backup')
  for (const file of ['editions/en/' + snapshot,'call/live.en.txt','CALL.en.md','CONTACTS.en.md'])
   assert(main(file) === en, 'Divergent English copy in ' + file)
  for (const file of ['PLAY.en.md','LIVE.en.md']) {

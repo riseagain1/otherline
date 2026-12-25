@@ -1,13 +1,13 @@
-import {initShare} from '../share.js?v=19.5'
-import {manager} from './manager.js?v=19.5'
-import {readSave,upgrade,pack,legacy,validRules,VERSION} from '../world.js?v=19.5'
-import {encodePacket,decodePacket} from '../codec.js?v=19.5'
-import {drawCard} from '../art.js?v=19.5'
+import {initShare} from '../share.js?v=19.6'
+import {manager} from './manager.js?v=19.6'
+import {readSave,upgrade,pack,legacy,validRules,VERSION} from '../world.js?v=19.6'
+import {encodePacket,decodePacket} from '../codec.js?v=19.6'
+import {drawCard} from '../art.js?v=19.6'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='7c0aaff1f527466c97ff598539e52cd2bb553e81f9960bdf24aa28523836f8c8'
+const hash='40027af2689b2a92be42c148ccffb436de8272493f321abc3d1e812c7e4ccbd6'
 const utf8=new TextEncoder()
 const countLabel=(n,noun)=>n+' '+noun+(n===1?'':'s')
 const asText=t=>new Blob([t],{type:'text/plain;charset=utf-8'})

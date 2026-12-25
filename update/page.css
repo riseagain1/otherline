@@ -15,6 +15,9 @@ a,.link{color:inherit;text-underline-offset:4px}
 .intro{display:flex;align-items:center;justify-content:space-between;padding:54px 0 35px;gap:12px}
 .stamp{width:36%;color:var(--rust);transform:rotate(-8deg)}
 .label,h1 span{color:var(--rust)}
+.modelGuide{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;color:var(--rust);font-weight:650}
+.modelGuide span{font-size:1.2em}
+.modelGuide:hover{color:var(--ink)}
 h1,h2,strong{font-family:"Songti SC","Noto Serif CJK SC",serif}
 h1{font-size:clamp(42px,6.5vw,61px);letter-spacing:.035em;margin:15px 0 17px;line-height:1.19}
 p{margin:0;color:var(--soft);line-height:1.8}
@@ -121,5 +124,12 @@ footer{border-top:3px double var(--rule);padding:22px 0 40px;color:var(--soft)}
 #share .letter small{color:var(--rust);letter-spacing:.08em}
 #share .letter h3{margin:3px 0 16px}
 #publicText{white-space:pre-wrap;line-height:1.8}
-#shareStatus:not(:empty){margin-top:14px}
+#shareStatus:not(:empty),#copyStatus:not(:empty){margin-top:14px}
+#copyFallback{margin-top:12px;padding:16px;border:1px solid var(--rust);border-radius:4px;background:#fffaf1}
+#copyFallback p{margin:6px 0 10px}
+#cardText{margin-bottom:0;background:white;line-height:1.5;-webkit-user-select:text;user-select:text}
+@media(max-width:480px){
+ #shareReview .links{gap:10px}
+ #shareReview .links button{width:100%}
+}
 #shareLinks:empty{display:none}

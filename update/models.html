@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>选哪个 AI 模型？ · 异时来电 OTHERLINE</title>
+<meta name="description" content="用手边的 AI 开始文字游戏，按产品查看模型按钮和实测记录。了解怎样读图、恢复存档、接通语音和分享故事。">
+<link rel="alternate" hreflang="en" href="en/models.html">
+<link rel="stylesheet" href="page.css?v=19.6">
+<link rel="stylesheet" href="models.css?v=19.6">
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="brand" href="../" aria-label="异时来电首页"><svg viewBox="0 0 56 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M11 4a25 25 0 0 0 0 36M17 10a17 17 0 0 0 0 24M22 16a9 9 0 0 0 0 12M45 4a25 25 0 0 1 0 36M39 10a17 17 0 0 1 0 24M34 16a9 9 0 0 1 0 12"/></g><circle cx="28" cy="22" r="3.5" fill="currentColor"/></svg>异时来电 <span>OTHERLINE</span></a>
+ <nav aria-label="主导航"><a href="./">存档</a><a href="#tests">实测</a><a href="en/models.html" lang="en" hreflang="en">English</a></nav>
+</div></header>
+<main class="wrap guide">
+ <section class="lead">
+  <div class="label">异时通讯局　/　模型设置</div>
+  <h1>先免费试，<br>有订阅再挑<span>。</span></h1>
+  <svg class="dial" viewBox="0 0 248 188" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+   <path d="M3 75h51M12 84h40M22 93h35M7 102h52M22 111h35M193 75h34M187 84h50M190 93h34M192 102h52M193 111h34"/>
+   <circle cx="124" cy="94" r="85" stroke-width="2.7" fill="var(--paper)"/><circle cx="124" cy="94" r="79"/>
+   <circle cx="124" cy="94" r="73" stroke-dasharray="1 6.17" stroke-width="3.5"/>
+   <circle cx="124" cy="94" r="66"/><circle cx="124" cy="94" r="32"/><circle cx="124" cy="94" r="27" stroke-width="2.5"/>
+   <g stroke-width="2.1"><circle cx="172.3" cy="85.5" r="9.5"/><circle cx="161.5" cy="62.5" r="9.5"/><circle cx="140.8" cy="48.0" r="9.5"/><circle cx="115.5" cy="45.7" r="9.5"/><circle cx="92.5" cy="56.5" r="9.5"/><circle cx="78.0" cy="77.2" r="9.5"/><circle cx="75.7" cy="102.5" r="9.5"/><circle cx="86.5" cy="125.5" r="9.5"/><circle cx="107.2" cy="140.0" r="9.5"/><circle cx="132.5" cy="142.3" r="9.5"/></g>
+   <path d="M194 126l-26-18c-4-2-7 2-5 5l12 19 19 5Z" fill="currentColor"/>
+   <path d="M109 85a13 13 0 0 0 0 18m6-15a9 9 0 0 0 0 12m24-15a13 13 0 0 1 0 18m-6-15a9 9 0 0 1 0 12" stroke-width="2.8"/>
+   <circle cx="124" cy="94" r="2.4" fill="currentColor"/>
+  </svg>
+  <p>新局先把完整 TXT 单独发到 AI 新对话，不能上传就粘贴全文。已有订阅、想同时聊几条人生，首选 <b>ChatGPT 的 GPT-6.2 Sol</b>。</p>
+  <div class="links"><a class="action" href="latest.txt" download="OTHERLINE-19.6-Full.txt">下载新局 TXT ↓</a><a href="https://github.com/riseagain1/otherline/blob/main/editions/zh/v19.6.txt">GitHub 备用全文</a><a href="#recover">我有存档或分享卡</a></div>
+ </section>
+ <section id="choose" class="desk">
+  <div class="line"><h2>我用哪个 AI？</h2><a href="#tests">所列型号未实测</a></div>
+  <div class="picks">
+   <nav class="services" aria-label="按产品看设置"><a href="#chatgpt">ChatGPT</a><a href="#claude">Claude</a><a href="#gemini">Gemini</a><a href="#kimi">Kimi</a><a href="#deepseek">DeepSeek</a></nav>
+   <article class="option" id="chatgpt" tabindex="-1" aria-label="ChatGPT">
+    <h3>GPT-6 Luna <span>免费入门</span></h3>
+    <p>Free 和 Go 用默认聊天即可。想让它多想一会儿，发送前点网页输入框的「思考」（Think），或手机上的「+」→「深入思考」（Think harder）。只对本条生效。</p>
+    <h3>GPT-6.2 Sol <span>多线首选</span></h3>
+    <p>点输入框的模型名或思考档位 → 滑块上方的名称或箭头 → 选 <b>GPT-6.2 Sol</b>。独立聊天菜单里可能只写 <b>GPT-6.2</b>。若有「高」（High）档，切换联系人或读档时可以试试。</p>
+    <div class="links"><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">打开 ChatGPT</a><a href="https://help.openai.com/zh-hans-cn/articles/20001354-choosing-a-model-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI 选型说明</a></div>
+   </article>
+   <article class="option" id="claude" tabindex="-1" aria-label="Claude">
+    <h3>Claude Sonnet 5.5 <span>文字对话</span></h3>
+    <p>点发送键旁的模型名，选择 <b>Sonnet 5.5</b>。手机上先点输入框。主列表里没有就展开「更多模型」（More models）。仍找不到，可以用默认模型试聊。</p>
+    <div class="links"><a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">打开 Claude</a><a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings" target="_blank" rel="noopener noreferrer">Claude 菜单说明</a><a href="https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-was-removed-from-the-model-selector-and-model-list" target="_blank" rel="noopener noreferrer">型号说明</a></div>
+   </article>
+   <article class="option" id="gemini" tabindex="-1" aria-label="Gemini">
+    <h3>Gemini Helium <span>文字对话</span></h3>
+    <p>进入普通聊天，点输入框底部的当前模型。可以手选就点 <b>Helium</b>。看不到或显示锁标记，保留「自动」（Auto）即可。自动模式会按每条消息选模型，无法保证每次都用 Helium。</p>
+    <div class="links"><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">打开 Gemini</a><a href="https://support.google.com/gemini/answer/18648722?hl=zh-Hans" target="_blank" rel="noopener noreferrer">Google 模型说明</a></div>
+   </article>
+   <article class="option" id="kimi" tabindex="-1" aria-label="Kimi">
+    <h3>Kimi K3.2 Flash <span>日常文字</span></h3>
+    <p>点输入框里的模型名，选 <b>K3.2 Flash → 标准</b>。手机没看到可更新 App 或试网页版。只想免费试聊，可选「快速」（Instant）。</p>
+    <h3>Kimi K3.1 Pro <span>多线备选</span></h3>
+    <p>要区分多位联系人、整理分岔和未读时，试试 <b>K3.1 Pro → 进阶</b>。两个 K3 型号都消耗会员共享额度。</p>
+    <div class="links"><a href="https://www.kimi.com/" target="_blank" rel="noopener noreferrer">打开 Kimi</a><a href="https://www.kimi.com/help/others/model-mode-selection" target="_blank" rel="noopener noreferrer">Kimi 模式说明</a></div>
+   </article>
+   <article class="option" id="deepseek" tabindex="-1" aria-label="DeepSeek">
+    <h3>DeepSeek V4.1 Flash <span>文字对话</span></h3>
+    <p>打开网页或 App 的新对话，直接发完整文字。整理多条线时，如果输入框有<b>「深度思考」</b>，可先开启。官方在 12 月 14 日公布网页和 App 的模型更新，界面可能不显示版本号，无需找型号开关。</p>
+    <div class="links"><a href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer">打开 DeepSeek</a><a href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank" rel="noopener noreferrer">DeepSeek 更新记录</a><a href="https://deepseek.com/download/" target="_blank" rel="noopener noreferrer">官方界面</a></div>
+   </article>
+   <small class="caveat">型号与工具随账号、客户端和额度变化。没有选择器就用默认聊天。局内单发 <code>/配置</code> 可再看建议。</small>
+  </div>
+ </section>
+ <nav class="jump" aria-label="本页直达"><a href="#recover">断线与续档 ↓</a><a href="#features">功能条件 ↓</a><a href="#tests">实测记录 ↓</a></nav>
+ <section class="chapter" id="recover">
+  <h2>断了线，怎么接上？</h2>
+  <dl class="steps">
+   <div><dt>原图读不出</dt><dd>在新对话单发未裁剪的 PNG 原图。仍读不出，就单发<b>同一张卡的完整 TXT</b>，不能上传就粘贴全文。收到分享卡，请发卡人补发配套 TXT。</dd></div>
+   <div><dt>要接着上次聊</dt><dd>在原对话单发 <code>/导出</code>，保存带【私档】的完整文本。只有私人原图时，到<a href="./#pick">存档页</a>选择文件，生成副本并下载完整文本。新对话里核对联系人和上次聊到的事，再收好旧档。</dd></div>
+   <div><dt>服务暂停或额度用完</dt><dd>有备份就把最近的完整私档发到可用的 AI 新对话。没有备份，保留原对话，等恢复后再导出。<b>新局 TXT 和公开分享卡都找不回进度。</b>私档未加密，只发给你信任的平台。</dd></div>
+  </dl>
+ </section>
+ <section class="chapter" id="features">
+  <h2>这些功能需要什么？</h2>
+  <details><summary>读 PNG、做存档图</summary>
+   <p>需要上传原图，能用 Python 等工具分别读出四个二维码、按顺序拼接并解压全文。能看图也可能读不了码。发 <code>/存档</code> 做图还要能生成、验读和提供下载。缺工具或存档太大，改用 <code>/导出</code>。</p>
+  </details>
+  <details><summary>接通语音来电</summary>
+   <p>本作仅在 ChatGPT 实时语音里模拟电话。先开始游戏，在同一对话打开实时语音，说「帮我接通」。说「继续打字」回到文字。听写、打字和其他 AI 都按文字聊。</p>
+  </details>
+  <details><summary>联网查版与升级</summary>
+   <p>AI 能访问更新站时，单发 <code>/检查更新</code>。看到新版提示再发 <code>/确认升级</code>。查不到可继续用旧版，或自行到<a href="./">更新中心</a>升级副本。若设备断网，保留文件，等联网再用云端 AI。</p>
+  </details>
+  <details><summary>公开分享卡与视频</summary>
+   <p>发 <code>/分享</code>，核对署名和正文后单发 <code>/确认制作</code>。AI 无法制图时，只把公开定稿粘贴到<a href="./#share">本机制卡页</a>，预览后可制图或复制完整分享卡 TXT。别粘贴私档。</p>
+   <p><code>/拍短片</code> 还需要能生成、验播并交付 MP4 的工具。没有视频工具就保留文字稿或分享卡。</p>
+  </details>
+ </section>
+ <section id="tests" class="chapter">
+  <div class="line"><h2>游戏实测记录</h2><time datetime="2026-12-25">2026-12-25</time></div>
+  <p>厂商文档用于核对菜单。访客网页未显示型号，结果只适用于当时的游戏版本和入口，不能算作某个型号通过实测。</p>
+  <dl class="steps">
+   <div><dt class="good">Playable</dt><dd><b>v19.6 · ChatGPT 访客网页 · 中文 TXT</b>三个独立对话中，一局从头玩，两局收到同一封来信。两次都保留了署名。直接发 /5 和先读 /1 再发 /5，都只显示新局开场，没有带入来信情节。另一局完成了跨线传话、三天后重拨和署名预览。未测登录后的图片收发。</dd></div>
+   <div><dt class="pending">Untested</dt><dd><b>v19.6 · 上述具体型号</b>访客页面未标明型号。各型号的选用建议仍待逐一实测。</dd></div>
+   <div><dt class="good">Playable</dt><dd><b>v19.5 · ChatGPT 访客网页 · 完整 TXT</b>文字可以玩。未验证长期多线、原图往返和语音。</dd></div>
+   <div><dt class="limited">Unsupported</dt><dd><b>ChatGPT 访客网页 · PNG 原图</b>此前尝试上传时要求登录。仅指当时未登录的上传入口，登录后的读码能力待测。</dd></div>
+  </dl>
+  <details><summary>四种状态怎么判定？</summary>
+   <dl>
+    <dt>Verified</dt><dd>已验证。记录版本、入口和型号，重复通过开场、分岔切换、未读保留和导出重载核对。附加功能逐项验证。</dd>
+    <dt>Playable</dt><dd>可玩。能开始并继续文字对话，尚未完成全流程验证。</dd>
+    <dt>Unsupported</dt><dd>不支持。该入口无法完成指定操作，例如登录限制阻止了上传。</dd>
+    <dt>Untested</dt><dd>未实测。没有足够的同版本、同入口测试结果。</dd>
+   </dl>
+  </details>
+ </section>
+</main>
+<footer class="wrap"><a href="./">← 返回更新中心</a><a href="history.html">版本记录</a><a href="#choose">选择模型 ↑</a></footer>
+</body>
+</html>

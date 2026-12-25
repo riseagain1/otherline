@@ -1,13 +1,13 @@
-import {initShare} from './share.js?v=19.5'
-import {manager} from './manager.js?v=19.5'
-import {readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js?v=19.5'
-import {encodePacket,decodePacket} from './codec.js?v=19.5'
-import {drawCard} from './art.js?v=19.5'
+import {initShare} from './share.js?v=19.6'
+import {manager} from './manager.js?v=19.6'
+import {readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js?v=19.6'
+import {encodePacket,decodePacket} from './codec.js?v=19.6'
+import {drawCard} from './art.js?v=19.6'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='3d7298e009c605cf5c4ad38afc63fa752d94c70e64738ff894045ba431a2943e'
+const hash='1511d9e222ab033b4fa70ce33f3c263ece085f05b376f9edf4ad02037345b777'
 const utf8=new TextEncoder()
 const asText=t=>new Blob([t],{type:'text/plain;charset=utf-8'})
 function show(id,text='',error=false){

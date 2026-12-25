@@ -5,7 +5,8 @@ const assert = require('node:assert/strict')
 const {readFileSync} = require('node:fs')
 const path = require('node:path')
 const read = file => readFileSync(path.join(__dirname, '../update', file), 'utf8')
-const current = '19.5'
+const current = '19.6'
+const supported = ['19.0','19.1','19.2','19.3','19.4','19.5',current]
 const rules = {zh:read('latest.txt'), en:read('en/latest.txt')}
 const stories = {
   zh:`“别再给我寄那把钥匙了。”明年今天的我发来一张照片，钥匙上还系着我昨天才打的红绳。今晚九点前，我得决定要不要把外婆留下的修表铺交给房东。可在照片里，店门半掩着，玻璃上贴着一张手写的招工启事。
@@ -40,9 +41,11 @@ The sign was still there. Under it was a signup sheet for a card game. Mum was f
 The landlord wants to know if I’m coming by at nine. If all Mum wants is that table, do I still sign a lease for the whole shop?`
 }
 const world = {}
-let drawCard, encodePacket, decodePacket
+let drawCard, encodePacket, decodePacket, initShare
 before(async () => {
+  assert.equal(read('version.txt').trim(),'OTHERLINE '+current)
   for (const lang of ['zh','en']) {
+    assert.equal(read((lang==='en'?'en/':'')+'v'+current+'.txt'),rules[lang])
     globalThis.document = {documentElement:{lang}}
     try { world[lang] = await import('../update/world.js?lang='+lang) }
     finally { delete globalThis.document }
@@ -50,6 +53,7 @@ before(async () => {
   }
   ;({drawCard} = await import('../update/art.js'))
   ;({encodePacket,decodePacket} = await import('../update/codec.js'))
+  ;({initShare} = await import('../update/share.js'))
 })
 
 function save(game) {
@@ -76,14 +80,14 @@ function save(game) {
   }
 }
 
-for (const game of ['19.0','19.1','19.2','19.3','19.4','19.5']) {
+for (const game of supported) {
   test(game+' saves retain all data when upgraded and rewrapped in either language', () => {
     const original = save(game)
     const data = JSON.stringify(original)
     // No historical 19.0 snapshot exists here. Exercise its wrapper with the full current body.
-    const zh = game==='19.0'?rules.zh.replace('【异时来电'+current+'】','【异时来电19.0】'):game===current?rules.zh:read('v'+game+'.txt')
+    const zh = game==='19.0'?rules.zh.replace('【异时来电'+current+'】','【异时来电19.0】'):read('v'+game+'.txt')
     const samples = [data,'\uFEFF'+(zh+'\n【私档】\n'+data).replaceAll('\n','\r\n')]
-    if (game==='19.4') samples.push(read('en/v19.4.txt')+'\n【SAVE】\n'+data)
+    if (['19.4','19.5',current].includes(game)) samples.push(read('en/v'+game+'.txt')+'\n【SAVE】\n'+data)
     for (const sample of samples) for (const [lang,api] of Object.entries(world)) {
       const source = api.readSave(sample)
       const result = api.upgrade(source)
@@ -91,17 +95,21 @@ for (const game of ['19.0','19.1','19.2','19.3','19.4','19.5']) {
       assert.deepEqual(result,save(current))
       assert.deepEqual(api.upgrade(result),result)
       const packet = api.pack(rules[lang],result)
+      assert.equal(packet,rules[lang]+(lang==='en'?'\n【SAVE】\n':'\n【私档】\n')+JSON.stringify(result))
       for (const reader of Object.values(world)) assert.deepEqual(reader.readSave(packet),result)
     }
   })
 }
 
 test('missing timestamps use the old save time only after an actual exchange', () => {
-  for (const game of ['19.0','19.4']) {
+  for (const game of supported) {
     const source = save(game)
-    const [a,b] = source.lines
-    delete (source.schema===1?a:a.clock).lastAt
-    delete (source.schema===1?b:b.clock).lastAt
+    const b = source.lines[1]
+    for (const line of source.lines) {
+      const clock = source.schema===1?line:line.clock
+      if (['19.5',current].includes(game)) clock.lastAt=null
+      else delete clock.lastAt
+    }
     b.last = b.unread.at(-1)
     const expected = save(current)
     expected.lines[1].last = b.last
@@ -117,8 +125,19 @@ test('inconsistent versions, unsupported schemas and missing contacts fail close
   const s = save(current)
   for (const api of Object.values(world)) {
     assert.throws(()=>api.readSave(rules.en+'\n【SAVE】\n'+JSON.stringify(save('19.4'))))
-    for (const change of [{game:'19.6'},{schema:1},{schema:3},{active:'missing'}])
+    for (const change of [{game:'19.7'},{game:'19.0'},{schema:1},{schema:3},{active:'missing'}])
       assert.throws(()=>api.upgrade({...s,...change}))
+    for (const game of ['19.5',current]) {
+      const source = save(game)
+      delete source.lines[0].clock.lastAt
+      assert.throws(()=>api.upgrade(source))
+      assert.throws(()=>api.readSave(JSON.stringify(source)))
+      for (const changed of [{from:'missing'},{to:'missing'}]) {
+        const broken=save(game)
+        Object.assign(broken.events[0],changed)
+        assert.throws(()=>api.upgrade(broken))
+      }
+    }
   }
 })
 
@@ -152,6 +171,29 @@ for (const lang of ['zh','en']) {
   const en = lang==='en'
   const letter = rules[lang]+(en?'\n【LETTER】\n':'\n【来信】\n')
   const anonymous = en?'Anonymous':'匿名'
+  test(lang+' 19.5 QR saves keep contacts, relays and redial results across languages', () => {
+    const other = en?'zh':'en'
+    const previous = save('19.5')
+    previous.events[0].effect='挂上红绳，留下钥匙'
+    previous.lines[0].facts.push('三天后重拨 · 钥匙还在')
+    previous.lines[1].unread.push('读完这条再回来。')
+    previous.extra={keepsake:'“Keep the key.”',redial:{from:'a',days:3,seen:true}}
+    const oldRules=read((en?'en/':'')+'v19.5.txt')
+    const packet=oldRules+(en?'\n【SAVE】\n':'\n【私档】\n')+JSON.stringify(previous)
+    const opts={kind:'save',count:2,revision:7}
+    const oldCard=render(packet,{...opts,lang,version:'19.5'})
+    assert(oldCard.text.includes((en?'v':'V')+'19.5'))
+    const api=world[other]
+    const source=api.readSave(decodePacket(oldCard.canvas))
+    const updated=api.upgrade(source)
+    assert.deepEqual(source,previous)
+    const expected={...previous,game:current}
+    assert.deepEqual(updated,expected)
+    const newCard=render(api.pack(rules[other],updated),{...opts,lang:other})
+    assert(newCard.text.includes((en?'V':'v')+current))
+    assert.deepEqual(world[lang].readSave(decodePacket(newCard.canvas)),expected)
+  })
+
   test(lang+' public QR stories cannot restore a private game, even with a nested save marker', () => {
     const packet = letter+anonymous+'\n'+(en?'Question?':'问题？')
     const result = render(packet,{kind:'story',lang,alias:'/'+anonymous})
@@ -182,5 +224,94 @@ for (const lang of ['zh','en']) {
       if (!name) assert(!text.includes(alias))
       assert(text.includes((en?'v':'V')+current))
     }
+  })
+
+  test(lang+' clipboard and manual copy use the approved text packet even without PNG', async t => {
+    const html=read((en?'en/':'')+'index.html')
+    assert.match(html,/<textarea[^>]*id="cardText"[^>]*readonly/)
+    const fields=Object.fromEntries(Array.from(html.matchAll(/id="([^"]+)"/g),m=>[m[1],{value:'',focus(){}}]))
+    const {story,handle,coverQuote,cardText,copyCard,copyStatus,copyFallback,shareLinks}=fields
+    cardText.select=()=>{}
+    cardText.setSelectionRange=(a,b)=>{cardText.selection=cardText.value.slice(a,b)}
+    const events={}, clipboard={writeText:t.mock.fn(async()=>{})}, requests=t.mock.fn()
+    const browser={
+      document:{getElementById:id=>fields[id]},location:{hash:'#share'},
+      window:{addEventListener:(event,fn)=>{events[event]=fn}},
+      navigator:{clipboard},fetch:requests
+    }
+    for (const [key,value] of Object.entries(browser)) {
+      const previous=Object.getOwnPropertyDescriptor(globalThis,key)
+      Object.defineProperty(globalThis,key,{value,configurable:true})
+      t.after(()=>{if(previous)Object.defineProperty(globalThis,key,previous);else delete globalThis[key]})
+    }
+    const png=t.mock.fn(()=>{throw Error('No image')})
+    let download,downloadsBlocked=false
+    initShare({
+      lang,version:current,readRules:()=>world[lang].validRules(rules[lang]),png,
+      show:(id,text='',error=false)=>Object.assign(fields[id],{textContent:text,error}),
+      release(){download=null;shareLinks.childElementCount=0},
+      asText:text=>new Blob([text]),
+      link(id,blob,label,name){
+        if(downloadsBlocked)throw Error('Downloads unavailable')
+        download={blob,name}
+        shareLinks.childElementCount++
+      }
+    })
+    handle.value=en?'@June 🌙':'@小满 🌙'
+    story.value=stories[lang]
+    coverQuote.value=en?'Stop mailing me':'别再给我寄'
+    const exact=letter+handle.value+'\n'+story.value
+    await copyCard.onclick()
+    assert.equal(clipboard.writeText.mock.callCount(),0)
+    fields.previewStory.onclick()
+    await copyCard.onclick()
+    assert.equal(png.mock.callCount(),0)
+    assert.deepEqual(clipboard.writeText.mock.calls[0].arguments,[exact])
+    assert(copyStatus.textContent&&!copyStatus.error&&copyFallback.hidden)
+    assert.throws(()=>world[lang].readSave(exact),/公开分享卡|shared story/)
+    await fields.makeCard.onclick()
+    assert.equal(png.mock.calls[0].arguments[0],exact)
+    assert.equal(await download.blob.text(),exact)
+
+    clipboard.writeText=async()=>{throw Error('Permission denied')}
+    await copyCard.onclick()
+    assert(copyStatus.error&&!copyFallback.hidden)
+    assert.equal(cardText.value,exact)
+    fields.selectCard.onclick()
+    assert.equal(cardText.selection,exact)
+    for (const field of [handle,coverQuote,story]) {
+      field.oninput()
+      assert(fields.shareReview.hidden&&copyFallback.hidden&&!download)
+      assert.equal(cardText.value+copyStatus.textContent,'')
+      fields.previewStory.onclick()
+      await copyCard.onclick()
+      assert.equal(download.name,'Story.txt')
+      assert.equal(await download.blob.text(),exact)
+    }
+
+    const pending=Promise.withResolvers()
+    clipboard.writeText=()=>pending.promise
+    const stale=copyCard.onclick()
+    handle.value=''
+    handle.oninput()
+    fields.previewStory.onclick()
+    pending.reject(Error('Late denial'))
+    await stale
+    assert(copyFallback.hidden&&!copyStatus.textContent&&!download&&!copyCard.disabled)
+    delete clipboard.writeText
+    await copyCard.onclick()
+    assert.equal(cardText.value,letter+anonymous+'\n'+story.value)
+    assert.equal(await download.blob.text(),cardText.value)
+    story.value+='!'
+    await copyCard.onclick()
+    assert(fields.shareReview.hidden&&copyFallback.hidden&&!download)
+    downloadsBlocked=true
+    fields.previewStory.onclick()
+    await copyCard.onclick()
+    assert(copyStatus.error&&!copyFallback.hidden&&!download)
+    assert.equal(cardText.selection,letter+anonymous+'\n'+story.value)
+    events.pagehide()
+    assert(copyFallback.hidden&&!download&&!cardText.value&&!copyStatus.textContent)
+    assert.equal(requests.mock.callCount(),0)
   })
 }
