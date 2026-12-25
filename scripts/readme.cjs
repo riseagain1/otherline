@@ -213,7 +213,9 @@ write('README.md',`# 异时来电  /  OTHERLINE
 
 **[新版主票 · v${english.version}](https://riseagain1.github.io/otherline/update/)**　·　[本机制卡](https://riseagain1.github.io/otherline/update/#share)　·　[版本记录](https://riseagain1.github.io/otherline/update/history.html)
 
-在新版里发「/分享 全部 署名 @小满」预览完整故事。用「/匿名」去掉署名，或用「/保留」「/删改」调整细节。核对全文后发「/确认制作」。是否转发由你决定。
+**[选哪个模型？](https://riseagain1.github.io/otherline/update/models.html)** 在 ChatGPT 免费版试试默认的 GPT-6 Luna。想同时聊几条时间线，建议选 GPT-6.2 Sol，有 High 档可以试试。游戏里发「/配置」查看建议和实测范围。更新站打不开时，可以复制[中文新局全文](editions/zh/v${english.version}.txt)。
+
+发「/分享全部 @小满」一次预览完整故事和署名。朋友收到分享卡后，发「/1」读故事，或直接发「/5」开自己的新局。用「/匿名」去掉署名，或用「/保留」「/删改」调整细节。核对全文后发「/确认制作」。是否转发由你决定。
 
 **经典版的红色双程票上印着完整的中文双线剧本。** 点开下方的票，保存原图，发给能看图的 AI。
 

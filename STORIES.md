@@ -1,6 +1,6 @@
 # 双线剧情  /  Two futures
 
-**[English v19.5 · Tickets, timelines and saves](https://riseagain1.github.io/otherline/update/en/)** · [Full English prompt](PLAY.en.md)
+**[English v19.6 · Tickets, timelines and saves](https://riseagain1.github.io/otherline/update/en/)** · [Full English prompt](PLAY.en.md)
 
 The original film and classic phone shortcuts follow.
 
