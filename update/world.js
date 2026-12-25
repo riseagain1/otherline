@@ -1,5 +1,5 @@
 // An update never advances a character or reads messages.
-export const VERSION='19.6'
+export const VERSION='19.7'
 // Only these early schema-2 releases and 19.0 allowed an omitted lastAt.
 const earlySchema2=['19.1','19.2','19.3','19.4']
 // A shared state model. The selected page sets the outgoing wrapper and UI only.
@@ -78,7 +78,7 @@ function timeline(s){
 function inspect(s){
  safe(s)
  must(obj(s)&&s.format==='OTHERLINE',local('需要《异时来电》的私人存档。',"Select an OTHERLINE private save."))
- must((s.schema===1&&s.game==='19.0')||(s.schema===2&&[...earlySchema2,'19.5',VERSION].includes(s.game)),local('版本未知或与格式不符。请保留原件并检查更新。',"Unknown version or format. Keep the original and check for updates."))
+ must((s.schema===1&&s.game==='19.0')||(s.schema===2&&[...earlySchema2,'19.5','19.6',VERSION].includes(s.game)),local('版本未知或与格式不符。请保留原件并检查更新。',"Unknown version or format. Keep the original and check for updates."))
  const allowMissingTime=s.schema===1||earlySchema2.includes(s.game)
  must(str(s.id)&&integer(s.revision)&&s.revision>0&&timestamp(s.savedAt))
  must(obj(s.settings)&&['session','available'].includes(s.settings.memory)&&['story','free'].includes(s.settings.mode)&&typeof s.settings.hidden==='boolean')
@@ -218,6 +218,7 @@ export function readSave(raw){
  must(t.length<=262144,local('文本过大，请保留原件。',"File too large. Keep the original file."))
  let data=t,version
  if(!t.startsWith('{')){
+  if(/^(?:MA1:|【Muyan Arcade )/.test(t))throw Error(local('这是公开分享卡或大厅卡带。请到「拆信」打开故事，或选择私人存档续聊。',"This is a shared story or an arcade pass. Open a story under “Open a card” or choose a private save to resume."))
   if(/^OL1[ \t]*[｜|]/.test(t))throw Error(local('回执无法恢复时间线，请使用私人存档。',"A receipt cannot restore a game. Use a private save."))
   const packet=t.startsWith('【OTHERLINE ')?englishPacket:chinesePacket
   const n=t.indexOf(packet.end)
@@ -295,7 +296,7 @@ export function pack(rules,state){
 }
 export function legacy(rules,summary){
  const t=summary.trim()
- must(t&&t.length<=120000&&!/(?:^|\n)[ \t]*(?:【(?:正文完|来信|私档|旧摘要|END|LETTER|SAVE|LEGACY)】|OL1[ \t]*[｜|]|【(?:异时来电|OTHERLINE )[\d.]+】)/.test(t)&&!t.startsWith('{'),local('请只粘贴旧分线摘要，回执、分享卡或完整文件不能放在这里。',"Paste old notes only. Exclude receipts, shared stories and full saves."))
+ must(t&&t.length<=120000&&!/(?:^|\n)[ \t]*(?:MA1:|【Muyan Arcade |【(?:正文完|来信|私档|旧摘要|END|LETTER|SAVE|LEGACY)】|OL1[ \t]*[｜|]|【(?:异时来电|OTHERLINE )[\d.]+】)/.test(t)&&!t.startsWith('{'),local('请只粘贴旧分线摘要，回执、分享卡或完整文件不能放在这里。',"Paste old notes only. Exclude receipts, shared stories and full saves."))
  return validRules(rules)+output.legacy+t
 }
 // Only a new save increments the revision. Preserve earlier anchors first.

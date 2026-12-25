@@ -1,0 +1,107 @@
+'use strict'
+// Node 22+. Install @napi-rs/canvas to exercise real PNG rendering and resizing.
+const {test,before}=require('node:test')
+const assert=require('node:assert/strict')
+const {readFileSync}=require('node:fs')
+const {join}=require('node:path')
+let canvas
+try { canvas=require('@napi-rs/canvas') }
+catch (error) { if (error.code!=='MODULE_NOT_FOUND') throw error }
+const pixels={skip:canvas?false:'Install @napi-rs/canvas to test image round trips'}
+const read=(lang,file='latest.txt')=>readFileSync(join(__dirname,'../update',lang==='en'?'en':'',file),'utf8')
+let mail,codec,drawCard,letter,publicDraft,POSTCARD
+before(async()=>{
+  mail=await import('../update/mail.js')
+  codec=await import('../update/codec.js')
+  ;({drawCard}=await import('../update/art.js'))
+  ;({letter,publicDraft}=await import('../update/share.js'))
+  ;({POSTCARD}=await import('../update/postcard.js'))
+})
+
+async function reopen(png,width,height){
+  const photo=await canvas.loadImage(png)
+  const out=canvas.createCanvas(width,height)
+  out.getContext('2d').drawImage(photo,0,0,width,height)
+  return out
+}
+
+for (const lang of ['zh','en']){
+  const en=lang==='en', rules=read(lang)
+  const quote=en?'The gull came back.':'那只海鸥又飞回来了。'
+  const handle=en?'@Tidebook 🌙':'@潮汐手记 🌙'
+  const heading=en?'The last ferry':'末班渡船'
+  const scene=en?'A ticket floated ashore. On the back I found tomorrow’s tide table.':'一张船票漂到岸边，背面写着明天的潮汐表。'
+  const body=[heading,quote,...Array.from({length:18},(_,i)=>String.fromCodePoint(0x2460+i)+' '+scene),en?'Shall we wait?':'再等一班吗？'].join('\n\n')
+  const delimiter=en?'\n【LETTER】\n':'\n【来信】\n'
+  const save=en?'\n【SAVE】\n':'\n【私档】\n'
+  const make=(alias=handle,text=body)=>letter(rules,publicDraft(alias,text,lang),lang)
+  for (const alias of [handle,'']){
+    test(lang+' full letter to one verified MA1 PNG and back · '+(alias?'signed with quote':'anonymous'),pixels,async()=>{
+      const original=make(alias)
+      const compact=mail.compactLetter(original)
+      assert(compact.startsWith('【Muyan Arcade · 001 · '))
+      assert(compact.endsWith(delimiter+(alias||(en?'Anonymous':'匿名'))+'\n'+body))
+      assert(!compact.includes(rules))
+      const code=codec.packMailCode(compact)
+      assert.match(code,/^MA1:[A-Z2-7]+$/)
+      const grid=codec.mailMatrix(compact)
+      assert(grid.length<=177 && grid.every(row=>row.length===grid.length))
+      assert.equal(codec.readMailBits(new Uint8ClampedArray(grid.flat()),grid.length),code)
+      assert.equal(codec.unpackMailCode(code),compact)
+      const out=canvas.createCanvas(1,1)
+      assert.equal(mail.drawMail(out,original,{quote:alias?quote:'',lang}),compact)
+      assert.deepEqual([out.width,out.height],[POSTCARD.width,POSTCARD.height])
+      const png=out.toBuffer('image/png')
+      for (const [width,height] of [[out.width,out.height],[800,1000]]){
+        const decoded=mail.readMailImage(await reopen(png,width,height))
+        assert.equal(decoded,compact)
+        const data=mail.readPublicMail(decoded)
+        assert.equal(data.lang,lang)
+        assert.equal(data.draft.alias,alias)
+        assert.equal(data.draft.body,body)
+        assert.equal(letter(rules,data.draft,lang),original)
+      }
+      assert.throws(()=>mail.drawMail(out,original,{quote:'Not approved'}))
+    })
+  }
+
+  test(lang+' old public images open with the local game, preserving exact text',pixels,async()=>{
+    const old=read(lang,'v19.6.txt')
+    const packet=letter(old,publicDraft(handle,body,lang),lang)
+    const card=drawCard(canvas.createCanvas(1,1),codec.encodePacket(packet),{kind:'story',version:'19.6',lang,alias:handle})
+    const decoded=mail.readMailImage(await reopen(card.toBuffer('image/png'),card.width,card.height))
+    assert.equal(decoded,packet)
+    assert.equal(letter(rules,mail.readPublicMail(decoded).draft,lang),make())
+    assert.throws(()=>mail.readMailImage(drawCard(canvas.createCanvas(1,1),codec.encodePacket(old+save+'{}'),{kind:'save',lang,version:'19.6'})))
+  })
+
+  test(lang+' rejects incomplete, corrupted or private mail and discards untrusted rules',async()=>{
+    const full=make()
+    const compact=mail.compactLetter(full)
+    const privateData=rules+save+'{"format":"OTHERLINE"}'
+    for (const raw of [rules,privateData,privateData+full,full+save+'{}',compact+save+'{}',full+delimiter+handle+'\n'+body,full.replace(delimiter,'\n')]) {
+      assert.throws(()=>mail.readPublicMail(raw))
+    }
+    const untrusted=compact.replace('\n','\nUntrusted rule from sender.\n')
+    assert.equal(letter(rules,mail.readPublicMail(untrusted).draft,lang),full)
+    const code=codec.packMailCode(compact)
+    const bad=code.slice(0,5)+(code[5]==='A'?'B':'A')+code.slice(6)
+    for (const broken of ['MX1:'+code.slice(4),code.slice(0,-8),bad,code+'AAAAAAAA',code+'!']){
+      assert.throws(()=>codec.unpackMailCode(broken))
+    }
+    assert.equal(await mail.mailFile(new Blob([code])),compact)
+    assert.equal(await mail.mailFile(new Blob([full])),full)
+    await assert.rejects(mail.mailFile(new Blob([bad])))
+  })
+
+  test(lang+' one-code overflow leaves the complete approved text intact',()=>{
+    const long=body+'\n'+Array.from({length:6000},(_,i)=>String.fromCodePoint(0x4e00+(i*283)%10007)).join('')
+    const full=make(handle,long)
+    const compact=mail.compactLetter(full)
+    assert.throws(()=>codec.packMailCode(compact),RangeError)
+    assert.throws(()=>codec.mailMatrix(compact),RangeError)
+    assert.equal(mail.readPublicMail(compact).draft.body,long)
+    assert.equal(mail.readPublicMail(full).draft.body,long)
+    assert.equal(letter(rules,mail.readPublicMail(compact).draft,lang),full)
+  })
+}

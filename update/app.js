@@ -1,13 +1,14 @@
-import {initShare} from './share.js?v=19.6'
-import {manager} from './manager.js?v=19.6'
-import {readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js?v=19.6'
-import {encodePacket,decodePacket} from './codec.js?v=19.6'
-import {drawCard} from './art.js?v=19.6'
+import {initMail,storyPNG} from './mail.js?v=19.7'
+import {initShare} from './share.js?v=19.7'
+import {manager} from './manager.js?v=19.7'
+import {readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js?v=19.7'
+import {encodePacket,decodePacket} from './codec.js?v=19.7'
+import {drawCard} from './art.js?v=19.7'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='1511d9e222ab033b4fa70ce33f3c263ece085f05b376f9edf4ad02037345b777'
+const hash='8537d0bb7a06671436b1b5ab81a3732218cde1243560a99a86ec3a614927cf38'
 const utf8=new TextEncoder()
 const asText=t=>new Blob([t],{type:'text/plain;charset=utf-8'})
 function show(id,text='',error=false){
@@ -76,6 +77,7 @@ async function check(manual){
   const digest=await crypto.subtle.digest('SHA-256',utf8.encode(t))
   if(Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')!==hash)throw Error('文件不完整')
   rules=validRules(t)
+ mailReady()
   const confirmed=meta.status==='fulfilled'&&meta.value.trim()==='OTHERLINE '+VERSION
   show('version','V'+VERSION+(confirmed?(manual?' · 已是最新':''):' · 版本未核实'),!confirmed)
   for(const id of ['pick','ticket','convert','previewStory'])$(id).disabled=false
@@ -84,6 +86,7 @@ async function check(manual){
  }finally{$('check').disabled=false}
 }
 $('check').onclick=()=>check(true)
+const mailReady=initMail({lang:'zh',version:VERSION,readRules:()=>validRules(rules),png,link,release,show,asText})
 check(false)
 async function readFile(file){
  if(file.size>12000000)throw Error('文件太大。请用存档原图或完整导出文本。')
@@ -125,6 +128,7 @@ $('file').onchange=async()=>{
  }catch(e){if(n===serial)show('progress',e.message,true)}
 }
 async function png(t,options){
+ if(options.kind==='story')return storyPNG(t,options)
  const canvas=document.createElement('canvas')
  drawCard(canvas,encodePacket(t),options)
  const file=await new Promise(r=>canvas.toBlob(r,'image/png'))

@@ -1,5 +1,5 @@
 // This path takes only the visible public draft. It has no access to the save editor.
-const reserved = /【(?:异时来电[\d.]+|OTHERLINE [\d.]+|私档|旧摘要|正文完|来信|SAVE|LEGACY|END|LETTER)】|(?:OL[12]\s*[|｜]|OL19[A-D]:)|["'](?:format|savedAt|branchId|lastAt|unread)["']\s*:/i
+const reserved = /【(?:Muyan Arcade[^】]*|\/MA1|厅规完|LOBBY END)】|MA1:|【(?:异时来电[\d.]+|OTHERLINE [\d.]+|私档|旧摘要|正文完|来信|SAVE|LEGACY|END|LETTER)】|(?:OL[12]\s*[|｜]|OL19[A-D]:)|["'](?:format|savedAt|branchId|lastAt|unread)["']\s*:/i
 const controls = /[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/
 const blankName = /^\/?(?:匿名|anonymous)$/i
 const contact = /[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:^|[^\d])(?:\+?\d[ -]?){10,15}(?!\d)/i
@@ -127,7 +127,7 @@ export function initShare({lang,version,readRules,png,link,release,show,asText})
       catch{ /* Offer the complete text even if the image cannot be verified. */ }
       if(!stillApproved(approved))return
       downloads(packet,image)
-      show('shareStatus',image?t('图片已回读核对。朋友可以发 /1 读故事，也能直接发 /5 开新局。','Image verified. Friends can send /1 to read the story or /5 to start fresh right away.'):t('未能核对图片。请下载 TXT 或直接复制完整分享卡，规则、署名和原文都在。','The image could not be verified. Download the TXT or copy the full card above. Both keep the rules, credit and story.'))
+      show('shareStatus',image?t('单码已回读。把原图和「拆信」发给 AI。/1 读故事，/5 开新局，/大厅 看游戏。','One code verified. Send the original to AI with “Open letter”. /1 reads, /5 starts fresh, /lobby opens the arcade.'):t('单码装不下或未能核对。请下载 TXT 或复制完整分享卡，启动器、游戏、署名和原文都在。','The story did not fit one code or the image could not be verified. Download the TXT or copy the full card above. Both keep the rules, credit and story.'))
     }catch(e){if(draft===approved)show('shareStatus',e.message,true)}
     finally{if(draft===approved)create.disabled=false}
   }

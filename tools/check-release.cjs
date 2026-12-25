@@ -27,6 +27,12 @@ function check(lang, dir, title, end, index) {
  assert(rules.startsWith('【' + title + version + '】\n'), lang + ' wrong header')
  assert(rules.endsWith('\n' + end) && rules.split('\n' + end).length === 2, lang + ' wrong ending')
  assert(get('index.html').includes('href="models.html"'), lang + ' missing model guide')
+ const lobby=index?'【Muyan Arcade · 001 · LETTER】':'【Muyan Arcade · 001 · 来信】'
+ const launcher=rules.split('\n'+lobby+'\n')[1]?.split('\n【/MA1】\n')[0]
+ assert(launcher?.includes(index?'/lobby':'/大厅')&&launcher.includes(index?'/return':'/继续游戏'),lang+' missing arcade route')
+ assert(launcher.includes('/update/'+dir+snapshot)&&launcher.includes('/MUYAN-ARCADE/releases/0.2.4/')&&launcher.includes('#receive'),lang+' incomplete launcher addresses')
+ for(const key of ['receive','mailFile','mailLinks','mailFallback','copyMail','mailReview','mailStory','mailStatus'])
+  assert(get('index.html').includes('id="'+key+'"'),lang+' missing reader element '+key)
  const guide=get('models.html')
  for(const key of ['GPT-6 Luna','GPT-6.2 Sol','Claude Sonnet 5.5','Gemini Helium','Kimi K3.2 Flash','DeepSeek V4.1 Flash','id="tests"','Playable','Untested','v'+version,'/editions/'+lang.toLowerCase()+'/'+snapshot])
    assert(guide.includes(key), lang+' incomplete model guide: '+key)

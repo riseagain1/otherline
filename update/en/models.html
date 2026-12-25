@@ -8,9 +8,9 @@
 <title>Choosing an AI model · OTHERLINE</title>
 <meta name="description" content="Pick a chat model for OTHERLINE, check test results and see how to resume from a save, read a ticket, take a voice call or share a story.">
 <link rel="alternate" hreflang="zh-Hans" href="../models.html">
-<link rel="stylesheet" href="../page.css?v=19.6">
-<link rel="stylesheet" href="en.css?v=19.6">
-<link rel="stylesheet" href="../models.css?v=19.6">
+<link rel="stylesheet" href="../page.css?v=19.7">
+<link rel="stylesheet" href="en.css?v=19.7">
+<link rel="stylesheet" href="../models.css?v=19.7">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -32,7 +32,7 @@
    <circle cx="124" cy="94" r="2.4" fill="currentColor"/>
   </svg>
   <p>Send the full TXT in a fresh chat or paste the entire text. Already subscribed and following several timelines? Try <b>GPT-6.2 Sol in ChatGPT</b> first.</p>
-  <div class="links"><a class="action" href="latest.txt" download="OTHERLINE-19.6-EN-Full.txt">New story TXT ↓</a><a href="https://github.com/riseagain1/otherline/blob/main/editions/en/v19.6.txt">GitHub backup</a><a href="#recover">I have a save or card</a></div>
+  <div class="links"><a class="action" href="latest.txt" download="OTHERLINE-19.7-EN-Full.txt">New story TXT ↓</a><a href="https://github.com/riseagain1/otherline/blob/main/editions/en/v19.7.txt">GitHub backup</a><a href="#recover">I have a save or card</a></div>
  </section>
  <section id="choose" class="desk">
   <div class="line"><h2>Which AI do you use?</h2><a href="#tests">Model tests pending</a></div>
@@ -74,7 +74,7 @@
  <section class="chapter" id="recover">
   <h2>Pick up where you left off</h2>
   <dl class="steps">
-   <div><dt>Unreadable image</dt><dd>Send the original, uncropped PNG alone in a new chat. If that fails, send <b>the full TXT for that exact card</b> or paste all of it. For a shared story, ask the sender for its matching TXT.</dd></div>
+   <div><dt>Unreadable image</dt><dd>For a shared story, send the original PNG with “Open letter”. If that fails, <a href="./#receive">open the card on your device</a> and copy the letter and game into a new chat. If the image is damaged, ask the sender for <b>the full TXT for that card</b>.</dd></div>
    <div><dt>Returning to a game</dt><dd>Send <code>/export</code> in the original chat and keep the full text including 【SAVE】. Only have the private PNG? <a href="./#pick">Choose your save</a>, upgrade a copy and download the full text. Check your contacts and last exchange in the new chat. Keep the original.</dd></div>
    <div><dt>Outage or usage limit</dt><dd>Send your latest complete save to a fresh chat with another available AI. No backup? Keep the original chat and export when it’s back. <b>A new story prompt or public card can’t restore your progress.</b> Saves are unencrypted. Only send them to a provider you trust.</dd></div>
   </dl>
@@ -82,7 +82,7 @@
  <section class="chapter" id="features">
   <h2>What do the extras need?</h2>
   <details><summary>Read a PNG or make a save image</summary>
-   <p>The app needs image uploads and a tool such as Python to read all four QR codes, combine them in order and decompress the text. Image recognition alone may miss the codes. For <code>/save</code>, the AI also needs to create, check and attach the PNG. Try <code>/export</code> if tools are missing or the save is too large.</p>
+   <p>A story card has one QR code. Tickets, private saves and older story cards have four. The AI needs image uploads and a tool such as Python to read, combine if needed and decompress the codes. Image recognition alone may miss the codes. For <code>/save</code>, the AI also needs to create, check and attach the PNG. Try <code>/export</code> if tools are missing or the save is too large.</p>
   </details>
   <details><summary>Take a voice call</summary>
    <p>The game simulates calls only in live ChatGPT Voice. Start the game, open Voice in the same chat and say “Operator, connect me.” Say “Back to text” to keep typing. Dictation, typed messages and other assistants stay in text mode.</p>
@@ -92,6 +92,7 @@
   </details>
   <details><summary>Share a story card or video</summary>
    <p>Send <code>/share</code>, review your credit and story, then send <code>/confirm</code> separately. If the AI can’t make an image, paste only the approved public story into the <a href="./#share">local card maker</a>. Preview it, then make the image or copy the full card TXT. Keep saves private.</p>
+   <p>Muyan Arcade opens the letter directly. Send <code>/1</code> to read or <code>/5</code> to start fresh. The AI can read the story without fetching game files. If it can’t load the full game, you can still chat with next year’s you. Use the matching TXT for forks and saves.</p>
    <p><code>/film</code> needs tools that can create, play back and deliver an MP4. If they’re unavailable, keep the text or story card.</p>
   </details>
  </section>
@@ -99,8 +100,9 @@
   <div class="line"><h2>Game test results</h2><time datetime="2026-12-25">2026-12-25</time></div>
   <p>Provider guides explain the menus. The guest web chat showed no model name. These results apply only to the game version and access method tested.</p>
   <dl class="steps">
+   <div><dt class="good">Playable</dt><dd><b>v19.7 · ChatGPT guest web chat · Chinese letters</b>Both the decoded message and full TXT opened in the reader. The small launcher's /5 worked without the full game file. The full TXT resumed from the lobby and started a new game. Image decoding was checked separately. Signed-in image uploads remain untested.</dd></div>
    <div><dt class="good">Playable</dt><dd><b>v19.6 · ChatGPT guest web chat · Chinese TXT</b>Three separate chats. Two received the same story and preserved its byline. Both /5 directly and /1 followed by /5 opened a clean new game. The third chat tested a relay, a three-day redial and a credited preview. Signed-in image sharing remains untested.</dd></div>
-   <div><dt class="pending">Untested</dt><dd><b>v19.6 · All named models</b>The guest page did not display a model name. Each model recommendation still needs a separate playtest.</dd></div>
+   <div><dt class="pending">Untested</dt><dd><b>v19.7 · All named models</b>The guest page did not display a model name. Each model recommendation still needs a separate playtest.</dd></div>
    <div><dt class="good">Playable</dt><dd><b>v19.5 · ChatGPT guest web chat · Full TXT</b>Text play worked. Long games with several timelines, PNG round trips and Voice remain unverified.</dd></div>
    <div><dt class="limited">Unsupported</dt><dd><b>ChatGPT guest web chat · Original PNG</b>An earlier upload attempt required sign-in. This applies only to that signed-out upload. Decoding after sign-in remains untested.</dd></div>
   </dl>

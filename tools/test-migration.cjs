@@ -5,8 +5,8 @@ const assert = require('node:assert/strict')
 const {readFileSync} = require('node:fs')
 const path = require('node:path')
 const read = file => readFileSync(path.join(__dirname, '../update', file), 'utf8')
-const current = '19.6'
-const supported = ['19.0','19.1','19.2','19.3','19.4','19.5',current]
+const current = '19.7'
+const supported = ['19.0','19.1','19.2','19.3','19.4','19.5','19.6',current]
 const rules = {zh:read('latest.txt'), en:read('en/latest.txt')}
 const stories = {
   zh:`“别再给我寄那把钥匙了。”明年今天的我发来一张照片，钥匙上还系着我昨天才打的红绳。今晚九点前，我得决定要不要把外婆留下的修表铺交给房东。可在照片里，店门半掩着，玻璃上贴着一张手写的招工启事。
@@ -87,7 +87,7 @@ for (const game of supported) {
     // No historical 19.0 snapshot exists here. Exercise its wrapper with the full current body.
     const zh = game==='19.0'?rules.zh.replace('【异时来电'+current+'】','【异时来电19.0】'):read('v'+game+'.txt')
     const samples = [data,'\uFEFF'+(zh+'\n【私档】\n'+data).replaceAll('\n','\r\n')]
-    if (['19.4','19.5',current].includes(game)) samples.push(read('en/v'+game+'.txt')+'\n【SAVE】\n'+data)
+    if (['19.4','19.5','19.6',current].includes(game)) samples.push(read('en/v'+game+'.txt')+'\n【SAVE】\n'+data)
     for (const sample of samples) for (const [lang,api] of Object.entries(world)) {
       const source = api.readSave(sample)
       const result = api.upgrade(source)
@@ -107,7 +107,7 @@ test('missing timestamps use the old save time only after an actual exchange', (
     const b = source.lines[1]
     for (const line of source.lines) {
       const clock = source.schema===1?line:line.clock
-      if (['19.5',current].includes(game)) clock.lastAt=null
+      if (['19.5','19.6',current].includes(game)) clock.lastAt=null
       else delete clock.lastAt
     }
     b.last = b.unread.at(-1)
@@ -125,9 +125,9 @@ test('inconsistent versions, unsupported schemas and missing contacts fail close
   const s = save(current)
   for (const api of Object.values(world)) {
     assert.throws(()=>api.readSave(rules.en+'\n【SAVE】\n'+JSON.stringify(save('19.4'))))
-    for (const change of [{game:'19.7'},{game:'19.0'},{schema:1},{schema:3},{active:'missing'}])
+    for (const change of [{game:'19.8'},{game:'19.0'},{schema:1},{schema:3},{active:'missing'}])
       assert.throws(()=>api.upgrade({...s,...change}))
-    for (const game of ['19.5',current]) {
+    for (const game of ['19.5','19.6',current]) {
       const source = save(game)
       delete source.lines[0].clock.lastAt
       assert.throws(()=>api.upgrade(source))
@@ -137,6 +137,15 @@ test('inconsistent versions, unsupported schemas and missing contacts fail close
         Object.assign(broken.events[0],changed)
         assert.throws(()=>api.upgrade(broken))
       }
+    }
+  }
+})
+
+test('story launcher inputs never enter the save or legacy paths', () => {
+  for (const [lang, api] of Object.entries(world)) {
+    for (const data of ['MA1:ABCD2345', '【Muyan Arcade 0.2.4 · zh】', '【Muyan Arcade 0.2.4 · en】']) {
+      assert.throws(()=>api.readSave(data), /公开分享卡|shared story/)
+      assert.throws(()=>api.legacy(rules[lang],data))
     }
   }
 })
@@ -171,18 +180,18 @@ for (const lang of ['zh','en']) {
   const en = lang==='en'
   const letter = rules[lang]+(en?'\n【LETTER】\n':'\n【来信】\n')
   const anonymous = en?'Anonymous':'匿名'
-  test(lang+' 19.5 QR saves keep contacts, relays and redial results across languages', () => {
+  for (const oldVersion of ['19.5','19.6']) test(lang+' '+oldVersion+' QR saves keep contacts, relays and redial results across languages', () => {
     const other = en?'zh':'en'
-    const previous = save('19.5')
+    const previous = save(oldVersion)
     previous.events[0].effect='挂上红绳，留下钥匙'
     previous.lines[0].facts.push('三天后重拨 · 钥匙还在')
     previous.lines[1].unread.push('读完这条再回来。')
     previous.extra={keepsake:'“Keep the key.”',redial:{from:'a',days:3,seen:true}}
-    const oldRules=read((en?'en/':'')+'v19.5.txt')
+    const oldRules=read((en?'en/':'')+'v'+oldVersion+'.txt')
     const packet=oldRules+(en?'\n【SAVE】\n':'\n【私档】\n')+JSON.stringify(previous)
     const opts={kind:'save',count:2,revision:7}
-    const oldCard=render(packet,{...opts,lang,version:'19.5'})
-    assert(oldCard.text.includes((en?'v':'V')+'19.5'))
+    const oldCard=render(packet,{...opts,lang,version:oldVersion})
+    assert(oldCard.text.includes((en?'v':'V')+oldVersion))
     const api=world[other]
     const source=api.readSave(decodePacket(oldCard.canvas))
     const updated=api.upgrade(source)
@@ -192,6 +201,21 @@ for (const lang of ['zh','en']) {
     const newCard=render(api.pack(rules[other],updated),{...opts,lang:other})
     assert(newCard.text.includes((en?'V':'v')+current))
     assert.deepEqual(world[lang].readSave(decodePacket(newCard.canvas)),expected)
+  })
+
+  test(lang+' current tickets and 19.6 public cards still round-trip as four codes', () => {
+    const ticket = render(rules[lang],{kind:'ticket',lang})
+    assert.equal(encodePacket(rules[lang]).length,4)
+    assert.equal(decodePacket(ticket.canvas),rules[lang])
+    const oldRules = read((en?'en/':'')+'v19.6.txt')
+    const packet = oldRules+(en?'\n【LETTER】\n':'\n【来信】\n')+'@Artist 🌙\n'+stories[lang]
+    assert.equal(encodePacket(packet).length,4)
+    const oldCard = render(packet,{kind:'story',lang,alias:'@Artist 🌙',version:'19.6'})
+    assert.equal(decodePacket(oldCard.canvas),packet)
+    for (const [locale,api] of Object.entries(world)) {
+      assert.throws(()=>api.readSave(packet),/公开分享卡|shared story/)
+      assert.throws(()=>api.legacy(rules[locale],packet))
+    }
   })
 
   test(lang+' public QR stories cannot restore a private game, even with a nested save marker', () => {

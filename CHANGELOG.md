@@ -4,6 +4,16 @@
 
 以下按版本倒序列出可核实的公开规则。固定版本文件保留当时的全文。升级存档时请从更新中心或旧对话进入，直接打开规则会开始新局。
 
+## v19.7 · 一张分享卡，一封来信 · 2026-12-25
+
+[拆信](https://riseagain1.github.io/otherline/update/#receive) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share) · [中文全文](https://riseagain1.github.io/otherline/update/v19.7.txt) · [Open a card](https://riseagain1.github.io/otherline/update/en/#receive) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share) · [English rules](https://riseagain1.github.io/otherline/update/en/v19.7.txt)
+
+- 把分享卡原图发给 AI，说「拆信」。卡里的 Muyan Arcade 直接打开来信。发 `/1` 读故事，`/5` 开自己的新局，`/大厅` 进游戏厅，`/继续游戏` 原地返回。
+- 一枚二维码保存启动器、署名和原稿。AI 取不到游戏全文时，仍能读信和文字聊天。配套 TXT 包含完整游戏，故事超出单码容量时也能用 TXT 保留全文。
+- 拆信页在本机处理新卡和旧版四码分享卡。主票和私档仍用四码，兼容 19.0 至 19.6 的私人存档。
+
+Send the image with “Open letter”. The embedded Muyan Arcade launcher goes straight to the story. Use `/1` to read, `/5` to play, `/lobby` to visit the arcade and `/return` to resume. The single code carries the credit and story. Reading and basic chat work without fetching game rules. Use the full TXT for the complete game and stories too long for one code. Open current and older story cards on your device. Tickets and saves still use four codes. You can upgrade v19.0 through v19.6 private saves.
+
 ## v19.6 · 读完别人的故事，从头开始自己的 · 2026-12-25
 
 [中文全文](https://riseagain1.github.io/otherline/update/v19.6.txt) · [English rules](https://riseagain1.github.io/otherline/update/en/v19.6.txt) · [选哪个模型？](https://riseagain1.github.io/otherline/update/models.html) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)

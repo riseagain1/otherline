@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>时间线与存档 · 异时来电 OTHERLINE</title>
-<link rel="stylesheet" href="page.css?v=19.6">
-<script type="module" src="app.js?v=19.6"></script>
+<link rel="stylesheet" href="page.css?v=19.7">
+<script type="module" src="app.js?v=19.7"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -29,6 +29,10 @@
    <ellipse cx="167" cy="97" rx="83" ry="20" transform="rotate(-34 167 97)" stroke-width="3"/></g>
    <circle cx="226" cy="49" r="5.5" fill="currentColor"/><circle cx="64" cy="75" r="5" fill="currentColor"/><circle cx="258" cy="140" r="4" fill="currentColor"/></g></svg></div>
  </section>
+ <nav class="mailNav" aria-label="分享卡">
+  <svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="1.5" y="1.5" width="23" height="17" rx="2.5"/><path d="m2 3 11 8 11-8"/></svg>
+  <a href="#receive">收到分享卡？拆信</a><a href="#share">制作分享卡</a>
+ </nav>
  <div class="desk">
   <div class="line"><strong>个人通讯录</strong><div><span id="version" role="status">正在核对版本…</span> <button id="check" class="link" type="button" disabled>检查更新</button></div></div>
   <div class="body">
@@ -67,13 +71,38 @@
  </div>
  <section class="entry">
   <div><h2>第一次来？</h2><p>保存主票，整图发给能读码的 AI，直接回消息。</p></div>
-  <div class="links"><button class="outline" id="ticket" disabled>保存新版主票</button><a id="full" href="latest.txt" download="OTHERLINE-19.6-Full.txt">完整提示词</a></div>
+  <div class="links"><button class="outline" id="ticket" disabled>保存新版主票</button><a id="full" href="latest.txt" download="OTHERLINE-19.7-Full.txt">完整提示词</a></div>
  </section>
  <div id="ticketOut" aria-live="polite"></div>
+ <details id="receive">
+  <summary>收到分享卡？在这里拆信</summary>
+  <p>也可以直接把原图发给 AI，说「拆信」。如果它读不出二维码，在这里选取分享卡，就能读到原文，或复制配套的完整 TXT。</p>
+  <div class="openMail">
+   <label for="mailFile">选择分享卡</label>
+   <input type="file" id="mailFile" accept=".png,.jpg,.jpeg,.txt,image/png,image/jpeg,text/plain" aria-describedby="mailHelp">
+   <button type="button" id="clearMail" class="link">清空</button>
+  </div>
+  <small id="mailHelp">支持单码新卡、旧版四码分享卡及分享卡 TXT。只在本机读取，不上传。私人存档请用上方通讯录打开。</small>
+  <div id="mailStatus" role="status"></div>
+  <section id="mailReview" hidden aria-labelledby="mailName">
+   <div class="letter">
+    <small>异时来电　/　来信署名</small>
+    <h3 id="mailName" tabindex="-1" dir="auto"></h3>
+    <div id="mailStory" dir="auto"></div>
+   </div>
+   <p>把完整 TXT 单独发到 AI 新对话，发「/1」读信，或直接发「/5」开启自己的故事。「/大厅」回到 Muyan Arcade，「/继续游戏」返回刚才的位置。</p>
+   <div class="links">
+    <button type="button" id="copyMail">复制来信和完整游戏</button>
+    <div class="links" id="mailLinks"></div>
+   </div>
+   <div id="mailCopyStatus" role="status"></div>
+   <textarea id="mailFallback" rows="5" hidden readonly aria-label="手动复制完整分享卡" spellcheck="false" autocomplete="off"></textarea>
+  </section>
+ </details>
  <details id="share">
   <summary>制作分享卡或复制完整 TXT</summary>
   <p>在游戏里发「/分享全部 @小满」，把 @小满 换成你的网名或「/匿名」。这里只粘贴想公开的故事，署名单独填。预览后可以直接复制文字卡，无需生成图片。</p>
-  <p>制卡在本机完成，不读取个人存档，不上传，也不会代发。</p>
+  <p>单个二维码装有 Muyan Arcade 启动器、署名和全文。配套 TXT 还带完整游戏。故事太长放不进一个码时，直接发 TXT，保留每一句。</p>
   <label for="handle">署名 · 留空匿名</label>
   <input type="text" id="handle" autocomplete="off" spellcheck="false" dir="auto" placeholder="例如 @小满">
   <label for="story">公开正文</label>
@@ -89,7 +118,7 @@
     <div id="publicQuote" dir="auto"></div>
     <div id="publicText" dir="auto"></div>
    </div>
-   <p>卡里有完整游戏规则、上面的署名和全文。匿名只隐藏署名，请检查正文里的姓名和私密细节。摘句只印在图片上。</p>
+   <p>制卡在本机完成，不读取个人存档，不上传，也不会代发。匿名只隐藏署名，请检查正文里的姓名和私密细节。摘句只印在图片上。</p>
    <div class="links">
     <button type="button" id="copyCard">复制完整分享卡 TXT</button>
     <button type="button" class="outline" id="makeCard">制作 PNG 和 TXT</button>
@@ -125,9 +154,9 @@
    <label for="summary">旧分线摘要</label><textarea rows="5" maxlength="120000" id="summary" autocomplete="off" spellcheck="false"></textarea>
    <button id="convert" disabled>打包为续玩文本</button> <button class="link" id="wipe">清空</button><div id="legacy" aria-live="polite"></div>
   </details>
-  <details><summary>AI 读不出图，或长局装不下一张图</summary><p>先试未经裁剪的原图。需要换模型时，可在游戏里发「/配置」或<a href="models.html">查看设置指南</a>。</p><p>新局可以发完整提示词。要续聊，请在这里选择存档，生成副本后下载完整文本发给 AI。长局超出图片容量时，文本仍能保留全部时间线。读朋友的故事时，请对方发完整分享卡 TXT。</p></details>
-  <details><summary>怎样检查和确认升级？</summary><p>从 19.2 开始，开局和读档首轮显示版本，能联网时尝试检查更新。继续聊天保留旧版。</p><p>正在玩 19.2？先发「检查更新」，看到新版提示后再发「确认升级」。19.3 起请单独发「/检查更新」，看到提示再发「/确认升级」。</p><p>旧票内的规则不会自行改变。19.0 至 19.5 私档可在本页选择文件，核对版本后点击「确认升级并生成副本」。原件不变。旧档缺少某位联系人的上次聊天时间时，用原存档时间暂估，无记录则不猜。升级不快进，也不会清除未读。</p></details>
-  <details><summary>存档和分享卡有什么区别？</summary><p>「/存档」只给自己用。图片包含局内事实和完整规则，不含整段聊天。把它发给 AI 时，所用平台会收到图片。</p><p>发「/分享全部 @小满」或「/分享 全部 署名 @小满」直接预览整局。网名里的 @、重要原话和选择带来的变化都会保留。想隐藏署名就发「/匿名」。用「/保留」「/删改」「/改署名」调整后再看预览。</p><p>发「/确认制作」才会制卡。拿不到图片时，可以<a href="#share">在这里制卡或复制完整 TXT</a>。把图片或完整文字发给朋友。朋友将它单独发给 AI，选「/1」读故事，读完发「/5」就能从头开始，不会沿用你的经历或署名。</p></details>
+  <details><summary>AI 读不出图，或长局装不下一张图</summary><p>先试未经裁剪的原图。需要换模型时，可在游戏里发「/配置」或<a href="models.html">查看设置指南</a>。</p><p>新局可以发完整提示词。要续聊，请在这里选择存档，生成副本后下载完整文本发给 AI。长局超出图片容量时，文本仍能保留全部时间线。收到朋友的分享卡，可以<a href="#receive">在这里拆信</a>并取得完整 TXT，也可以请对方补发文字版。</p></details>
+  <details><summary>怎样检查和确认升级？</summary><p>从 19.2 开始，开局和读档首轮显示版本，能联网时尝试检查更新。继续聊天保留旧版。</p><p>正在玩 19.2？先发「检查更新」，看到新版提示后再发「确认升级」。19.3 起请单独发「/检查更新」，看到提示再发「/确认升级」。</p><p>旧票内的规则不会自行改变。19.0 至 19.6 私档可在本页选择文件，核对版本后点击「确认升级并生成副本」。原件不变。旧档缺少某位联系人的上次聊天时间时，用原存档时间暂估，无记录则不猜。升级不快进，也不会清除未读。</p></details>
+  <details><summary>存档和分享卡有什么区别？</summary><p>「/存档」只给自己用。图片包含局内事实和完整规则，不含整段聊天。把它发给 AI 时，所用平台会收到图片。</p><p>发「/分享全部 @小满」或「/分享 全部 署名 @小满」直接预览整局。网名里的 @、重要原话和选择带来的变化都会保留。想隐藏署名就发「/匿名」。用「/保留」「/删改」「/改署名」调整后再看预览。</p><p>发「/确认制作」才会制卡。拿不到图片时，可以<a href="#share">在这里制卡或复制完整 TXT</a>。朋友可以把图片发给 AI 并说「拆信」，或直接发完整文字。发「/1」读故事，随时发「/5」就能从头开始，不会沿用你的经历或署名。</p></details>
  </section>
  <noscript>启用 JavaScript 后即可在本机处理存档。仍可下载上方完整提示词。</noscript>
 </main>

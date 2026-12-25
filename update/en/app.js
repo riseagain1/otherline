@@ -1,13 +1,14 @@
-import {initShare} from '../share.js?v=19.6'
-import {manager} from './manager.js?v=19.6'
-import {readSave,upgrade,pack,legacy,validRules,VERSION} from '../world.js?v=19.6'
-import {encodePacket,decodePacket} from '../codec.js?v=19.6'
-import {drawCard} from '../art.js?v=19.6'
+import {initMail,storyPNG} from '../mail.js?v=19.7'
+import {initShare} from '../share.js?v=19.7'
+import {manager} from './manager.js?v=19.7'
+import {readSave,upgrade,pack,legacy,validRules,VERSION} from '../world.js?v=19.7'
+import {encodePacket,decodePacket} from '../codec.js?v=19.7'
+import {drawCard} from '../art.js?v=19.7'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='40027af2689b2a92be42c148ccffb436de8272493f321abc3d1e812c7e4ccbd6'
+const hash='8fb10d49dee22081b21f950345e32e7db96a46ba1f76b81c6f095d13cae70609'
 const utf8=new TextEncoder()
 const countLabel=(n,noun)=>n+' '+noun+(n===1?'':'s')
 const asText=t=>new Blob([t],{type:'text/plain;charset=utf-8'})
@@ -77,6 +78,7 @@ async function check(manual){
   const digest=await crypto.subtle.digest('SHA-256',utf8.encode(t))
   if(Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')!==hash)throw Error('Incomplete rules.')
   rules=validRules(t)
+ mailReady()
   const confirmed=meta.status==='fulfilled'&&meta.value.trim()==='OTHERLINE '+VERSION
   show('version','v'+VERSION+(confirmed?(manual?' · Up to date':''):' · Unverified'),!confirmed)
   for(const id of ['pick','ticket','convert','previewStory'])$(id).disabled=false
@@ -85,6 +87,7 @@ async function check(manual){
  }finally{$('check').disabled=false}
 }
 $('check').onclick=()=>check(true)
+const mailReady=initMail({lang:'en',version:VERSION,readRules:()=>validRules(rules),png,link,release,show,asText})
 check(false)
 async function readFile(file){
  if(file.size>12000000)throw Error('File too large. Choose the original image or full text export.')
@@ -129,6 +132,7 @@ $('file').onchange=async()=>{
  }catch(e){if(n===serial)show('progress',e.message,true)}
 }
 async function png(t,options){
+ if(options.kind==='story')return storyPNG(t,options)
  const canvas=document.createElement('canvas')
  let grids
  try{grids=encodePacket(t)}
