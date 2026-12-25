@@ -5,7 +5,7 @@ import {drawCard} from './art.js?v=19.2'
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0
-const hash='db191c4cfc7fa1c0d9ec44115a279421098a4503983698292be6ddd1f1851abf'
+const hash='2fef4825982ef8400fa35bccf2463ba5bdac85e87b7c14909e093ba8551096bb'
 const utf8=new TextEncoder()
 const asText=t=>new Blob([t],{type:'text/plain;charset=utf-8'})
 function show(id,text='',error=false){
