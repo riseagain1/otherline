@@ -1,6 +1,6 @@
 # OTHERLINE · Your contacts
 
-**[Get the English launcher · OTHERLINE v22.0](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [中文启动卡](https://riseagain1.github.io/MUYAN-ARCADE/#pass)
+**[Get the English launcher · OTHERLINE v22.1](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [中文启动卡](https://riseagain1.github.io/MUYAN-ARCADE/#pass)
 
 Save the original Muyan Arcade launcher PNG. Upload it alone in a new AI chat with QR reading and web access, then send **`/001`** as a separate message.
 

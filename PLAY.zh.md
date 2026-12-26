@@ -1,6 +1,6 @@
 # 异时来电 · 明年的你发来了一条消息
 
-**[获取中文启动卡 · Muyan Arcade v0.3.0](https://riseagain1.github.io/MUYAN-ARCADE/#pass)**　·　[English](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)
+**[获取中文启动卡 · Muyan Arcade v0.3.1](https://riseagain1.github.io/MUYAN-ARCADE/#pass)**　·　[English](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)
 
 > **明年的我**  
 > 在吗？  
@@ -8,7 +8,7 @@
 
 1. 保存 Muyan Arcade 启动卡的 PNG 原图。
 2. 新开一个能识别二维码、能联网的 AI 对话，单独发这张图。没看到大厅就补一句「开机」。
-3. 在同一对话里单独发 **`/001`**，接通《异时来电》v22.0。看到「明年的我」后，回一句「在」。
+3. 在同一对话里单独发 **`/001`**，接通《异时来电》v22.1。看到「明年的我」后，回一句「在」。
 
 试着问「那份外地的工作，后来我接了吗？」想知道另一种选择的结果，发 `/分岔 如果我留下了呢？`。收到邀请后发 `/接入`。
 

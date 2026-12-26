@@ -1,12 +1,12 @@
 # OTHERLINE · A message from next year
 
-**[Get the English launcher · OTHERLINE v22.0](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [中文启动卡](https://riseagain1.github.io/MUYAN-ARCADE/#pass)
+**[Get the English launcher · OTHERLINE v22.1](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [中文启动卡](https://riseagain1.github.io/MUYAN-ARCADE/#pass)
 
 > **Me next year**  
 > Hey, you there?  
 > I just sent myself a text. Why does it say it got delivered a year ago?
 
-1. Save the original launcher PNG from **Muyan Arcade v0.3.0**.
+1. Save the original launcher PNG from **Muyan Arcade v0.3.1**.
 2. Start a new AI chat with QR reading and web access. Upload the PNG alone. If the lobby doesn’t appear, say “Start”.
 3. Send **`/001`** as a separate message in the same chat. When “Me next year” texts, answer in your own words or switch to [ChatGPT Voice](LIVE.en.md).
 
@@ -56,7 +56,7 @@ If only contact 2 hears you call the key “Plan B,” that joke stays between y
 ## Continue a game
 
 - **Same chat** — Keep talking or send `/redial`. If paused in the arcade, send `/return` or `/001`.
-- **New chat** — Send `/save` in the original chat. Upload the private save PNG alone in a new one. Skip the launcher and `/001`. The v22.0 PNG contains only progress and a reader. The AI fetches matching rules online. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
+- **New chat** — Send `/save` in the original chat. Upload the private save PNG alone in a new one. Skip the launcher and `/001`. The v22.1 PNG contains only progress and a reader. The AI fetches matching rules online. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
 - **JSON backup** — Send the complete JSON and the launcher PNG in one message in a new chat. If the AI can’t make a PNG or a save won’t fit, `/save` falls back to JSON without cutting progress. You can also request it with `/export`.
 - **Older save** — Send the original private PNG alone to resume. To upgrade, keep the original and use the [save tool](https://riseagain1.github.io/otherline/update/en/#pick) to upgrade a copy on your device. It can also check a TXT file for a complete save. For v18 or earlier, see [older summaries](https://riseagain1.github.io/otherline/update/en/#old).
 

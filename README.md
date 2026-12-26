@@ -20,9 +20,9 @@
 
 ## 第一次玩，接通第一条时间线
 
-1. **[获取中文启动卡 · Muyan Arcade v0.3.0](https://riseagain1.github.io/MUYAN-ARCADE/#pass)**，保存 PNG 原图。请保留原文件，截图可能读不出来。
+1. **[获取中文启动卡 · Muyan Arcade v0.3.1](https://riseagain1.github.io/MUYAN-ARCADE/#pass)**，保存 PNG 原图。请保留原文件，截图可能读不出来。
 2. 新开一个能识别二维码、能联网的 AI 对话，单独发这张图。没看到游戏大厅时，补一句「开机」。
-3. 在同一对话里单独发 **`/001`**，接通《异时来电》v22.0。看到「明年的我」就回一句「在」。想从虚构情境开始，发 `/虚构`。
+3. 在同一对话里单独发 **`/001`**，接通《异时来电》v22.1。看到「明年的我」就回一句「在」。想从虚构情境开始，发 `/虚构`。
 
 如果暂时连不上，请留在大厅，等 AI 能联网后再发 `/001`。
 
@@ -74,7 +74,7 @@
 
 ## 存档和分享
 
-**换个对话继续玩**　在原局发 `/存档`，把私人存档 PNG 原图单独发到新对话。v22.0 存档图只含进度和读档器，AI 需联网读取同版规则。如果读取失败，在刚发存档图的对话里补发[启动卡原图](https://riseagain1.github.io/MUYAN-ARCADE/#pass)重试，或到[存档页](https://riseagain1.github.io/otherline/update/#pick)检查。读档时无需发 `/001`。
+**换个对话继续玩**　在原局发 `/存档`，把私人存档 PNG 原图单独发到新对话。v22.1 存档图只含进度和读档器，AI 需联网读取同版规则。如果读取失败，在刚发存档图的对话里补发[启动卡原图](https://riseagain1.github.io/MUYAN-ARCADE/#pass)重试，或到[存档页](https://riseagain1.github.io/otherline/update/#pick)检查。读档时无需发 `/001`。
 
 **只有 JSON 备份**　把**完整 JSON 和启动卡原图放在同一条消息里**发到新对话。可用 `/导出` 获取备份。存档图装不下或 AI 无法制图时，`/存档` 会改用 JSON，保留进度。
 
@@ -84,9 +84,11 @@
 
 **私人存档未加密，别当作分享卡转发。** 游戏中的未来是虚构的。想只用本次对话，发 `/只用本局`。语音接线限 ChatGPT 实时语音，进入语音后说「帮我接通」。
 
+**匿名统计** · 官网访问、启动卡下载点击、游戏规则加载和手动查新按日、入口、语言及版本汇总，最多显示 30 天。统计不记录玩家标识、对话、存档或来信内容。网页尊重 DNT 和 GPC。统计失败不影响游玩。
+
 ## English
 
-**[Play OTHERLINE in English · v22.0](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [Open a letter](https://riseagain1.github.io/otherline/update/en/#receive) · [Saves and updates](https://riseagain1.github.io/otherline/update/en/) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)
+**[Play OTHERLINE in English · v22.1](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [Open a letter](https://riseagain1.github.io/otherline/update/en/#receive) · [Saves and updates](https://riseagain1.github.io/otherline/update/en/) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)
 
 > **Me next year**  
 > Hey, you there?  
@@ -94,7 +96,7 @@
 
 Play as yourself, today. Ask a future you about a decision you are facing. Meet the one who chose differently. Pass a message between the two and call back three days later to find out what changed.
 
-1. **[Get the English launcher · Muyan Arcade v0.3.0](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** and save the original PNG.
+1. **[Get the English launcher · Muyan Arcade v0.3.1](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** and save the original PNG.
 2. Open a new AI chat with QR reading and web access. Upload the PNG alone. If the lobby doesn’t appear, say “Start”.
 3. Send **`/001`** as a separate message in that chat. When “Me next year” texts, reply in your own words or switch to [ChatGPT Voice](LIVE.en.md).
 
@@ -122,7 +124,7 @@ ChatGPT text chats with task support can schedule one notification at a time per
 
 **Returning to the same chat?** Keep talking or send `/redial`. If paused in the arcade, send `/return` or `/001`.
 
-**Switching chats?** Send `/save`, then upload the private save PNG alone in a new chat. A v22.0 save PNG contains only your progress and a reader. The AI needs web access to fetch rules for that edition. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
+**Switching chats?** Send `/save`, then upload the private save PNG alone in a new chat. A v22.1 save PNG contains only your progress and a reader. The AI needs web access to fetch rules for that edition. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
 
 **Only have a JSON backup?** Send the **complete JSON and launcher PNG in one message** in a new chat. Use `/export` to request a backup. If the save won’t fit or the AI can’t make a PNG, `/save` falls back to JSON without cutting progress.
 
@@ -133,3 +135,6 @@ ChatGPT text chats with task support can schedule one notification at a time per
 ---
 
 [MUYAN LABS](https://riseagain1.github.io/otherline/)　·　[001 in Muyan Arcade ↗](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)
+
+
+**Anonymous counts** · We group site visits, launcher download clicks, rule requests and manual update checks by date, entry point, language and version for a 30-day view. No player identifiers, chats, saves or letters are stored in analytics. The website respects DNT and GPC. Play continues if counting fails.

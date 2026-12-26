@@ -1,4 +1,4 @@
-OTHERLINE v22.0 · Muyan Arcade 001
+OTHERLINE v22.1 · Muyan Arcade 001
 
 Get the English launcher PNG at https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass
 Upload the original PNG alone in a new AI chat with QR reading and web access.
