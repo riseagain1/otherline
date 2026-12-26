@@ -40,7 +40,7 @@ small{color:var(--soft);font-size:14px}
 #pick:hover:not(:disabled),a.action:hover{background:#842812}
 .note{gap:8px;flex-wrap:nowrap;margin-top:16px}
 .note svg{width:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7}
-#progress:not(:empty),#stats,#ticketOut:not(:empty),#legacy:not(:empty){padding:12px 0}
+#progress:not(:empty),#stats,#legacy:not(:empty){padding:12px 0}
 #progress:not(:empty){border-top:1px dashed var(--rule);font-weight:600}
 .error{color:#932813}
 .entry{margin:40px 0 34px}

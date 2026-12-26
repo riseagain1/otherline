@@ -2,7 +2,20 @@
 
 [更新中心](https://riseagain1.github.io/otherline/update/) · [网页版版本记录](https://riseagain1.github.io/otherline/update/history.html) · [全部发布分支提交](https://github.com/riseagain1/otherline/commits/gh-pages/)
 
-新版从主票、卡带或来信原图开始。旧记录中的文字入口仅描述当时的版本，历史文件仍供旧卡与已发布的编码工具读取。
+旧版说明仅记录当时的玩法。旧存档和分享卡保留原来的内容。Older notes describe the releases as they were published.
+
+## v22.0 · 用游戏厅开局，用存档续聊 / Start in the arcade, resume with a save · 2026-12-26
+
+- 新局统一使用 [Muyan Arcade v0.3.0 启动器](https://riseagain1.github.io/MUYAN-ARCADE/#pass)。把 PNG 原图发给能联网读码的 AI，看到大厅后单独发 `/001`。
+- 私档图只含游戏编号、版本、固定读档说明和完整进度。新对话单独发原图，AI 联网读取同版规则。加载失败时可在该对话补发启动器原图，联网重试。制图或回读失败时保存完整 JSON，和启动器 PNG 原图放在同一条消息里发送。
+- 旧图可先单独发送，内置完整规则的旧图仍按原版续聊。可在本机[修复或升级副本](https://riseagain1.github.io/otherline/update/#pick)，兼容 v19.0 至 v19.15、v20.0 和 v21.0。v18 或更早的[旧摘要](https://riseagain1.github.io/otherline/update/#old)只恢复记录过的内容。
+- 新分享卡供读信。发 `/1` 读完整故事，`/5` 联网调用游戏厅的 `/001`，无需另发启动器。无法联网时仍可读信，联网后再试。
+
+Send the [Muyan Arcade v0.3.0 launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) to an AI with QR reading and web access. When the lobby opens, send `/001` by itself. On a new story card, use `/1` to read or `/5` to start through the arcade’s `/001` online without another upload. If the network is down, keep reading and try again later.
+
+New private PNGs contain only the game number, version, fixed reader and complete progress. Send the PNG alone in a new chat. If the AI can’t fetch the saved edition, add the launcher PNG in that chat and retry online. If image creation or verification fails, send the complete JSON backup and launcher PNG in one message.
+
+Older PNGs with built-in rules keep their original editions. [Repair or upgrade a copy](https://riseagain1.github.io/otherline/update/en/#pick) from v19.0 through v19.15, v20.0 or v21.0. For v18 or earlier, [restore recorded details from old notes](https://riseagain1.github.io/otherline/update/en/#old).
 
 ## v21.0 · 人格演化 / Identity Evolution · 2026-12-26
 
@@ -52,7 +65,7 @@ New cards open straight to the letter, with all five options intact. Use `/lobby
 
 ## v19.12 · 拿着原图开局 · 2026-12-26
 
-[中文主票](https://riseagain1.github.io/otherline/#play) · [English ticket](https://riseagain1.github.io/otherline/#play-en) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share)
+[制作分享卡](https://riseagain1.github.io/otherline/update/#share)
 
 - 游戏首页、配置指南、存档工具和来信只提供图片开局。Muyan Arcade v0.2.9 的卡带带有官方开机片，打开来信、返回大厅时跳过开机。
 - 保留旧存档和来信导入。超出图片容量的私档可导出完整 JSON，连同同版主票原图一起发给 AI。私档未加密，不要转发。
@@ -60,7 +73,7 @@ New cards open straight to the letter, with all five options intact. Use `/lobby
 
 ## v19.11 · 拆信后忘了指令，回读同版规则 · 2026-12-25
 
-[拆信](https://riseagain1.github.io/otherline/update/#receive) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share) · [中文全文](https://riseagain1.github.io/otherline/update/v19.11.txt) · [Open a card](https://riseagain1.github.io/otherline/update/en/#receive) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share) · [English rules](https://riseagain1.github.io/otherline/update/en/v19.11.txt)
+[拆信](https://riseagain1.github.io/otherline/update/#receive) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share) · [Open a card](https://riseagain1.github.io/otherline/update/en/#receive) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share)
 
 - 拆信看到「完整版 v19.11 · 白鹭台」后，若 AI 忘了 `/5` 等指令，Muyan Arcade 0.2.8 要求它重新读取同一版本，找到对应段落，保留进度并继续按完整版执行。
 - 只有拆信时无法加载或核对完整规则才用轻量版。`/4 看短片` 保留在菜单里，无法生成、验播或交付 MP4 时标明暂不可用，游戏模式保持不变。
@@ -70,7 +83,7 @@ After the menu shows “Full v19.11 · Egret”, Muyan Arcade 0.2.8 asks the AI 
 
 ## v19.10 · 读到「白鹭台」后，按完整版开局 · 2026-12-25
 
-[拆信](https://riseagain1.github.io/otherline/update/#receive) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share) · [中文全文](https://riseagain1.github.io/otherline/update/v19.10.txt) · [Open a card](https://riseagain1.github.io/otherline/update/en/#receive) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share) · [English rules](https://riseagain1.github.io/otherline/update/en/v19.10.txt)
+[拆信](https://riseagain1.github.io/otherline/update/#receive) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share) · [Open a card](https://riseagain1.github.io/otherline/update/en/#receive) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share)
 
 - 在 ChatGPT 访客网页测试 19.9 时，菜单显示了「白鹭台」，发 `/5` 后，AI 有时仍会照抄轻量版的示例对话。Muyan Arcade 0.2.7 已移除这段示例。
 - 拆信时先加载并核对完整规则，失败才用轻量版。菜单显示「完整版 v19.10 · 白鹭台」后，`/5` 应使用完整规则里的新局开场。
@@ -81,7 +94,7 @@ In a Chinese ChatGPT guest chat, the v19.9 menu showed the station name, but `/5
 
 ## v19.9 · 拆信时核对台名，开局沿用同一模式 · 2026-12-25
 
-[拆信](https://riseagain1.github.io/otherline/update/#receive) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share) · [中文全文](https://riseagain1.github.io/otherline/update/v19.9.txt) · [Open a card](https://riseagain1.github.io/otherline/update/en/#receive) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share) · [English rules](https://riseagain1.github.io/otherline/update/en/v19.9.txt)
+[拆信](https://riseagain1.github.io/otherline/update/#receive) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share) · [Open a card](https://riseagain1.github.io/otherline/update/en/#receive) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share)
 
 - 针对 AI 拆信时报「完整版」、发 `/5` 却进入轻量版的问题，Muyan Arcade 0.2.6 要求拆信时确定一次模式，`/5` 沿用这次结果。
 - 中文完整规则含「完整版 v19.9 · 白鹭台」，英文为「Full v19.9 · Egret」。单码里的启动器不含台名。菜单上的台名方便核对，不能保证模型每一步都照做。
@@ -91,7 +104,7 @@ Some AIs displayed “Full” and then started a Lite story with `/5`. Muyan Arc
 
 ## v19.8 · 拆信时优先加载完整版 · 2026-12-25
 
-[拆信](https://riseagain1.github.io/otherline/update/#receive) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share) · [中文全文](https://riseagain1.github.io/otherline/update/v19.8.txt) · [Open a card](https://riseagain1.github.io/otherline/update/en/#receive) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share) · [English rules](https://riseagain1.github.io/otherline/update/en/v19.8.txt)
+[拆信](https://riseagain1.github.io/otherline/update/#receive) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share) · [Open a card](https://riseagain1.github.io/otherline/update/en/#receive) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share)
 
 - 新版单码分享卡在拆信时由 Muyan Arcade 先载入并核对完整规则，失败才用轻量版。配套 TXT 已含完整版，无需额外下载。
 - 来信菜单一直保留 `/4 看短片`。轻量版或 AI 无法制作、验播和交付 MP4 时，标明暂不可用。
@@ -102,7 +115,7 @@ When you open a new single-code card, Muyan Arcade tries to load and verify the 
 
 ## v19.7 · 一张分享卡，一封来信 · 2026-12-25
 
-[拆信](https://riseagain1.github.io/otherline/update/#receive) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share) · [中文全文](https://riseagain1.github.io/otherline/update/v19.7.txt) · [Open a card](https://riseagain1.github.io/otherline/update/en/#receive) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share) · [English rules](https://riseagain1.github.io/otherline/update/en/v19.7.txt)
+[拆信](https://riseagain1.github.io/otherline/update/#receive) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share) · [Open a card](https://riseagain1.github.io/otherline/update/en/#receive) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share)
 
 - 把分享卡原图发给 AI，说「拆信」。卡里的 Muyan Arcade 直接打开来信。发 `/1` 读故事，`/5` 开自己的新局，`/大厅` 进游戏厅，`/继续游戏` 原地返回。
 - 一枚二维码保存启动器、署名和原稿。AI 取不到游戏全文时，仍能读信和文字聊天。配套 TXT 包含完整游戏，故事超出单码容量时也能用 TXT 保留全文。
@@ -112,19 +125,19 @@ Send the image with “Open letter”. The embedded Muyan Arcade launcher goes s
 
 ## v19.6 · 读完别人的故事，从头开始自己的 · 2026-12-25
 
-[中文全文](https://riseagain1.github.io/otherline/update/v19.6.txt) · [English rules](https://riseagain1.github.io/otherline/update/en/v19.6.txt) · [选哪个模型？](https://riseagain1.github.io/otherline/update/models.html) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)
+[选哪个模型？](https://riseagain1.github.io/otherline/update/models.html) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)
 
 - 读来信时随时发 `/5`，在同一对话里开新局。来信中的人物、选择、信物和署名都留在原故事里。开场问完就等你回答，不再带出规则。
 - `/传话 2 留着钥匙` 只发给 2 号。发 `/切换 2` 后由收信人说出结果。整局分享保留信物上的字、实际收信人和重拨时听到的消息。
-- 发 `/分享全部 @小满` 一步预览署名稿，核对后再确认。拿不到图片时可[本机制卡或复制完整 TXT](https://riseagain1.github.io/otherline/update/#share)。文本包含规则、署名和原稿。兼容 19.0 至 19.5 的私人存档。
+- 发 `/分享全部 @小满` 一步预览署名稿，核对后再确认。拿不到图片时可[本机制卡](https://riseagain1.github.io/otherline/update/#share)。文本包含规则、署名和原稿。兼容 19.0 至 19.5 的私人存档。
 
 Send `/5` while reading a friend’s story to start fresh in the same chat. Their characters, keepsakes, choices and credit stay behind. The opening stops at the question without reciting the rules.
 
-`/relay 2 Keep the key` goes only to contact 2. Use `/switch 2` to hear the result from that contact. Try `/shareall @June` for a one-step preview with your credit, the inscription on the keepsake, the recipient and the news from your next call. If the image fails, [make a card or copy the full TXT](https://riseagain1.github.io/otherline/update/en/#share) on your device. It includes the rules, credit and story. Private saves from v19.0 through v19.5 can still be upgraded.
+`/relay 2 Keep the key` goes only to contact 2. Use `/switch 2` to hear the result from that contact. Try `/shareall @June` for a one-step preview with your credit, the inscription on the keepsake, the recipient and the news from your next call. If the image fails, [make a card](https://riseagain1.github.io/otherline/update/en/#share) on your device. It includes the rules, credit and story. Private saves from v19.0 through v19.5 can still be upgraded.
 
 ## v19.5 · 署名和故事分开选 · 2026-12-25
 
-[中文全文](https://riseagain1.github.io/otherline/update/v19.5.txt) · [English rules](https://riseagain1.github.io/otherline/update/en/v19.5.txt) · [本机制卡](https://riseagain1.github.io/otherline/update/#share) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share)
+[本机制卡](https://riseagain1.github.io/otherline/update/#share) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share)
 
 - 发 `/分享 全部 署名 @小满` 直接预览。默认保留关键对白、选择和后果。可用 `/保留` 指定自己的细节，`/删改` 调整，`/匿名` 去署名。改后看全文，再 `/确认制作`。
 - 更新中心能用公开定稿生成分享卡，不读取私档。图片回读失败时提供完整文本。原有卡带、私档和旧版规则不变。
@@ -132,7 +145,7 @@ Send `/5` while reading a friend’s story to start fresh in the same chat. Thei
 
 ## v19.4 · 时间线与分岔邀请 · 2026-12-25
 
-**English edition** · [Play in English](https://riseagain1.github.io/otherline/update/en/) · [Full rules](https://riseagain1.github.io/otherline/update/en/v19.4.txt) · [English release notes](https://riseagain1.github.io/otherline/update/en/history.html) · [Commit history](https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.4.txt)
+**English edition** · [Play in English](https://riseagain1.github.io/otherline/update/en/) · [English release notes](https://riseagain1.github.io/otherline/update/en/history.html) · [Commit history](https://github.com/riseagain1/otherline/commits/gh-pages/update/en/v19.4.txt)
 
 The English edition now includes text-first chats, optional Voice, fork invitations, a timeline view, contact groups, private saves, reviewed public stories and explicit upgrades. The two editions share version metadata and save state. Repack a compatible save to switch languages while preserving the original messages. Import older OL2 notes for partial recovery.
 
@@ -140,7 +153,7 @@ The English edition now includes text-first chats, optional Voice, fork invitati
 
 置顶、归档和唤醒都保留原编号。最近联系人默认显示五位。更新中心也可以在本机整理存档，确认后另存副本。兼容 19.0 至 19.3 的私人存档。
 
-[完整提示词](https://riseagain1.github.io/otherline/update/v19.4.txt) · [发布 1ecd507](https://github.com/riseagain1/otherline/commit/1ecd5071b2dba219b5c7c7a2906fe6a27e12107f)
+[发布 1ecd507](https://github.com/riseagain1/otherline/commit/1ecd5071b2dba219b5c7c7a2906fe6a27e12107f)
 
 ## v19.3 · 给不同的自己起个名字 · 2026-12-25
 
@@ -148,7 +161,7 @@ The English edition now includes text-first chats, optional Voice, fork invitati
 
 一段人生里也能再次遇到改变生活的选择。升级至新版时，原有联系人、未读、事件和时间记录会保留。
 
-[完整提示词](https://riseagain1.github.io/otherline/update/v19.3.txt) · [发布 0dfa765](https://github.com/riseagain1/otherline/commit/0dfa7652db86e489ed79283b5afd35cb7d18ae51)
+[发布 0dfa765](https://github.com/riseagain1/otherline/commit/0dfa7652db86e489ed79283b5afd35cb7d18ae51)
 
 ## v19.2 · 每段对话有自己的时间 · 2026-12-25
 
@@ -156,7 +169,7 @@ The English edition now includes text-first chats, optional Voice, fork invitati
 
 后续修订增加了备用查询方式，导出前会逐位核对最后交谈时间。如果仍在用 19.2，检查更新和确认升级两条指令不用加斜杠。
 
-[完整提示词](https://riseagain1.github.io/otherline/update/v19.2.txt) · [发布 8dfc082](https://github.com/riseagain1/otherline/commit/8dfc082ba14b8b235f32937214e42d5770457242) · [修订 a8a56c5](https://github.com/riseagain1/otherline/commit/a8a56c5eb1b90e92fbe41786e3ab3a4e87b809ae)
+[发布 8dfc082](https://github.com/riseagain1/otherline/commit/8dfc082ba14b8b235f32937214e42d5770457242) · [修订 a8a56c5](https://github.com/riseagain1/otherline/commit/a8a56c5eb1b90e92fbe41786e3ab3a4e87b809ae)
 
 ## v19.1 · 带着通讯录继续玩 · 2026-12-25
 
@@ -164,7 +177,7 @@ The English edition now includes text-first chats, optional Voice, fork invitati
 
 兼容 19.0 测试档，按联系人分别保存年份、快进天数和上次交谈时间。
 
-[完整提示词](https://riseagain1.github.io/otherline/update/v19.1.txt) · [发布 851825f](https://github.com/riseagain1/otherline/commit/851825f7c4484923d51340e2295b57ae65718d79)
+[发布 851825f](https://github.com/riseagain1/otherline/commit/851825f7c4484923d51340e2295b57ae65718d79)
 
 ## 早期版本
 

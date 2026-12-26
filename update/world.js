@@ -1,5 +1,5 @@
 // An update never advances a character or reads messages.
-export const VERSION='21.0'
+export const VERSION='22.0'
 // Only these early schema-2 releases and 19.0 allowed an omitted lastAt.
 const earlySchema2=['19.1','19.2','19.3','19.4']
 // A shared state model. The selected page sets the outgoing wrapper and UI only.
@@ -204,7 +204,7 @@ export function disconnect(state,lineId=null){
 function inspect(s){
  safe(s)
  must(obj(s)&&s.format==='OTHERLINE',local('需要《异时来电》的私人存档。',"Select an OTHERLINE private save."))
- must((s.schema===1&&s.game==='19.0')||(s.schema===2&&[...earlySchema2,'19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13','19.14','19.15','20.0',VERSION].includes(s.game)),local('版本未知或与格式不符。请保留原件并检查更新。',"Unknown version or format. Keep the original and check for updates."))
+ must((s.schema===1&&s.game==='19.0')||(s.schema===2&&[...earlySchema2,'19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13','19.14','19.15','20.0','21.0',VERSION].includes(s.game)),local('版本未知或与格式不符。请保留原件并检查更新。',"Unknown version or format. Keep the original and check for updates."))
  const allowMissingTime=s.schema===1||earlySchema2.includes(s.game)
  must(str(s.id)&&integer(s.revision)&&s.revision>0&&timestamp(s.savedAt))
  must(obj(s.settings)&&['session','available'].includes(s.settings.memory)&&['story','free'].includes(s.settings.mode)&&typeof s.settings.hidden==='boolean')
@@ -361,7 +361,7 @@ export function readSave(raw){
   const n=t.indexOf(packet.end)
   must(n>0,local('需要私人原图或导出文本。旧版摘要请使用下方入口。',"Select a private save or use the old notes option below."))
   const tail=t.slice(n+packet.end.length)
-  must(tail,local('这张主票用于开局，请改用个人通讯录存档。',"A ticket starts a new game. Select a private save to resume."))
+  must(tail,local('这里没有私人进度，请选择个人通讯录存档。',"No private progress found. Select a private save to resume."))
   must(!tail.startsWith(packet.letter),local('这是公开分享卡，不能恢复私人进度。',"A shared story cannot restore private progress."))
   must(tail.startsWith(packet.save),local('此文件没有完整私档。请检查文件类型。',"Incomplete save. Check the file type."))
   version=t.match(/^【(?:异时来电|OTHERLINE )([\d.]+)】\n/)?.[1]
@@ -457,14 +457,28 @@ export function validRules(t,lang){
  must(t.startsWith('【'+packet.header+VERSION+'】\n')&&t.endsWith(packet.end)&&t.indexOf(packet.end)===t.length-packet.end.length,local('规则尚未同步。请刷新后再试。',"The rules have not synced. Refresh and try again."))
  return t
 }
+// Keep just one audited loader line. Never copy the game or an input URL to a save.
+export function readerHeader(rules,lang){
+ const en=language(lang)===englishPacket
+ const lines=validRules(rules,lang).split('\n')
+ const matches=lines.filter(l=>l.startsWith(en?'PRIVATE SAVE.':'私人读档器。'))
+ const line=matches[0]
+ const urls=['https://riseagain1.github.io/otherline/update/'+(en?'en/':'')+'v'+VERSION+'.txt',
+             'https://riseagain1.github.io/MUYAN-ARCADE/'+(en?'?lang=en':'')+'#pass']
+ const sections=en?['TEXT','CONTACTS','CHOICES','IDENTITY','CONNECTIONS','PRIVATE SAVES','CARDS']:['文字操作','联系人','分岔','人格演化','连接','私档','制图']
+ must(matches.length===1&&line.includes('Muyan Arcade · 001 · v'+VERSION)&&
+   stable(line.match(/https?:\/\/\S+/g))===stable(urls)&&sections.every(section=>lines.includes(section)),
+   local('读档器和版本不匹配。请刷新后再试。','Save reader mismatch. Refresh and retry.'))
+ return [lines[0],line,lines.at(-1)].join('\n')
+}
 export function pack(rules,state,lang){
  must(validate(state).game===VERSION)
- return validRules(rules,lang)+language(lang).save+JSON.stringify(state)
+ return readerHeader(rules,lang)+language(lang).save+JSON.stringify(state)
 }
-export function legacy(rules,summary){
+export function legacy(rules,summary,lang){
  const t=summary.trim()
  must(t&&t.length<=120000&&!/(?:^|\n)[ \t]*(?:MA1:|【Muyan Arcade |【(?:正文完|来信|私档|旧摘要|END|LETTER|SAVE|LEGACY)】|OL1[ \t]*[｜|]|【(?:异时来电|OTHERLINE )[\d.]+】)/.test(t)&&!t.startsWith('{'),local('请只粘贴旧分线摘要，回执、分享卡或完整文件不能放在这里。',"Paste old notes only. Exclude receipts, shared stories and full saves."))
- return validRules(rules)+output.legacy+t
+ return readerHeader(rules,lang)+language(lang).legacy+t
 }
 // Only a new save increments the revision. Preserve earlier anchors first.
 export function checkpoint(input,now){

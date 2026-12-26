@@ -8,10 +8,8 @@
 }
 * {box-sizing:border-box}
 body {margin:0;background:var(--sky);color:var(--ice);font:16px/1.65 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;-webkit-font-smoothing:antialiased}
-body:has(dialog[open]) {overflow:hidden}
 a {color:inherit;text-decoration:none}
 button {appearance:none;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
-button:disabled {cursor:wait;opacity:.58}
 a,button {touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:color .2s,background-color .2s,border-color .2s,transform .2s}
 a:hover,button:enabled:hover {color:var(--milk)}
 :focus-visible {outline:3px solid var(--mint);outline-offset:5px}
@@ -25,14 +23,14 @@ svg {width:1.25em;height:1.25em;flex:none;stroke:currentColor;stroke-width:1.7;f
 h1,h2,h3,p,blockquote,ol {margin:0}
 h1,h2 {font-family:var(--serif);color:var(--milk);line-height:1.22}
 .top {position:absolute;inset:0 0 auto;z-index:3;background:linear-gradient(#01101e73,transparent)}
-.bar,.brand,nav,.footline,.guideTop,.return,.modalFoot,footer {display:flex;align-items:center;justify-content:space-between}
+.bar,.brand,nav,.footline,.guideTop,.return,footer {display:flex;align-items:center;justify-content:space-between}
 .bar {height:clamp(76px,11vh,112px)}
 .brand {gap:12px;color:#fff6e3;font:800 17px/1 Arial,sans-serif;letter-spacing:.14em;white-space:nowrap}
 .brand svg {color:var(--coral);width:33px;height:29px}
 nav {gap:clamp(22px,3vw,52px);font-size:14px;font-weight:500}
 .bar nav {color:#f8f2e7;text-shadow:0 1px 8px #03101f}
 nav a {padding:10px 0}
-nav a:hover,.textlink:hover,.modalFoot a:hover,.channel a:hover,.steps a:hover {color:var(--coral)}
+nav a:hover,.textlink:hover,.channel a:hover,.steps a:hover {color:var(--coral)}
 .switch {font:600 14px/1.2 var(--mono);position:relative;padding-left:clamp(21px,2.4vw,40px)}
 .switch:before {content:"";position:absolute;top:23%;left:0;height:54%;border-left:1px solid #fff6}
 .hero {position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-height:clamp(655px,100svh,max(840px,66vw));background:#03182a}
@@ -49,8 +47,8 @@ nav a:hover,.textlink:hover,.modalFoot a:hover,.channel a:hover,.steps a:hover {
 @keyframes twinkle {0%,40%,100%{opacity:0;transform:scale(.4)}66%{opacity:1;transform:scale(1)}}
 .stage {flex:auto;display:flex;align-items:center;padding-top:clamp(98px,11vh,140px);padding-bottom:30px}
 .intro {padding-left:clamp(0px,1.4vw,30px);width:52%;margin:auto 0}
-.overline,.index,.signal,.channel,.stub,.footline,.note {font:500 12px/1.5 var(--mono);letter-spacing:.12em}
-.overline,.index,.caller,.signal,.channel,.ring,.explore,.textlink,.stub,.steps h3 a {display:flex;align-items:center;gap:12px}
+.overline,.index,.signal,.channel,.footline,.note {font:500 12px/1.5 var(--mono);letter-spacing:.12em}
+.overline,.index,.caller,.signal,.channel,.ring,.explore,.textlink,.steps h3 a {display:flex;align-items:center;gap:12px}
 .overline {font:600 clamp(13px,1.05vw,17px)/1.4 var(--mono);letter-spacing:.46em;color:#ff9975;gap:17px}
 .overline b,.dash {display:block;background:currentColor;height:2px;width:36px}
 h1 {margin:13px 0 clamp(28px,4.3vh,52px) -.055em;font-size:clamp(80px,7.9vw,140px);line-height:1.2;letter-spacing:.055em;white-space:nowrap;text-shadow:0 3px 32px #05112166}
@@ -98,7 +96,7 @@ blockquote {font:600 clamp(18px,1.5vw,24px)/1.8 var(--serif);color:var(--milk);m
 .guide {padding:clamp(70px,7vw,125px) 0;background:var(--deep);border-block:1px solid var(--rule)}
 .guideTop {gap:18px;flex-wrap:wrap}
 .guideTop h2 {font-size:clamp(36px,3vw,52px)}
-.textlink,.modalFoot a {color:var(--mint);white-space:nowrap;font-size:15px;gap:8px}
+.textlink {color:var(--mint);white-space:nowrap;font-size:15px;gap:8px}
 .steps {margin:50px 0 60px;display:grid;grid-template-columns:repeat(3,1fr);gap:6%;list-style:none;counter-reset:step;padding:0;color:#b7ced9;line-height:1.8}
 .steps li {counter-increment:step;border-top:1px solid var(--rule);padding-top:22px}
 .steps li::before {content:'0' counter(step);font:15px var(--mono);color:var(--coral);letter-spacing:.1em}
@@ -115,34 +113,14 @@ footer strong {color:var(--milk);letter-spacing:.2em;font-size:16px}
 footer p {margin-top:6px;font-size:13px}
 footer .edition {font:13px var(--mono)}
 footer svg {width:15px;height:15px}
-.fallback {padding:30px 0}
-dialog {width:min(460px,calc(100% - 36px));padding:36px;border:1px solid #487084;border-radius:14px;background:#092234;color:var(--ice);box-shadow:0 34px 140px #000b;max-height:90svh;overflow:auto}
-dialog:not([open]) {display:none}
-dialog::backdrop {background:#000f1bba;backdrop-filter:blur(9px)}
-.stub {color:var(--mint);gap:7px}
-.stub svg {width:22px;height:22px}
-.close {position:absolute;right:16px;top:18px;width:44px;height:44px;border-radius:50%}
-.close:focus-visible {outline:2px solid var(--mint);outline-offset:-4px}
-.close svg {width:24px;height:24px}
-dialog h2 {font-size:34px;margin:24px 0 12px}
-dialog p {line-height:1.8;color:#bdd2dd;font-size:15px}
-dialog .primary {width:100%;margin-top:24px}
-.feedback {color:var(--mint);text-align:center;font-size:14px}
-.feedback:not(:empty) {padding-top:15px}
-.feedback a {text-decoration:underline}
-[hidden] {display:none!important}
-.ticketBody {display:flex;gap:21px;align-items:center;margin-top:21px}
-#preview {flex:0 0 24%;border-radius:3px;overflow:hidden;box-shadow:0 8px 18px #0005;cursor:zoom-in}
-#preview img {display:block;width:100%;height:auto}
-#preview:hover {transform:translateY(-2px)}
-@media (max-width:385px) {
-  .ticketBody {gap:14px}
-  #instruction {font-size:14px;line-height:1.6}
-  .modalFoot a {font-size:13px}
+.fallback {padding:120px 0 24px}
+.fallback a {color:var(--mint);text-decoration:underline}
+.fallback p {margin:8px 0;scroll-margin-top:20px}
+.hint code,.steps h3 code {color:var(--mint);font-weight:600}
+.return+.return {margin-top:34px}
+@media (min-width:761px) and (max-width:930px) {
+  .intro {width:60%}
 }
-.sub {font-size:13px;margin-top:14px;color:var(--muted);text-align:center}
-.modalFoot {margin-top:26px}
-.modalFoot a {font-size:14px}
 @media (min-aspect-ratio:2/1) { .blink{display:none} .scene img{object-position:69% 40%} }
 @media (max-width:1050px) {
   :root {--gutter:5vw}
@@ -193,9 +171,6 @@ dialog .primary {width:100%;margin-top:24px}
   .return a {margin-top:12px}
   footer {padding-block:36px}
   footer nav {justify-content:flex-start;flex-wrap:wrap;gap:0 22px}
-  dialog {padding:26px 22px}
-  dialog h2 {font-size:30px}
-  .close {top:13px;right:9px}
 }
 @media (max-width:370px) {
   .actions a {font-size:14px;gap:6px}

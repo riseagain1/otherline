@@ -6,11 +6,11 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Choosing an AI model · OTHERLINE</title>
-<meta name="description" content="Pick a chat model for OTHERLINE, check test results and see how to resume from a save, read a ticket, take a voice call or share a story.">
+<meta name="description" content="Choose an AI for OTHERLINE. Start with Muyan Arcade, resume from a save, take a voice call or share a story.">
 <link rel="alternate" hreflang="zh-Hans" href="../models.html">
-<link rel="stylesheet" href="../page.css?v=21.0">
-<link rel="stylesheet" href="en.css?v=21.0">
-<link rel="stylesheet" href="../models.css?v=21.0">
+<link rel="stylesheet" href="../page.css?v=22.0">
+<link rel="stylesheet" href="en.css?v=22.0">
+<link rel="stylesheet" href="../models.css?v=22.0">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -31,8 +31,8 @@
    <path d="M109 85a13 13 0 0 0 0 18m6-15a9 9 0 0 0 0 12m24-15a13 13 0 0 1 0 18m-6-15a9 9 0 0 1 0 12" stroke-width="2.8"/>
    <circle cx="124" cy="94" r="2.4" fill="currentColor"/>
   </svg>
-  <p>Choose a chat that accepts images and can read QR codes. Send the original ticket PNG to begin. Already subscribed and following several timelines? Try <b>GPT-6.2 Sol in ChatGPT</b> first.</p>
-  <div class="links"><a class="action" href="../../#play-en">Get ticket PNG →</a><a href="#recover">I have a save or card</a></div>
+  <p>Choose a chat that accepts images, reads QR codes and can go online. Send the original Muyan Arcade launcher PNG. When the lobby opens, send <code>/001</code> by itself. Already subscribed and following several timelines? Try <b>GPT-6.2 Sol in ChatGPT</b> first.</p>
+  <div class="links"><a class="action" href="https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass" target="_blank" rel="noopener noreferrer">Get launcher PNG →</a><a href="#recover">I have a save or card</a></div>
  </section>
  <section id="choose" class="desk">
   <div class="line"><h2>Which AI do you use?</h2><a href="#tests">Model tests pending</a></div>
@@ -64,7 +64,7 @@
    </article>
    <article class="option" id="deepseek" tabindex="-1" aria-label="DeepSeek">
     <h3>DeepSeek V4.1 Flash <span>Text conversations</span></h3>
-    <p>Check that your chat accepts ticket uploads and can read QR codes. Try <b>DeepThink</b> if shown when sorting through several timelines. DeepSeek announced the web and app model update on December 14. You may see no version number or model picker.</p>
+    <p>Check that your chat can read QR images and go online. Try <b>DeepThink</b> if shown when sorting through several timelines. DeepSeek announced the web and app model update on December 14. You may see no version number or model picker.</p>
     <div class="links"><a href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer">Open DeepSeek</a><a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener noreferrer">DeepSeek release notes</a><a href="https://deepseek.com/download/" target="_blank" rel="noopener noreferrer">App preview</a></div>
    </article>
    <small class="caveat">Older tests do not verify QR support in these models. Menus and tools depend on your account, app and usage limits. No picker? Use the default chat. In the game, send <code>/models</code> on its own for a reminder.</small>
@@ -76,18 +76,19 @@
   <dl class="steps">
    <div><dt>Unreadable image</dt><dd>Send the original card and add “Open letter” if needed. You can <a href="./#receive">read it here or make a fresh PNG</a>. For a damaged image, ask the sender for the original.</dd></div>
    <div><dt>Same chat</dt><dd>Keep talking or send <code>/redial</code>. If paused in the lobby, send <code>/return</code> or <code>/001</code>.</dd></div>
-   <div><dt>New chat</dt><dd>Send <code>/save</code> in the original chat, then send the private save PNG alone in the new one. Skip the lobby and ticket. For long games, the AI fetches the public rules for the saved version. Only if that fails, send the matching ticket PNG in the same chat.</dd></div>
-   <div><dt>JSON or TXT</dt><dd>Send the complete JSON and matching game ticket PNG in one message in a new chat. For a TXT file, use the <a href="./#pick">save tool</a> to check for a complete save on this device. Keep the original.</dd></div>
-   <div><dt>Outage or usage limit</dt><dd>Send your latest save PNG in a fresh chat that can read QR codes. No backup? Keep the original chat and export when it’s back. <b>A ticket alone or a public card can’t restore your progress.</b> Saves are unencrypted. Only send them to a provider you trust.</dd></div>
+   <div><dt>New chat</dt><dd>Send <code>/save</code> in the original chat. Send the private save PNG alone in a new chat. The AI needs web access to load the saved edition. If loading fails, add the <a href="https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass" target="_blank" rel="noopener noreferrer">Muyan Arcade launcher PNG</a> in that chat and retry online.</dd></div>
+   <div><dt>Older save</dt><dd>Send the old PNG alone. Images with built-in rules keep their original edition. Compact saves need web access. To <a href="./#pick">repair a copy</a>, choose a save from v19.0 through v19.15, v20.0 or v21.0. For v18 or earlier, use <a href="./#old">old notes</a>.</dd></div>
+   <div><dt>JSON or TXT</dt><dd>Send the complete JSON and the Muyan Arcade launcher PNG in one message in a new chat. For a TXT file, use the <a href="./#pick">save tool</a> to check for a complete save on this device. Keep the original.</dd></div>
+   <div><dt>Outage or usage limit</dt><dd>Send your latest save PNG in a fresh chat that can read QR codes. No backup? Keep the original chat and export when it’s back. <b>A launcher alone or a public card can’t restore your progress.</b> Saves are unencrypted. Only send them to a provider you trust.</dd></div>
   </dl>
  </section>
  <section class="chapter" id="features">
   <h2>What do the extras need?</h2>
   <details><summary>Read a PNG or make a save image</summary>
-   <p>Most story cards have one QR code. Long stories, tickets, private saves and older story cards have four. The AI needs image uploads and a tool such as Python to read, combine if needed and decompress the codes. Image recognition alone may miss the codes. For <code>/save</code>, the AI also needs to create, check and attach the PNG. If tools are missing or the save still won’t fit, <code>/save</code> falls back to JSON. You can also request it with <code>/export</code>.</p>
+   <p>Most story cards have one QR code. Long stories, private saves and some older story cards have four. The AI needs image uploads and a tool such as Python to read, combine if needed and decompress the codes. Image recognition alone may miss the codes. For <code>/save</code>, the AI also needs to create, check and attach the PNG. If tools are missing or the save still won’t fit, <code>/save</code> falls back to JSON. You can also request it with <code>/export</code>.</p>
   </details>
   <details><summary>Does Identity Evolution need any setup?</summary>
-   <p>Just chat in the full v21.0 game. Find a number with <code>/contacts</code>, then use <code>/recap 2</code> to revisit changes you’ve seen and what caused them. Make a private save before switching models. <a href="./#identity">See what each contact remembers</a>.</p>
+   <p>Just chat in v22.0. Find a number with <code>/contacts</code>, then use <code>/recap 2</code> to revisit changes you’ve seen and what caused them. Make a private save before switching models. <a href="./#identity">See what each contact remembers</a>.</p>
   </details>
   <details><summary>Hear from another you after hanging up</summary>
    <p>Messages stay in the game by default. In ChatGPT text chats with task support, use <code>/connect</code> for up to one surprise notification in seven days. For one agreed appointment, confirm the time and time zone, then send <code>/book</code>. Wait for ChatGPT to confirm. You can keep playing without notifications.</p>
@@ -101,19 +102,19 @@
   </details>
   <details><summary>Share a story card or video</summary>
    <p>Send <code>/share</code>, review your credit and story, then send <code>/confirm</code> separately. If the AI can’t make an image, paste only the approved public story into the <a href="./#share">local card maker</a>. Review the preview and make a PNG. Keep saves private.</p>
-   <p>On new cards Muyan Arcade tries to load and verify the full game as the letter opens. It uses Lite only if that fails. Send <code>/1</code> to read or <code>/5</code> to start fresh in the same mode.</p>
-   <p>Look for “Full v21.0 · Egret” on the letter menu. That line appears in the full rules and is absent from the launcher in the QR code. If the AI forgets a command such as <code>/5</code> after showing the station name, it should look up the relevant section in the same edition and keep your progress. If the line is missing or the AI still can’t start your story, <a href="./#receive">open the card here</a> and send the reprinted PNG in a fresh chat.</p>
-   <p>The reader always lists <code>/4</code> Watch a short film, marked unavailable in Lite. In the full game, <code>/4</code> and <code>/film</code> both require tools that can create, check playback and deliver an MP4. If these tools are unavailable, you can keep reading. An unavailable <code>/4</code> should leave the mode for <code>/5</code> unchanged.</p>
+   <p>Send the card PNG to your AI and use <code>/1</code> to read. Choose <code>/5</code> to start your own story through Muyan Arcade’s <code>/001</code> online. No extra upload is needed.</p>
+   <p>New cards check for the full edition online. If the AI forgets a command after showing “Full v22.0 · Egret”, ask it to reload that edition. In “Read only” mode, you can still use <code>/1</code>. Try <code>/5</code> again online. If the AI can’t read an older card, <a href="./#receive">open the card here</a> and send the reprinted PNG in a fresh chat.</p>
+   <p>The reader lists <code>/4</code> Watch a short film. Both <code>/4</code> and <code>/film</code> require the full edition and tools that can create, verify and deliver an MP4. If the tools are unavailable, you can still read or start a game.</p>
   </details>
  </section>
  <section id="tests" class="chapter">
   <div class="line"><h2>Game test results</h2><time datetime="2026-12-25">2026-12-25</time></div>
   <p>Provider guides explain the menus. The guest web chat showed no model name. These results apply only to the game version and access method tested.</p>
   <dl class="steps">
-   <div><dt class="limited">Limited</dt><dd><b>v19.9 · ChatGPT guest web chat · Chinese letters</b>The menu showed the Chinese station name “白鹭台”, but the AI sometimes copied the sample Lite dialogue after /5. Version 19.10 removes that sample.</dd></div>
-   <div><dt class="good">Playable</dt><dd><b>v19.7 · ChatGPT guest web chat · Chinese letters</b>Both the decoded message and full TXT opened in the reader. The small launcher's /5 worked without the full game file. The full TXT resumed from the lobby and started a new game. Image decoding was checked separately. Signed-in image uploads remain untested.</dd></div>
+   <div><dt class="limited">Limited</dt><dd><b>v19.9 · ChatGPT guest web chat · Chinese letters</b>The menu showed the Chinese station name “白鹭台”, but the AI sometimes copied the sample dialogue after /5. Version 19.10 removes that sample.</dd></div>
+   <div><dt class="good">Playable</dt><dd><b>v19.7 · ChatGPT guest web chat · Chinese letters</b>Both the decoded message and full TXT opened in the reader. The built-in reader could also open a short game. The full TXT resumed from the lobby and started a new game. Image decoding was checked separately. Signed-in image uploads remain untested.</dd></div>
    <div><dt class="good">Playable</dt><dd><b>v19.6 · ChatGPT guest web chat · Chinese TXT</b>Three separate chats. Two received the same story and preserved its byline. Both /5 directly and /1 followed by /5 opened a clean new game. The third chat tested a relay, a three-day redial and a credited preview. Signed-in image sharing remains untested.</dd></div>
-   <div><dt class="pending">Untested</dt><dd><b>v21.0 · All named models</b>Each model still needs playtests to check whether contacts keep their own judgment and memories in long games and after a reload. Live notification delivery and cancellation also need testing.</dd></div>
+   <div><dt class="pending">Untested</dt><dd><b>v22.0 · All named models</b>Each model still needs live tests of QR reading, online loading, independent memories after a reload, notification delivery and cancellation.</dd></div>
    <div><dt class="good">Playable</dt><dd><b>v19.5 · ChatGPT guest web chat · Full TXT</b>Text play worked. Long games with several timelines, PNG round trips and Voice remain unverified.</dd></div>
    <div><dt class="limited">Unsupported</dt><dd><b>ChatGPT guest web chat · Original PNG</b>An earlier upload attempt required sign-in. This applies only to that signed-out upload. Decoding after sign-in remains untested.</dd></div>
   </dl>
@@ -127,6 +128,6 @@
   </details>
  </section>
 </main>
-<footer class="wrap"><a href="./">← Tickets and saves</a><a href="history.html">Release notes</a><a href="#choose">Pick a model ↑</a></footer>
+<footer class="wrap"><a href="./">← Saves and updates</a><a href="history.html">Release notes</a><a href="#choose">Pick a model ↑</a></footer>
 </body>
 </html>

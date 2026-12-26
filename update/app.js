@@ -1,15 +1,15 @@
-import {initMail,storyPNG,verifiedRules} from './mail.js?v=21.0'
-import {initShare} from './share.js?v=21.0'
-import {manager} from './manager.js?v=21.0'
-import {readSave,upgrade,legacy,validRules,VERSION} from './world.js?v=21.0'
-import {encodePacket,decodePacket} from './codec.js?v=21.0'
-import {saveImage,ticketPath} from './saves.js?v=21.0'
-import {drawCard} from './art.js?v=21.0'
+import {initMail,storyPNG,verifiedRules} from './mail.js?v=22.0'
+import {initShare} from './share.js?v=22.0'
+import {manager} from './manager.js?v=22.0'
+import {readSave,upgrade,legacy,validRules,VERSION} from './world.js?v=22.0'
+import {encodePacket,decodePacket} from './codec.js?v=22.0'
+import {saveImage} from './saves.js?v=22.0'
+import {drawCard} from './art.js?v=22.0'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='5768ae0a007b8b6208b135175a3e3b19ccec5b89415eb184d2f1c94f2cd39bb5'
+const hash='763e283eb4402557ab4be37a8d0dfc0372c7eed68454af4c3174332e5395ce63'
 function show(id,text='',error=false){
  const node=$(id)
  node.textContent=text
@@ -56,7 +56,7 @@ function wipe(){
 }
 $('wipe').onclick=wipe
 $('summary').oninput=cancelNote
-window.addEventListener('pagehide',()=>{clear();wipe();release('ticketOut')})
+window.addEventListener('pagehide',()=>{clear();wipe()})
 // Fetch only fixed public files. Reading a private archive never starts a fetch.
 async function publicText(filename){
  const abort=new AbortController()
@@ -79,7 +79,7 @@ async function check(manual){
   mailReady(rules)
   const confirmed=meta.status==='fulfilled'&&meta.value.trim()==='OTHERLINE '+VERSION
   show('version','V'+VERSION+(confirmed?(manual?' · 已是最新':''):' · 版本未核实'),!confirmed)
-  for(const id of ['pick','ticket','convert','previewStory'])$(id).disabled=false
+  for(const id of ['pick','convert','previewStory'])$(id).disabled=false
  }catch{
   show('version',rules?'V'+VERSION+' · 检查失败':'暂未取得完整规则，请重试',true)
  }finally{$('check').disabled=false}
@@ -154,46 +154,27 @@ $('build').onclick=async()=>{
   if(n!==serial)return
   const name='Save-r'+after.revision
   if(image)link('downloads',image,'保存存档原图',name+'.png',true)
-  link('downloads',new Blob([JSON.stringify(after)],{type:'application/json'}),image?'备份 JSON':'1. 保存完整 JSON',name+'.json',!image)
-  // Versioned and on the same origin. No part of the save enters this URL.
-  const ticket=document.createElement('a')
-  ticket.href='../'+ticketPath('zh')
-  ticket.download='OTHERLINE-'+VERSION+'-zh-Ticket.png'
-  ticket.textContent=image?'备用同版主票':'2. 保存同版主票'
-  if(!image)ticket.className='action'
-  $('downloads').append(ticket)
+  link('downloads',new Blob([JSON.stringify(after)],{type:'application/json'}),image?'备份 JSON':'保存完整 JSON',name+'.json',!image)
   $('savePngHint').hidden=!image
   $('output').hidden=false
   const estimates=after.lines.filter(l=>l.clock.estimated===true).length
   show('repair',estimates?estimates+' 位联系人使用估算时间。下次与该联系人聊天时，以真实消息时间为准。':'')
   if(edited)$('actionNote').textContent='已生成新副本，记得保存到设备。'
   const instructions={
-   full:'已回读核对。存档图内含进度和规则。新对话只发存档原图，无需开机。',
-   compact:'已回读核对，进度完整。新对话只发存档原图。若 AI 取不到同版公开规则，再补发备用主票。',
-   backup:'存档超出单图容量或图像未通过校验。请保存下方两个文件，在新对话里用同一条消息发送。'
+   compact:'已回读核对，进度完整。把存档 PNG 原图单独发到能联网读码的新对话。',
+   backup:'单图装不下或未通过核验。完整进度已保留在 JSON 中。请把 JSON 和 Muyan Arcade 启动器 PNG 原图放在同一条消息里发送。'
   }
   show('progress',instructions[mode],!image)
  }catch(e){if(n===serial)show('progress',e.message,true)}
  finally{$('build').disabled=false}
 }
-$('ticket').onclick=async()=>{
- $('ticket').disabled=true
- release('ticketOut')
- show('ticketOut','正在生成并核对主票…')
- try{
-  const image=await png(rules,{kind:'ticket',version:VERSION})
-  show('ticketOut')
-  link('ticketOut',image,'下载完整主票 PNG','Ticket.png',true).click()
- }catch{show('ticketOut','未能核对主票图片，请刷新后再试。',true)}
- finally{$('ticket').disabled=false}
-}
 $('convert').onclick=async()=>{
  cancelNote()
  const n=noteRevision
  try{
-  const packet=legacy(rules,$('summary').value)
+  const packet=legacy(rules,$('summary').value,'zh')
   show('legacy','正在生成并回读旧摘要图…')
-  const image=await png(packet,{kind:'save',version:VERSION}).catch(()=>null)
+  const image=await png(packet,{kind:'save',lang:'zh',legacy:true,version:VERSION}).catch(()=>null)
   if(n!==noteRevision)return
   if(!image)throw Error('旧摘要太长或图片核验失败，请保留完整原件。')
   show('legacy')

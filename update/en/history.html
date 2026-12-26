@@ -6,22 +6,31 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Release notes · OTHERLINE</title>
-<meta name="description" content="Send your ticket to an AI to chat with another version of yourself. Organize your contacts, explore your timelines or update your save on this device.">
-<link rel="stylesheet" href="../page.css?v=21.0">
-<link rel="stylesheet" href="en.css?v=21.0">
-<link rel="stylesheet" href="../history.css?v=21.0">
+<meta name="description" content="See what changed in OTHERLINE and how to keep your progress across editions.">
+<link rel="stylesheet" href="../page.css?v=22.0">
+<link rel="stylesheet" href="en.css?v=22.0">
+<link rel="stylesheet" href="../history.css?v=22.0">
 </head>
 <body>
 <header><div class="wrap bar">
  <a class="brand" href="../../#english" aria-label="OTHERLINE home"><svg viewBox="0 0 56 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M11 4a25 25 0 0 0 0 36M17 10a17 17 0 0 0 0 24M22 16a9 9 0 0 0 0 12M45 4a25 25 0 0 1 0 36M39 10a17 17 0 0 1 0 24M34 16a9 9 0 0 1 0 12"/></g><circle cx="28" cy="22" r="3.5" fill="currentColor"/></svg><span>OTHERLINE</span></a>
- <nav aria-label="Main"><a href="./">Play</a><a href="../history.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></nav>
+ <nav aria-label="Main"><a href="./">Saves</a><a href="../history.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></nav>
 </div></header>
 <main class="wrap chronicle">
  <section class="lead"><div class="label">OTHERLINE　/　Time Exchange</div>
   <h1>Release notes<span>.</span></h1>
-  <p>The English and Chinese editions now share a version number and a save format. Each language has its own ticket and commands.</p>
+  <p>Older notes describe their original releases. Start a new game through Muyan Arcade or resume with your private save.</p>
  </section>
- <section class="log current" id="v21-0">
+ <section class="log current" id="v22-0">
+  <div><time datetime="2026-12-26">26 Dec 2026</time><span class="number">v22.0</span></div>
+  <div><h2>Start in the arcade. Resume with your save.</h2>
+   <p>Send the Muyan Arcade v0.3.0 launcher PNG to an AI with QR reading and web access. When the lobby opens, send <code>/001</code> by itself. On a story card, use <code>/1</code> to read or <code>/5</code> to start your own story through the arcade’s <code>/001</code> online without another upload.</p>
+   <p>New private PNGs carry only the game number, version, loading instructions and complete progress. Send the PNG alone in a new chat. The AI fetches that edition online. If loading fails, add the launcher PNG in that chat and retry online. For a backup, send the complete JSON and launcher PNG in one message.</p>
+   <p>Older PNGs still work as before. Upgrade a copy of your save from v19.0 through v19.15, v20.0 or v21.0 and keep recorded identity changes, call settings and unread messages. Notes from v18 or earlier can restore only what they recorded.</p>
+   <div class="links"><a href="https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass">Get launcher PNG</a><a href="./#pick">Repair or upgrade a save</a><a href="./#old">Old notes</a></div>
+  </div>
+ </section>
+ <section class="log" id="v21-0">
   <div><time datetime="2026-12-26">26 Dec 2026</time><span class="number">v21.0</span></div>
   <div><h2>Identity Evolution</h2>
    <p>You used to say “I’ll be in the neighborhood.” The one who missed a goodbye that way might now say “I miss you.” You share a past. After the fork, each of you can change through personal experience or convincing evidence.</p>
@@ -65,7 +74,7 @@
   <div><h2>Start with a ticket or a letter</h2>
    <p>Send the original ticket image in a new chat, or open a friend’s card and use <code>/5</code>. The card maker now delivers PNG only. Longer stories can use four codes on one image. A draft that still won’t fit stays intact for editing.</p>
    <p>Older story images and letter TXT files can be opened and reprinted. A private save PNG works on its own. For a large save, send the complete JSON backup with the matching ticket image.</p>
-   <div class="links"><a href="../../#play-en">Get a ticket</a><a href="./#receive">Open a card</a><a href="./#share">Make a card</a></div>
+   <div class="links"><a href="./#receive">Open a card</a><a href="./#share">Make a card</a></div>
   </div>
  </section>
  <section class="log" id="v19-11">
@@ -147,5 +156,5 @@
  </section>
  <aside><p>Earlier English editions used OL2 return notes. Paste a note into the <a href="./#old">import form</a> and check what survived before saving. Missing details cannot be recovered. The earlier numbered releases in the <a href="../history.html">Chinese history</a> were published in Chinese.</p></aside>
 </main>
-<footer class="wrap"><span>OTHERLINE　/　EN</span><a href="./">Tickets and saves</a></footer>
+<footer class="wrap"><span>OTHERLINE　/　EN</span><a href="./">Saves and updates</a></footer>
 </body></html>

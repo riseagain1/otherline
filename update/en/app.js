@@ -1,15 +1,15 @@
-import {initMail,storyPNG,verifiedRules} from '../mail.js?v=21.0'
-import {initShare} from '../share.js?v=21.0'
-import {manager} from './manager.js?v=21.0'
-import {readSave,upgrade,legacy,validRules,VERSION} from '../world.js?v=21.0'
-import {encodePacket,decodePacket} from '../codec.js?v=21.0'
-import {saveImage,ticketPath} from '../saves.js?v=21.0'
-import {drawCard} from '../art.js?v=21.0'
+import {initMail,storyPNG,verifiedRules} from '../mail.js?v=22.0'
+import {initShare} from '../share.js?v=22.0'
+import {manager} from './manager.js?v=22.0'
+import {readSave,upgrade,legacy,validRules,VERSION} from '../world.js?v=22.0'
+import {encodePacket,decodePacket} from '../codec.js?v=22.0'
+import {saveImage} from '../saves.js?v=22.0'
+import {drawCard} from '../art.js?v=22.0'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='69eeb1d492e2b41fdab53171ecb660031703826ddeb34da6be3688b74a2cad7c'
+const hash='66801456492b8a75ccdb58fa4619f41afe5088996690271066f96dc82004b198'
 const countLabel=(n,noun)=>n+' '+noun+(n===1?'':'s')
 function show(id,text='',error=false){
  const node=$(id)
@@ -57,7 +57,7 @@ function wipe(){
 }
 $('wipe').onclick=wipe
 $('summary').oninput=cancelNote
-window.addEventListener('pagehide',()=>{clear();wipe();release('ticketOut')})
+window.addEventListener('pagehide',()=>{clear();wipe()})
 // Fetch only fixed public files. Reading a private archive never starts a fetch.
 async function publicText(filename){
  const abort=new AbortController()
@@ -80,7 +80,7 @@ async function check(manual){
   mailReady(rules)
   const confirmed=meta.status==='fulfilled'&&meta.value.trim()==='OTHERLINE '+VERSION
   show('version','v'+VERSION+(confirmed?(manual?' · Up to date':''):' · Unverified'),!confirmed)
-  for(const id of ['pick','ticket','convert','previewStory'])$(id).disabled=false
+  for(const id of ['pick','convert','previewStory'])$(id).disabled=false
  }catch{
   show('version',rules?'v'+VERSION+' · Check failed':'Couldn’t load the full rules. Try again.',true)
  }finally{$('check').disabled=false}
@@ -162,46 +162,27 @@ $('build').onclick=async()=>{
   if(n!==serial)return
   const name='Save-r'+after.revision
   if(image)link('downloads',image,'Download save PNG',name+'.png',true)
-  link('downloads',new Blob([JSON.stringify(after)],{type:'application/json'}),image?'JSON backup':'1. Save JSON',name+'.json',!image)
-  // Versioned and on the same origin. No part of the save enters this URL.
-  const ticket=document.createElement('a')
-  ticket.href='../../'+ticketPath('en')
-  ticket.download='OTHERLINE-'+VERSION+'-en-Ticket.png'
-  ticket.textContent=image?'Matching ticket PNG':'2. Save matching ticket'
-  if(!image)ticket.className='action'
-  $('downloads').append(ticket)
+  link('downloads',new Blob([JSON.stringify(after)],{type:'application/json'}),image?'JSON backup':'Download complete JSON',name+'.json',!image)
   $('savePngHint').hidden=!image
   $('output').hidden=false
   const estimates=after.lines.filter(l=>l.clock.estimated===true).length
   show('repair',estimates?'Last chat time estimated for '+countLabel(estimates,'contact')+'. Each estimate will update when you next chat.':'')
   if(edited)$('actionNote').textContent='Your copy is ready. Download it to keep your changes.'
   const instructions={
-   full:'Verified. Send only the save PNG in a new chat. It includes the rules.',
-   compact:'Verified. All progress is in this PNG. Send it alone in a new chat. Only add the matching ticket if your AI cannot fetch the public rules.',
-   backup:'The image did not fit or failed verification. Download both files and send them together in one message in a new chat.'
+   compact:'Verified. Send the save PNG alone to a new chat that can read QR codes and go online.',
+   backup:'The PNG was too large or failed verification. Your complete progress is in the JSON. Send it together with the Muyan Arcade launcher PNG in one message.'
   }
   show('progress',instructions[mode],!image)
  }catch(e){if(n===serial)show('progress',e.message,true)}
  finally{$('build').disabled=false}
 }
-$('ticket').onclick=async()=>{
- $('ticket').disabled=true
- release('ticketOut')
- show('ticketOut','Creating and verifying your ticket…')
- try{
-  const image=await png(rules,{kind:'ticket',version:VERSION})
-  show('ticketOut')
-  link('ticketOut',image,'Download ticket PNG','Ticket.png',true).click()
- }catch{show('ticketOut','Couldn’t verify the ticket. Refresh and try again.',true)}
- finally{$('ticket').disabled=false}
-}
 $('convert').onclick=async()=>{
  cancelNote()
  const n=noteRevision
  try{
-  const packet=legacy(rules,$('summary').value)
+  const packet=legacy(rules,$('summary').value,'en')
   show('legacy','Processing your note…')
-  const image=await png(packet,{kind:'save',version:VERSION}).catch(()=>null)
+  const image=await png(packet,{kind:'save',lang:'en',legacy:true,version:VERSION}).catch(()=>null)
   if(n!==noteRevision)return
   if(!image)throw Error('The image is too large or could not be verified. Keep the complete original note.')
   show('legacy')

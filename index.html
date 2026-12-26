@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#061728">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>异时来电 OTHERLINE · 明年的你发来了一条消息</title>
 <meta name="description" content="如果你当时做了另一个决定，今天会过着怎样的生活？在自己的 AI 对话里接通不同时间线上的自己。">
 <meta property="og:title" content="异时来电 · OTHERLINE">
@@ -14,8 +14,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="otherline-hero.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="landing.css?v=3">
-<script type="module" src="landing.js?v=8"></script>
+<link rel="stylesheet" href="landing.css?v=22.0">
+<script type="module" src="landing.js?v=22.0"></script>
 </head>
 <body>
 <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -25,9 +25,6 @@
   <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5m-11 0h11v11"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M5 10l7 7 7-7"/></symbol>
   <symbol id="archive" viewBox="0 0 24 24"><path d="M3 4h18v4H3zM5 8v12h14V8m-9 4h4"/></symbol>
-  <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
-  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
-  <symbol id="ticket" viewBox="0 0 24 24"><path d="M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6zm13 1v2m0 3v2m0 3v2"/></symbol>
   <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4.5-9v14M12 2v20m4.5-15v10M21 9v6"/></symbol>
   <symbol id="brand" viewBox="0 0 38 30"><path d="M1 13h4v5H1zm7-7h4v18H8zm8-5h5v28h-5zm9 6h4v16h-4zm8 5h4v6h-4z" stroke="none" fill="currentColor"/></symbol>
 </svg>
@@ -38,12 +35,17 @@
     <nav aria-label="导航" data-label="Navigation">
       <a href="#guide"><span class="zh">怎么玩</span><span class="en">How to play</span></a>
       <a class="optional" href="update/" data-en="update/en/"><span class="zh">存档与更新</span><span class="en">Saves &amp; updates</span></a>
-      <a class="optional" href="classic/" data-en="classic/#english">Classic</a>
       <a class="switch" id="language" href="#english"><span class="zh" lang="en">EN</span><span class="en" lang="zh-Hans">中文</span></a>
     </nav>
   </div>
 </header>
 <main id="main">
+  <noscript>
+    <div class="frame fallback" id="english">
+      <p id="play"><a href="https://riseagain1.github.io/MUYAN-ARCADE/#pass">获取 Muyan Arcade 启动卡</a>，把 PNG 原图发到新的 AI 对话，再发 <code>/001</code>。</p>
+      <p lang="en" id="play-en"><a href="https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass">Get the Muyan Arcade launcher</a>. Upload the original PNG in a new AI chat, then send <code>/001</code>.</p>
+    </div>
+  </noscript>
   <section class="hero" aria-labelledby="title">
     <div class="scene" aria-hidden="true">
       <img src="otherline-hero.webp" width="1774" height="887" fetchpriority="high" alt="">
@@ -56,20 +58,19 @@
         <div class="caller"><span aria-hidden="true"></span><span class="zh">明年的我</span><span class="en">Me next year</span></div>
         <p class="message"><span class="zh">在吗？<br>我刚给自己发了条消息，<br>怎么显示一年前就送达了？</span><span class="en">Hey, you there?<br>I just sent myself a text. Why does it say it got delivered a year ago?</span></p>
         <div class="actions">
-          <a class="btn primary" href="tickets/zh.png" data-en="tickets/en.png" data-start><svg aria-hidden="true"><use href="#phone"/></svg><span class="zh">开始游戏</span><span class="en">Start game</span></a>
-          <a class="btn glass" href="update/#receive" data-en="update/en/#receive"><svg aria-hidden="true"><use href="#letter"/></svg><span class="zh">拆开来信</span><span class="en">Open a letter</span></a>
+          <a class="btn primary" id="launcher" href="https://riseagain1.github.io/MUYAN-ARCADE/#pass" data-en="https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass"><svg aria-hidden="true"><use href="#phone"/></svg><span class="zh">获取启动卡</span><span class="en">Get launcher</span></a>
+          <a class="btn glass" href="update/#receive" data-en="update/en/#receive"><svg aria-hidden="true"><use href="#letter"/></svg><span class="zh">拆开来信</span><span class="en">Open letter</span></a>
         </div>
-        <p class="hint"><span class="zh">一款在你的 AI 对话里玩的互动小说</span><span class="en">Interactive fiction in your own AI chat</span></p>
+        <p class="hint"><span class="zh">把启动卡原图发到新的 AI 对话，再发 <code>/001</code>。</span><span class="en">Upload the original PNG in a new AI chat, then send <code>/001</code>.</span></p>
       </div>
     </div>
     <div class="frame footline">
-      <div class="channel"><span class="frequency" aria-hidden="true"></span> 001 <i></i> <a href="update/history.html" data-en="update/en/history.html" class="edition">OTHERLINE</a></div>
+      <div class="channel"><span class="frequency" aria-hidden="true"></span> 001 <i></i> <a href="update/history.html" data-en="update/en/history.html" class="edition">v22.0</a></div>
       <a class="explore" href="#story"><span class="zh">另一条时间线</span><span class="en">The other timeline</span><svg aria-hidden="true"><use href="#down"/></svg></a>
       <button class="ring" type="button" id="listen" hidden><svg aria-hidden="true"><use href="#sound"/></svg><span class="zh">听听铃声</span><span class="en">Hear the ring</span></button>
       <audio preload="none" src="ring.mp3" id="audio"></audio>
     </div>
   </section>
-  <noscript><p class="frame fallback"><a href="tickets/zh.png" download>中文主票 PNG</a> · <a lang="en" href="tickets/en.png" download>English ticket PNG</a> · <a href="classic/">Classic</a></p></noscript>
   <section class="frame story" id="story" aria-labelledby="question">
     <div class="sceneText">
       <p class="index"><span class="dash"></span><span class="zh">一通来电，两种人生</span><span class="en">One call, two lives</span></p>
@@ -101,16 +102,16 @@
         <a class="textlink" href="update/models.html" data-en="update/en/models.html"><span class="zh">选哪个模型</span><span class="en">Choosing an AI</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <ol class="steps">
-        <li><h3><a data-start href="tickets/zh.png" data-en="tickets/en.png"><span class="zh">带上游戏</span><span class="en">Get the game</span><svg aria-hidden="true"><use href="#up"/></svg></a></h3>
-        <span class="zh">点「开始游戏」，保存主票原图。新开一个 AI 对话，只发这张 PNG，不用扫码。</span><span class="en">Choose Start game and save the original PNG. Send it by itself in a new AI chat. No scanning needed.</span></li>
-        <li><h3><span class="zh">回一句「在」</span><span class="en">Say hello</span></h3>
-        <span class="zh">聊一件你正在犹豫的事。发 <code>/分岔</code> 探索另一种选择，收到邀请后发 <code>/接入</code>。</span><span class="en">Tell a future you about a decision. Try <code>/fork</code> to explore another choice, then <code>/accept</code> when invited.</span></li>
-        <li><h3><a href="update/#share" data-en="update/en/#share"><span class="zh">寄出你的故事</span><span class="en">Send your story</span><svg aria-hidden="true"><use href="#up"/></svg></a></h3>
-        <span class="zh">发 <code>/分享</code> 预览公开稿，确认后再制卡。朋友可以读完你的经历，也能用 <code>/5</code> 开始自己的故事。</span><span class="en">Use <code>/share</code> to preview a public story before making a card. Your reader can use <code>/5</code> to begin their own story.</span></li>
+        <li><h3><a href="https://riseagain1.github.io/MUYAN-ARCADE/#pass" data-en="https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass"><span class="zh">保存启动卡</span><span class="en">Save the launcher</span><svg aria-hidden="true"><use href="#up"/></svg></a></h3>
+        <span class="zh">在 Muyan Arcade 保存启动卡的 PNG 原图。请保留原文件，截图可能读不出来。</span><span class="en">Get the original launcher PNG from Muyan Arcade. Keep the file intact. Screenshots can be hard to read.</span></li>
+        <li><h3><span class="zh">打开游戏大厅</span><span class="en">Open the lobby</span></h3>
+        <span class="zh">新开一个能识别二维码、能联网的 AI 对话，单独发这张图。没看到大厅就补一句「开机」。</span><span class="en">Start a new AI chat with QR reading and web access. Upload the PNG alone. If the lobby doesn’t appear, say “Start”.</span></li>
+        <li><h3><span class="zh">发送 <code>/001</code></span><span class="en">Send <code>/001</code></span></h3>
+        <span class="zh">在同一对话里单独发 <code>/001</code>。收到「明年的我」的消息，回一句「在」，问问那件你一直犹豫的事。</span><span class="en">Send <code>/001</code> as a separate message in that chat. When “Me next year” texts, say hello and ask about a choice you’re facing.</span></li>
       </ol>
       <div class="return">
         <svg aria-hidden="true"><use href="#sound"/></svg>
-        <p><span class="zh"><strong>还是你，怎么变了？</strong> 想见她时，你总说「正好顺路」。那个因此错过告别的你，下次也许会直说「我想见你」。<br>发 <code>/联系人</code> 查编号，再发 <code>/回顾 2</code>，看看是哪件事让 2 号改了主意。</span><span class="en"><strong>What changed?</strong> You used to say “I’ll be in the neighborhood.” The one who missed a goodbye that way might now say “I miss you.”<br>Find a number with <code>/contacts</code>. Try <code>/recap 2</code> to revisit changes you’ve seen in contact 2 and what led to them.</span></p>
+        <p><span class="zh"><strong>还是你，怎么变了？</strong> 想见她时，你总说「正好顺路」。那个因此错过告别的你，下次也许会直说「我想见你」。<br>发 <code>/分岔</code> 探索另一种选择，收到邀请后发 <code>/接入</code>。用 <code>/回顾 2</code> 看看 2 号为什么改了主意。</span><span class="en"><strong>What changed?</strong> You used to say “I’ll be in the neighborhood.” The one who missed a goodbye that way might now say “I miss you.”<br>Try <code>/fork</code> to explore another choice, then <code>/accept</code> when invited. Use <code>/recap 2</code> to see what changed for contact 2 and why.</span></p>
         <a class="textlink" href="update/#identity" data-en="update/en/#identity"><span class="zh">人格演化</span><span class="en">Identity Evolution</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div class="return">
@@ -120,33 +121,24 @@
       </div>
       <div class="return">
         <svg aria-hidden="true"><use href="#archive"/></svg>
-        <p><span class="zh"><strong>想接着聊？</strong> 原对话发 <code>/重拨</code>，暂停在大厅就发 <code>/继续游戏</code>。<br>换对话时，单独发 <code>/存档</code> 得到的 PNG 原图，不用先开机或发主票。只有 JSON 备份时，把它和同版主票原图放在同一条消息里。私档未加密，请勿转发。</span><span class="en"><strong>Coming back?</strong> Send <code>/redial</code> in the original chat or <code>/return</code> if paused in the lobby.<br>In a new chat, send just your <code>/save</code> PNG. Skip the lobby and ticket. If you only have a JSON backup, send it and the matching ticket PNG in one message. Saves are unencrypted. Keep them private.</span></p>
-        <a class="textlink" href="update/" data-en="update/en/"><span class="zh">管理存档</span><span class="en">Your saves</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <p><span class="zh"><strong>换个对话接着聊？</strong> 在原对话发 <code>/存档</code>，把私人存档 PNG 原图单独发到新对话。无需先发启动卡或 <code>/001</code>。<br>v22.0 私档只含进度和读档器，AI 需联网读取同版规则。读不到时，在同一对话补发启动卡，或到存档页检查。只有 JSON 备份时，把完整 JSON 和启动卡原图放在同一条消息里。私档未加密，请勿转发。</span><span class="en"><strong>Picking up in a new chat?</strong> Send <code>/save</code> in the original chat. Upload the private save PNG alone in a new one. Skip the launcher and <code>/001</code>.<br>Each v22.0 save holds your progress and a reader that fetches matching rules online. If that fails, add the launcher in the same chat or check your save on the save page. For a JSON backup, send the full JSON and launcher PNG together in one message. Saves are unencrypted. Keep them private.</span></p>
+        <a class="textlink" href="update/#pick" data-en="update/en/#pick"><span class="zh">检查或升级副本</span><span class="en">Check or upgrade a copy</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="return">
+        <svg aria-hidden="true"><use href="#letter"/></svg>
+        <p><span class="zh"><strong>想把故事寄给朋友？</strong> 发 <code>/分享</code> 预览公开稿，确认后再制卡。朋友把分享卡原图发给 AI，来信会自动打开。<br>发 <code>/1</code> 读信。想开始自己的故事，发 <code>/5</code>，联网成功后启动器会自动选 <code>/001</code>，不用再传图。</span><span class="en"><strong>Want to send a letter?</strong> Use <code>/share</code> to preview the public story before making a card. The letter opens automatically when your friend uploads the card to their AI.<br>Send <code>/1</code> to read or <code>/5</code> to start a new story. With web access, the launcher runs <code>/001</code> without another upload.</span></p>
+        <a class="textlink" href="update/#share" data-en="update/en/#share"><span class="zh">制作分享卡</span><span class="en">Make a story card</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
   </section>
 </main>
 <footer class="frame">
-  <div><strong>OTHERLINE</strong> <span class="edition"></span><p><span class="zh">未来由 AI 虚构。故事由你选择。</span><span class="en">A fictional future. Your choices.</span></p></div>
+  <div><strong>OTHERLINE</strong> <span class="edition">v22.0</span><p><span class="zh">未来由 AI 虚构。故事由你选择。</span><span class="en">A fictional future. Your choices.</span></p></div>
   <nav aria-label="更多入口" data-label="More links">
-    <a href="classic/" data-en="classic/#english">Classic</a>
     <a href="update/history.html" data-en="update/en/history.html"><span class="zh">版本记录</span><span class="en">Updates</span></a>
     <a href="https://github.com/riseagain1/otherline">GitHub</a>
-    <a href="https://riseagain1.github.io/MUYAN-ARCADE/" data-en="https://riseagain1.github.io/MUYAN-ARCADE/?lang=en">Muyan Arcade <svg aria-hidden="true"><use href="#up"/></svg></a>
+    <a href="https://riseagain1.github.io/MUYAN-ARCADE/#pass" data-en="https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass">Muyan Arcade <svg aria-hidden="true"><use href="#up"/></svg></a>
   </nav>
 </footer>
-<dialog id="launch" aria-labelledby="modalTitle" aria-describedby="instruction">
-  <button class="close" id="close" type="button" aria-label="关闭" data-label="Close"><svg aria-hidden="true"><use href="#cross"/></svg></button>
-  <div class="stub"><svg aria-hidden="true"><use href="#ticket"/></svg>OTHERLINE　/　<span class="edition"></span></div>
-  <h2 id="modalTitle"><span class="zh">接通明年的我</span><span class="en">Reach next year</span></h2>
-  <div class="ticketBody">
-    <a id="preview" target="_blank" rel="noopener" aria-label="查看主票原图" data-label="View original ticket" hidden><img id="sample" width="2000" height="2500" alt=""></a>
-    <p id="instruction"><span class="zh">新开 AI 对话，只发主票原图。看到「明年的我」就回一句「在」。<br>已有存档图？只发存档原图即可续聊。</span><span class="en">Send this ticket PNG by itself in a new AI chat. To resume, send just your private save PNG.</span></p>
-  </div>
-  <div class="feedback" id="feedback" role="status"></div>
-  <a id="png" class="btn primary" download hidden><svg aria-hidden="true"><use href="#save"/></svg><span class="zh">保存主票原图</span><span class="en">Save ticket PNG</span></a>
-  <p class="sub"><span class="zh">PNG　·　可点开原图长按保存，请勿截图</span><span class="en">Open the ticket and hold to save. Avoid screenshots.</span></p>
-  <div class="modalFoot"><a href="update/models.html" data-en="update/en/models.html"><span class="zh">选哪个模型？</span><span class="en">Which AI?</span></a><a href="https://chatgpt.com/" rel="noopener noreferrer" target="_blank"><span class="zh">打开 ChatGPT</span><span class="en">Open ChatGPT</span><svg aria-hidden="true"><use href="#up"/></svg></a></div>
-</dialog>
 </body>
 </html>
