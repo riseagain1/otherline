@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Release notes · OTHERLINE</title>
 <meta name="description" content="See what changed in OTHERLINE and how to keep your progress across editions.">
-<link rel="stylesheet" href="../page.css?v=22.0">
-<link rel="stylesheet" href="en.css?v=22.0">
-<link rel="stylesheet" href="../history.css?v=22.0">
+<link rel="stylesheet" href="../page.css?v=22.1">
+<link rel="stylesheet" href="en.css?v=22.1">
+<link rel="stylesheet" href="../history.css?v=22.1">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -21,7 +21,15 @@
   <h1>Release notes<span>.</span></h1>
   <p>Older notes describe their original releases. Start a new game through Muyan Arcade or resume with your private save.</p>
  </section>
- <section class="log current" id="v22-0">
+ <section class="log current" id="v22-1">
+  <div><time datetime="2026-12-26">26 Dec 2026</time><span class="number">v22.1</span></div>
+  <div><h2>Anonymous request counts and backup access</h2>
+   <p>For Muyan Arcade v0.3.1. When starting, loading, opening a letter or checking manually for updates, the AI may fetch public rules or a version number from a fixed URL. Anonymous counts measure requests. They don’t identify players or include chat, saves, credits or stories.</p>
+   <p>If the service is unavailable or returns invalid content, the AI tries GitHub Pages. Older images still work. You can also upgrade a copy of a v22.0 save. The save tools send no requests to the counter.</p>
+   <div class="links"><a href="./#privacy">About the counter</a><a href="./#pick">Upgrade a save</a></div>
+  </div>
+ </section>
+ <section class="log" id="v22-0">
   <div><time datetime="2026-12-26">26 Dec 2026</time><span class="number">v22.0</span></div>
   <div><h2>Start in the arcade. Resume with your save.</h2>
    <p>Send the Muyan Arcade v0.3.0 launcher PNG to an AI with QR reading and web access. When the lobby opens, send <code>/001</code> by itself. On a story card, use <code>/1</code> to read or <code>/5</code> to start your own story through the arcade’s <code>/001</code> online without another upload.</p>

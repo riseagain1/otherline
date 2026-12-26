@@ -1,5 +1,5 @@
 // An update never advances a character or reads messages.
-export const VERSION='22.0'
+export const VERSION='22.1'
 // Only these early schema-2 releases and 19.0 allowed an omitted lastAt.
 const earlySchema2=['19.1','19.2','19.3','19.4']
 // A shared state model. The selected page sets the outgoing wrapper and UI only.
@@ -204,7 +204,7 @@ export function disconnect(state,lineId=null){
 function inspect(s){
  safe(s)
  must(obj(s)&&s.format==='OTHERLINE',local('需要《异时来电》的私人存档。',"Select an OTHERLINE private save."))
- must((s.schema===1&&s.game==='19.0')||(s.schema===2&&[...earlySchema2,'19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13','19.14','19.15','20.0','21.0',VERSION].includes(s.game)),local('版本未知或与格式不符。请保留原件并检查更新。',"Unknown version or format. Keep the original and check for updates."))
+ must((s.schema===1&&s.game==='19.0')||(s.schema===2&&[...earlySchema2,'19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13','19.14','19.15','20.0','21.0','22.0',VERSION].includes(s.game)),local('版本未知或与格式不符。请保留原件并检查更新。',"Unknown version or format. Keep the original and check for updates."))
  const allowMissingTime=s.schema===1||earlySchema2.includes(s.game)
  must(str(s.id)&&integer(s.revision)&&s.revision>0&&timestamp(s.savedAt))
  must(obj(s.settings)&&['session','available'].includes(s.settings.memory)&&['story','free'].includes(s.settings.mode)&&typeof s.settings.hidden==='boolean')
@@ -463,7 +463,8 @@ export function readerHeader(rules,lang){
  const lines=validRules(rules,lang).split('\n')
  const matches=lines.filter(l=>l.startsWith(en?'PRIVATE SAVE.':'私人读档器。'))
  const line=matches[0]
- const urls=['https://riseagain1.github.io/otherline/update/'+(en?'en/':'')+'v'+VERSION+'.txt',
+ const urls=['https://muyan-play.mrdoom.chatgpt.site/001/load/'+(en?'en':'zh')+'/'+VERSION,
+             'https://riseagain1.github.io/otherline/update/'+(en?'en/':'')+'v'+VERSION+'.txt',
              'https://riseagain1.github.io/MUYAN-ARCADE/'+(en?'?lang=en':'')+'#pass']
  const sections=en?['TEXT','CONTACTS','CHOICES','IDENTITY','CONNECTIONS','PRIVATE SAVES','CARDS']:['文字操作','联系人','分岔','人格演化','连接','私档','制图']
  must(matches.length===1&&line.includes('Muyan Arcade · 001 · v'+VERSION)&&

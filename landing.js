@@ -65,3 +65,12 @@ $('language').addEventListener('click',event=>{
 })
 window.addEventListener('hashchange',route)
 route()
+
+// Count this page once. Language changes and legacy redirects do not send additional requests.
+try{
+  if(!navigator.globalPrivacyControl && navigator.doNotTrack!=='1' && !document.prerendering &&
+     !['#play','#play-en'].includes(location.hash)){
+    fetch('https://muyan-play.mrdoom.chatgpt.site/web/home/'+lang,
+      {method:'GET',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',keepalive:true}).catch(()=>{})
+  }
+}catch{}

@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>时间线与存档 · 异时来电 OTHERLINE</title>
-<link rel="stylesheet" href="page.css?v=22.0">
-<script type="module" src="app.js?v=22.0"></script>
+<link rel="stylesheet" href="page.css?v=22.1">
+<script type="module" src="app.js?v=22.1"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -21,7 +21,7 @@
    <h1>换个版本，<br>接着上次聊<span>。</span></h1>
    <p>想续聊？把私人存档 PNG 原图单独发到新对话。<br>新版存档需要 AI 联网读码，无需先开游戏。</p>
    <a class="modelGuide" href="models.html">选哪个模型？怎么设置？<span aria-hidden="true">→</span></a>
-   <p><a href="#identity">人格演化</a>　·　<a href="#calls">来电与断开</a></p>
+   <p><a href="#identity">人格演化</a>　·　<a href="#calls">来电与断开</a>　·　<a href="#privacy">匿名统计</a></p>
   </div>
   <div class="stamp" aria-hidden="true"><svg viewBox="0 0 320 195"><g fill="none" stroke="currentColor"><g stroke-width="1.6">
    <path d="M18 75H125 Q170 75 197 45T266 15H300M18 86H170Q209 86 234 68T302 50M18 97H300M18 108H180Q217 108 239 129T301 151M18 119H123Q157 119 195 151T300 179"/>
@@ -169,11 +169,15 @@
    <button id="convert" disabled>生成私人摘要图</button> <button class="link" id="wipe">清空</button><div id="legacy" aria-live="polite"></div>
   </details>
   <details><summary>AI 读不出图，或长局装不下一张图</summary><p>先试未经裁剪的原图。需要换模型时，可在游戏里发「/配置」或<a href="models.html">查看设置指南</a>。</p><p>也可在本页<a href="#pick">选择存档</a>，生成副本。若仍无法制图，保存完整 JSON 和 Muyan Arcade 启动器 PNG 原图，在新对话的同一条消息里发送这两个文件。收到朋友的分享卡，可以<a href="#receive">在这里拆信</a>并补印新图。</p></details>
+  <details id="privacy" open><summary>匿名统计会收到什么？</summary>
+   <p>新版启动器和游戏在开局、读档、拆信或手动查新时，可能通过固定网址取回公开规则或版本号。统计只看请求次数，不识别玩家，不附带对话、存档、署名或信件内容。</p>
+   <p>本页在设备上处理文件，不向统计服务发送请求。游戏里的自动版本检查也不计次。入口不可用或返回内容不符时，AI 会改从 GitHub Pages 读取。旧图可照常使用，v22.0 存档也可升级副本。</p>
+  </details>
   <details><summary>怎样检查和确认升级？</summary>
    <p>从 19.2 开始，开局和读档首轮显示版本，能联网时尝试检查更新。继续聊天保留旧版。旧图中内置的规则不会自行改变。</p>
    <p>19.3 起，单独发「/检查更新」，看到新版提示再发「/确认升级」。如果还在用 19.2，这两条指令不加斜杠。</p>
-   <p>也可在本页<a href="#pick">选择存档</a>，支持 v19.0 至 v19.15、v20.0 和 v21.0。核对后点「确认升级并生成副本」，保留原件。v18 或更早的摘要请用<a href="#old">旧版摘要入口</a>。</p>
-   <p>升级保留 v21.0 的人格记录，以及 v20.0 起记录的打算、底线、关系、联系缘由、来电记录、暂停、断联设置和未读。升级不快进，不自动安排通知，也不猜测没记过的性格或往事。旧档缺上次交谈时间时，可能暂用原存档时间估算。</p>
+   <p>也可在本页<a href="#pick">选择存档</a>，支持 v19.0 至 v19.15、v20.0、v21.0 和 v22.0。核对后点「确认升级并生成副本」，保留原件。v18 或更早的摘要请用<a href="#old">旧版摘要入口</a>。</p>
+   <p>升级保留 v21.0 起的人格记录，以及 v20.0 起记录的打算、底线、关系、联系缘由、来电记录、暂停、断联设置和未读。升级不快进，不自动安排通知，也不猜测没记过的性格或往事。旧档缺上次交谈时间时，可能暂用原存档时间估算。</p>
   </details>
   <details><summary>存档和分享卡有什么区别？</summary><p>「/存档」只给自己用。存档记录局内进度，不含整段聊天。把它发给 AI 时，所用平台会收到图片。</p><p>发「/分享全部 @小满」或「/分享 全部 署名 @小满」直接预览整局。想隐藏署名就发「/匿名」。用「/保留」「/删改」「/改署名」调整后再看预览。</p><p>发「/确认制作」才会制卡。拿不到图片时，可以<a href="#share">在这里制卡</a>。朋友把原图发给 AI 后，发「/1」读故事，「/5」通过 Muyan Arcade 联网开始自己的故事，不会沿用你的经历或署名。</p><p>来信菜单保留「/4 看短片」。仅可读信或 AI 无法生成、验播和交付 MP4 时，会标明暂不可用。</p></details>
  </section>

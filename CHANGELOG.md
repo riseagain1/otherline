@@ -4,6 +4,15 @@
 
 旧版说明仅记录当时的玩法。旧存档和分享卡保留原来的内容。Older notes describe the releases as they were published.
 
+## v22.1 · 匿名统计与备用读取 / Anonymous counts and backup access · 2026-12-26
+
+- 配套 Muyan Arcade v0.3.1。新版启动器和游戏在开局、读档、拆信或手动查新时，可能通过固定网址取回公开规则或版本号。统计只看请求次数，不识别玩家，不附带对话、存档、署名或信件内容。游戏自动检查版本与本机存档工具均不计次。
+- 入口不可用或返回内容不符时，AI 会改从 GitHub Pages 读取。旧图可照常使用，v22.0 存档也可升级副本。新对话单发私人存档 PNG 续聊。分享卡仍可发 `/1` 读信，发 `/5` 通过游戏厅开新局。
+
+For Muyan Arcade v0.3.1. When starting, loading, opening a letter or checking manually for updates, the AI may fetch public rules or a version number from a fixed URL. Anonymous counts measure requests. They don’t identify players or include chat, saves, credits or stories. Automatic version checks and local save tools skip the counter.
+
+If the service is unavailable or returns invalid content, the AI tries GitHub Pages. Older images still work. You can also upgrade a copy of a v22.0 save. To resume, send the private PNG alone in a new chat. Use `/1` on a story card to read or `/5` to start a new game through the arcade.
+
 ## v22.0 · 用游戏厅开局，用存档续聊 / Start in the arcade, resume with a save · 2026-12-26
 
 - 新局统一使用 [Muyan Arcade v0.3.0 启动器](https://riseagain1.github.io/MUYAN-ARCADE/#pass)。把 PNG 原图发给能联网读码的 AI，看到大厅后单独发 `/001`。

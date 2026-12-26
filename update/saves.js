@@ -1,6 +1,6 @@
 // pack validates the current edition and copies only its fixed reader and
 // the exact private JSON. A malformed save must fail before we offer a file.
-import {VERSION,pack} from './world.js?v=22.0'
+import {VERSION,pack} from './world.js?v=22.1'
 
 export async function saveImage(rules,state,lang,render){
   const packet=pack(rules,state,lang)

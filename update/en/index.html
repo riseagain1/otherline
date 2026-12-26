@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Timelines, saves and updates · OTHERLINE</title>
 <meta name="description" content="Start OTHERLINE with Muyan Arcade. Organize your contacts, explore your timelines or update a private save on this device.">
-<link rel="stylesheet" href="../page.css?v=22.0">
-<link rel="stylesheet" href="en.css?v=22.0">
-<script type="module" src="app.js?v=22.0"></script>
+<link rel="stylesheet" href="../page.css?v=22.1">
+<link rel="stylesheet" href="en.css?v=22.1">
+<script type="module" src="app.js?v=22.1"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -23,7 +23,7 @@
    <h1>A message<br>from next year<span>.</span></h1>
    <p>It’s you, one year from today. What would you say back?</p>
    <a class="modelGuide" href="models.html">Which model should I use? <span aria-hidden="true">→</span></a>
-   <p><a href="#identity">Identity Evolution</a> · <a href="#calls">Call settings</a></p>
+   <p><a href="#identity">Identity Evolution</a> · <a href="#calls">Call settings</a> · <a href="#privacy">Anonymous counts</a></p>
   </div>
   <div class="stamp" aria-hidden="true"><svg viewBox="0 0 320 195"><g fill="none" stroke="currentColor"><g stroke-width="1.6">
    <path d="M18 75H125 Q170 75 197 45T266 15H300M18 86H170Q209 86 234 68T302 50M18 97H300M18 108H180Q217 108 239 129T301 151M18 119H123Q157 119 195 151T300 179"/>
@@ -169,11 +169,15 @@
    <p>Switch away from a chat before sending <code>/archive 2</code>. Archiving unpins a contact and keeps their story and unread messages. Use <code>/archived</code> to see the list, <code>/wake 2</code> to restore a contact, then <code>/switch 2</code> to read their messages.</p>
    <p>You can also open a save above and choose <b>Timelines, contacts and connections</b>. Create and download a copy before leaving this page, or your edits will be lost.</p>
   </details>
+  <details id="privacy" open><summary>What does the counter receive?</summary>
+   <p>When starting, loading, opening a letter or checking manually for updates, the AI may fetch public rules or a version number from a fixed URL. Anonymous counts measure requests. They don’t identify players or include chat, saves, credits or stories.</p>
+   <p>This page processes files on your device and sends no requests to the counter. Automatic version checks also skip it. If the service is unavailable or returns invalid content, the AI tries GitHub Pages. Older images still work. You can also upgrade a copy of a v22.0 save.</p>
+  </details>
   <details><summary>How do I upgrade a game?</summary>
    <p>The first message shows your version. Send <code>/check</code> to check for updates. Use <code>/upgrade</code> after a newer version appears or keep playing your current game.</p>
    <p>To update a file here, choose your save and review the details. Confirm to generate a new copy. Your original stays untouched. If a contact’s last chat time is missing, the old save time may serve as an estimate until you chat again. Updating keeps unread messages and never fast-forwards the story.</p>
-   <p>You can <a href="#pick">upgrade a copy</a> of a save from v19.0 through v19.15, v20.0 or v21.0 in either language. The new copy uses the English edition and keeps existing names and messages in their original language. For v18 or earlier, use the <a href="#old">old notes option</a>.</p>
-   <p>Upgrading preserves identity notes from v21.0 and the goals, boundaries, relationships and reasons to call recorded since v20.0. Your calls, pauses, disconnections and unread messages carry over. The game won’t invent traits or past events, and upgrading won’t schedule a notification.</p>
+   <p>You can <a href="#pick">upgrade a copy</a> of a save from v19.0 through v19.15, v20.0, v21.0 or v22.0 in either language. The new copy uses the English edition and keeps existing names and messages in their original language. For v18 or earlier, use the <a href="#old">old notes option</a>.</p>
+   <p>Upgrading preserves identity notes from v21.0 onward and the goals, boundaries, relationships and reasons to call recorded since v20.0. Your calls, pauses, disconnections and unread messages carry over. The game won’t invent traits or past events, and upgrading won’t schedule a notification.</p>
   </details>
   <details id="old"><summary>I have an OL2 note or a timeline summary from v18 or earlier</summary>
    <p>Paste your old note below. Send the new image by itself to an AI with QR reading and web access. Check what it recovered before sending <code>/save</code>. Only recorded details can be restored. Keep the original if the note is too long to fit.</p>

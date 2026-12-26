@@ -32,7 +32,7 @@ function cleanAlias(value, en=false) {
   return name;
 }
 export function drawCard(canvas, grids, options={}) {
-  const {kind='save',version='22.0',alias='',quote='',count,revision}=options;
+  const {kind='save',version='22.1',alias='',quote='',count,revision}=options;
   const en=options.lang==='en';
   if (!Object.hasOwn(PALETTES,kind) || grids?.length!==4) throw new Error(en?'Four QR codes are required.':'需要四个完整的二维码');
   const [paper,ink,accent,sub,line,trim]=PALETTES[kind];

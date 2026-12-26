@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#061728">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src https://muyan-play.mrdoom.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>异时来电 OTHERLINE · 明年的你发来了一条消息</title>
 <meta name="description" content="如果你当时做了另一个决定，今天会过着怎样的生活？在自己的 AI 对话里接通不同时间线上的自己。">
 <meta property="og:title" content="异时来电 · OTHERLINE">
@@ -14,8 +14,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="otherline-hero.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="landing.css?v=22.0">
-<script type="module" src="landing.js?v=22.0"></script>
+<link rel="stylesheet" href="landing.css?v=22.1">
+<script type="module" src="landing.js?v=22.1"></script>
 </head>
 <body>
 <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -65,7 +65,7 @@
       </div>
     </div>
     <div class="frame footline">
-      <div class="channel"><span class="frequency" aria-hidden="true"></span> 001 <i></i> <a href="update/history.html" data-en="update/en/history.html" class="edition">v22.0</a></div>
+      <div class="channel"><span class="frequency" aria-hidden="true"></span> 001 <i></i> <a href="update/history.html" data-en="update/en/history.html" class="edition">v22.1</a></div>
       <a class="explore" href="#story"><span class="zh">另一条时间线</span><span class="en">The other timeline</span><svg aria-hidden="true"><use href="#down"/></svg></a>
       <button class="ring" type="button" id="listen" hidden><svg aria-hidden="true"><use href="#sound"/></svg><span class="zh">听听铃声</span><span class="en">Hear the ring</span></button>
       <audio preload="none" src="ring.mp3" id="audio"></audio>
@@ -121,7 +121,7 @@
       </div>
       <div class="return">
         <svg aria-hidden="true"><use href="#archive"/></svg>
-        <p><span class="zh"><strong>换个对话接着聊？</strong> 在原对话发 <code>/存档</code>，把私人存档 PNG 原图单独发到新对话。无需先发启动卡或 <code>/001</code>。<br>v22.0 私档只含进度和读档器，AI 需联网读取同版规则。读不到时，在同一对话补发启动卡，或到存档页检查。只有 JSON 备份时，把完整 JSON 和启动卡原图放在同一条消息里。私档未加密，请勿转发。</span><span class="en"><strong>Picking up in a new chat?</strong> Send <code>/save</code> in the original chat. Upload the private save PNG alone in a new one. Skip the launcher and <code>/001</code>.<br>Each v22.0 save holds your progress and a reader that fetches matching rules online. If that fails, add the launcher in the same chat or check your save on the save page. For a JSON backup, send the full JSON and launcher PNG together in one message. Saves are unencrypted. Keep them private.</span></p>
+        <p><span class="zh"><strong>换个对话接着聊？</strong> 在原对话发 <code>/存档</code>，把私人存档 PNG 原图单独发到新对话。无需先发启动卡或 <code>/001</code>。<br>v22.1 私档只含进度和读档器，AI 需联网读取同版规则。读不到时，在同一对话补发启动卡，或到存档页检查。只有 JSON 备份时，把完整 JSON 和启动卡原图放在同一条消息里。私档未加密，请勿转发。</span><span class="en"><strong>Picking up in a new chat?</strong> Send <code>/save</code> in the original chat. Upload the private save PNG alone in a new one. Skip the launcher and <code>/001</code>.<br>Each v22.1 save holds your progress and a reader that fetches matching rules online. If that fails, add the launcher in the same chat or check your save on the save page. For a JSON backup, send the full JSON and launcher PNG together in one message. Saves are unencrypted. Keep them private.</span></p>
         <a class="textlink" href="update/#pick" data-en="update/en/#pick"><span class="zh">检查或升级副本</span><span class="en">Check or upgrade a copy</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div class="return">
@@ -132,8 +132,9 @@
     </div>
   </section>
 </main>
+<aside class="frame privacy"><span class="zh">访问、启动卡下载点击、规则加载和手动查新只做匿名汇总。统计不记录玩家标识、对话、来信或存档。网页尊重 DNT 和 GPC。</span><span class="en">We count visits, launcher clicks, rule requests and manual update checks in aggregate. No player IDs, chats, letters or saves enter analytics. Web counts respect DNT and GPC.</span></aside>
 <footer class="frame">
-  <div><strong>OTHERLINE</strong> <span class="edition">v22.0</span><p><span class="zh">未来由 AI 虚构。故事由你选择。</span><span class="en">A fictional future. Your choices.</span></p></div>
+  <div><strong>OTHERLINE</strong> <span class="edition">v22.1</span><p><span class="zh">未来由 AI 虚构。故事由你选择。</span><span class="en">A fictional future. Your choices.</span></p></div>
   <nav aria-label="更多入口" data-label="More links">
     <a href="update/history.html" data-en="update/en/history.html"><span class="zh">版本记录</span><span class="en">Updates</span></a>
     <a href="https://github.com/riseagain1/otherline">GitHub</a>

@@ -193,3 +193,5 @@ footer svg {width:15px;height:15px}
   .footline {padding:10px 0;min-height:64px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.privacy{font-size:14px;line-height:1.7;color:inherit;padding-block:1.5rem;opacity:.8}
