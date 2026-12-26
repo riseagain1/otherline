@@ -33,7 +33,7 @@ function cleanAlias(value, en=false) {
   return name;
 }
 export function drawCard(canvas, grids, options={}) {
-  const {kind='save',version='19.15',alias='',quote='',count,revision}=options;
+  const {kind='save',version='20.0',alias='',quote='',count,revision}=options;
   const en=options.lang==='en';
   if (!Object.hasOwn(PALETTES,kind) || grids?.length!==4) throw new Error(en?'Four QR codes are required.':'需要四个完整的二维码');
   const [paper,ink,accent,sub,line,trim]=PALETTES[kind];
@@ -133,7 +133,7 @@ export function drawCard(canvas, grids, options={}) {
       choice(1469,'/5','Start my own',accent);
     }else{
       text(save?'New chat? Send this PNG alone.':'Send this ticket to your AI.',74,2215,64,ink,1050,'left',EN_SANS);
-      text(save?'No need to start the game.':'/contacts   /timeline   /save',1925,2215,47,accent,760,'right',save?EN_SANS:MONO);
+      text(save?'No need to start the game.':'/contacts   /calls   /save',1925,2215,47,accent,760,'right',save?EN_SANS:MONO);
     }
     for(let x=75;x<1920;x+=28)box(x,2290,14,3,line);
     if(!save&&!story){
@@ -157,7 +157,7 @@ export function drawCard(canvas, grids, options={}) {
       choice(1014,'/1','读完整故事',ink);choice(1480,'/5','开始我的故事',accent);
     }else{
       text(save?'新对话只发这张原图，直接续玩':'把整张票发给 AI，直接回消息',73,2214,66,ink,1130);
-      text(save?'不必先开游戏':'「/联系人」 「/时间线」 「/存档」',1925,2214,53,accent,720,'right');
+      text(save?'不必先开游戏':'「/联系人」 「/来电」 「/存档」',1925,2214,53,accent,720,'right');
     }
     for(let x=75;x<1920;x+=28)box(x,2290,14,3,line);
     if(!save&&!story){

@@ -1,4 +1,4 @@
-import {organize,manage} from '../world.js?v=19.15'
+import {organize,manage,connectionSummary,disconnect,VERSION} from '../world.js?v=20.0'
 
 const $=id=>document.getElementById(id)
 function el(tag,text='',klass=''){
@@ -8,7 +8,7 @@ function el(tag,text='',klass=''){
  return item
 }
 const panels=['chatList','timeline','archiveList']
-const actions={pin:'Pin',unpin:'Unpin',archive:'Archive',wake:'Wake'}
+const actions={disconnect:'Disconnect in copy',pin:'Pin',unpin:'Unpin',archive:'Archive',wake:'Wake'}
 const status=(r,kind='')=>[kind,r.current?'Current chat':'',r.unread?r.unread+' unread':''].filter(Boolean).join(' · ')
 function button(item,action,onClick){
  const btn=el('button',actions[action],'smallAction')
@@ -18,7 +18,7 @@ function button(item,action,onClick){
  btn.onclick=()=>onClick(item,action)
  return btn
 }
-function chat(item,kind,onClick){
+function chat(item,kind,onClick,calls){
  const row=el('div')
  row.dataset.number=item.number
  row.setAttribute('role','listitem')
@@ -29,6 +29,8 @@ function chat(item,kind,onClick){
   bar.append(button(item,kind==='Pinned'?'unpin':'pin',onClick))
   if(!item.current)bar.append(button(item,'archive',onClick))
  }
+ if(calls.mode==='off'||calls.blocked.includes(item.number))bar.append(el('small','Disconnected'))
+ else bar.append(button(item,'disconnect',onClick))
  row.append(bar)
  return row
 }
@@ -72,26 +74,37 @@ function drawTree(view){
 }
 export function manager(onEdit){
  let data=null,original=null,panel='chatList',full=false,when=null
- const flags=s=>s.lines.map(l=>Number(!!l.pinned)+2*Number(!!l.archived)).join('')
+ const flags=s=>JSON.stringify([s.lines.map(l=>Number(!!l.pinned)+2*Number(!!l.archived)),s.game===VERSION?s.extra?.calls:null])
  function edit(row,op){
   if(!data)return
   try{
-   const modified=manage(data,row.id,op)
+   const modified=op==='disconnect'?disconnect(data,row.id):manage(data,row.id,op)
    const dirty=flags(modified)!==flags(original)
    data=dirty?modified:original
    onEdit(data,dirty)
-   const label={wake:'Restored',archive:'Archived',pin:'Pinned',unpin:'Unpinned'}[op]
-   $('actionNote').textContent=label+' '+row.label+(dirty?'. Create a copy to keep your changes.':'. Original groups restored.')
+   const label={disconnect:'Disconnected in copy',wake:'Restored',archive:'Archived',pin:'Pinned',unpin:'Unpinned'}[op]
+   $('actionNote').textContent=label+' '+row.label+(dirty?'. Create a copy to keep your changes.':'. Original settings restored.')
    $('undoEdits').hidden=!dirty
    render()
   }catch(e){$('actionNote').textContent=e.message}
  }
+ $('disconnectAll').onclick=()=>edit({id:null,label:'All contacts'},'disconnect')
  function render(){
   $('roster').replaceChildren()
   $('tree').replaceChildren()
   $('groupStatus').textContent=''
   $('all').hidden=true
-  if(!data)return
+  if(!data){
+   $('callSummary').textContent=$('callReview').textContent=''
+   $('callReview').hidden=true
+   return
+  }
+  const calls=connectionSummary(data)
+  const n=calls.waiting.length,b=calls.blocked
+  $('callReview').hidden=!calls.review
+  $('callReview').textContent=calls.review?'An earlier notification may still be active. Check ChatGPT Scheduled. This page cannot cancel or re-create a task.':''
+  $('callSummary').textContent=({local:'In-game only',paused:'Paused',off:'All disconnected'})[calls.mode]+(b.length?' · Blocked #'+b.join(', #'):'')+(n?' · Contacts with pending calls or messages: '+n:'')
+  $('disconnectAll').disabled=calls.mode==='off'
   const view=organize(data,when)
   const {pinned,active,more,sleeping,archived}=view
   for(const name of panels)$(name).setAttribute('aria-pressed',String(name===panel))
@@ -105,7 +118,7 @@ export function manager(onEdit){
    drawTree(view)
    return
   }
-  const add=(items,kind='')=>{for(const item of items)$('roster').append(chat(item,kind,edit))}
+  const add=(items,kind='')=>{for(const item of items)$('roster').append(chat(item,kind,edit,calls))}
   if(panel==='archiveList'){
    $('groupStatus').textContent=archived.length?'Wake a contact to use their original number again. Unread messages stay intact.':'No archived contacts yet.'
    add(archived,'Archived')
@@ -123,7 +136,7 @@ export function manager(onEdit){
  $('undoEdits').onclick=()=>{
   data=original
   $('undoEdits').hidden=true
-  $('actionNote').textContent='Original groups restored.'
+  $('actionNote').textContent='Original settings restored.'
   onEdit(data,false)
   render()
  }

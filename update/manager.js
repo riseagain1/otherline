@@ -1,4 +1,4 @@
-import {organize,manage} from './world.js?v=19.15'
+import {organize,manage,connectionSummary,disconnect,VERSION} from './world.js?v=20.0'
 
 const $=id=>document.getElementById(id)
 function el(tag,text='',klass=''){
@@ -8,7 +8,7 @@ function el(tag,text='',klass=''){
  return item
 }
 const panels=['chatList','timeline','archiveList']
-const actions={pin:'置顶',unpin:'取消置顶',archive:'归档',wake:'唤醒'}
+const actions={disconnect:'副本中断联',pin:'置顶',unpin:'取消置顶',archive:'归档',wake:'唤醒'}
 const status=(r,kind='')=>[kind,r.current?'当前聊天':'',r.unread?r.unread+'条未读':''].filter(Boolean).join(' · ')
 function button(item,action,onClick){
  const btn=el('button',actions[action],'smallAction')
@@ -18,7 +18,7 @@ function button(item,action,onClick){
  btn.onclick=()=>onClick(item,action)
  return btn
 }
-function chat(item,kind,onClick){
+function chat(item,kind,onClick,calls){
  const row=el('div')
  row.dataset.number=item.number
  row.setAttribute('role','listitem')
@@ -29,6 +29,8 @@ function chat(item,kind,onClick){
   bar.append(button(item,kind==='置顶'?'unpin':'pin',onClick))
   if(!item.current)bar.append(button(item,'archive',onClick))
  }
+ if(calls.mode==='off'||calls.blocked.includes(item.number))bar.append(el('small','已断联'))
+ else bar.append(button(item,'disconnect',onClick))
  row.append(bar)
  return row
 }
@@ -72,26 +74,37 @@ function drawTree(view){
 }
 export function manager(onEdit){
  let data=null,original=null,panel='chatList',full=false,when=null
- const flags=s=>s.lines.map(l=>Number(!!l.pinned)+2*Number(!!l.archived)).join('')
+ const flags=s=>JSON.stringify([s.lines.map(l=>Number(!!l.pinned)+2*Number(!!l.archived)),s.game===VERSION?s.extra?.calls:null])
  function edit(row,op){
   if(!data)return
   try{
-   const modified=manage(data,row.id,op)
+   const modified=op==='disconnect'?disconnect(data,row.id):manage(data,row.id,op)
    const dirty=flags(modified)!==flags(original)
    data=dirty?modified:original
    onEdit(data,dirty)
-   const label={wake:'已解除归档',archive:'已归档',pin:'已置顶',unpin:'已取消置顶'}[op]
-   $('actionNote').textContent=label+' · '+row.label+(dirty?'。生成副本后生效。':'。已恢复原分组。')
+   const label={disconnect:'将于副本中断联',wake:'已解除归档',archive:'已归档',pin:'已置顶',unpin:'已取消置顶'}[op]
+   $('actionNote').textContent=label+' · '+row.label+(dirty?'。生成副本后生效。':'。已恢复原设置。')
    $('undoEdits').hidden=!dirty
    render()
   }catch(e){$('actionNote').textContent=e.message}
  }
+ $('disconnectAll').onclick=()=>edit({id:null,label:'所有联系人'},'disconnect')
  function render(){
   $('roster').replaceChildren()
   $('tree').replaceChildren()
   $('groupStatus').textContent=''
   $('all').hidden=true
-  if(!data)return
+  if(!data){
+   $('callSummary').textContent=$('callReview').textContent=''
+   $('callReview').hidden=true
+   return
+  }
+  const calls=connectionSummary(data)
+  const n=calls.waiting.length,b=calls.blocked
+  $('callReview').hidden=!calls.review
+  $('callReview').textContent=calls.review?'旧通知可能仍有效，请到 ChatGPT 的 Scheduled 核对。本页无法取消或重建平台任务。':''
+  $('callSummary').textContent=({local:'仅局内',paused:'已暂停',off:'全部断联'})[calls.mode]+(b.length?' · 已断联 '+b.join('、')+' 号':'')+(n?' · '+n+' 位有待办或留言':'')
+  $('disconnectAll').disabled=calls.mode==='off'
   const view=organize(data,when)
   const {pinned,active,more,sleeping,archived}=view
   for(const name of panels)$(name).setAttribute('aria-pressed',String(name===panel))
@@ -105,7 +118,7 @@ export function manager(onEdit){
    drawTree(view)
    return
   }
-  const add=(items,kind='')=>{for(const item of items)$('roster').append(chat(item,kind,edit))}
+  const add=(items,kind='')=>{for(const item of items)$('roster').append(chat(item,kind,edit,calls))}
   if(panel==='archiveList'){
    $('groupStatus').textContent=archived.length?'唤醒后可用原编号继续聊，未读会保留。':'还没有归档的联系人。'
    add(archived,'已归档')
@@ -123,7 +136,7 @@ export function manager(onEdit){
  $('undoEdits').onclick=()=>{
   data=original
   $('undoEdits').hidden=true
-  $('actionNote').textContent='已恢复原分组。'
+  $('actionNote').textContent='已恢复原设置。'
   onEdit(data,false)
   render()
  }

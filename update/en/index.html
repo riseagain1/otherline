@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Tickets, saves and updates · OTHERLINE</title>
 <meta name="description" content="Send your ticket to an AI to chat with another version of yourself. Organize your contacts, explore your timelines or update your save on this device.">
-<link rel="stylesheet" href="../page.css?v=19.15">
-<link rel="stylesheet" href="en.css?v=19.15">
-<script type="module" src="app.js?v=19.15"></script>
+<link rel="stylesheet" href="../page.css?v=20.0">
+<link rel="stylesheet" href="en.css?v=20.0">
+<script type="module" src="app.js?v=20.0"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -23,6 +23,7 @@
    <h1>A message<br>from next year<span>.</span></h1>
    <p>It’s you, one year from today. What would you say back?</p>
    <a class="modelGuide" href="models.html">Which model should I use? <span aria-hidden="true">→</span></a>
+   <p><a href="#calls">Who can reach me after I hang up?</a></p>
   </div>
   <div class="stamp" aria-hidden="true"><svg viewBox="0 0 320 195"><g fill="none" stroke="currentColor"><g stroke-width="1.6">
    <path d="M18 75H125 Q170 75 197 45T266 15H300M18 86H170Q209 86 234 68T302 50M18 97H300M18 108H180Q217 108 239 129T301 151M18 119H123Q157 119 195 151T300 179"/>
@@ -52,9 +53,15 @@
    <div id="progress" aria-live="polite"></div>
    <div id="review" hidden>
     <div id="stats"></div>
+    <p id="callReview" role="status" hidden></p>
+    <p id="callSummary" aria-live="polite"></p>
     <p id="repair"></p>
     <details id="contacts" hidden>
-     <summary>Timelines and contacts</summary>
+     <summary>Timelines, contacts and connections</summary>
+     <div class="callControls">
+      <p>Disconnecting here only affects the copy you save. To stop notifications, send /disconnect in the original chat and check Scheduled. <a href="#calls">Learn about calls</a></p>
+      <button type="button" id="disconnectAll" class="smallAction">Disconnect everyone in this copy</button>
+     </div>
      <div class="switcher" role="group" aria-label="Contact views">
       <button type="button" id="chatList" aria-controls="roster">Contacts</button>
       <button type="button" id="timeline" aria-controls="tree">Timeline</button>
@@ -79,7 +86,7 @@
  <details id="receive">
   <summary>Open a card from a friend</summary>
   <p>Send the original card to your AI. If needed, add “Open letter”. Muyan Arcade checks the full game first and uses Lite only if loading fails. Use <code>/5</code> to start your own story in the same mode.</p>
-  <p>Look for “Full v19.15 · Egret” in the menu. If the AI forgets a command, ask it to read the matching edition again and continue.</p>
+  <p>Look for “Full v20.0 · Egret” in the menu. If the AI forgets a command, ask it to read the matching edition again and continue.</p>
   <p>Having trouble with an older card? Read the story here or make a fresh PNG. The original stays unchanged. The new card tries to load the full game when you open it in chat.</p>
   <div class="openMail">
    <label for="mailFile">Choose a story card</label>
@@ -152,12 +159,12 @@
    <p>Send <code>/timeline</code> to see where your paths diverged. Different years can belong to the same life. Earlier saves may have gaps in the record. Try <code>/recap 2</code> to revisit your history with contact 2.</p>
    <p>Use <code>/pin 2</code> or <code>/unpin 2</code>. You’ll see pinned contacts and up to five recent chats. Send <code>/contacts all</code> to see the rest. Unpinned contacts go quiet after seven days without a chat, unless you’re chatting with them now or the timing is uncertain.</p>
    <p>Switch away from a chat before sending <code>/archive 2</code>. Archiving unpins a contact and keeps their story and unread messages. Use <code>/archived</code> to see the list, <code>/wake 2</code> to restore a contact, then <code>/switch 2</code> to read their messages.</p>
-   <p>You can also open a save above and choose <b>Timelines and contacts</b>. Create and download a copy before leaving this page, or your edits will be lost.</p>
+   <p>You can also open a save above and choose <b>Timelines, contacts and connections</b>. Create and download a copy before leaving this page, or your edits will be lost.</p>
   </details>
   <details><summary>How do I upgrade a game?</summary>
    <p>The first message shows your version. Send <code>/check</code> to check for updates. Use <code>/upgrade</code> after a newer version appears or keep playing your current game.</p>
    <p>To update a file here, choose your save and review the details. Confirm to generate a new copy. Your original stays untouched. If a contact’s last chat time is missing, the old save time may serve as an estimate until you chat again. Updating keeps unread messages and never fast-forwards the story.</p>
-   <p>You can upgrade saves from v19.0 through v19.14 in either edition. The new copy uses the English edition and keeps existing names and messages in their original language.</p>
+   <p>You can upgrade saves from v19.0 through v19.15 in either edition. The new copy uses the English edition and keeps existing names and messages in their original language.</p>
   </details>
   <details id="old"><summary>I have an older OL2 note or timeline summary</summary>
    <p>Paste your old note below. Send the new image to your AI and check what it recovered before sending <code>/save</code>. Only recorded details can be restored. Keep the original if the note is too long to fit.</p>
@@ -173,6 +180,34 @@
    <p>Try <code>/shareall @June</code> or <code>/share full credit @June</code> to preview the whole journey with your dialogue, choices and handle intact. Use <code>/anonymous</code> to leave it unsigned. Adjust the preview with <code>/keep</code>, <code>/edit</code> or <code>/credit</code> and review it again.</p>
    <p>Send <code>/confirm</code> to create the card or <a href="#share">make the image on this device</a>. Your friend sends the PNG to their AI and can use <code>/1</code> to read or <code>/5</code> to start fresh. Your story and credit stay out of their game.</p>
    <p>The letter menu always lists <code>/4</code> Watch a short film. It shows as unavailable in Lite or when the AI can’t create, verify and deliver an MP4.</p>
+  </details>
+ </section>
+ <section id="calls" aria-labelledby="callGuide">
+  <div class="label">Time Exchange　/　Incoming calls</div>
+  <h2 id="callGuide">Who can reach you after you hang up?</h2>
+  <p>Each version of you has plans of their own. One might promise to ask around. Another might take a few days to think of a different solution. What you tell one in private stays on that path.</p>
+  <p><b>Messages stay in the game by default.</b> In the game’s text chat, send <code>/calls</code> to check your settings. The first <code>/hangup</code> offers a choice. Skipping it adds no notifications. Hanging up keeps any existing appointments.</p>
+  <div class="links"><p><code>/connect</code> allows up to one surprise notification in seven days.<br><code>/disconnect</code> stops incoming contact and keeps your progress.</p></div>
+  <details><summary>Allow a surprise call or agree on a time</summary>
+   <p><b>Leave the line open.</b> Send <code>/connect</code> or <code>/once</code> by itself. Over the next seven days, you may get one ChatGPT notification if someone has a reason to call. If nobody does yet, the game waits until you chat again to consider scheduling a task. Permission expires automatically.</p>
+   <p>The game schedules surprise calls at least 48 hours after the last call and outside quiet hours, 10 pm to 9 am local time. Delivery can be delayed. Miss a call and you won’t get a second nudge.</p>
+   <p><b>Make a date.</b> If someone says “I’ll let you know after the show on Sunday,” agree on the date, time and time zone. Check them, then send <code>/book</code> for that one appointment. <code>/three</code> only advances the story.</p>
+   <p>Each game can have one scheduled task at a time. Use a ChatGPT text chat that supports tasks. Wait for ChatGPT to confirm creation. Without task support, you can still get messages when you return to the game.</p>
+  </details>
+  <details><summary>Can I reply directly when a notification arrives?</summary>
+   <p>The notification invites you back. The story stays in the game. If there’s one incoming call in the original chat, reply normally or send <code>/answer</code>. If several calls are waiting, choose a contact number first. Opening a notification alone won’t answer the call. Use <code>/accept</code> for a new fork.</p>
+   <p>If a notification opens a new chat without your progress, go back to the original game and send <code>/answer</code>, or send your latest private save PNG first. If the save predates the appointment, check the original chat.</p>
+   <p>Calls arrive as messages. To hear them, open live ChatGPT Voice yourself and say “Operator, connect me.” The game never dials a phone or starts Voice for you. Arrange notifications in text.</p>
+  </details>
+  <details><summary>Stop notifications or disconnect</summary>
+   <p><b>Stop all incoming contact.</b> Send <code>/disconnect</code> or say “Please stop contacting me.” This stops everyone in this game from reaching out and requests cancellation of their scheduled tasks. Your story and unread messages stay intact.</p>
+   <p><b>Disconnect one person.</b> Find their number with <code>/contacts</code>. Send <code>/disconnect 2</code> to silence contact 2 and request cancellation of only that person’s task.</p>
+   <p><b>Keep messages in the game.</b> Send <code>/local</code> to request cancellation of this game’s notifications while keeping in-game messages. To pause the game and incoming contact and request cancellation, use <code>/exit</code>. A simple <code>/hangup</code> ends the current conversation only.</p>
+   <p><b>Check the result.</b> Without confirmation from ChatGPT, an earlier alert might still arrive. Open Scheduled or Settings → Notifications → Manage tasks, then pause or delete the matching task. <a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt" rel="noreferrer">See the official guide</a>.</p>
+  </details>
+  <details><summary>Reconnect or move to a new chat</summary>
+   <p>Send <code>/reconnect</code> to resume contact in this game. For someone you disconnected individually, include their number, e.g. <code>/reconnect 2</code>. Only in-game contact resumes. Notifications need fresh permission.</p>
+   <p>Loading or upgrading a save never creates a task. This page can edit your copy but can’t cancel existing tasks. Before moving, you can send <code>/local</code> in the original game and wait for cancellation to be confirmed before you save. Check Scheduled for any outstanding reminders.</p>
   </details>
  </section>
  <noscript>Enable JavaScript to check tickets and manage saves on this device.</noscript>

@@ -4,6 +4,17 @@
 
 新版从主票、卡带或来信原图开始。旧记录中的文字入口仅描述当时的版本，历史文件仍供旧卡与已发布的编码工具读取。
 
+## v20.0 · 这次，换我打给你 · 2026-12-26
+
+- 每条人生都有自己的目标、选择和牵挂。联系人只知道本线经历和明确收到的消息。发 `/来电` 查看连接状态。默认只在游戏里留言。
+- 在支持定时任务的 ChatGPT 文字对话里，`/保持连接` 或 `/允许一次` 允许未来七天内最多一次意外通知。确认日期、时间和时区后，发 `/约好` 安排一次回电。每局同时最多一个任务，以平台回执为准。原对话里能认出来电时直接回复或发 `/接听`。
+- `/挂断` 保留约定。`/切断连接` 停止本局主动联系，`/切断连接 2` 只停 2 号。断开会请求取消相应任务，保留进度。取消未确认时请到 ChatGPT 的 Scheduled 核对。[来电与断开说明](https://riseagain1.github.io/otherline/update/#calls)
+- 配套 Muyan Arcade v0.2.15。[存档页](https://riseagain1.github.io/otherline/update/#pick)可升级 v19.0 至 v19.15 私档的副本。读档和升级不会自动创建任务。
+
+Each version of you has plans of their own. Messages stay in the game by default. In ChatGPT text chats with task support, send `/connect` for up to one surprise notification in seven days or `/book` for one agreed appointment. Wait for confirmation.
+
+Hanging up keeps appointments. Use `/disconnect` to stop incoming contact and request cancellation, or `/disconnect 2` for contact 2 only. Check Scheduled if cancellation isn’t confirmed. [Call settings](https://riseagain1.github.io/otherline/update/en/#calls) · [Upgrade a v19.0 through v19.15 save](https://riseagain1.github.io/otherline/update/en/#pick)
+
 ## v19.15 · 长局存档与新对话续玩 · 2026-12-26
 
 - 原对话直接聊或发 `/重拨`。在 Muyan Arcade v0.2.14 暂停后，发 `/继续游戏` 或 `/001`。

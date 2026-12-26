@@ -1,5 +1,5 @@
 // An update never advances a character or reads messages.
-export const VERSION='19.15'
+export const VERSION='20.0'
 // Only these early schema-2 releases and 19.0 allowed an omitted lastAt.
 const earlySchema2=['19.1','19.2','19.3','19.4']
 // A shared state model. The selected page sets the outgoing wrapper and UI only.
@@ -75,10 +75,87 @@ function timeline(s){
  }
  return {branches:[...groups.values()],invitation}
 }
+// A save contains story state only. Platform task handles, permissions and
+// instructions have no representation in calls or self. Only a human-readable
+// reminder to check Scheduled can travel with a private copy.
+// Compare against the format boundary, not the latest patch, on later upgrades.
+const supportsCalls=s=>!s.game.startsWith('19.')
+const fields=(v,keys)=>obj(v)&&Object.keys(v).every(k=>keys.includes(k))
+function checkConnections(s,contacts){
+ for(const line of s.lines){
+  if(!own(line,'self'))continue
+  const role=line.self
+  must(fields(role,['goal','limit','bond','reason'])&&Object.values(role).every(v=>typeof v==='string'),
+   local('角色记录格式有误，请保留原档。','Invalid contact profile. Keep your original save.'))
+ }
+ if(!obj(s.extra)||!own(s.extra,'calls'))return
+ const calls=s.extra.calls
+ const reason=local('连接记录格式有误。存档不能携带平台任务或授权。','Invalid connection record. Saves cannot carry platform tasks or permissions.')
+ must(fields(calls,['mode','blocked','asked','review','queue']),reason)
+ const {mode='local',blocked=[],asked=false,review=false,queue=[]}=calls
+ must(['local','paused','off'].includes(mode)&&typeof asked==='boolean'&&typeof review==='boolean'&&Array.isArray(queue),reason)
+ must(list(blocked)&&new Set(blocked).size===blocked.length&&blocked.every(id=>contacts.has(id)),
+  local('已断开联系人的编号缺失或重复。','A disconnected contact is missing or repeated.'))
+ const seen=new Set(), linked=new Map()
+ const counts=new Map(s.lines.map(l=>[l.id,l.unread.length]))
+ for(const item of queue){
+  must(fields(item,['id','line','why','at','kind','state','slot'])&&str(item.id)&&!seen.has(item.id)&&contacts.has(item.line),
+   local('来电编号缺失、重复或指向不存在的联系人。','Missing or duplicate call ID, or unknown contact.'))
+  must(str(item.why)&&timestamp(item.at)&&['promise','spark'].includes(item.kind)&&
+   ['pending','unread','done','void'].includes(item.state),reason)
+  if(own(item,'slot')){
+   const used=linked.get(item.line)??new Set()
+   must(item.state==='unread'&&integer(item.slot)&&item.slot>=0&&item.slot<counts.get(item.line)&&!used.has(item.slot),reason)
+   used.add(item.slot)
+   linked.set(item.line,used)
+  }
+  seen.add(item.id)
+ }
+}
+// Expose original contact numbers only, never a name, private motive or text.
+// This is a read-only inventory. A pending item does not mean a task exists.
+export function connectionSummary(state){
+ const s=validate(state)
+ const calls=supportsCalls(s)?s.extra?.calls:undefined
+ const mode=calls?.mode??'local'
+ const blocked=new Set(calls?.blocked),waiting=new Set()
+ for(const item of calls?.queue??[]){
+  if(item.state==='pending'||item.state==='unread')waiting.add(item.line)
+ }
+ const summary={mode,paused:mode==='paused',blocked:[],waiting:[],review:calls?.review===true}
+ for(const [i,l] of s.lines.entries()){
+  if(blocked.has(l.id))summary.blocked.push(i+1)
+  else if(mode==='local'&&!l.archived&&waiting.has(l.id))summary.waiting.push(i+1)
+ }
+ return summary
+}
+function retirePending(calls,lineId){
+ for(const call of calls?.queue??[]){
+  if((lineId===null||call.line===lineId)&&call.state==='pending')call.state='void'
+ }
+}
+// Stage an offline copy. The caller stamps a new revision when downloading it.
+// A disconnected copy cannot alter any existing task on the player's account.
+export function disconnect(state,lineId=null){
+ const copy=state?.game===VERSION?structuredClone(validate(state)):upgrade(state)
+ must(lineId===null||copy.lines.some(l=>l.id===lineId),local('找不到这位联系人。','Contact not found.'))
+ if(!own(copy,'extra'))copy.extra={}
+ else if(!obj(copy.extra))copy.extra={legacyExtra:copy.extra}
+ const calls=(copy.extra.calls??={})
+ if(lineId===null){
+  calls.mode='off'
+  calls.asked=true
+ }else{
+  calls.blocked??=[]
+  if(!calls.blocked.includes(lineId))calls.blocked.push(lineId)
+ }
+ retirePending(calls,lineId)
+ return validate(copy)
+}
 function inspect(s){
  safe(s)
  must(obj(s)&&s.format==='OTHERLINE',local('需要《异时来电》的私人存档。',"Select an OTHERLINE private save."))
- must((s.schema===1&&s.game==='19.0')||(s.schema===2&&[...earlySchema2,'19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13','19.14',VERSION].includes(s.game)),local('版本未知或与格式不符。请保留原件并检查更新。',"Unknown version or format. Keep the original and check for updates."))
+ must((s.schema===1&&s.game==='19.0')||(s.schema===2&&[...earlySchema2,'19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13','19.14','19.15',VERSION].includes(s.game)),local('版本未知或与格式不符。请保留原件并检查更新。',"Unknown version or format. Keep the original and check for updates."))
  const allowMissingTime=s.schema===1||earlySchema2.includes(s.game)
  must(str(s.id)&&integer(s.revision)&&s.revision>0&&timestamp(s.savedAt))
  must(obj(s.settings)&&['session','available'].includes(s.settings.memory)&&['story','free'].includes(s.settings.mode)&&typeof s.settings.hidden==='boolean')
@@ -100,6 +177,7 @@ function inspect(s){
   must(note(l.last)&&['facts','unknown','pending','unread'].every(k=>list(l[k])))
  }
  must(ids.has(s.active)&&(s.previous===null||ids.has(s.previous)),local('找不到当前或上一个联系人。',"The current or previous contact is missing."))
+ if(supportsCalls(s))checkConnections(s,ids)
  ids.add('player')
  must(Array.isArray(s.events))
  for(const e of s.events){
@@ -205,6 +283,9 @@ export function manage(state,id,action){
    must(id!==next.active,local('请先切换到其他联系人，再归档当前聊天。',"Switch away before archiving the current chat."))
    if(line.pinned)line.pinned=false
    line.archived=true
+   // The editor can retire a local invitation but cannot cancel a live task.
+   // Keep any review warning, past results and unread messages intact.
+   if(supportsCalls(next))retirePending(next.extra?.calls,id)
    break
   case 'wake':
    if(line.archived)line.archived=false
@@ -259,6 +340,20 @@ function fillMissing(s){
 }
 export function upgrade(input){
  const before=validate(input),after=structuredClone(before)
+ // The v19 extension space was untyped. Preserve any name collisions as
+ // uninterpreted legacy data, even if their shape looks like a v20 record.
+ const moved=[]
+ function reserve(entry,key,alias,index){
+  if(!obj(entry)||!own(entry,key))return
+  while(own(entry,alias))alias+='_'
+  entry[alias]=entry[key]
+  delete entry[key]
+  moved.push({key,alias,index})
+ }
+ if(!supportsCalls(before)){
+  reserve(after.extra,'calls','legacyCalls')
+  after.lines.forEach((line,i)=>reserve(line,'self','legacySelf',i))
+ }
  if(after.schema===1){
   for(const line of after.lines){
    const {year,skip,lastAt}=line
@@ -272,6 +367,11 @@ export function upgrade(input){
  validate(after)
  // Undo only the permitted changes, and compare all other data including extensions.
  const round=structuredClone(after)
+ for(const {key,alias,index} of moved){
+  const entry=index===undefined?round.extra:round.lines[index]
+  entry[key]=entry[alias]
+  delete entry[alias]
+ }
  round.game=before.game;round.schema=before.schema
  for(const [i,l] of round.lines.entries()){
   const source=before.lines[i],c=l.clock

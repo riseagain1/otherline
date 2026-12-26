@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>时间线与存档 · 异时来电 OTHERLINE</title>
-<link rel="stylesheet" href="page.css?v=19.15">
-<script type="module" src="app.js?v=19.15"></script>
+<link rel="stylesheet" href="page.css?v=20.0">
+<script type="module" src="app.js?v=20.0"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -21,6 +21,7 @@
    <h1>换个版本，<br>接着上次聊<span>。</span></h1>
    <p>想续聊？把私人存档 PNG 原图单独发到新对话。<br>不用先开机，也不用先发主票。</p>
    <a class="modelGuide" href="models.html">选哪个模型？怎么设置？<span aria-hidden="true">→</span></a>
+   <p><a href="#calls">挂断后，怎样保持或切断连接？</a></p>
   </div>
   <div class="stamp" aria-hidden="true"><svg viewBox="0 0 320 195"><g fill="none" stroke="currentColor"><g stroke-width="1.6">
    <path d="M18 75H125 Q170 75 197 45T266 15H300M18 86H170Q209 86 234 68T302 50M18 97H300M18 108H180Q217 108 239 129T301 151M18 119H123Q157 119 195 151T300 179"/>
@@ -45,9 +46,15 @@
    <div id="progress" aria-live="polite"></div>
    <div id="review" hidden>
     <div id="stats"></div>
+    <p id="callReview" role="status" hidden></p>
+    <p id="callSummary" aria-live="polite"></p>
     <p id="repair"></p>
     <details id="contacts" hidden>
-     <summary>查看时间线与整理联系人</summary>
+     <summary>时间线、联系人与断联设置</summary>
+     <div class="callControls">
+      <p>这里的断联只在你保存的新副本里生效。要停掉真实通知，请在原对话发「/切断连接」，并到 ChatGPT 的 Scheduled 核对。 <a href="#calls">查看来电说明</a></p>
+      <button type="button" id="disconnectAll" class="smallAction">在副本中切断所有连接</button>
+     </div>
      <div class="switcher" role="group" aria-label="通讯录视图">
       <button type="button" id="chatList" aria-controls="roster">联系人</button>
       <button type="button" id="timeline" aria-controls="tree">时间线</button>
@@ -77,7 +84,7 @@
  <details id="receive">
   <summary>收到分享卡？在这里拆信</summary>
   <p>把分享卡原图发给 AI。没自动打开就补发「拆信」。Muyan Arcade 会先尝试载入并核对《异时来电》完整版，失败才用轻量版。发「/5」沿用当前模式开启自己的故事。</p>
-  <p>在来信菜单里找「完整版 v19.15 · 白鹭台」。看到台名后，若 AI 忘了指令，请它回读同版规则再继续。</p>
+  <p>在来信菜单里找「完整版 v20.0 · 白鹭台」。看到台名后，若 AI 忘了指令，请它回读同版规则再继续。</p>
   <p>旧图读不出来？可在本机阅读或重新生成一张分享卡，原件保持不变。将新图发到对话时，启动器会尝试联网加载完整版。</p>
   <div class="openMail">
    <label for="mailFile">选择分享卡</label>
@@ -140,7 +147,7 @@
    <p>在游戏里发「/时间线」，可以看到每位联系人的来路。发「/回顾 2」，重温第二位和你经历过的事情。同一条人生可以有几个年份，作出不同选择才会分岔。旧档没有记下来源时会分开列出。</p>
    <p>发「/置顶 2」让这位联系人留在前面，发「/取消置顶 2」取消。最近联系人默认列五位，发「/联系人 全部」展开其余联系人。满七天没聊的非置顶联系人会休眠，当前聊天除外。时间不确定时不会自动休眠。</p>
    <p>发「/归档 2」收起一位联系人，发「/已归档」查看。发「/唤醒 2」解除归档，再发「/切换 2」打开原来的消息。请先切走再归档当前聊天。归档会取消置顶，保留未读和故事。</p>
-   <p>也可以在本页选择旧档，展开「查看时间线与整理联系人」调整分组。确认生成后，保存新副本再发给 AI 续聊。关闭网页会清除未保存的调整。</p>
+   <p>也可以在本页选择旧档，展开「时间线、联系人与断联设置」调整分组。确认生成后，保存新副本再发给 AI 续聊。关闭网页会清除未保存的调整。</p>
   </details>
   <details><summary>怎样切换、备注和探索分岔？</summary>
    <p>直接说话只会回给当前的自己。单独发「/联系人」查看最近消息，发「/切换 2」打开第二位，发「/切回」回到上一位。编号按结识顺序固定。</p>
@@ -154,8 +161,36 @@
    <button id="convert" disabled>生成私人摘要图</button> <button class="link" id="wipe">清空</button><div id="legacy" aria-live="polite"></div>
   </details>
   <details><summary>AI 读不出图，或长局装不下一张图</summary><p>先试未经裁剪的原图。需要换模型时，可在游戏里发「/配置」或<a href="models.html">查看设置指南</a>。</p><p>也可在上方选择存档，生成副本。若仍无法制图，下载完整 JSON 和同版游戏主票原图，在新对话的同一条消息里发送这两个文件。收到朋友的分享卡，可以<a href="#receive">在这里拆信</a>并补印新图。</p></details>
-  <details><summary>怎样检查和确认升级？</summary><p>从 19.2 开始，开局和读档首轮显示版本，能联网时尝试检查更新。继续聊天保留旧版。</p><p>正在玩 19.2？先发「检查更新」，看到新版提示后再发「确认升级」。19.3 起请单独发「/检查更新」，看到提示再发「/确认升级」。</p><p>旧票内的规则不会自行改变。19.0 至 19.14 私档可在本页选择文件，核对版本后点击「确认升级并生成副本」。原件不变。旧档缺少某位联系人的上次聊天时间时，用原存档时间暂估，无记录则不猜。升级不快进，也不会清除未读。</p></details>
+  <details><summary>怎样检查和确认升级？</summary><p>从 19.2 开始，开局和读档首轮显示版本，能联网时尝试检查更新。继续聊天保留旧版。</p><p>正在玩 19.2？先发「检查更新」，看到新版提示后再发「确认升级」。19.3 起请单独发「/检查更新」，看到提示再发「/确认升级」。</p><p>旧票内的规则不会自行改变。19.0 至 19.15 私档可在本页选择文件，核对版本后点击「确认升级并生成副本」。原件不变。旧档缺少某位联系人的上次聊天时间时，用原存档时间暂估，无记录则不猜。升级不快进，也不会清除未读。</p></details>
   <details><summary>存档和分享卡有什么区别？</summary><p>「/存档」只给自己用。存档记录局内进度，不含整段聊天。把它发给 AI 时，所用平台会收到图片。</p><p>发「/分享全部 @小满」或「/分享 全部 署名 @小满」直接预览整局。想隐藏署名就发「/匿名」。用「/保留」「/删改」「/改署名」调整后再看预览。</p><p>发「/确认制作」才会制卡。拿不到图片时，可以<a href="#share">在这里制卡</a>。朋友把原图发给 AI 后，发「/1」读故事，「/5」开始自己的故事，不会沿用你的经历或署名。</p><p>来信菜单保留「/4 看短片」。轻量版或当前 AI 无法生成、验播和交付 MP4 时，会标明暂不可用。</p></details>
+ </section>
+ <section id="calls" aria-labelledby="callGuide">
+  <div class="label">异时通讯局　/　来电设置</div>
+  <h2 id="callGuide">挂断后，还允许他们找到你吗？</h2>
+  <p>每个你都有自己的打算。有的人答应帮你问件事，有的人过了几天才想出另一种办法。只告诉其中一人的事，另一人不会自动知道。</p>
+  <p><b>默认只在游戏里留言。</b> 在游戏的文字对话里发「/来电」看状态。首次「/挂断」会请你选一次，不选就不新增通知。以后挂断仍保留已有约定。</p>
+  <div class="links"><p><b>/保持连接</b>　七天内最多一次意外通知<br><b>/切断连接</b>　停止主动联系，保留进度</p></div>
+  <details><summary>怎样允许一次来电，或约个时间？</summary>
+   <p><b>等一次意外来电</b>　单独发「/保持连接」或「/允许一次」。未来七天内，只有当某个你有了值得告诉你的新进展，才可能收到一次 ChatGPT 通知。暂时没有合适的事就不建任务，之后聊天时再看。到期不续订。</p>
+   <p>意外来电与上次来电至少隔 48 小时，安排时避开当地 22:00 至次日 09:00。没接不催。平台可能延迟送达。</p>
+   <p><b>约一次回电</b>　例如对方说“周日收摊告诉你结果”。谈好这件事的日期、时间和时区，核对后发「/约好」，只约这一次。「/三天后重拨」仅让这条人生快进。</p>
+   <p>每局同时最多一个定时任务。只有支持定时任务的 ChatGPT 文字对话才能安排，看到平台创建成功的回执才算约好通知。没有任务功能也可以在游戏里等留言。</p>
+  </details>
+  <details><summary>收到通知后，直接回复就能接听吗？</summary>
+   <p>通知只提示你回来，故事留在游戏里。原对话只有一通有效来电时，直接回复就能接着聊，也可以发「/接听」。多通来电时先选编号。只打开通知不会替你回复。「/接入」用来认识新分岔上的自己。</p>
+   <p>通知可能打开新对话。若那里没有你的进度，回原局发「/接听」，或先发送最近的私人存档 PNG 原图。如果存档早于约定，请回原对话核对。</p>
+   <p>来电通过消息送达。想听声音，自己打开 ChatGPT 实时语音说“帮我接通”。游戏不会拨打真实电话或自动打开语音。在文字对话里安排任务。</p>
+  </details>
+  <details><summary>不想被打扰了，怎么停止？</summary>
+   <p><b>停止所有主动联系</b>　发「/切断连接」，或直接说“以后别联系我了”。本局所有人停止主动联系，同时请求取消相关定时任务。已有故事和未读消息保留。</p>
+   <p><b>只断开一人</b>　发「/联系人」查编号，再发「/切断连接 2」。只停 2 号的主动联系，取消请求也只针对他。其他人不受影响。</p>
+   <p><b>只关通知</b>　发「/仅局内」请求取消本局定时任务，回来后仍可看到局内留言。要暂停游戏和主动联系并请求取消任务，发「/退出」。单发「/挂断」只结束这一通。</p>
+   <p><b>核对是否已取消</b>　若没有平台确认，旧通知仍可能到达。请打开 ChatGPT 的「Scheduled」或「设置 → 通知 → 管理任务」，核对并暂停或删除对应任务。<a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt" rel="noreferrer">查看官方说明</a></p>
+  </details>
+  <details><summary>想再联系，或者刚刚换了存档？</summary>
+   <p>发「/重新连接」恢复本局联系。单独断开的联系人要加编号恢复，例如「/重新连接 2」。重新连接只恢复局内联系，现实通知需要重新允许。</p>
+   <p>读档和升级不会自动创建任务。本页只整理存档副本，无法取消原对话的任务。换对话前可先在原局发「/仅局内」，确认取消后再保存。若旧提醒仍在，请去 ChatGPT 的「Scheduled」核对。</p>
+  </details>
  </section>
  <noscript>请启用 JavaScript，以便在本机核对主票和处理存档。</noscript>
 </main>

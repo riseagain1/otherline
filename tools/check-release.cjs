@@ -18,9 +18,11 @@ const commands = [
  ['接入','accept'], ['跳过','skip'], ['分岔','fork'], ['传话','relay'],
  ['重拨','redial'], ['三天后重拨','three'], ['分享','share'], ['匿名','anonymous'],
  ['确认制作','confirm'], ['存档','save'], ['导出','export'], ['检查更新','check'],
- ['确认升级','upgrade'], ['帮助','help'], ['配置','models'], ['分享全部','shareall']
+ ['确认升级','upgrade'], ['帮助','help'], ['配置','models'], ['分享全部','shareall'],
+ ['挂断','hangup'],['退出','exit'],['来电','calls'],['保持连接','connect'],['允许一次','once'],
+ ['仅局内','local'],['切断连接','disconnect'],['重新连接','reconnect'],['接听','answer'],['约好','book']
 ]
-const arcade='0.2.14'
+const arcade='0.2.15'
 const readers={}
 function check(lang, dir, title, end, index) {
  const get = name => read('update/' + dir + name)
@@ -56,7 +58,7 @@ function check(lang, dir, title, end, index) {
  assert(launcher.slice(0,launcher.indexOf('\n/1 ')).includes(url),lang+' first fetch must precede reading')
  assert(recovery.includes(index?'drop out of context':'遇指令找不到规则')&&recovery.includes(url),lang+' restore forgotten rules from the same edition')
  assert(!rules.includes(index?'Offer /4 Watch a short film before':'/4 看短片 仅确认'))
- for(const key of ['receive','mailFile','mailLinks','mailImageStatus','reissueMail','mailReview','mailStory','mailStatus'])
+ for(const key of ['calls','callReview','callSummary','disconnectAll','receive','mailFile','mailLinks','mailImageStatus','reissueMail','mailReview','mailStory','mailStatus'])
   assert(get('index.html').includes('id="'+key+'"'),lang+' missing reader element '+key)
  const guide=get('models.html')
  for(const key of ['GPT-6 Luna','GPT-6.2 Sol','Claude Sonnet 5.5','Gemini Helium','Kimi K3.2 Flash','DeepSeek V4.1 Flash','id="tests"','Playable','Untested','v'+version,index?'../../#play-en':'../#play'])
@@ -76,7 +78,7 @@ function check(lang, dir, title, end, index) {
  assert(rules.includes(index ? 'schema 2, game "' + version + '"' : 'schema整数2，game字符串' + version), lang + ' schema')
  const slashes = new Set(rules.match(/\/[a-z一-龥]+/g))
  for(const pair of commands) assert(slashes.has('/' + pair[index]), lang + ' missing /' + pair[index])
- for(const key of ['lastAt','revision','branchId','parentId','savedAt','OL2','/5','/update/version.txt'])
+ for(const key of ['thread_mode=existing_chat','review=true','line.self','extra.calls','slot','lastAt','revision','branchId','parentId','savedAt','OL2','/5','/update/version.txt'])
   assert(rules.includes(key), lang + ' missing ' + key)
  const bytes = deflateSync(Buffer.from(rules), {level:9}).length
  assert(bytes <= 10680, lang + ' exceeds the four-code limit')

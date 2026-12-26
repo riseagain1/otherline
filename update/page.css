@@ -157,3 +157,15 @@ footer{border-top:3px double var(--rule);padding:22px 0 40px;color:var(--soft)}
  #shareReview .links button{width:100%}
 }
 #mailLinks:empty,#shareLinks:empty{display:none}
+
+#calls{scroll-margin-top:20px;margin:34px 0 46px}
+#calls h2{margin:8px 0 14px}
+#calls .links{border-left:3px solid var(--rust);background:#f6e6cc;padding:14px 18px}
+#callReview{border-left:3px solid var(--rust);background:#f8e8d3;color:#85321f;padding:10px 14px;font-size:14px}
+#callSummary{color:var(--ink);font-weight:600;font-size:14px;margin:0 0 12px}
+.callControls{background:#f7efdf;padding:12px 14px;margin-bottom:14px}
+.callControls p{font-size:14px;line-height:1.55;margin-bottom:10px}
+.callControls a{color:var(--rust)}
+#roster .tools{flex-wrap:wrap;align-items:center}
+#roster .tools small{font-size:13px;color:var(--rust)}
+#disconnectAll:disabled{cursor:default}

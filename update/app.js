@@ -1,15 +1,15 @@
-import {initMail,storyPNG,verifiedRules} from './mail.js?v=19.15'
-import {initShare} from './share.js?v=19.15'
-import {manager} from './manager.js?v=19.15'
-import {readSave,upgrade,legacy,validRules,VERSION} from './world.js?v=19.15'
-import {encodePacket,decodePacket} from './codec.js?v=19.15'
-import {saveImage,ticketPath} from './saves.js?v=19.15'
-import {drawCard} from './art.js?v=19.15'
+import {initMail,storyPNG,verifiedRules} from './mail.js?v=20.0'
+import {initShare} from './share.js?v=20.0'
+import {manager} from './manager.js?v=20.0'
+import {readSave,upgrade,legacy,validRules,VERSION} from './world.js?v=20.0'
+import {encodePacket,decodePacket} from './codec.js?v=20.0'
+import {saveImage,ticketPath} from './saves.js?v=20.0'
+import {drawCard} from './art.js?v=20.0'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='e2ea1c40836a3d61b1f1b58909293a4726d2c44336c2824b1bbb2402deb4cac1'
+const hash='6976913bbd78a38854eb98314f160f229d928dc218191f88e9f3eba7c51237c7'
 function show(id,text='',error=false){
  const node=$(id)
  node.textContent=text
@@ -39,7 +39,7 @@ const renderContacts=manager((next,dirty)=>{
  $('build').disabled=false
  const current=state.game===VERSION
  $('build').textContent=current?(edited?'保存为新副本':'重新生成副本'):'确认升级并生成副本'
- show('progress',dirty?'分组更改仅保留在本页，原档未改动。':current?'当前为 V'+VERSION:'可以升级　V'+state.game+' → V'+VERSION)
+ show('progress',dirty?'更改仅保留在本页，原档和平台任务均未改动。':current?'当前为 V'+VERSION:'可以升级　V'+state.game+' → V'+VERSION)
 })
 function clear(){
  serial++;state=null;edited=false;renderContacts(null)
