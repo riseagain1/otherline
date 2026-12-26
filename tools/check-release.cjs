@@ -20,7 +20,7 @@ const commands = [
  ['确认制作','confirm'], ['存档','save'], ['导出','export'], ['检查更新','check'],
  ['确认升级','upgrade'], ['帮助','help'], ['配置','models'], ['分享全部','shareall']
 ]
-const arcade='0.2.12'
+const arcade='0.2.13'
 const readers={}
 function check(lang, dir, title, end, index) {
  const get = name => read('update/' + dir + name)
