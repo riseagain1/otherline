@@ -1,5 +1,5 @@
 // An update never advances a character or reads messages.
-export const VERSION='20.0'
+export const VERSION='21.0'
 // Only these early schema-2 releases and 19.0 allowed an omitted lastAt.
 const earlySchema2=['19.1','19.2','19.3','19.4']
 // A shared state model. The selected page sets the outgoing wrapper and UI only.
@@ -34,7 +34,9 @@ function safe(o,depth=0){
 function timeline(s){
  const groups=new Map(),contacts=new Map()
  for(const [i,line] of s.lines.entries()){
-  const key=line.branchId??i
+  // Some chat exports serialize absent optional links as empty strings.
+  // Keep the raw values on disk, but never merge those unrelated roots.
+  const key=line.branchId||i
   if(!groups.has(key))groups.set(key,{number:i+1,parent:null,label:'',members:[]})
   const group=groups.get(key)
   group.members.push(i+1)
@@ -42,7 +44,7 @@ function timeline(s){
  }
  for(const line of s.lines){
   const {group}=contacts.get(line.id)
-  if(line.parentId!=null){
+  if(line.parentId!=null&&line.parentId!==''){
    const source=contacts.get(line.parentId)
    must(source&&source.group!==group,local('分岔来源不存在或指向同一条时间线。',"A fork points to a missing contact or to its own timeline."))
    must(group.parent===null||group.parent===source.number,local('同一条时间线的分岔来源不一致。',"The same timeline has conflicting origins."))
@@ -80,7 +82,54 @@ function timeline(s){
 // reminder to check Scheduled can travel with a private copy.
 // Compare against the format boundary, not the latest patch, on later upgrades.
 const supportsCalls=s=>!s.game.startsWith('19.')
+const supportsEvolution=s=>supportsCalls(s)&&!s.game.startsWith('20.')
 const fields=(v,keys)=>obj(v)&&Object.keys(v).every(k=>keys.includes(k))
+// Beliefs, priorities, experiences, blind spots, speech habits, private
+// memories and changes (each change and its cause share one string).
+const evolutionLimits={b:5,p:3,x:5,f:2,v:3,m:5,c:3}
+function checkEvolution(s){
+ function countPoints(key,items,limit){
+  const reason=local('人格记录 '+key+' 最多 '+limit+' 条，每条须为非空文本且不超过 64 个 Unicode 码点。请保留原档。',
+   'Invalid personality data in '+key+'. Use up to '+limit+' nonblank strings of at most 64 Unicode code points each. Keep the original save.')
+  must(Array.isArray(items)&&items.length<=limit,reason)
+  let total=0
+  for(const item of items){
+   must(str(item),reason)
+   const size=Array.from(item).length
+   must(size<=64,reason)
+   total+=size
+  }
+  return total
+ }
+ if(own(s,'origin'))must(countPoints('origin',s.origin,5)<=160,
+  local('共同起点 origin 合计不能超过 160 个 Unicode 码点。请保留原档。','Shared origin exceeds 160 Unicode code points in total. Keep the original save.'))
+ for(const line of s.lines){
+  if(!own(line,'evo'))continue
+  must(fields(line.evo,Object.keys(evolutionLimits)),
+   local('人格记录 evo 只能包含 b、p、x、f、v、m、c。请保留原档。','Invalid personality record. Only b, p, x, f, v, m and c are allowed in evo. Keep the original save.'))
+  let total=0
+  for(const [key,items] of Object.entries(line.evo))total+=countPoints(key,items,evolutionLimits[key])
+  must(total<=320,local('每位联系人的人格记录合计不能超过 320 个 Unicode 码点。请保留原档。',
+   'Personality data exceeds 320 Unicode code points for one contact. Keep the original save.'))
+ }
+}
+// Raw UTF-8 JSON cost only. Each parent already contains other fields, so
+// the added comma replaces the two braces around a single-field object.
+export function evolutionSummary(state){
+ const s=validate(state)
+ let contacts=0,bytes=0
+ if(supportsEvolution(s)){
+  const utf8=new TextEncoder()
+  const cost=field=>utf8.encode(JSON.stringify(field)).byteLength-1
+  if(own(s,'origin'))bytes+=cost({origin:s.origin})
+  for(const line of s.lines){
+   if(!own(line,'evo'))continue
+   if(Object.values(line.evo).some(items=>items.length))contacts++
+   bytes+=cost({evo:line.evo})
+  }
+ }
+ return {contacts,bytes}
+}
 function checkConnections(s,contacts){
  for(const line of s.lines){
   if(!own(line,'self'))continue
@@ -155,7 +204,7 @@ export function disconnect(state,lineId=null){
 function inspect(s){
  safe(s)
  must(obj(s)&&s.format==='OTHERLINE',local('需要《异时来电》的私人存档。',"Select an OTHERLINE private save."))
- must((s.schema===1&&s.game==='19.0')||(s.schema===2&&[...earlySchema2,'19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13','19.14','19.15',VERSION].includes(s.game)),local('版本未知或与格式不符。请保留原件并检查更新。',"Unknown version or format. Keep the original and check for updates."))
+ must((s.schema===1&&s.game==='19.0')||(s.schema===2&&[...earlySchema2,'19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13','19.14','19.15','20.0',VERSION].includes(s.game)),local('版本未知或与格式不符。请保留原件并检查更新。',"Unknown version or format. Keep the original and check for updates."))
  const allowMissingTime=s.schema===1||earlySchema2.includes(s.game)
  must(str(s.id)&&integer(s.revision)&&s.revision>0&&timestamp(s.savedAt))
  must(obj(s.settings)&&['session','available'].includes(s.settings.memory)&&['story','free'].includes(s.settings.mode)&&typeof s.settings.hidden==='boolean')
@@ -167,7 +216,7 @@ function inspect(s){
   must(['nick','note'].every(k=>!own(l,k)||note(l[k]))&&(!own(l,'aliases')||list(l.aliases)),local('联系人备注或别名格式不合法。',"Invalid contact name or alias."))
   must(['pinned','archived'].every(k=>!own(l,k)||typeof l[k]==='boolean'),local('联系人分组格式有误。',"Invalid contact group."))
   must(!l.archived||(!l.pinned&&l.id!==s.active),local('当前聊天和置顶联系人不能处于归档状态。',"The current chat and pinned contacts cannot be archived."))
-  must(['branchId','parentId'].every(k=>l[k]==null||str(l[k]))&&(!own(l,'forkLabel')||note(l.forkLabel)),local('时间线标识或分岔名称格式有误。',"Invalid timeline ID or fork label."))
+  must(['branchId','parentId'].every(k=>l[k]==null||l[k]===''||str(l[k]))&&(!own(l,'forkLabel')||note(l.forkLabel)),local('时间线标识或分岔名称格式有误。',"Invalid timeline ID or fork label."))
   ids.add(l.id)
   must(s.schema===1?!own(l,'clock'):!['year','skip','lastAt'].some(k=>own(l,k)),local('时间记录冲突，原件未修改。',"Conflicting clocks. Your original is untouched."))
   const c=s.schema===1?l:l.clock
@@ -178,6 +227,7 @@ function inspect(s){
  }
  must(ids.has(s.active)&&(s.previous===null||ids.has(s.previous)),local('找不到当前或上一个联系人。',"The current or previous contact is missing."))
  if(supportsCalls(s))checkConnections(s,ids)
+ if(supportsEvolution(s))checkEvolution(s)
  ids.add('player')
  must(Array.isArray(s.events))
  for(const e of s.events){
@@ -340,19 +390,24 @@ function fillMissing(s){
 }
 export function upgrade(input){
  const before=validate(input),after=structuredClone(before)
- // The v19 extension space was untyped. Preserve any name collisions as
- // uninterpreted legacy data, even if their shape looks like a v20 record.
+ // Preserve extensions from before each field was defined as uninterpreted
+ // data, even if their shape matches the newer field exactly.
  const moved=[]
- function reserve(entry,key,alias,index){
+ function reserve(select,key,alias){
+  const entry=select(after)
   if(!obj(entry)||!own(entry,key))return
   while(own(entry,alias))alias+='_'
   entry[alias]=entry[key]
   delete entry[key]
-  moved.push({key,alias,index})
+  moved.push({select,key,alias})
  }
  if(!supportsCalls(before)){
-  reserve(after.extra,'calls','legacyCalls')
-  after.lines.forEach((line,i)=>reserve(line,'self','legacySelf',i))
+  reserve(s=>s.extra,'calls','legacyCalls')
+  after.lines.forEach((_,i)=>reserve(s=>s.lines[i],'self','legacySelf'))
+ }
+ if(!supportsEvolution(before)){
+  reserve(s=>s,'origin','legacyOrigin')
+  after.lines.forEach((_,i)=>reserve(s=>s.lines[i],'evo','legacyEvo'))
  }
  if(after.schema===1){
   for(const line of after.lines){
@@ -367,8 +422,8 @@ export function upgrade(input){
  validate(after)
  // Undo only the permitted changes, and compare all other data including extensions.
  const round=structuredClone(after)
- for(const {key,alias,index} of moved){
-  const entry=index===undefined?round.extra:round.lines[index]
+ for(const {select,key,alias} of moved){
+  const entry=select(round)
   entry[key]=entry[alias]
   delete entry[alias]
  }

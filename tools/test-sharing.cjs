@@ -55,7 +55,9 @@ for (const lang of ['zh','en']) {
 
   test(lang+' private data, code fragments and embedded contact details stay out of public packets', () => {
     const save = '{"format":"OTHERLINE","schema":2,"lines":[]}'
-    for (const body of [' ',save,'【私档】','【SAVE】','【旧摘要】','【LEGACY】','【来信】','【LETTER】',
+    for (const body of [' ',save,'{"origin":["shared"]}','{"evo":{"m":["private"]}}',
+      'Private: {"c":["a→b"]}','"legacyEvo_":{}','"legacyOrigin":[]',
+      '【私档】','【SAVE】','【旧摘要】','【LEGACY】','【来信】','【LETTER】',
       'OL1｜ticket','OL2|summary','OL19A:ABCD','mail@example.org','138 1234 5678',rules+'\n【SAVE】\n'+save]) {
       assert.throws(()=>publicDraft(handle,body,lang))
       assert.throws(()=>letter(rules,{alias:handle,body},lang))

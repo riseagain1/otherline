@@ -1,7 +1,7 @@
 // Use the same loader line in the AI's ticket and the browser's PNGs. Never
 // derive a URL or executable instructions from an uploaded save. The caller
 // verifies the published edition digest before enabling any save operations.
-import {VERSION,pack} from './world.js?v=20.0'
+import {VERSION,pack} from './world.js?v=21.0'
 
 export function ticketPath(lang){
   if(lang!=='zh' && lang!=='en')throw Error('Invalid language')

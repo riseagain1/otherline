@@ -1,4 +1,4 @@
-import {organize,manage,connectionSummary,disconnect,VERSION} from '../world.js?v=20.0'
+import {organize,manage,connectionSummary,disconnect,evolutionSummary} from '../world.js?v=21.0'
 
 const $=id=>document.getElementById(id)
 function el(tag,text='',klass=''){
@@ -74,7 +74,7 @@ function drawTree(view){
 }
 export function manager(onEdit){
  let data=null,original=null,panel='chatList',full=false,when=null
- const flags=s=>JSON.stringify([s.lines.map(l=>Number(!!l.pinned)+2*Number(!!l.archived)),s.game===VERSION?s.extra?.calls:null])
+ const flags=s=>JSON.stringify([s.lines.map(l=>Number(!!l.pinned)+2*Number(!!l.archived)),s.game.startsWith('19.')?null:s.extra?.calls])
  function edit(row,op){
   if(!data)return
   try{
@@ -95,10 +95,14 @@ export function manager(onEdit){
   $('groupStatus').textContent=''
   $('all').hidden=true
   if(!data){
-   $('callSummary').textContent=$('callReview').textContent=''
+   $('identitySummary').hidden=true
+   $('identitySummary').textContent=$('callSummary').textContent=$('callReview').textContent=''
    $('callReview').hidden=true
    return
   }
+  const identity=evolutionSummary(data)
+  $('identitySummary').hidden=!identity.bytes
+  $('identitySummary').textContent=identity.bytes?'Contacts with personality notes · '+identity.contacts+' · '+identity.bytes+' bytes before compression':''
   const calls=connectionSummary(data)
   const n=calls.waiting.length,b=calls.blocked
   $('callReview').hidden=!calls.review

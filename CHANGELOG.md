@@ -4,6 +4,19 @@
 
 新版从主票、卡带或来信原图开始。旧记录中的文字入口仅描述当时的版本，历史文件仍供旧卡与已发布的编码工具读取。
 
+## v21.0 · 人格演化 / Identity Evolution · 2026-12-26
+
+- 分岔前的思考和说话习惯只记一次。分岔后，每个人按自己经历过的事作判断。只有本线的转折或有说服力的证据才会带来变化。两人可以想法一致，也不会因为你重复劝说就点头。
+- 继续用 `/回顾 2` 看你已见过的变化和缘由，不切人，不清未读。私下回忆只属于当事人。人格变化不授权来电。配套 Muyan Arcade v0.2.16。
+- [私档](https://riseagain1.github.io/otherline/update/#identity)自动合并重复线索。共同特征最多 160 个 Unicode 码点，每人新增的差异和变化合计最多 320 个码点，编号等另计。不存整段聊天，不把私密记录写进分享卡或通知。单图仍装不下时保留全部进度，把完整 JSON 和同版主票原图放在同一条消息里发送。
+- v20.0 可先发 `/检查更新`，收到提示后再发 `/确认升级`。保留各自的打算、关系、来电记录、断联设置和未读，不补写往事。[升级副本](https://riseagain1.github.io/otherline/update/#pick)也支持 v19.0 至 v19.15 的私档。v18 或更早的[旧摘要](https://riseagain1.github.io/otherline/update/#old)只恢复有记录的事。
+
+Each contact starts with the same past. A turning point on their path or convincing evidence can change how they think and speak. Try `/recap 2` to see what changed and why, based only on what you’ve seen. Private memories stay on their own path. No new commands or automatic notifications.
+
+[Private saves](https://riseagain1.github.io/otherline/update/en/#identity) store shared traits once, up to 160 Unicode code points. Each contact’s new notes total at most 320 more, excluding metadata. They stay out of public cards and scheduled tasks. If a PNG still won’t fit, send the complete JSON and matching ticket PNG in one message.
+
+From v20.0, send `/check`, then `/upgrade` when offered. Each contact keeps their plans, relationships, calls, disconnections and unread messages. The [save tool](https://riseagain1.github.io/otherline/update/en/#pick) also upgrades copies from v19.0 through v19.15. For v18 or earlier, [recover recorded facts from a summary](https://riseagain1.github.io/otherline/update/en/#old).
+
 ## v20.0 · 这次，换我打给你 · 2026-12-26
 
 - 每条人生都有自己的目标、选择和牵挂。联系人只知道本线经历和明确收到的消息。发 `/来电` 查看连接状态。默认只在游戏里留言。

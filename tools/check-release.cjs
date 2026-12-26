@@ -22,7 +22,7 @@ const commands = [
  ['挂断','hangup'],['退出','exit'],['来电','calls'],['保持连接','connect'],['允许一次','once'],
  ['仅局内','local'],['切断连接','disconnect'],['重新连接','reconnect'],['接听','answer'],['约好','book']
 ]
-const arcade='0.2.15'
+const arcade='0.2.16'
 const readers={}
 function check(lang, dir, title, end, index) {
  const get = name => read('update/' + dir + name)
@@ -36,6 +36,10 @@ function check(lang, dir, title, end, index) {
  assert(launcher?.includes(index?'/lobby':'/大厅')&&launcher.includes(index?'/return':'/继续游戏'),lang+' missing arcade route')
  assert(launcher.includes('/update/'+dir+snapshot)&&launcher.includes('/MUYAN-ARCADE/releases/'+arcade+'/'+lang.toLowerCase()+'.txt')&&launcher.includes('#receive'),lang+' incomplete launcher addresses')
  assert(launcher.includes('【Muyan Arcade '+arcade+' · '+lang.toLowerCase()+'】'),lang+' incorrect arcade header')
+ const personality=index?'IDENTITY':'人格演化'
+ const [start,stop]=index?['CHOICES','CONNECTIONS']:['分岔','连接']
+ const section=name=>rules.indexOf('\n'+name+'\n')
+ assert(section(start)>0 && section(start)<section(personality) && section(personality)<section(stop) && launcher.includes(personality),lang+' missing independent identity section')
  const load=rules.split('\n').filter(line=>line.startsWith(index?'PRIVATE SAVE.':'私人读档器。'))
  assert.equal(load.length,1,lang+' unique private save loader')
  assert.deepEqual(load[0].match(/https?:\/\/\S+/g),[
@@ -58,7 +62,7 @@ function check(lang, dir, title, end, index) {
  assert(launcher.slice(0,launcher.indexOf('\n/1 ')).includes(url),lang+' first fetch must precede reading')
  assert(recovery.includes(index?'drop out of context':'遇指令找不到规则')&&recovery.includes(url),lang+' restore forgotten rules from the same edition')
  assert(!rules.includes(index?'Offer /4 Watch a short film before':'/4 看短片 仅确认'))
- for(const key of ['calls','callReview','callSummary','disconnectAll','receive','mailFile','mailLinks','mailImageStatus','reissueMail','mailReview','mailStory','mailStatus'])
+ for(const key of ['identitySummary','calls','callReview','callSummary','disconnectAll','receive','mailFile','mailLinks','mailImageStatus','reissueMail','mailReview','mailStory','mailStatus'])
   assert(get('index.html').includes('id="'+key+'"'),lang+' missing reader element '+key)
  const guide=get('models.html')
  for(const key of ['GPT-6 Luna','GPT-6.2 Sol','Claude Sonnet 5.5','Gemini Helium','Kimi K3.2 Flash','DeepSeek V4.1 Flash','id="tests"','Playable','Untested','v'+version,index?'../../#play-en':'../#play'])
@@ -78,7 +82,7 @@ function check(lang, dir, title, end, index) {
  assert(rules.includes(index ? 'schema 2, game "' + version + '"' : 'schema整数2，game字符串' + version), lang + ' schema')
  const slashes = new Set(rules.match(/\/[a-z一-龥]+/g))
  for(const pair of commands) assert(slashes.has('/' + pair[index]), lang + ' missing /' + pair[index])
- for(const key of ['thread_mode=existing_chat','review=true','line.self','extra.calls','slot','lastAt','revision','branchId','parentId','savedAt','OL2','/5','/update/version.txt'])
+ for(const key of [index?'IDENTITY':'人格演化','line.evo','origin','320','160','64','thread_mode=existing_chat','review=true','line.self','extra.calls','slot','lastAt','revision','branchId','parentId','savedAt','OL2','/5','/update/version.txt'])
   assert(rules.includes(key), lang + ' missing ' + key)
  const bytes = deflateSync(Buffer.from(rules), {level:9}).length
  assert(bytes <= 10680, lang + ' exceeds the four-code limit')

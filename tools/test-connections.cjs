@@ -173,23 +173,52 @@ for(const dir of ['','en/'])test('editor '+(dir||'zh')+' previews a single block
   t.after(()=>{if(prev)globalThis.document=prev;else delete globalThis.document})
   globalThis.document={getElementById:id=>nodes[id],createElement:el}
   const s=calls(),changes=[]
+  s.origin=['秘密起点 🌙']
+  s.lines[0].evo={v:['Private rhythm'],m:['A hidden key']}
+  s.lines[2].evo={b:['Private belief']}
+  const original=structuredClone(s)
   const show=manager((save,dirty)=>changes.push([save,dirty]))
+  function checkIdentity(state,count){
+    assert.equal(nodes.identitySummary.hidden,false)
+    assert.deepEqual(nodes.identitySummary.textContent.match(/\d+/g).map(Number),[count,api.evolutionSummary(state).bytes])
+    assert.doesNotMatch(JSON.stringify(nodes),/Fix the gate|Try the new ending|See how the game ends|秘密起点|Private rhythm|A hidden key|Private belief/)
+  }
   show(s)
   assert.equal(nodes.callReview.hidden,false)
   assert.match(nodes.callReview.textContent,/Scheduled/)
-  assert.doesNotMatch(JSON.stringify(nodes),/Fix the gate|Try the new ending|See how the game ends/)
+  checkIdentity(s,2)
   const row=nodes.roster.children.find(r=>Number(r.dataset.number)===2)
   row.children.at(-1).children.find(b=>b.dataset.action==='disconnect').onclick()
   const blocked=api.disconnect(s,'b')
   assert.deepEqual(changes.at(-1),[blocked,true])
+  checkIdentity(blocked,2)
   nodes.disconnectAll.onclick()
   assert.deepEqual(changes.at(-1),[api.disconnect(blocked),true])
   assert.equal(nodes.disconnectAll.disabled,true)
   assert.equal(nodes.callReview.hidden,false)
   nodes.undoEdits.onclick()
   assert.deepEqual(changes.at(-1),[s,false])
-  assert.deepEqual(s,calls())
+  assert.deepEqual(s,original)
+  const shared={...calls(),origin:s.origin}
+  show(shared)
+  checkIdentity(shared,0)
+  const older={...s,game:'20.0'}
+  show(older)
+  assert.equal(nodes.identitySummary.hidden,true)
+  assert.equal(nodes.identitySummary.textContent,'')
+  // In v20 a wake restores visibility but must keep retired calls retired.
+  for(const action of ['archive','wake']){
+    if(action==='wake')nodes.archiveList.onclick()
+    const contact=nodes.roster.children.find(r=>Number(r.dataset.number)===1)
+    contact.children.at(-1).children.find(b=>b.dataset.action===action).onclick()
+  }
+  assert.equal(changes.at(-1)[1],true)
+  assert.equal(changes.at(-1)[0].extra.calls.queue[2].state,'void')
+  assert.deepEqual(older,{...original,game:'20.0'})
+  show(s)
   show(null)
+  assert.equal(nodes.identitySummary.hidden,true)
+  assert.equal(nodes.identitySummary.textContent,'')
   assert.equal(nodes.callSummary.textContent,'')
   assert.equal(nodes.callReview.hidden,true)
 })

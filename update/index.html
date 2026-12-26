@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>时间线与存档 · 异时来电 OTHERLINE</title>
-<link rel="stylesheet" href="page.css?v=20.0">
-<script type="module" src="app.js?v=20.0"></script>
+<link rel="stylesheet" href="page.css?v=21.0">
+<script type="module" src="app.js?v=21.0"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -21,7 +21,7 @@
    <h1>换个版本，<br>接着上次聊<span>。</span></h1>
    <p>想续聊？把私人存档 PNG 原图单独发到新对话。<br>不用先开机，也不用先发主票。</p>
    <a class="modelGuide" href="models.html">选哪个模型？怎么设置？<span aria-hidden="true">→</span></a>
-   <p><a href="#calls">挂断后，怎样保持或切断连接？</a></p>
+   <p><a href="#identity">人格演化</a>　·　<a href="#calls">来电与断开</a></p>
   </div>
   <div class="stamp" aria-hidden="true"><svg viewBox="0 0 320 195"><g fill="none" stroke="currentColor"><g stroke-width="1.6">
    <path d="M18 75H125 Q170 75 197 45T266 15H300M18 86H170Q209 86 234 68T302 50M18 97H300M18 108H180Q217 108 239 129T301 151M18 119H123Q157 119 195 151T300 179"/>
@@ -48,6 +48,7 @@
     <div id="stats"></div>
     <p id="callReview" role="status" hidden></p>
     <p id="callSummary" aria-live="polite"></p>
+    <p id="identitySummary" hidden></p>
     <p id="repair"></p>
     <details id="contacts" hidden>
      <summary>时间线、联系人与断联设置</summary>
@@ -77,14 +78,14 @@
   </div>
  </div>
  <section class="entry">
-  <div><h2>第一次来？</h2><p>保存主票，整图发给能读码的 AI，直接回消息。</p></div>
+  <div><h2>第一次来？</h2><p>新开能读码的 AI 对话，只发主票 PNG 原图。看到「明年的我」就回一句「在」。</p></div>
   <div class="links"><button class="outline" id="ticket" disabled>保存新版主票 PNG</button></div>
  </section>
  <div id="ticketOut" aria-live="polite"></div>
  <details id="receive">
   <summary>收到分享卡？在这里拆信</summary>
-  <p>把分享卡原图发给 AI。没自动打开就补发「拆信」。Muyan Arcade 会先尝试载入并核对《异时来电》完整版，失败才用轻量版。发「/5」沿用当前模式开启自己的故事。</p>
-  <p>在来信菜单里找「完整版 v20.0 · 白鹭台」。看到台名后，若 AI 忘了指令，请它回读同版规则再继续。</p>
+  <p>把分享卡原图单独发给 AI。没自动打开就补发「拆信」。Muyan Arcade 会先尝试载入并核对《异时来电》完整版，失败才用轻量版。发「/5」沿用当前模式开启自己的故事。</p>
+  <p>在来信菜单里找「完整版 v21.0 · 白鹭台」。看到台名后，若 AI 忘了指令，请它回读同版规则再继续。</p>
   <p>旧图读不出来？可在本机阅读或重新生成一张分享卡，原件保持不变。将新图发到对话时，启动器会尝试联网加载完整版。</p>
   <div class="openMail">
    <label for="mailFile">选择分享卡</label>
@@ -137,10 +138,17 @@
  </details>
  <section id="help">
   <h2>使用说明</h2>
+  <details id="identity" open><summary>人格演化 · 怎么看出另一个我变了？</summary>
+   <p>试着分别问两个自己「还钥匙时，你会跟她说什么？」过去你总说「正好顺路」。那个因此错过告别的你，这一次也许会直说「我想见你」。</p>
+   <p>照常聊天就好。分岔前，你们有相同的思考和说话习惯。分岔后，只有亲身经历的转折或有说服力的证据，才会改变一个人的看法、取舍或口吻。两人可以给出一样的答案，也不会因为你反复劝说就点头。</p>
+   <p>发「/联系人」查编号，再发「/回顾 2」。只会讲你已看到的变化、缘由和未决的事，不切换联系人，不清未读。只有 2 号听过的玩笑，别人不会知道。同一个人也不会提前知道未来的事。</p>
+   <p>私档自动记下必要的线索。分岔前的共同特征只存一份，最多 160 个 Unicode 码点。每位联系人新增的文字合计最多 320 个码点，只记不同的信念、取舍、关键经历、盲点、口吻、你们独有的回忆和改变的原因。编号等信息另计。</p>
+   <p>重复的线索会合并，不保存整段聊天。这里的人格记录只显示涉及的人数和压缩前的字节数。私密记录不会写进分享卡或通知任务。人格变化不会自动开启来电。<a href="#calls">查看来电设置</a></p>
+  </details>
   <details><summary>换对话时，要先开游戏吗？</summary>
    <p>不用。在原对话发「/存档」，把私人存档 PNG 原图单独发到能读码的新对话。无需先发卡带、主票或「/001」。「/读档」只用来查看说明。</p>
    <p>长局存档把空间留给进度。AI 从固定网址读取存档对应版本的公开规则，网址不含你的进度。只有读取失败时，才在刚发存档图的新对话里补发同版《异时来电》主票原图。</p>
-   <p>若一张图仍装不下或无法制图，「/存档」会改给 JSON 备份。把完整 JSON 和同版游戏主票原图放在同一条消息里发到新对话。只有 TXT 时，先在上方点「选择存档」核验。旧摘要请用<a href="#old">旧版摘要入口</a>。</p>
+   <p>若一张图仍装不下或无法制图，「/存档」会改给完整 JSON 备份，不会为了制图自动删除联系人或进度。把完整 JSON 和同版游戏主票原图放在同一条消息里发到新对话。只有 TXT 时，先在上方点「选择存档」核验。旧摘要请用<a href="#old">旧版摘要入口</a>。</p>
   </details>
   <details><summary>能用同一份存档换语言吗？</summary><p>可以。在 <a href="en/" lang="en">English</a> 页面选择中文存档，生成英文副本。也可以在本页选择英文存档生成中文副本。原有的备注、对话、未读和时间记录按原文保留，不自动翻译。</p></details>
   <details><summary>怎样看懂和整理时间线？</summary>
@@ -161,7 +169,12 @@
    <button id="convert" disabled>生成私人摘要图</button> <button class="link" id="wipe">清空</button><div id="legacy" aria-live="polite"></div>
   </details>
   <details><summary>AI 读不出图，或长局装不下一张图</summary><p>先试未经裁剪的原图。需要换模型时，可在游戏里发「/配置」或<a href="models.html">查看设置指南</a>。</p><p>也可在上方选择存档，生成副本。若仍无法制图，下载完整 JSON 和同版游戏主票原图，在新对话的同一条消息里发送这两个文件。收到朋友的分享卡，可以<a href="#receive">在这里拆信</a>并补印新图。</p></details>
-  <details><summary>怎样检查和确认升级？</summary><p>从 19.2 开始，开局和读档首轮显示版本，能联网时尝试检查更新。继续聊天保留旧版。</p><p>正在玩 19.2？先发「检查更新」，看到新版提示后再发「确认升级」。19.3 起请单独发「/检查更新」，看到提示再发「/确认升级」。</p><p>旧票内的规则不会自行改变。19.0 至 19.15 私档可在本页选择文件，核对版本后点击「确认升级并生成副本」。原件不变。旧档缺少某位联系人的上次聊天时间时，用原存档时间暂估，无记录则不猜。升级不快进，也不会清除未读。</p></details>
+  <details><summary>怎样检查和确认升级？</summary>
+   <p>从 19.2 开始，开局和读档首轮显示版本，能联网时尝试检查更新。继续聊天保留旧版。旧票内的规则不会自行改变。</p>
+   <p>19.3 起包括 v20.0，单独发「/检查更新」，看到新版提示再发「/确认升级」。如果还在用 19.2，这两条指令不加斜杠。</p>
+   <p>也可在本页<a href="#pick">选择存档</a>，支持 v19.0 至 v19.15 和 v20.0。核对后点「确认升级并生成副本」，保留原件。v18 或更早的摘要请用<a href="#old">旧版摘要入口</a>。</p>
+   <p>从 v20.0 升级会保留每个人的打算、底线、关系、联系缘由，以及来电记录、暂停、断联设置和未读。升级不快进，不自动安排通知，也不猜测没记过的性格或往事。旧档缺上次交谈时间时，可能暂用原存档时间估算。</p>
+  </details>
   <details><summary>存档和分享卡有什么区别？</summary><p>「/存档」只给自己用。存档记录局内进度，不含整段聊天。把它发给 AI 时，所用平台会收到图片。</p><p>发「/分享全部 @小满」或「/分享 全部 署名 @小满」直接预览整局。想隐藏署名就发「/匿名」。用「/保留」「/删改」「/改署名」调整后再看预览。</p><p>发「/确认制作」才会制卡。拿不到图片时，可以<a href="#share">在这里制卡</a>。朋友把原图发给 AI 后，发「/1」读故事，「/5」开始自己的故事，不会沿用你的经历或署名。</p><p>来信菜单保留「/4 看短片」。轻量版或当前 AI 无法生成、验播和交付 MP4 时，会标明暂不可用。</p></details>
  </section>
  <section id="calls" aria-labelledby="callGuide">

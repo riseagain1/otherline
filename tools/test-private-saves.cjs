@@ -50,6 +50,31 @@ function long(size=1800){
   return s
 }
 
+// Use the shipping codec for both realistic profiles and a deliberately
+// incompressible fixture at the per-contact limit. No scheduler is involved.
+function profiles(n=1,stress=false){
+  const s=small()
+  s.origin=['先试再决定']
+  s.lines[0].evo={c:['车站错过→提前约'],m:['钥匙']}
+  if(n===1)return s
+  const base=s.lines[0]
+  s.lines=Array.from({length:n},(_,i)=>{
+    const id='line'+i
+    const tokens=Array.from({length:5},(_,j)=>Array.from({length:64},(_,k)=>
+      String.fromCodePoint(0x4e00+((i*5+j)*64+k)%20000)).join(''))
+    return {...base,id,name:'Traveller '+i,branchId:id,
+      self:{goal:'先去第'+i+'站',bond:'约好在站台见',limit:'不代替对方决定',reason:'报平安'},
+      evo:stress?{x:tokens}:{b:['当面说'],p:['约定'],x:['在第'+i+'站错过末班车'],v:['先问时间'],
+        f:['以为大家会等'],m:['藏在票根后的字 '+i],c:['晚到'+i+'分钟没见上→先问对方能等多久']}}
+  })
+  s.active=s.lines[0].id
+  s.previous=s.lines[1].id
+  s.lines[0].unread=['I made it.']
+  s.extra={calls:{mode:'local',blocked:[s.previous],asked:true,review:true,queue:[
+    {id:'new',line:s.active,why:'At the station',kind:'promise',at:null,state:'unread',slot:0}]}}
+  return s
+}
+
 async function reopen(image){
   const photo=await canvas.loadImage(image)
   const copy=canvas.createCanvas(photo.width,photo.height)
@@ -162,6 +187,34 @@ for(const lang of ['zh','en']){
       [rules.slice(0,-1),small()]
     ]) await assert.rejects(saveImage(text,state,lang,render))
     assert.equal(renders,0)
+  })
+
+  test(lang+' personality data survives offline and compact PNG readback, with original calls and blocks',pixels,async()=>{
+    for(const [n,mode] of [[1,'full'],[24,'compact']]){
+      const state=profiles(n),original=structuredClone(state)
+      const result=await saveImage(rules,state,lang,async(packet,options)=>{
+        const out=canvas.createCanvas(1,1)
+        drawCard(out,encodePacket(packet),options)
+        const buf=out.toBuffer('image/png')
+        if(await reopen(buf)!==packet)throw Error('bad readback')
+        return buf
+      })
+      assert.equal(result.mode,mode)
+      assert.deepEqual(readSave(await reopen(result.image)),original)
+      assert.deepEqual(state,original)
+    }
+  })
+  test(lang+' over-capacity contacts at the profile limit fall back to exact JSON, never trimmed text',async()=>{
+    const state=profiles(48,true),original=structuredClone(state),packets=[]
+    const result=await saveImage(rules,state,lang,async(packet,options)=>{
+      packets.push({packet,options})
+      return encodePacket(packet)
+    })
+    assert.equal(result.mode,'backup')
+    assert.equal(packets.length,2)
+    checkPacket(packets[1],original,true)
+    assert.deepEqual(readSave(JSON.stringify(state)),original)
+    assert.deepEqual(state,original)
   })
 
   test(lang+' both private formats survive PNG encoding, reopening and four-code decoding',pixels,async()=>{

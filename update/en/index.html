@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Tickets, saves and updates · OTHERLINE</title>
 <meta name="description" content="Send your ticket to an AI to chat with another version of yourself. Organize your contacts, explore your timelines or update your save on this device.">
-<link rel="stylesheet" href="../page.css?v=20.0">
-<link rel="stylesheet" href="en.css?v=20.0">
-<script type="module" src="app.js?v=20.0"></script>
+<link rel="stylesheet" href="../page.css?v=21.0">
+<link rel="stylesheet" href="en.css?v=21.0">
+<script type="module" src="app.js?v=21.0"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -23,7 +23,7 @@
    <h1>A message<br>from next year<span>.</span></h1>
    <p>It’s you, one year from today. What would you say back?</p>
    <a class="modelGuide" href="models.html">Which model should I use? <span aria-hidden="true">→</span></a>
-   <p><a href="#calls">Who can reach me after I hang up?</a></p>
+   <p><a href="#identity">Identity Evolution</a> · <a href="#calls">Call settings</a></p>
   </div>
   <div class="stamp" aria-hidden="true"><svg viewBox="0 0 320 195"><g fill="none" stroke="currentColor"><g stroke-width="1.6">
    <path d="M18 75H125 Q170 75 197 45T266 15H300M18 86H170Q209 86 234 68T302 50M18 97H300M18 108H180Q217 108 239 129T301 151M18 119H123Q157 119 195 151T300 179"/>
@@ -37,7 +37,7 @@
   <a href="#receive">Open a card</a><a href="#share">Make a card</a>
  </nav>
  <section class="entry" aria-labelledby="new">
-  <div><h2 id="new">Start a new story</h2><p>Send the original ticket PNG in a fresh AI chat. Choose an AI that can read all four QR codes.</p></div>
+  <div><h2 id="new">Start a new story</h2><p>Send just the original ticket PNG in a fresh AI chat that can read all four QR codes. Say hello to “Me next year.”</p></div>
   <div class="links"><button class="outline" id="ticket" disabled>Download ticket PNG</button><a href="https://chatgpt.com/" rel="noopener noreferrer">Open ChatGPT</a></div>
  </section>
  <div id="ticketOut" aria-live="polite"></div>
@@ -55,6 +55,7 @@
     <div id="stats"></div>
     <p id="callReview" role="status" hidden></p>
     <p id="callSummary" aria-live="polite"></p>
+    <p id="identitySummary" hidden></p>
     <p id="repair"></p>
     <details id="contacts" hidden>
      <summary>Timelines, contacts and connections</summary>
@@ -85,8 +86,8 @@
  </section>
  <details id="receive">
   <summary>Open a card from a friend</summary>
-  <p>Send the original card to your AI. If needed, add “Open letter”. Muyan Arcade checks the full game first and uses Lite only if loading fails. Use <code>/5</code> to start your own story in the same mode.</p>
-  <p>Look for “Full v20.0 · Egret” in the menu. If the AI forgets a command, ask it to read the matching edition again and continue.</p>
+  <p>Send the original card by itself to your AI. If needed, follow up with “Open letter”. Muyan Arcade checks the full game first and uses Lite only if loading fails. Use <code>/5</code> to start your own story in the same mode.</p>
+  <p>Look for “Full v21.0 · Egret” in the menu. If the AI forgets a command, ask it to read the matching edition again and continue.</p>
   <p>Having trouble with an older card? Read the story here or make a fresh PNG. The original stays unchanged. The new card tries to load the full game when you open it in chat.</p>
   <div class="openMail">
    <label for="mailFile">Choose a story card</label>
@@ -139,10 +140,17 @@
  </details>
  <section id="help">
   <h2>How to play</h2>
+  <details id="identity" open><summary>Identity Evolution · How can I tell what changed?</summary>
+   <p>Ask both versions of you, “What will you say when you return her key?” You used to say “I’ll be in the neighborhood.” The one who missed a goodbye that way might now say “I miss you.”</p>
+   <p>Just keep talking. You start with the same habits of thought and speech. Only a turning point on that path or convincing evidence can change a contact’s outlook, priorities or voice. Both can give the same answer. Repeating advice won’t make them take it.</p>
+   <p>Find a number with <code>/contacts</code>, then try <code>/recap 2</code>. See changes you’ve witnessed, what caused them and what’s still open. You stay in your chat and unread messages stay unread. A joke only contact 2 heard stays between you. Even on the same path, an earlier you can’t see the future.</p>
+   <p>A private save records only relevant details, automatically. It keeps one shared note about who you were before the fork, up to 160 Unicode code points. Each contact has up to 320 more in total for differences in beliefs, priorities, formative experiences, blind spots, voice, memories you share and reasons for changes. IDs and other metadata count separately.</p>
+   <p>The game combines repeated details and leaves out long transcripts. For these notes, this page shows only the number of contacts covered and the size in bytes before compression. The notes stay out of story cards and scheduled tasks. A change never turns on notifications. <a href="#calls">Check call settings</a>.</p>
+  </details>
   <details><summary>Do I need to start the game before loading a save?</summary>
    <p>No. Send <code>/save</code> in your original chat. Send just the original private save PNG in a new chat that can read QR codes. Skip the arcade pass, game ticket and <code>/001</code>. The optional <code>/load</code> command explains these steps.</p>
    <p>Long saves make more room for your progress. The AI fetches the public rules for the saved version from a fixed address that contains no player data. Only if that fails, send the matching OTHERLINE ticket PNG in the same chat.</p>
-   <p>If the save still won’t fit or the AI can’t make a PNG, <code>/save</code> falls back to JSON. You can also request it with <code>/export</code>. Send the complete JSON and matching game ticket PNG in one message in a new chat. Have a TXT file? Choose it above to check for a complete save. For an older summary, use the <a href="#old">old notes option</a>.</p>
+   <p>If the save still won’t fit or the AI can’t make a PNG, <code>/save</code> falls back to JSON without deleting contacts or progress. You can also request it with <code>/export</code>. Send the complete JSON and matching game ticket PNG in one message in a new chat. Have a TXT file? Choose it above to check for a complete save. For an older summary, use the <a href="#old">old notes option</a>.</p>
   </details>
   <details><summary>How do I switch chats or follow another path?</summary>
    <p>Type normally to talk to the current version of you. Send each command as a separate message. Try <code>/contacts</code> to see recent chats, <code>/switch 2</code> to open contact 2, or <code>/back</code> to return. Numbers stay the same even when the list moves.</p>
@@ -164,9 +172,10 @@
   <details><summary>How do I upgrade a game?</summary>
    <p>The first message shows your version. Send <code>/check</code> to check for updates. Use <code>/upgrade</code> after a newer version appears or keep playing your current game.</p>
    <p>To update a file here, choose your save and review the details. Confirm to generate a new copy. Your original stays untouched. If a contact’s last chat time is missing, the old save time may serve as an estimate until you chat again. Updating keeps unread messages and never fast-forwards the story.</p>
-   <p>You can upgrade saves from v19.0 through v19.15 in either edition. The new copy uses the English edition and keeps existing names and messages in their original language.</p>
+   <p>You can <a href="#pick">upgrade a copy</a> of a v19.0 through v19.15 or v20.0 save in either language. The new copy uses the English edition and keeps existing names and messages in their original language. For v18 or earlier, use the <a href="#old">old notes option</a>.</p>
+   <p>Upgrading from v20.0 keeps each contact’s goals, boundaries, relationship with you and reasons to call. Your calls, pauses, disconnections and unread messages carry over. The game won’t invent traits or past events, and upgrading won’t schedule a notification.</p>
   </details>
-  <details id="old"><summary>I have an older OL2 note or timeline summary</summary>
+  <details id="old"><summary>I have an OL2 note or a timeline summary from v18 or earlier</summary>
    <p>Paste your old note below. Send the new image to your AI and check what it recovered before sending <code>/save</code>. Only recorded details can be restored. Keep the original if the note is too long to fit.</p>
    <label for="summary">Return note or summary</label><textarea rows="5" maxlength="120000" id="summary" autocomplete="off" spellcheck="false"></textarea>
    <button id="convert" disabled>Make a private PNG</button> <button class="link" id="wipe">Clear note</button><div id="legacy" aria-live="polite"></div>

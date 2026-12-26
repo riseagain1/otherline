@@ -45,9 +45,9 @@ for (const lang of ['zh','en']){
     assert(route.includes(en?'/return or /001':'/继续游戏 或 /001'),'resume the paused letter by game number')
     assert.doesNotMatch(route,/\/1\b/)
     assert(reader.includes(en?'\n/1 Read the story':'\n/1 读完整经历'))
-    const load=reader.indexOf('/update/'+(en?'en/':'')+'v20.0.txt')
+    const load=reader.indexOf('/update/'+(en?'en/':'')+'v21.0.txt')
     assert(load>0 && load<menu,'open the game before showing reader options')
-    assert(reader.includes('/MUYAN-ARCADE/releases/0.2.15/'+lang+'.txt'))
+    assert(reader.includes('/MUYAN-ARCADE/releases/0.2.16/'+lang+'.txt'))
     assert.doesNotMatch(reader.slice(menu+1).split(/\n(?!\/)/)[0],/\/(?:拆信|letter\b)/i)
     let current='', count=0
     const options={lang,hash,readRules:()=>current,loadGame:async()=>{count++;current=rules},
@@ -59,7 +59,7 @@ for (const lang of ['zh','en']){
     const opened=await mail.resolveMail(card,options)
     assert.deepEqual(opened,attached)
     assert.equal(count,1)
-    for(const version of ['19.7','19.8','19.9','19.10','19.11','19.12','19.13','19.14','19.15']){
+    for(const version of ['19.7','19.8','19.9','19.10','19.11','19.12','19.13','19.14','19.15','20.0']){
       const old=mail.compactLetter(letter(read(lang,'v'+version+'.txt'),opened.draft,lang))
       assert.deepEqual(await mail.resolveMail(old,options),opened)
       assert.equal(mail.compactLetter(old),card,'reprints use the current reader')
