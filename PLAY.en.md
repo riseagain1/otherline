@@ -1,6 +1,6 @@
 # OTHERLINE · A message from next year
 
-**[Get the English ticket · v19.14](https://riseagain1.github.io/otherline/#play-en)** · [中文主票](https://riseagain1.github.io/otherline/#play)
+**[Get the English ticket · v19.15](https://riseagain1.github.io/otherline/#play-en)** · [中文主票](https://riseagain1.github.io/otherline/#play)
 
 > **Me next year**  
 > Hey, you there?  
@@ -21,7 +21,14 @@ Ask about a choice you almost made. Send each command as its own message.
 | Hear what changed after three days | `/three` |
 | See more controls | `/help` |
 
-**Continuing elsewhere?** Use `/save` and send the private save image by itself in a new chat. If it won’t fit, use `/export` and send the private JSON together with the original ticket from the same version. Keep both kinds of save private. They are unencrypted.
+## Continue a game
+
+- **Same chat** — Keep talking or send `/redial`. If paused in the arcade, send `/return` or `/001`.
+- **New chat** — Send `/save` in the original chat. Send just the private save PNG in the new chat. Skip the lobby and ticket. For long games, the AI fetches the public rules for your saved version. If that fails, send the matching ticket PNG in that chat.
+- **No image** — If the AI can’t make a PNG or the save still won’t fit, `/save` falls back to JSON. You can also request it with `/export`. Send the complete JSON and the matching ticket PNG in one message in a new chat.
+- **Older TXT file** — Use the [save tool](https://riseagain1.github.io/otherline/update/en/#pick) to check for a complete save on your device.
+
+Saves are unencrypted. Keep them private.
 
 **[Received a letter?](https://riseagain1.github.io/otherline/update/en/#receive)** Send the original story card by itself. If needed, follow up with “Open letter”. Use `/1` to read it, `/4` to watch a short film if available, or `/5` to begin your own story.
 
