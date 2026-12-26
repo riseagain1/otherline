@@ -5,7 +5,7 @@
 <h1 align="center">异时来电　/　OTHERLINE</h1>
 <p align="center"><strong>明年的你，发来了一条消息。</strong></p>
 <p align="center">
-  <a href="https://riseagain1.github.io/otherline/#play"><b>领取主票原图 ↗</b></a>　·　
+  <a href="https://riseagain1.github.io/MUYAN-ARCADE/#pass"><b>获取 Muyan Arcade 启动卡 ↗</b></a>　·　
   <a href="https://riseagain1.github.io/otherline/update/#receive">拆开朋友的来信</a>　·　
   <a href="https://riseagain1.github.io/otherline/update/#calls">来电与断开</a>　·　
   <a href="https://riseagain1.github.io/otherline/update/">存档与更新</a>　·　
@@ -20,9 +20,13 @@
 
 ## 第一次玩，接通第一条时间线
 
-1. **[领取中文主票 · v21.0](https://riseagain1.github.io/otherline/#play)**，保存 PNG 原图。
-2. 新开一个 AI 对话，只发送这张原图。无需配文。若读不出四个码，请用未压缩的原文件重试。
-3. 看到「明年的我」后，像平时聊天一样回一句。想从虚构情境开始，发 `/虚构`。
+1. **[获取中文启动卡 · Muyan Arcade v0.3.0](https://riseagain1.github.io/MUYAN-ARCADE/#pass)**，保存 PNG 原图。请保留原文件，截图可能读不出来。
+2. 新开一个能识别二维码、能联网的 AI 对话，单独发这张图。没看到游戏大厅时，补一句「开机」。
+3. 在同一对话里单独发 **`/001`**，接通《异时来电》v22.0。看到「明年的我」就回一句「在」。想从虚构情境开始，发 `/虚构`。
+
+如果暂时连不上，请留在大厅，等 AI 能联网后再发 `/001`。
+
+**已有私人存档图？** 直接把存档 PNG 原图单独发到新对话，不用先开机或发 `/001`。[检查存档或升级副本](https://riseagain1.github.io/otherline/update/#pick)
 
 [选哪个模型？](https://riseagain1.github.io/otherline/update/models.html) · [制作分享卡](https://riseagain1.github.io/otherline/update/#share) · [版本记录](https://riseagain1.github.io/otherline/update/history.html)
 
@@ -32,7 +36,7 @@
 > **明年的我**　接了。今天搬家，在大衣口袋里翻到了她家的钥匙。  
 > **另一个我**　没去。你还记得那把总卡住的钥匙吗？昨天我们换了把锁。
 
-**v21.0 · 人格演化**　想见她时，你总说「正好顺路」。离开的你在搬家前夜也这么说，结果没见上面。第二天她才回「早说你要来，我就等你了」。这次还钥匙，你问「打算怎么约她？」听到的也许是「我想见你。周五有空吗？」
+**[人格演化](https://riseagain1.github.io/otherline/update/#identity)**　想见她时，你总说「正好顺路」。离开的你在搬家前夜也这么说，结果没见上面。第二天她才回「早说你要来，我就等你了」。这次还钥匙，你问「打算怎么约她？」听到的也许是「我想见你。周五有空吗？」
 
 他们都还是你。各自经历的事，才会慢慢改变他们看重什么、怎么开口。反复劝说不保证对方点头，两人也可以有同样的答案。只告诉其中一人的事，另一人不会自动知道。想让消息跨过时间线，试试 `/传话 2 留着钥匙`。
 
@@ -48,8 +52,6 @@
 | 在原对话续聊 | 直接回消息或发 `/重拨` |
 | 已暂停在游戏大厅 | 发 `/继续游戏` 或 `/001` 回到原处 |
 | 换个对话继续玩 | 在原对话发 `/存档`，把私人存档 PNG 原图单独发到新对话 |
-
-**从 v20.0 接着玩**　先发 `/检查更新`，看到新版提示后再发 `/确认升级`。也可在[存档页](https://riseagain1.github.io/otherline/update/#pick)升级副本。每个人的打算、未读、来电和断联设置都会保留。升级不会补写往事或自动安排通知。
 
 ## 挂断后，还允许他们找到你吗？
 
@@ -72,17 +74,19 @@
 
 ## 存档和分享
 
-**读档不用先开机，也不用先发主票。** 长局存档把空间留给进度，AI 按存档版本读取公开游戏规则。只有读取失败时，才在刚发存档图的新对话里补发同版《异时来电》主票原图。
+**换个对话继续玩**　在原局发 `/存档`，把私人存档 PNG 原图单独发到新对话。v22.0 存档图只含进度和读档器，AI 需联网读取同版规则。如果读取失败，在刚发存档图的对话里补发[启动卡原图](https://riseagain1.github.io/MUYAN-ARCADE/#pass)重试，或到[存档页](https://riseagain1.github.io/otherline/update/#pick)检查。读档时无需发 `/001`。
 
-游戏只在有依据时自动记下[简短的人格变化](https://riseagain1.github.io/otherline/update/#identity)，不保存整段聊天。若一张图仍装不下或 AI 无法制图，`/存档` 会改用 JSON 备份，不会为了制图自动删除进度。也可主动发 `/导出`。把**完整 JSON 和同版游戏主票原图放在同一条消息里**发到新对话。手里只有 TXT？到[存档页](https://riseagain1.github.io/otherline/update/#pick)在本机核验是否含有完整私档。
+**只有 JSON 备份**　把**完整 JSON 和启动卡原图放在同一条消息里**发到新对话。可用 `/导出` 获取备份。存档图装不下或 AI 无法制图时，`/存档` 会改用 JSON，保留进度。
 
-**想把故事寄给朋友？** 发 `/分享全部 @小满`，把小满换成你的网名，也可以选 `/匿名`。预览后发 `/确认制作`。朋友把分享卡原图发给 AI，没自动打开就补一句「拆信」。用 `/1` 读原文，`/4` 看短片，`/5` 开始自己的故事。短片需要当前 AI 能制作并验播 MP4。
+**手里有旧存档**　原图仍可单独发到新对话。想升级时，先保留原件，再到[存档页](https://riseagain1.github.io/otherline/update/#pick)在本机升级一份副本。也可以在这里检查 TXT 文件是否含有完整私档。旧票和旧分享卡仍按原版方式使用。
+
+**想把故事寄给朋友？** 发 `/分享全部 @小满`，把小满换成你的网名，也可以选 `/匿名`。预览后发 `/确认制作`。朋友把分享卡原图发给 AI，来信会自动打开。若没打开就补一句「拆信」。用 `/1` 读原文，`/4` 看短片。想开始自己的故事就发 `/5`，联网成功后启动器会自动选 `/001`，不用再传图。短片需要当前 AI 能制作并验播 MP4。
 
 **私人存档未加密，别当作分享卡转发。** 游戏中的未来是虚构的。想只用本次对话，发 `/只用本局`。语音接线限 ChatGPT 实时语音，进入语音后说「帮我接通」。
 
 ## English
 
-**[Play OTHERLINE in English · v21.0](https://riseagain1.github.io/otherline/#play-en)** · [Open a letter](https://riseagain1.github.io/otherline/update/en/#receive) · [Saves and updates](https://riseagain1.github.io/otherline/update/en/) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)
+**[Play OTHERLINE in English · v22.0](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [Open a letter](https://riseagain1.github.io/otherline/update/en/#receive) · [Saves and updates](https://riseagain1.github.io/otherline/update/en/) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)
 
 > **Me next year**  
 > Hey, you there?  
@@ -90,11 +94,19 @@
 
 Play as yourself, today. Ask a future you about a decision you are facing. Meet the one who chose differently. Pass a message between the two and call back three days later to find out what changed.
 
-**v21.0 · Identity Evolution**　You used to say “I’ll be in the neighborhood” when you wanted to see her. One of you tried that the night before moving away. The next day she wrote, “If I’d known, I’d have waited up.” Now, with her key to return, that version of you might say, “I miss you. Are you free Friday?”
+1. **[Get the English launcher · Muyan Arcade v0.3.0](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** and save the original PNG.
+2. Open a new AI chat with QR reading and web access. Upload the PNG alone. If the lobby doesn’t appear, say “Start”.
+3. Send **`/001`** as a separate message in that chat. When “Me next year” texts, reply in your own words or switch to [ChatGPT Voice](LIVE.en.md).
 
-Each of you can change through experience. Both might give the same answer, and repeating advice won’t make them take it. What you tell one in private stays on that path. Try `/recap 2` to see what changed for contact 2 and why, based only on what you’ve seen.
+If the game can’t load, stay in the lobby and retry `/001` when the chat can get online.
 
-Save the **[English ticket](https://riseagain1.github.io/otherline/#play-en)** as a PNG. Send the original image by itself in a new AI chat. Reply to “Me next year” by typing or switch to [ChatGPT Voice](LIVE.en.md). Try `/contacts`, `/fork`, `/timeline` or `/three`.
+**Already have a private save PNG?** Send it alone in a new chat. Skip the launcher and `/001`. [Check a save or upgrade a copy](https://riseagain1.github.io/otherline/update/en/#pick)
+
+### What if you’d stayed?
+
+You used to say “I’ll be in the neighborhood” when you wanted to see her. One of you tried that the night before moving away. The next day she wrote, “If I’d known, I’d have waited up.” Now, with her key to return, that version of you might say, “I miss you. Are you free Friday?”
+
+Try `/fork What if I had stayed?`, then `/accept` when invited. What you tell one contact in private stays on that path. Find a number with `/contacts`. Use `/recap 2` to see what changed for contact 2 and why, based only on what you’ve seen. [How each path evolves](https://riseagain1.github.io/otherline/update/en/#identity) · [More controls](PLAY.en.md)
 
 ### Can they reach you after you hang up?
 
@@ -108,16 +120,16 @@ ChatGPT text chats with task support can schedule one notification at a time per
 
 ### Saves and sharing
 
-**Playing v20.0?** Send `/check`, then `/upgrade` when offered, or [upgrade a copy](https://riseagain1.github.io/otherline/update/en/#pick). Each contact keeps their plans, unread messages, calls and disconnection settings. Upgrading won’t invent a backstory or schedule a notification.
+**Returning to the same chat?** Keep talking or send `/redial`. If paused in the arcade, send `/return` or `/001`.
 
-**Coming back?** Keep chatting or send `/redial`. If paused in the arcade, use `/return` or `/001`. To switch chats, send `/save` in the original chat, then send the private save PNG by itself in a new one. Skip the lobby and ticket.
+**Switching chats?** Send `/save`, then upload the private save PNG alone in a new chat. A v22.0 save PNG contains only your progress and a reader. The AI needs web access to fetch rules for that edition. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
 
-The game keeps [brief notes about each path](https://riseagain1.github.io/otherline/update/en/#identity). For long games, the AI fetches the public rules for the saved version. Send the matching ticket PNG in the same chat only if that fails. If the save still won’t fit or the AI can’t make a PNG, `/save` falls back to JSON without deleting progress. You can also request it with `/export`. Send the **complete JSON and matching game ticket PNG in one message** in a new chat. The [save tool](https://riseagain1.github.io/otherline/update/en/#pick) can check a TXT file for a complete save on your device.
+**Only have a JSON backup?** Send the **complete JSON and launcher PNG in one message** in a new chat. Use `/export` to request a backup. If the save won’t fit or the AI can’t make a PNG, `/save` falls back to JSON without cutting progress.
 
-Saves are unencrypted. To share your story with a friend, preview it with `/shareall @June`, then use `/confirm` and send the public card. [More controls](PLAY.en.md). The future in the story is fictional.
+**Have an older save?** Send the original PNG alone to resume. To move to a newer version, keep the original and [upgrade a copy on your device](https://riseagain1.github.io/otherline/update/en/#pick). Older tickets and story cards still follow their original instructions.
+
+**Saves are unencrypted. Keep them private.** To share with a friend, preview the story with `/shareall @June`, then use `/confirm` and send the public card. The letter opens automatically when your friend uploads the card to their AI. Use `/1` to read or `/5` to start a new story. With web access, the launcher runs `/001` without another upload. The future in the story is fictional.
 
 ---
 
-**[Classic](classic/README.md)**　旧双程票、盲接、旧通讯录、离线故事与原版预告片 · [Classic in English](classic/README.md#english)
-
-[MUYAN LABS](https://riseagain1.github.io/otherline/)　·　[001 in Muyan Arcade ↗](https://riseagain1.github.io/MUYAN-ARCADE/)
+[MUYAN LABS](https://riseagain1.github.io/otherline/)　·　[001 in Muyan Arcade ↗](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)
