@@ -1,6 +1,6 @@
 # OTHERLINE · ChatGPT Voice
 
-**[Get the English ticket · v19.13](https://riseagain1.github.io/otherline/#play-en)** · [中文主票](https://riseagain1.github.io/otherline/#play) · [Play by text](PLAY.en.md)
+**[Get the English ticket · v19.14](https://riseagain1.github.io/otherline/#play-en)** · [中文主票](https://riseagain1.github.io/otherline/#play) · [Play by text](PLAY.en.md)
 
 Send the original ticket PNG by itself in a new ChatGPT chat. To continue a game, open the existing chat or send your private save image instead.
 
