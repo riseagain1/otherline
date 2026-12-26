@@ -1,6 +1,6 @@
 # OTHERLINE · ChatGPT Voice
 
-**[Get the English ticket · v19.15](https://riseagain1.github.io/otherline/#play-en)** · [中文主票](https://riseagain1.github.io/otherline/#play) · [Play by text](PLAY.en.md)
+**[Get the English ticket · v20.0](https://riseagain1.github.io/otherline/#play-en)** · [中文主票](https://riseagain1.github.io/otherline/#play) · [Play by text](PLAY.en.md)
 
 For a new story, send the original ticket PNG by itself in a new ChatGPT chat.
 
@@ -16,8 +16,12 @@ When the first message arrives, open live Voice and say **“Operator, connect m
 
 Typing these phrases does not trigger a call. Use text with other assistants. The game cannot place real calls or clone your voice.
 
-## Optional reminder
+## Incoming calls arrive as messages
 
-A story jump with `/three` schedules nothing. If reminders are available and you want one, leave Voice and ask ChatGPT separately for a one-time reminder to return to this chat in three days. Wait for confirmation.
+The game never opens Voice for you. When you get a message from a familiar caller in your original game, reply directly or send `/answer`. To talk out loud, open Voice yourself and say “Operator, connect me.”
+
+Messages stay in the game by default. Leave Voice to arrange a notification in a ChatGPT text chat with task support. Use `/connect` to allow up to one surprise notification over the next seven days. For a single appointment, agree on the date, time and time zone, then send `/book`. Wait for ChatGPT to confirm. Neither `/three` nor a spoken three-day jump schedules anything.
+
+**Hanging up keeps appointments.** Send `/disconnect` in text to stop incoming contact and request cancellation of this game’s notifications. If cancellation isn’t confirmed, check Scheduled and pause or delete the task. [Call settings](https://riseagain1.github.io/otherline/update/en/#calls)
 
 [Model guide](https://riseagain1.github.io/otherline/update/en/models.html) · [Saves and updates](https://riseagain1.github.io/otherline/update/en/) · [Release notes](https://riseagain1.github.io/otherline/update/en/history.html)
