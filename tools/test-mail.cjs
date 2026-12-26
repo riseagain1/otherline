@@ -38,6 +38,12 @@ for (const lang of ['zh','en']){
   const hash=require('node:crypto').createHash('sha256').update(rules).digest('hex')
   test(lang+' open waits for full rules and reuses a verified attachment without a fetch',async()=>{
     const full=make(), card=mail.compactLetter(full)
+    const reader=card.split(delimiter)[0]
+    const menu=reader.indexOf('\n/1 ')
+    const load=reader.indexOf('/update/'+(en?'en/':'')+'v19.13.txt')
+    assert(load>0 && load<menu,'open the game before showing reader options')
+    assert(reader.includes('/MUYAN-ARCADE/releases/0.2.12/'+lang+'.txt'))
+    assert.doesNotMatch(reader.slice(menu+1).split(/\n(?!\/)/)[0],/\/(?:拆信|letter\b)/i)
     let current='', count=0
     const options={lang,hash,readRules:()=>current,loadGame:async()=>{count++;current=rules},
       loadSnapshot:async()=>{count++;throw Error('offline')}}
@@ -48,9 +54,10 @@ for (const lang of ['zh','en']){
     const opened=await mail.resolveMail(card,options)
     assert.deepEqual(opened,attached)
     assert.equal(count,1)
-    for(const version of ['19.7','19.8','19.9','19.10','19.11']){
+    for(const version of ['19.7','19.8','19.9','19.10','19.11','19.12']){
       const old=mail.compactLetter(letter(read(lang,'v'+version+'.txt'),opened.draft,lang))
       assert.deepEqual(await mail.resolveMail(old,options),opened)
+      assert.equal(mail.compactLetter(old),card,'reprints use the current reader')
     }
     assert(opened.packet.includes(en?'Egret':'白鹭台'))
     assert(!card.includes(en?'Egret':'白鹭台'))

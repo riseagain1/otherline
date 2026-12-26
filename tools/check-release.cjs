@@ -20,6 +20,7 @@ const commands = [
  ['确认制作','confirm'], ['存档','save'], ['导出','export'], ['检查更新','check'],
  ['确认升级','upgrade'], ['帮助','help'], ['配置','models'], ['分享全部','shareall']
 ]
+const arcade='0.2.12'
 const readers={}
 function check(lang, dir, title, end, index) {
  const get = name => read('update/' + dir + name)
@@ -31,7 +32,8 @@ function check(lang, dir, title, end, index) {
  const lobby=index?'【Muyan Arcade · 001 · LETTER】':'【Muyan Arcade · 001 · 来信】'
  const launcher=rules.split('\n'+lobby+'\n')[1]?.split('\n【/MA1】\n')[0]
  assert(launcher?.includes(index?'/lobby':'/大厅')&&launcher.includes(index?'/return':'/继续游戏'),lang+' missing arcade route')
- assert(launcher.includes('/update/'+dir+snapshot)&&launcher.includes('/MUYAN-ARCADE/releases/0.2.9/')&&launcher.includes('#receive'),lang+' incomplete launcher addresses')
+ assert(launcher.includes('/update/'+dir+snapshot)&&launcher.includes('/MUYAN-ARCADE/releases/'+arcade+'/'+lang.toLowerCase()+'.txt')&&launcher.includes('#receive'),lang+' incomplete launcher addresses')
+ assert(launcher.includes('【Muyan Arcade '+arcade+' · '+lang.toLowerCase()+'】'),lang+' incorrect arcade header')
  readers[lang.toLowerCase()]=lobby+'\n'+launcher+'\n【/MA1】'
  const station=index?'Egret':'白鹭台'
  const id=index?'【READER ID】':'【来信台标】'

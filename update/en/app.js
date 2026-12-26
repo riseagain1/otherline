@@ -1,14 +1,14 @@
-import {initMail,storyPNG,verifiedRules} from '../mail.js?v=19.12'
-import {initShare} from '../share.js?v=19.12'
-import {manager} from './manager.js?v=19.12'
-import {readSave,upgrade,pack,legacy,validRules,VERSION} from '../world.js?v=19.12'
-import {encodePacket,decodePacket} from '../codec.js?v=19.12'
-import {drawCard} from '../art.js?v=19.12'
+import {initMail,storyPNG,verifiedRules} from '../mail.js?v=19.13'
+import {initShare} from '../share.js?v=19.13'
+import {manager} from './manager.js?v=19.13'
+import {readSave,upgrade,pack,legacy,validRules,VERSION} from '../world.js?v=19.13'
+import {encodePacket,decodePacket} from '../codec.js?v=19.13'
+import {drawCard} from '../art.js?v=19.13'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='f65a6c596c933d95b412abd71ce6f869a280c5bd67c73b4c1649e4cc8bc2352a'
+const hash='654c527c3766830cc12820f73ddd28758e57e23d3aeac1cc48f0198d69beaa96'
 const countLabel=(n,noun)=>n+' '+noun+(n===1?'':'s')
 function show(id,text='',error=false){
  const node=$(id)

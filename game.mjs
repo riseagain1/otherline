@@ -55,7 +55,7 @@ export async function getTicket(info,lang){
 
 export async function makeTicket({text,lang,version}){
   const [{encodePacket,decodePacket},{drawCard}]=await Promise.all([
-    import('./update/codec.js'),import('./update/art.js?v=19.12')
+    import('./update/codec.js'),import('./update/art.js?v=19.13')
   ])
   const canvas=document.createElement('canvas')
   drawCard(canvas,encodePacket(text),{kind:'ticket',lang,version})
