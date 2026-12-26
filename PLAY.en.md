@@ -6,7 +6,7 @@
 > Hey, you there?  
 > I just sent myself a text. Why does it say it got delivered a year ago?
 
-1. Save the original launcher PNG from **Muyan Arcade v0.3.1**.
+1. Save the original launcher PNG from **Muyan Arcade**.
 2. Start a new AI chat with QR reading and web access. Upload the PNG alone. If the lobby doesn’t appear, say “Start”.
 3. Send **`/001`** as a separate message in the same chat. When “Me next year” texts, answer in your own words or switch to [ChatGPT Voice](LIVE.en.md).
 

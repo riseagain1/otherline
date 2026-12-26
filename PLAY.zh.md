@@ -1,6 +1,6 @@
 # 异时来电 · 明年的你发来了一条消息
 
-**[获取中文启动卡 · Muyan Arcade v0.3.1](https://riseagain1.github.io/MUYAN-ARCADE/#pass)**　·　[English](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)
+**[获取中文启动卡 · Muyan Arcade](https://riseagain1.github.io/MUYAN-ARCADE/#pass)**　·　[English](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)
 
 > **明年的我**  
 > 在吗？  

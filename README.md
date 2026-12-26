@@ -20,7 +20,7 @@
 
 ## 第一次玩，接通第一条时间线
 
-1. **[获取中文启动卡 · Muyan Arcade v0.3.1](https://riseagain1.github.io/MUYAN-ARCADE/#pass)**，保存 PNG 原图。请保留原文件，截图可能读不出来。
+1. **[获取中文启动卡 · Muyan Arcade](https://riseagain1.github.io/MUYAN-ARCADE/#pass)**，保存 PNG 原图。请保留原文件，截图可能读不出来。
 2. 新开一个能识别二维码、能联网的 AI 对话，单独发这张图。没看到游戏大厅时，补一句「开机」。
 3. 在同一对话里单独发 **`/001`**，接通《异时来电》v22.1。看到「明年的我」就回一句「在」。想从虚构情境开始，发 `/虚构`。
 
@@ -96,7 +96,7 @@
 
 Play as yourself, today. Ask a future you about a decision you are facing. Meet the one who chose differently. Pass a message between the two and call back three days later to find out what changed.
 
-1. **[Get the English launcher · Muyan Arcade v0.3.1](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** and save the original PNG.
+1. **[Get the English launcher · Muyan Arcade](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** and save the original PNG.
 2. Open a new AI chat with QR reading and web access. Upload the PNG alone. If the lobby doesn’t appear, say “Start”.
 3. Send **`/001`** as a separate message in that chat. When “Me next year” texts, reply in your own words or switch to [ChatGPT Voice](LIVE.en.md).
 
