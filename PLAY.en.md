@@ -1,6 +1,6 @@
 # OTHERLINE · A message from next year
 
-**[Get the English ticket · v19.12](https://riseagain1.github.io/otherline/#play-en)** · [中文主票](https://riseagain1.github.io/otherline/#play)
+**[Get the English ticket · v19.13](https://riseagain1.github.io/otherline/#play-en)** · [中文主票](https://riseagain1.github.io/otherline/#play)
 
 > **Me next year**  
 > Hey, you there?  

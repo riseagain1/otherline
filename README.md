@@ -19,7 +19,7 @@
 
 ## 接通第一条时间线
 
-1. **[领取中文主票 · v19.12](https://riseagain1.github.io/otherline/#play)**，保存 PNG 原图。
+1. **[领取中文主票 · v19.13](https://riseagain1.github.io/otherline/#play)**，保存 PNG 原图。
 2. 新开一个 AI 对话，只发送这张原图。无需配文。若读不出四个码，请用未压缩的原文件重试。
 3. 看到「明年的我」后，像平时聊天一样回一句。想从虚构情境开始，发 `/虚构`。
 
@@ -49,7 +49,7 @@
 
 ## English
 
-**[Play OTHERLINE in English · v19.12](https://riseagain1.github.io/otherline/#play-en)** · [Open a letter](https://riseagain1.github.io/otherline/update/en/#receive) · [Saves and updates](https://riseagain1.github.io/otherline/update/en/) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)
+**[Play OTHERLINE in English · v19.13](https://riseagain1.github.io/otherline/#play-en)** · [Open a letter](https://riseagain1.github.io/otherline/update/en/#receive) · [Saves and updates](https://riseagain1.github.io/otherline/update/en/) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)
 
 > **Me next year**  
 > Hey, you there?  
