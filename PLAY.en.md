@@ -1,6 +1,6 @@
 # OTHERLINE · A message from next year
 
-**[Get the English ticket · v20.0](https://riseagain1.github.io/otherline/#play-en)** · [中文主票](https://riseagain1.github.io/otherline/#play)
+**[Get the English ticket · v21.0](https://riseagain1.github.io/otherline/#play-en)** · [中文主票](https://riseagain1.github.io/otherline/#play)
 
 > **Me next year**  
 > Hey, you there?  
@@ -17,13 +17,20 @@ Ask about a choice you almost made. Send each command as its own message.
 | Meet the you who stayed | `/fork What if I had stayed?` then `/accept` when invited |
 | Switch between two lives | `/contacts` then `/switch 2` |
 | See where the paths split | `/timeline` |
+| Look back at what changed for contact 2 and why | `/recap 2` |
 | Pick up where you left off | `/redial` |
 | Hear what changed after three days | `/three` |
 | See more controls | `/help` |
 
-## Incoming calls
+## Identity Evolution
 
-Each version of you has something in progress. The one who left might be looking for a reason to bring back the key. The one who stayed might already be cutting a new one. A private exchange stays on that path unless you pass a message along.
+Try asking both versions of you, “What will you say when you give her the key back?” Before the fork, you always said “I’ll be in the neighborhood.” One of you missed a last chance to say goodbye that way. This time the answer might be “I’m going to tell her I miss her.”
+
+Just keep talking. Each contact starts with the same past. What they’ve lived through shapes what they believe, what comes first, what they overlook and how they speak. Both can reach the same conclusion. Repeating yourself won’t force a change of heart.
+
+If only contact 2 hears you call the key “Plan B,” that joke stays between you. With `/recap 2` you can revisit changes you’ve seen and what led to them. It leaves unread messages alone. [How private saves remember each path](https://riseagain1.github.io/otherline/update/en/#identity)
+
+## Incoming calls
 
 **Start with in-game messages only.** On your first `/hangup` you can choose whether anyone can reach you outside the game. Ignore the choice and no new task is created. Send `/calls` to check the current setting and any appointment.
 
@@ -46,8 +53,10 @@ Each version of you has something in progress. The one who left might be looking
 
 - **Same chat** — Keep talking or send `/redial`. If paused in the arcade, send `/return` or `/001`.
 - **New chat** — Send `/save` in the original chat. Send just the private save PNG in the new chat. Skip the lobby and ticket. For long games, the AI fetches the public rules for your saved version. If that fails, send the matching ticket PNG in that chat.
-- **No image** — If the AI can’t make a PNG or the save still won’t fit, `/save` falls back to JSON. You can also request it with `/export`. Send the complete JSON and the matching ticket PNG in one message in a new chat.
+- **No image** — If the AI can’t make a PNG or the save still won’t fit, `/save` falls back to JSON without cutting progress. You can also request it with `/export`. Send the complete JSON and the matching ticket PNG in one message in a new chat.
 - **Older TXT file** — Use the [save tool](https://riseagain1.github.io/otherline/update/en/#pick) to check for a complete save on your device.
+
+**Upgrading from v20.0?** Send `/check`, then `/upgrade` when offered. Each contact keeps their own plans, unread messages, calls and disconnection settings. No one gets a made-up past or a new notification. The [save tool](https://riseagain1.github.io/otherline/update/en/#pick) also upgrades copies of v19.0 through v19.15 saves. For v18 or earlier, use the [old summary option](https://riseagain1.github.io/otherline/update/en/#old).
 
 Saves are unencrypted. Keep them private.
 

@@ -1,6 +1,6 @@
 # OTHERLINE · ChatGPT Voice
 
-**[Get the English ticket · v20.0](https://riseagain1.github.io/otherline/#play-en)** · [中文主票](https://riseagain1.github.io/otherline/#play) · [Play by text](PLAY.en.md)
+**[Get the English ticket · v21.0](https://riseagain1.github.io/otherline/#play-en)** · [中文主票](https://riseagain1.github.io/otherline/#play) · [Play by text](PLAY.en.md)
 
 For a new story, send the original ticket PNG by itself in a new ChatGPT chat.
 
@@ -15,6 +15,8 @@ When the first message arrives, open live Voice and say **“Operator, connect m
 | “Back to text” | Continue in place by typing |
 
 Typing these phrases does not trigger a call. Use text with other assistants. The game cannot place real calls or clone your voice.
+
+Try asking, “Would you still make that choice today?” Each contact draws on their own experiences and remembers only what they know on that path. Back in text, use `/recap 2` to revisit changes you’ve seen in contact 2 and what prompted them. [How Identity Evolution works](PLAY.en.md#identity-evolution)
 
 ## Incoming calls arrive as messages
 
