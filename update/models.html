@@ -8,8 +8,8 @@
 <title>选哪个 AI 模型？ · 异时来电 OTHERLINE</title>
 <meta name="description" content="用手边的 AI 开始文字游戏，按产品查看模型按钮和实测记录。了解怎样读图、恢复存档、接通语音和分享故事。">
 <link rel="alternate" hreflang="en" href="en/models.html">
-<link rel="stylesheet" href="page.css?v=19.14">
-<link rel="stylesheet" href="models.css?v=19.14">
+<link rel="stylesheet" href="page.css?v=19.15">
+<link rel="stylesheet" href="models.css?v=19.15">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -74,14 +74,16 @@
   <h2>断了线，怎么接上？</h2>
   <dl class="steps">
    <div><dt>原图读不出</dt><dd>收到分享卡？把原图发给 AI，没打开再说「拆信」。也可<a href="./#receive">在本机拆信或补印新图</a>。若图片受损，请朋友补发未压缩的原图。</dd></div>
-   <div><dt>要接着上次聊</dt><dd>有私人存档图，直接发原图。长局可用 <code>/导出</code> 或<a href="./#pick">存档页</a>取得完整 JSON 备份，同版主票和 JSON 要一起发。新对话里核对联系人和上次聊到的事，再收好旧档。</dd></div>
+   <div><dt>还在原对话</dt><dd>直接回消息或发 <code>/重拨</code>。暂停在大厅时，发 <code>/继续游戏</code> 或 <code>/001</code> 回到原处。</dd></div>
+   <div><dt>换个对话继续玩</dt><dd>在原对话发 <code>/存档</code>，把私人存档 PNG 原图单独发到新对话。无需先开机或发主票。长局存档会让 AI 读取同版公开规则。只有读取失败时，才在刚发存档图的新对话里补发同版主票原图。</dd></div>
+   <div><dt>只有 JSON 或 TXT</dt><dd>完整 JSON 和同版游戏主票原图要放在同一条消息里发到新对话。若是 TXT，先在<a href="./#pick">存档页</a>核验是否含有完整私档。请保留原件。</dd></div>
    <div><dt>服务暂停或额度用完</dt><dd>可以把最近的存档原图带到能读码的新对话。没有备份，保留原对话，等恢复后再导出。<b>单独的主票和公开分享卡都找不回进度。</b>私档未加密，只发给你信任的平台。</dd></div>
   </dl>
  </section>
  <section class="chapter" id="features">
   <h2>这些功能需要什么？</h2>
   <details><summary>读 PNG、做存档图</summary>
-   <p>分享卡通常有一个二维码。长信、主票、私档和旧分享卡有四个。AI 需要支持上传原图，能用 Python 等工具读码、按需拼接并解压全文。能看图也可能读不了码。发 <code>/存档</code> 做图还要能生成、验读和提供下载。缺工具或存档太大，改用 <code>/导出</code>。</p>
+   <p>分享卡通常有一个二维码。长信、主票、私档和旧分享卡有四个。AI 需要支持上传原图，能用 Python 等工具读码、按需拼接并解压全文。能看图也可能读不了码。发 <code>/存档</code> 做图还要能生成、验读和提供下载。缺工具或存档仍然过大时，<code>/存档</code> 会改给 JSON 备份，也可主动发 <code>/导出</code>。</p>
   </details>
   <details><summary>接通语音来电</summary>
    <p>本作仅在 ChatGPT 实时语音里模拟电话。先开始游戏，在同一对话打开实时语音，说「帮我接通」。说「继续打字」回到文字。听写、打字和其他 AI 都按文字聊。</p>
@@ -92,7 +94,7 @@
   <details><summary>公开分享卡与视频</summary>
    <p>发 <code>/分享</code>，核对署名和正文后单发 <code>/确认制作</code>。AI 无法制图时，只把公开定稿粘贴到<a href="./#share">本机制卡页</a>，预览后生成 PNG 原图。别粘贴私档。</p>
    <p>新版分享卡由 Muyan Arcade 在拆信时尝试加载并核对完整版，失败才用轻量版。发 <code>/1</code> 读故事，<code>/5</code> 沿用当前模式开新局。</p>
-   <p>查看来信菜单是否有「完整版 v19.14 · 白鹭台」。完整规则有这行字，单个二维码里的启动器没有。若 AI 显示台名后忘了「/5」等指令，应重新读取同版规则，找到对应段落，保留进度再继续。若台名缺失或 AI 仍无法开局，把原图带到<a href="./#receive">拆信页</a>，补印一张新图发到新对话。</p>
+   <p>查看来信菜单是否有「完整版 v19.15 · 白鹭台」。完整规则有这行字，单个二维码里的启动器没有。若 AI 显示台名后忘了「/5」等指令，应重新读取同版规则，找到对应段落，保留进度再继续。若台名缺失或 AI 仍无法开局，把原图带到<a href="./#receive">拆信页</a>，补印一张新图发到新对话。</p>
    <p>来信菜单始终列出 <code>/4</code> 看短片。轻量版会标明暂不可用。使用完整版时，<code>/4</code> 和 <code>/拍短片</code> 都需要 AI 能生成、验播并交付 MP4。缺少工具时可继续阅读。即使 <code>/4</code> 暂不可用，<code>/5</code> 也应沿用拆信时的模式。</p>
   </details>
  </section>
@@ -103,7 +105,7 @@
    <div><dt class="limited">Limited</dt><dd><b>v19.9 · ChatGPT 访客网页 · 中文来信</b>测试中，来信菜单显示了「白鹭台」，但发 /5 后，AI 有时会照抄轻量版的示例对话。19.10 已移除这段示例。</dd></div>
    <div><dt class="good">Playable</dt><dd><b>v19.7 · ChatGPT 访客网页 · 中文来信</b>分别粘贴解码后的来信和完整版 TXT，都直接进入阅读菜单。轻量版读出全文，取不到游戏文件时可用 /5 文字开局。完整版经 /大厅 和 /继续游戏 返回来信，再发 /5 直接开局。图片由独立读码工具核对，未测试登录后的直接发图。</dd></div>
    <div><dt class="good">Playable</dt><dd><b>v19.6 · ChatGPT 访客网页 · 中文 TXT</b>三个独立对话中，一局从头玩，两局收到同一封来信。两次都保留了署名。直接发 /5 和先读 /1 再发 /5，都只显示新局开场，没有带入来信情节。另一局完成了跨线传话、三天后重拨和署名预览。未测登录后的图片收发。</dd></div>
-   <div><dt class="pending">Untested</dt><dd><b>v19.14 · 上述具体型号</b>访客页面未标明型号。各型号的选用建议仍待逐一实测。</dd></div>
+   <div><dt class="pending">Untested</dt><dd><b>v19.15 · 上述具体型号</b>访客页面未标明型号。各型号的选用建议仍待逐一实测。</dd></div>
    <div><dt class="good">Playable</dt><dd><b>v19.5 · ChatGPT 访客网页 · 完整 TXT</b>文字可以玩。未验证长期多线、原图往返和语音。</dd></div>
    <div><dt class="limited">Unsupported</dt><dd><b>ChatGPT 访客网页 · PNG 原图</b>此前尝试上传时要求登录。仅指当时未登录的上传入口，登录后的读码能力待测。</dd></div>
   </dl>

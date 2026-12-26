@@ -4,6 +4,16 @@
 
 新版从主票、卡带或来信原图开始。旧记录中的文字入口仅描述当时的版本，历史文件仍供旧卡与已发布的编码工具读取。
 
+## v19.15 · 长局存档与新对话续玩 · 2026-12-26
+
+- 原对话直接聊或发 `/重拨`。在 Muyan Arcade v0.2.14 暂停后，发 `/继续游戏` 或 `/001`。
+- 换对话时，单独发 `/存档` 得到的私人 PNG 原图，不用先开机。长局存档让 AI 按存档版本读取公开规则，失败再补发同版游戏主票。
+- 若进度仍超出单图容量或无法制图，`/存档` 会改给完整 JSON，也可主动发 `/导出`。把 JSON 和同版主票原图放在同一条消息里发送。[存档页](https://riseagain1.github.io/otherline/update/#pick)可在本机核验 TXT 中的完整私档，也支持升级 v19.0 至 v19.14 的存档副本。
+
+Keep talking or send `/redial` in the original chat. If paused in Muyan Arcade v0.2.14, use `/return` or `/001`. In a new chat, send only the private PNG from `/save`. For long games the AI fetches the public rules for the saved version. Send the matching ticket only if that fails.
+
+If the save still won’t fit or the AI can’t make a PNG, `/save` falls back to JSON. You can also request it with `/export`. Send the complete JSON and matching ticket PNG in one message. The [save tool](https://riseagain1.github.io/otherline/update/en/#pick) checks TXT files on your device and upgrades copies of saves from v19.0 through v19.14.
+
 ## v19.14 · 用完整游戏编号选游戏 · 2026-12-26
 
 在 Muyan Arcade v0.2.13 大厅发 `/001` 进入《异时来电》。来信中仍用 `/1` 读完整经历。发 `/大厅` 暂停后，用 `/001` 或 `/继续游戏` 回到原处。

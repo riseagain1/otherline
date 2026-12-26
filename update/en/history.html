@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Release notes · OTHERLINE</title>
 <meta name="description" content="Send your ticket to an AI to chat with another version of yourself. Organize your contacts, explore your timelines or update your save on this device.">
-<link rel="stylesheet" href="../page.css?v=19.14">
-<link rel="stylesheet" href="en.css?v=19.14">
-<link rel="stylesheet" href="../history.css?v=19.14">
+<link rel="stylesheet" href="../page.css?v=19.15">
+<link rel="stylesheet" href="en.css?v=19.15">
+<link rel="stylesheet" href="../history.css?v=19.15">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -21,7 +21,15 @@
   <h1>Release notes<span>.</span></h1>
   <p>The English and Chinese editions now share a version number and a save format. Each language has its own ticket and commands.</p>
  </section>
- <section class="log current" id="v19-14">
+ <section class="log current" id="v19-15">
+  <div><time datetime="2026-12-26">26 Dec 2026</time><span class="number">v19.15</span></div>
+  <div><h2>Send your save PNG to resume</h2>
+   <p>Send the private image from <code>/save</code> alone in a new chat. Skip the lobby. Long saves leave more room for progress by fetching public rules for the saved version. Only send the matching game ticket if the rules can’t load.</p>
+   <p>If the save still won’t fit or the AI can’t make the image, <code>/save</code> falls back to JSON. Send the complete JSON and matching game ticket PNG in one message. You can check older saves and TXT files on your device.</p>
+   <div class="links"><a href="./#pick">Choose a save</a><a href="models.html#recover">How to resume</a></div>
+  </div>
+ </section>
+ <section class="log" id="v19-14">
   <div><time datetime="2026-12-26">26 Dec 2026</time><span class="number">v19.14</span></div>
   <div><h2>Choose OTHERLINE with <code>/001</code></h2>
    <p>Enter all three digits in the arcade. In a letter, <code>/1</code> still reads the story. After <code>/lobby</code> pauses a letter, send <code>/001</code> or <code>/return</code> to resume.</p>

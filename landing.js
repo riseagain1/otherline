@@ -1,4 +1,4 @@
-import {localText,parseRelease,getTicket} from './game.mjs?v=5'
+import {localText,parseRelease,getTicket} from './game.mjs?v=6'
 
 const $=id=>document.getElementById(id)
 const all=selector=>Array.from(document.querySelectorAll(selector))

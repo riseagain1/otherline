@@ -5,8 +5,8 @@ const assert = require('node:assert/strict')
 const {readFileSync} = require('node:fs')
 const path = require('node:path')
 const read = file => readFileSync(path.join(__dirname, '../update', file), 'utf8')
-const current = '19.14'
-const supported = ['19.0','19.1','19.2','19.3','19.4','19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13',current]
+const current = '19.15'
+const supported = ['19.0','19.1','19.2','19.3','19.4','19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13','19.14',current]
 const rules = {zh:read('latest.txt'), en:read('en/latest.txt')}
 const stories = {
   zh:`“别再给我寄那把钥匙了。”明年今天的我发来一张照片，钥匙上还系着我昨天才打的红绳。今晚九点前，我得决定要不要把外婆留下的修表铺交给房东。可在照片里，店门半掩着，玻璃上贴着一张手写的招工启事。
@@ -41,7 +41,7 @@ The sign was still there. Under it was a signup sheet for a card game. Mum was f
 The landlord wants to know if I’m coming by at nine. If all Mum wants is that table, do I still sign a lease for the whole shop?`
 }
 const world = {}
-let drawCard, encodePacket, decodePacket
+let drawCard, encodePacket, decodePacket, saveImage
 before(async () => {
   assert.equal(read('version.txt').trim(),'OTHERLINE '+current)
   for (const lang of ['zh','en']) {
@@ -51,6 +51,7 @@ before(async () => {
     finally { delete globalThis.document }
     assert.equal(world[lang].VERSION,current)
   }
+  ;({saveImage} = await import('../update/saves.js'))
   ;({drawCard} = await import('../update/art.js'))
   ;({encodePacket,decodePacket} = await import('../update/codec.js'))
 })
@@ -86,7 +87,7 @@ for (const game of supported) {
     // No historical 19.0 snapshot exists here. Exercise its wrapper with the full current body.
     const zh = game==='19.0'?rules.zh.replace('【异时来电'+current+'】','【异时来电19.0】'):read('v'+game+'.txt')
     const samples = [data,'\uFEFF'+(zh+'\n【私档】\n'+data).replaceAll('\n','\r\n')]
-    if (['19.4','19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13',current].includes(game)) samples.push(read('en/v'+game+'.txt')+'\n【SAVE】\n'+data)
+    if (['19.4','19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13','19.14',current].includes(game)) samples.push(read('en/v'+game+'.txt')+'\n【SAVE】\n'+data)
     for (const sample of samples) for (const [lang,api] of Object.entries(world)) {
       const source = api.readSave(sample)
       const result = api.upgrade(source)
@@ -100,13 +101,25 @@ for (const game of supported) {
   })
 }
 
+test('TXT files accept one complete private JSON, including a Markdown block, and refuse mixed or partial data', () => {
+  const original=save('19.14')
+  const raw=JSON.stringify(original,null,2)
+  const block='```json\n'+raw+'\n```'
+  for (const api of Object.values(world)) {
+    for(const text of [raw,block,'【私档】\n'+raw,'【SAVE】\n'+block,block.replaceAll('\n','\r\n')])
+      assert.deepEqual(api.readSave(text),original)
+    for(const text of [raw.slice(0,-1),block+'\n'+block,'【来信】\n'+block,block+'\nprose','【SAVE】\n'+raw+'\n'+raw,'```json\n'+raw])
+      assert.throws(()=>api.readSave(text))
+  }
+})
+
 test('missing timestamps use the old save time only after an actual exchange', () => {
   for (const game of supported) {
     const source = save(game)
     const b = source.lines[1]
     for (const line of source.lines) {
       const clock = source.schema===1?line:line.clock
-      if (['19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13',current].includes(game)) clock.lastAt=null
+      if (['19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13','19.14',current].includes(game)) clock.lastAt=null
       else delete clock.lastAt
     }
     b.last = b.unread.at(-1)
@@ -126,14 +139,14 @@ test('inconsistent versions, unsupported schemas and missing contacts fail close
     assert.throws(()=>api.readSave(rules.en+'\n【SAVE】\n'+JSON.stringify(save('19.4'))))
     // A decimal comparison would confuse 19.1 with 19.10. Require exact release strings.
     assert.throws(()=>api.readSave(read('v19.1.txt')+'\n【私档】\n'+JSON.stringify(save('19.10'))))
-    for (const oldVersion of ['19.1','19.7','19.8','19.9','19.10','19.11','19.12','19.13']) {
+    for (const oldVersion of ['19.1','19.7','19.8','19.9','19.10','19.11','19.12','19.13','19.14']) {
       assert.throws(()=>api.readSave(read('v'+oldVersion+'.txt')+'\n【私档】\n'+JSON.stringify(s)))
       assert.throws(()=>api.readSave(rules.zh+'\n【私档】\n'+JSON.stringify(save(oldVersion))))
     }
     const [major,minor]=current.split('.').map(Number)
     for (const change of [{game:major+'.'+(minor+1)},{game:'19.0'},{schema:1},{schema:3},{active:'missing'}])
       assert.throws(()=>api.upgrade({...s,...change}))
-    for (const game of ['19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13',current]) {
+    for (const game of ['19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13','19.14',current]) {
       const source = save(game)
       delete source.lines[0].clock.lastAt
       assert.throws(()=>api.upgrade(source))
@@ -149,7 +162,7 @@ test('inconsistent versions, unsupported schemas and missing contacts fail close
 
 test('story launcher inputs never enter the save or legacy paths', () => {
   for (const [lang, api] of Object.entries(world)) {
-    const lobbyHeaders = ['0.2.4','0.2.5','0.2.6','0.2.7','0.2.8','0.2.9','0.2.10','0.2.11','0.2.12','0.2.13'].flatMap(version=>
+    const lobbyHeaders = ['0.2.4','0.2.5','0.2.6','0.2.7','0.2.8','0.2.9','0.2.10','0.2.11','0.2.12','0.2.13','0.2.14'].flatMap(version=>
       ['zh','en'].map(locale=>'【Muyan Arcade '+version+' · '+locale+'】'))
     for (const data of ['MA1:ABCD2345', ...lobbyHeaders]) {
       assert.throws(()=>api.readSave(data), /公开分享卡|shared story/)
@@ -192,7 +205,7 @@ for (const lang of ['zh','en']) {
   const en = lang==='en'
   const letter = rules[lang]+(en?'\n【LETTER】\n':'\n【来信】\n')
   const anonymous = en?'Anonymous':'匿名'
-  for (const oldVersion of ['19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13']) test(lang+' '+oldVersion+' QR saves keep contacts, relays and redial results across languages', () => {
+  for (const oldVersion of ['19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13','19.14']) test(lang+' '+oldVersion+' QR saves keep contacts, relays and redial results across languages', async () => {
     const other = en?'zh':'en'
     const previous = save(oldVersion)
     previous.events[0].effect='挂上红绳，留下钥匙'
@@ -210,12 +223,13 @@ for (const lang of ['zh','en']) {
     assert.deepEqual(source,previous)
     const expected={...previous,game:current}
     assert.deepEqual(updated,expected)
-    const newCard=render(api.pack(rules[other],updated),{...opts,lang:other})
+    const {image:newCard}=await saveImage(rules[other],updated,other,render)
+    assert(newCard, 'the complete upgraded progress must fit in one verified PNG')
     assert(newCard.text.includes((en?'V':'v')+current))
     assert.deepEqual(world[lang].readSave(decodePacket(newCard.canvas)),expected)
   })
 
-  for (const oldVersion of ['19.7','19.8','19.9','19.10','19.11','19.12','19.13']) test(lang+' '+oldVersion+' single-code letter can reopen with current full rules without rewriting the old card', async () => {
+  for (const oldVersion of ['19.7','19.8','19.9','19.10','19.11','19.12','19.13','19.14']) test(lang+' '+oldVersion+' single-code letter can reopen with current full rules without rewriting the old card', async () => {
     const {readPublicMail}=await import('../update/mail.js')
     const {packMailCode,unpackMailCode}=await import('../update/codec.js')
     const {letter:reissue}=await import('../update/share.js')
@@ -252,7 +266,7 @@ for (const lang of ['zh','en']) {
     }
   })
 
-  test(lang+' public QR stories cannot restore a private game, even with a nested save marker', () => {
+  test(lang+' public QR stories cannot restore a private game, even with a nested save marker', async () => {
     const packet = letter+anonymous+'\n'+(en?'Question?':'问题？')
     const result = render(packet,{kind:'story',lang,alias:'/'+anonymous})
     assert.equal(decodePacket(result.canvas),packet)
@@ -261,8 +275,8 @@ for (const lang of ['zh','en']) {
       assert.throws(()=>api.readSave(sample),/公开分享卡|shared story/)
       assert.throws(()=>api.legacy(rules[locale],sample))
     }
-    const privatePacket = world[lang].pack(rules[lang],save(current))
-    const image = render(privatePacket,{kind:'save',lang,count:2,revision:7})
+    const {image}=await saveImage(rules[lang],save(current),lang,render)
+    assert(image)
     assert.deepEqual(world[lang].readSave(decodePacket(image.canvas)),save(current))
     assert(!image.text.includes('青岚 ✨'))
   })
@@ -315,7 +329,7 @@ for (const lang of ['zh','en']) {
   })
 
   test(lang+' a long game survives raw JSON export and can be loaded with a matching ticket', () => {
-    const data=save('19.13')
+    const data=save('19.14')
     data.lines[0].facts.push(Array.from({length:16000},(_,i)=>String.fromCodePoint(0x4e00+i)).join(''))
     const api=world[lang]
     const currentState=api.upgrade(api.readSave(JSON.stringify(data)))
@@ -325,6 +339,6 @@ for (const lang of ['zh','en']) {
     assert(!backup.includes(rules[lang]))
     assert.deepEqual(api.readSave(backup),currentState)
     assert.deepEqual(data.lines,currentState.lines)
-    assert.equal(data.game,'19.13')
+    assert.equal(data.game,'19.14')
   })
 }

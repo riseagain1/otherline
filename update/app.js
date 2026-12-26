@@ -1,14 +1,15 @@
-import {initMail,storyPNG,verifiedRules} from './mail.js?v=19.14'
-import {initShare} from './share.js?v=19.14'
-import {manager} from './manager.js?v=19.14'
-import {readSave,upgrade,pack,legacy,validRules,VERSION} from './world.js?v=19.14'
-import {encodePacket,decodePacket} from './codec.js?v=19.14'
-import {drawCard} from './art.js?v=19.14'
+import {initMail,storyPNG,verifiedRules} from './mail.js?v=19.15'
+import {initShare} from './share.js?v=19.15'
+import {manager} from './manager.js?v=19.15'
+import {readSave,upgrade,legacy,validRules,VERSION} from './world.js?v=19.15'
+import {encodePacket,decodePacket} from './codec.js?v=19.15'
+import {saveImage,ticketPath} from './saves.js?v=19.15'
+import {drawCard} from './art.js?v=19.15'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='45d9c17dbe4606288517dd592448ea3b111137d5e78665636254441ac7521797'
+const hash='e2ea1c40836a3d61b1f1b58909293a4726d2c44336c2824b1bbb2402deb4cac1'
 function show(id,text='',error=false){
  const node=$(id)
  node.textContent=text
@@ -149,19 +150,29 @@ $('build').onclick=async()=>{
    after.revision++
    after.savedAt=new Date().toISOString()
   }
-  const packet=pack(rules,after)
-  const name='Save-r'+after.revision
-  let image
-  try{image=await png(packet,{kind:'save',count:after.lines.length,revision:after.revision,version:VERSION})}
-  catch{ /* Preserve all timelines in the JSON backup below. */ }
+  const {mode,image}=await saveImage(rules,after,'zh',png)
   if(n!==serial)return
-  if(image)link('downloads',image,'保存新版存档图',name+'.png',true)
-  link('downloads',new Blob([JSON.stringify(after)],{type:'application/json'}),'备份 JSON',name+'.json',!image)
+  const name='Save-r'+after.revision
+  if(image)link('downloads',image,'保存存档原图',name+'.png',true)
+  link('downloads',new Blob([JSON.stringify(after)],{type:'application/json'}),image?'备份 JSON':'1. 保存完整 JSON',name+'.json',!image)
+  // Versioned and on the same origin. No part of the save enters this URL.
+  const ticket=document.createElement('a')
+  ticket.href='../'+ticketPath('zh')
+  ticket.download='OTHERLINE-'+VERSION+'-zh-Ticket.png'
+  ticket.textContent=image?'备用同版主票':'2. 保存同版主票'
+  if(!image)ticket.className='action'
+  $('downloads').append(ticket)
+  $('savePngHint').hidden=!image
   $('output').hidden=false
   const estimates=after.lines.filter(l=>l.clock.estimated===true).length
   show('repair',estimates?estimates+' 位联系人使用估算时间。下次与该联系人聊天时，以真实消息时间为准。':'')
   if(edited)$('actionNote').textContent='已生成新副本，记得保存到设备。'
-  show('progress',image?'已核对 '+after.lines.length+' 位联系人和全部事件。新版图片已通过回读。':'存档图超出容量或未能通过核验。请保存完整 JSON 备份，连同同版主票原图一起发到新对话。',!image)
+  const instructions={
+   full:'已回读核对。存档图内含进度和规则。新对话只发存档原图，无需开机。',
+   compact:'已回读核对，进度完整。新对话只发存档原图。若 AI 取不到同版公开规则，再补发备用主票。',
+   backup:'存档超出单图容量或图像未通过校验。请保存下方两个文件，在新对话里用同一条消息发送。'
+  }
+  show('progress',instructions[mode],!image)
  }catch(e){if(n===serial)show('progress',e.message,true)}
  finally{$('build').disabled=false}
 }

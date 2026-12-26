@@ -28,6 +28,13 @@ async function check(write=false){
     const copy=createCanvas(2000,2500)
     copy.getContext('2d').drawImage(image,0,0)
     assert.equal(decodePacket(copy),body)
+    // Long saves keep a permanent, same-version fallback, even after upgrades.
+    const fixed='tickets/'+info.version+'/'+lang+'.png'
+    if(write&&!fs.existsSync(fixed)){
+      fs.mkdirSync(path.dirname(fixed),{recursive:true})
+      fs.writeFileSync(fixed,png,{flag:'wx'})
+    }
+    assert.equal(digest(fs.readFileSync(fixed)),digest(png),'Mismatched archived ticket '+fixed)
     if(write)fs.writeFileSync(file,png)
     else assert.equal(digest(png),info.tickets[lang])
     console.log('Verified',file,info.version,png.length)

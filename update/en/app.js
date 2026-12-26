@@ -1,14 +1,15 @@
-import {initMail,storyPNG,verifiedRules} from '../mail.js?v=19.14'
-import {initShare} from '../share.js?v=19.14'
-import {manager} from './manager.js?v=19.14'
-import {readSave,upgrade,pack,legacy,validRules,VERSION} from '../world.js?v=19.14'
-import {encodePacket,decodePacket} from '../codec.js?v=19.14'
-import {drawCard} from '../art.js?v=19.14'
+import {initMail,storyPNG,verifiedRules} from '../mail.js?v=19.15'
+import {initShare} from '../share.js?v=19.15'
+import {manager} from './manager.js?v=19.15'
+import {readSave,upgrade,legacy,validRules,VERSION} from '../world.js?v=19.15'
+import {encodePacket,decodePacket} from '../codec.js?v=19.15'
+import {saveImage,ticketPath} from '../saves.js?v=19.15'
+import {drawCard} from '../art.js?v=19.15'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='1a5f73ffab8b8cfa5f10a6d19a29566f4dcf4f0dbdc07a9133ba5c3be1d0f80e'
+const hash='03cf0cb1747c44070af8228bcd3898ef6c1be3e4a1a8ab6124d90533a29b846e'
 const countLabel=(n,noun)=>n+' '+noun+(n===1?'':'s')
 function show(id,text='',error=false){
  const node=$(id)
@@ -157,19 +158,29 @@ $('build').onclick=async()=>{
    after.revision++
    after.savedAt=new Date().toISOString()
   }
-  const packet=pack(rules,after)
-  const name='Save-r'+after.revision
-  let image
-  try{image=await png(packet,{kind:'save',count:after.lines.length,revision:after.revision,version:VERSION})}
-  catch{ /* Preserve all timelines in the JSON backup below. */ }
+  const {mode,image}=await saveImage(rules,after,'en',png)
   if(n!==serial)return
-  if(image)link('downloads',image,'Download save image',name+'.png',true)
-  link('downloads',new Blob([JSON.stringify(after)],{type:'application/json'}),'JSON backup',name+'.json',!image)
+  const name='Save-r'+after.revision
+  if(image)link('downloads',image,'Download save PNG',name+'.png',true)
+  link('downloads',new Blob([JSON.stringify(after)],{type:'application/json'}),image?'JSON backup':'1. Save JSON',name+'.json',!image)
+  // Versioned and on the same origin. No part of the save enters this URL.
+  const ticket=document.createElement('a')
+  ticket.href='../../'+ticketPath('en')
+  ticket.download='OTHERLINE-'+VERSION+'-en-Ticket.png'
+  ticket.textContent=image?'Matching ticket PNG':'2. Save matching ticket'
+  if(!image)ticket.className='action'
+  $('downloads').append(ticket)
+  $('savePngHint').hidden=!image
   $('output').hidden=false
   const estimates=after.lines.filter(l=>l.clock.estimated===true).length
   show('repair',estimates?'Last chat time estimated for '+countLabel(estimates,'contact')+'. Each estimate will update when you next chat.':'')
   if(edited)$('actionNote').textContent='Your copy is ready. Download it to keep your changes.'
-  show('progress',image?'Save image verified. Checked '+countLabel(after.lines.length,'contact')+' and all events.':'The image is too large or could not be verified. Download the complete JSON and send it together with the matching ticket image in a new chat.',!image)
+  const instructions={
+   full:'Verified. Send only the save PNG in a new chat. It includes the rules.',
+   compact:'Verified. All progress is in this PNG. Send it alone in a new chat. Only add the matching ticket if your AI cannot fetch the public rules.',
+   backup:'The image did not fit or failed verification. Download both files and send them together in one message in a new chat.'
+  }
+  show('progress',instructions[mode],!image)
  }catch(e){if(n===serial)show('progress',e.message,true)}
  finally{$('build').disabled=false}
 }

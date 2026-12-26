@@ -20,7 +20,7 @@ const commands = [
  ['确认制作','confirm'], ['存档','save'], ['导出','export'], ['检查更新','check'],
  ['确认升级','upgrade'], ['帮助','help'], ['配置','models'], ['分享全部','shareall']
 ]
-const arcade='0.2.13'
+const arcade='0.2.14'
 const readers={}
 function check(lang, dir, title, end, index) {
  const get = name => read('update/' + dir + name)
@@ -34,6 +34,12 @@ function check(lang, dir, title, end, index) {
  assert(launcher?.includes(index?'/lobby':'/大厅')&&launcher.includes(index?'/return':'/继续游戏'),lang+' missing arcade route')
  assert(launcher.includes('/update/'+dir+snapshot)&&launcher.includes('/MUYAN-ARCADE/releases/'+arcade+'/'+lang.toLowerCase()+'.txt')&&launcher.includes('#receive'),lang+' incomplete launcher addresses')
  assert(launcher.includes('【Muyan Arcade '+arcade+' · '+lang.toLowerCase()+'】'),lang+' incorrect arcade header')
+ const load=rules.split('\n').filter(line=>line.startsWith(index?'PRIVATE SAVE.':'私人读档器。'))
+ assert.equal(load.length,1,lang+' unique private save loader')
+ assert.deepEqual(load[0].match(/https?:\/\/\S+/g),[
+   'https://riseagain1.github.io/otherline/update/'+dir+snapshot,
+   'https://riseagain1.github.io/otherline/tickets/'+version+'/'+lang.toLowerCase()+'.png'
+ ],lang+' save loader must only reference matching, immutable public files')
  readers[lang.toLowerCase()]=lobby+'\n'+launcher+'\n【/MA1】'
  const station=index?'Egret':'白鹭台'
  const id=index?'【READER ID】':'【来信台标】'

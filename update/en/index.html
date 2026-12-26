@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Tickets, saves and updates · OTHERLINE</title>
 <meta name="description" content="Send your ticket to an AI to chat with another version of yourself. Organize your contacts, explore your timelines or update your save on this device.">
-<link rel="stylesheet" href="../page.css?v=19.14">
-<link rel="stylesheet" href="en.css?v=19.14">
-<script type="module" src="app.js?v=19.14"></script>
+<link rel="stylesheet" href="../page.css?v=19.15">
+<link rel="stylesheet" href="en.css?v=19.15">
+<script type="module" src="app.js?v=19.15"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -43,7 +43,7 @@
  <section class="desk" aria-labelledby="returning">
   <div class="line"><strong id="returning">Your save</strong><div><span id="version" role="status">Checking…</span> <button id="check" class="link" type="button" disabled>Check for updates</button></div></div>
   <div class="body">
-   <p class="muted" id="guide">Send <code>/save</code> for a private image or <code>/export</code> for a JSON backup. You can also open an older save here.</p>
+   <p class="muted" id="guide">In the original chat, keep talking or send <code>/redial</code>. If paused in the lobby, send <code>/return</code> or <code>/001</code>.<br>Switching chats? Send <code>/save</code>, then send the private PNG alone in a new chat. Skip the lobby and ticket. Choose a TXT file below to check for a complete save on this device.</p>
    <div class="pick">
     <button id="pick" aria-describedby="guide formats" disabled>Choose a save</button>
     <input type="file" id="file" hidden accept=".png,.jpg,.jpeg,.txt,.json,image/png,image/jpeg,text/plain,application/json">
@@ -71,7 +71,7 @@
    </div>
    <div id="output" hidden>
     <div id="downloads" class="links"></div>
-    <p>Send the save PNG on its own to resume. If the game is too large, send the full JSON backup together with the ticket PNG for the same game version. Keep your original save until you have checked the new one.</p>
+    <p><span id="savePngHint"><strong>Save PNG</strong> — Send it alone in a new chat. If the AI can’t fetch the matching rules, follow up there with the matching game ticket PNG.<br></span><strong>JSON backup</strong> — Send the complete JSON and matching game ticket PNG in one message.<br>Keep the original until you’ve checked your contacts and last exchange.</p>
    </div>
    <small class="note"><svg viewBox="0 0 20 22" aria-hidden="true"><rect x="2" y="9" width="16" height="11" rx="2"/><path d="M5 9V6a5 5 0 0 1 10 0v3M10 13v3"/></svg><span>This page processes saves on your device without uploading them. Saves are unencrypted. Keep yours private.</span></small>
   </div>
@@ -79,7 +79,7 @@
  <details id="receive">
   <summary>Open a card from a friend</summary>
   <p>Send the original card to your AI. If needed, add “Open letter”. Muyan Arcade checks the full game first and uses Lite only if loading fails. Use <code>/5</code> to start your own story in the same mode.</p>
-  <p>Look for “Full v19.14 · Egret” in the menu. If the AI forgets a command, ask it to read the matching edition again and continue.</p>
+  <p>Look for “Full v19.15 · Egret” in the menu. If the AI forgets a command, ask it to read the matching edition again and continue.</p>
   <p>Having trouble with an older card? Read the story here or make a fresh PNG. The original stays unchanged. The new card tries to load the full game when you open it in chat.</p>
   <div class="openMail">
    <label for="mailFile">Choose a story card</label>
@@ -132,6 +132,11 @@
  </details>
  <section id="help">
   <h2>How to play</h2>
+  <details><summary>Do I need to start the game before loading a save?</summary>
+   <p>No. Send <code>/save</code> in your original chat. Send just the original private save PNG in a new chat that can read QR codes. Skip the arcade pass, game ticket and <code>/001</code>. The optional <code>/load</code> command explains these steps.</p>
+   <p>Long saves make more room for your progress. The AI fetches the public rules for the saved version from a fixed address that contains no player data. Only if that fails, send the matching OTHERLINE ticket PNG in the same chat.</p>
+   <p>If the save still won’t fit or the AI can’t make a PNG, <code>/save</code> falls back to JSON. You can also request it with <code>/export</code>. Send the complete JSON and matching game ticket PNG in one message in a new chat. Have a TXT file? Choose it above to check for a complete save. For an older summary, use the <a href="#old">old notes option</a>.</p>
+  </details>
   <details><summary>How do I switch chats or follow another path?</summary>
    <p>Type normally to talk to the current version of you. Send each command as a separate message. Try <code>/contacts</code> to see recent chats, <code>/switch 2</code> to open contact 2, or <code>/back</code> to return. Numbers stay the same even when the list moves.</p>
    <p>Send <code>/relay 2 Keep the key</code> to get a message to contact 2 without leaving the current chat. Only contact 2 receives it. Use <code>/switch 2</code> to read the result.</p>
@@ -149,10 +154,10 @@
    <p>Switch away from a chat before sending <code>/archive 2</code>. Archiving unpins a contact and keeps their story and unread messages. Use <code>/archived</code> to see the list, <code>/wake 2</code> to restore a contact, then <code>/switch 2</code> to read their messages.</p>
    <p>You can also open a save above and choose <b>Timelines and contacts</b>. Create and download a copy before leaving this page, or your edits will be lost.</p>
   </details>
-  <details><summary>How do I resume or upgrade a game?</summary>
-   <p>Send the original save PNG in a new chat. A private JSON backup needs the matching ticket image in the same message. The opening shows your version. Send <code>/check</code> to check for updates. Use <code>/upgrade</code> after a newer version appears or keep playing your current game.</p>
+  <details><summary>How do I upgrade a game?</summary>
+   <p>The first message shows your version. Send <code>/check</code> to check for updates. Use <code>/upgrade</code> after a newer version appears or keep playing your current game.</p>
    <p>To update a file here, choose your save and review the details. Confirm to generate a new copy. Your original stays untouched. If a contact’s last chat time is missing, the old save time may serve as an estimate until you chat again. Updating keeps unread messages and never fast-forwards the story.</p>
-   <p>You can upgrade saves from v19.0 through v19.13 in either edition. This page adds the English rules to your copy and keeps existing names and messages in their original language.</p>
+   <p>You can upgrade saves from v19.0 through v19.14 in either edition. The new copy uses the English edition and keeps existing names and messages in their original language.</p>
   </details>
   <details id="old"><summary>I have an older OL2 note or timeline summary</summary>
    <p>Paste your old note below. Send the new image to your AI and check what it recovered before sending <code>/save</code>. Only recorded details can be restored. Keep the original if the note is too long to fit.</p>
@@ -161,10 +166,10 @@
   </details>
   <details><summary>What if the AI can’t read my image?</summary>
    <p>Try the original, uncropped image. For help choosing a model, send <code>/models</code> in the game or <a href="models.html">open the setup guide</a>.</p>
-   <p>Start with the original ticket image in a chat that can read QR codes. For a large private save, choose it above and download the complete JSON backup. For a public story, <a href="#receive">open the card here</a> and make a fresh PNG.</p>
+   <p>For a private save, choose it above to create a new copy. If it still won’t fit, download the complete JSON and the matching game ticket PNG. Send both in one message in a new chat. For a public story, <a href="#receive">open the card here</a> and make a fresh PNG.</p>
   </details>
   <details><summary>What’s safe to share?</summary>
-   <p>Your <code>/save</code> image contains private story details and the game rules. Anyone who can read the codes can recover those details. When you send a file to an AI, its provider receives the file.</p>
+   <p>Your <code>/save</code> image contains private story details. Anyone who can read the codes can recover those details. When you send a file to an AI, its provider receives the file.</p>
    <p>Try <code>/shareall @June</code> or <code>/share full credit @June</code> to preview the whole journey with your dialogue, choices and handle intact. Use <code>/anonymous</code> to leave it unsigned. Adjust the preview with <code>/keep</code>, <code>/edit</code> or <code>/credit</code> and review it again.</p>
    <p>Send <code>/confirm</code> to create the card or <a href="#share">make the image on this device</a>. Your friend sends the PNG to their AI and can use <code>/1</code> to read or <code>/5</code> to start fresh. Your story and credit stay out of their game.</p>
    <p>The letter menu always lists <code>/4</code> Watch a short film. It shows as unavailable in Lite or when the AI can’t create, verify and deliver an MP4.</p>

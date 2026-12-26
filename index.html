@@ -15,7 +15,7 @@
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="otherline-hero.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="landing.css?v=3">
-<script type="module" src="landing.js?v=5"></script>
+<script type="module" src="landing.js?v=6"></script>
 </head>
 <body>
 <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -110,7 +110,7 @@
       </ol>
       <div class="return">
         <svg aria-hidden="true"><use href="#archive"/></svg>
-        <p><span class="zh"><strong>想接着聊？</strong> 在原对话发 <code>/重拨</code>。换对话时，发 <code>/存档</code> 得到的原图。用 <code>/导出</code> 备份的 JSON 要和同版主票一起发。私档未加密，请勿转发。</span><span class="en"><strong>Coming back?</strong> Send <code>/redial</code> in the same chat, or send your <code>/save</code> PNG to a new one. Pair a JSON backup from <code>/export</code> with its matching ticket. Private saves are unencrypted. Keep them to yourself.</span></p>
+        <p><span class="zh"><strong>想接着聊？</strong> 原对话发 <code>/重拨</code>，暂停在大厅就发 <code>/继续游戏</code>。<br>换对话时，单独发 <code>/存档</code> 得到的 PNG 原图，不用先开机或发主票。只有 JSON 备份时，把它和同版主票原图放在同一条消息里。私档未加密，请勿转发。</span><span class="en"><strong>Coming back?</strong> Send <code>/redial</code> in the original chat or <code>/return</code> if paused in the lobby.<br>In a new chat, send just your <code>/save</code> PNG. Skip the lobby and ticket. If you only have a JSON backup, send it and the matching ticket PNG in one message. Saves are unencrypted. Keep them private.</span></p>
         <a class="textlink" href="update/" data-en="update/en/"><span class="zh">管理存档</span><span class="en">Your saves</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
@@ -131,7 +131,7 @@
   <h2 id="modalTitle"><span class="zh">接通明年的我</span><span class="en">Reach next year</span></h2>
   <div class="ticketBody">
     <a id="preview" target="_blank" rel="noopener" aria-label="查看主票原图" data-label="View original ticket" hidden><img id="sample" width="2000" height="2500" alt=""></a>
-    <p id="instruction"><span class="zh">把主票原图发到新的 AI 对话。<br>看到「明年的我」，回一句「在」。</span><span class="en">Send the original PNG in a new AI chat. When “Me next year” texts you, say hello.</span></p>
+    <p id="instruction"><span class="zh">新局发主票原图，看到「明年的我」就回一句「在」。<br>已有存档图？只发存档原图即可续聊。</span><span class="en">Send this ticket PNG to start a new story. To resume, send your private save PNG by itself.</span></p>
   </div>
   <div class="feedback" id="feedback" role="status"></div>
   <a id="png" class="btn primary" download hidden><svg aria-hidden="true"><use href="#save"/></svg><span class="zh">保存主票原图</span><span class="en">Save ticket PNG</span></a>

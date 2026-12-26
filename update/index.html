@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>时间线与存档 · 异时来电 OTHERLINE</title>
-<link rel="stylesheet" href="page.css?v=19.14">
-<script type="module" src="app.js?v=19.14"></script>
+<link rel="stylesheet" href="page.css?v=19.15">
+<script type="module" src="app.js?v=19.15"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -19,7 +19,7 @@
   <div>
    <div class="label">异时通讯局　/　存档与更新</div>
    <h1>换个版本，<br>接着上次聊<span>。</span></h1>
-   <p>选一份存档，查看时间线，整理联系人。<br>只想续聊？把存档原图直接发给能读码的 AI。</p>
+   <p>想续聊？把私人存档 PNG 原图单独发到新对话。<br>不用先开机，也不用先发主票。</p>
    <a class="modelGuide" href="models.html">选哪个模型？怎么设置？<span aria-hidden="true">→</span></a>
   </div>
   <div class="stamp" aria-hidden="true"><svg viewBox="0 0 320 195"><g fill="none" stroke="currentColor"><g stroke-width="1.6">
@@ -36,7 +36,7 @@
  <div class="desk">
   <div class="line"><strong>个人通讯录</strong><div><span id="version" role="status">正在核对版本…</span> <button id="check" class="link" type="button" disabled>检查更新</button></div></div>
   <div class="body">
-   <p class="muted" id="guide">在原对话发「/存档」拿到私人存档图，或发「/导出」备份 JSON。<br>也支持导入旧版私档。</p>
+   <p class="muted" id="guide">原对话直接聊或发「/重拨」。暂停在大厅时，发「/继续游戏」或「/001」。<br>换对话前发「/存档」保存原图，或发「/导出」备份 JSON。已有 TXT？选取文件，在本机核验是否含有完整私档。</p>
    <div class="pick">
     <button id="pick" disabled>选择存档</button>
     <input type="file" id="file" hidden accept=".png,.jpg,.jpeg,.txt,.json,image/png,image/jpeg,text/plain,application/json">
@@ -64,7 +64,7 @@
    </div>
    <div id="output" hidden>
     <div id="downloads" class="links"></div>
-    <p>存档原图可单独发到新对话续聊。长局装不下一张图时，把完整 JSON 备份和同版主票原图一起发给 AI。确认进度无误前，请保留原件。</p>
+    <p><span id="savePngHint"><strong>存档 PNG</strong>　单独发到新对话。若 AI 无法读取同版公开规则，再在该对话补发备用同版主票。<br></span><strong>JSON 备份</strong>　把完整 JSON 和同版游戏主票原图放在同一条消息里发送。<br>核对联系人和进度前，请保留原件。</p>
    </div>
    <small class="note"><svg viewBox="0 0 20 22" aria-hidden="true"><rect x="2" y="9" width="16" height="11" rx="2"/><path d="M5 9V6a5 5 0 0 1 10 0v3M10 13v3"/></svg>本页在设备上处理存档，不上传。私档未加密，请勿转发。</small>
   </div>
@@ -77,7 +77,7 @@
  <details id="receive">
   <summary>收到分享卡？在这里拆信</summary>
   <p>把分享卡原图发给 AI。没自动打开就补发「拆信」。Muyan Arcade 会先尝试载入并核对《异时来电》完整版，失败才用轻量版。发「/5」沿用当前模式开启自己的故事。</p>
-  <p>在来信菜单里找「完整版 v19.14 · 白鹭台」。看到台名后，若 AI 忘了指令，请它回读同版规则再继续。</p>
+  <p>在来信菜单里找「完整版 v19.15 · 白鹭台」。看到台名后，若 AI 忘了指令，请它回读同版规则再继续。</p>
   <p>旧图读不出来？可在本机阅读或重新生成一张分享卡，原件保持不变。将新图发到对话时，启动器会尝试联网加载完整版。</p>
   <div class="openMail">
    <label for="mailFile">选择分享卡</label>
@@ -130,6 +130,11 @@
  </details>
  <section id="help">
   <h2>使用说明</h2>
+  <details><summary>换对话时，要先开游戏吗？</summary>
+   <p>不用。在原对话发「/存档」，把私人存档 PNG 原图单独发到能读码的新对话。无需先发卡带、主票或「/001」。「/读档」只用来查看说明。</p>
+   <p>长局存档把空间留给进度。AI 从固定网址读取存档对应版本的公开规则，网址不含你的进度。只有读取失败时，才在刚发存档图的新对话里补发同版《异时来电》主票原图。</p>
+   <p>若一张图仍装不下或无法制图，「/存档」会改给 JSON 备份。把完整 JSON 和同版游戏主票原图放在同一条消息里发到新对话。只有 TXT 时，先在上方点「选择存档」核验。旧摘要请用<a href="#old">旧版摘要入口</a>。</p>
+  </details>
   <details><summary>能用同一份存档换语言吗？</summary><p>可以。在 <a href="en/" lang="en">English</a> 页面选择中文存档，生成英文副本。也可以在本页选择英文存档生成中文副本。原有的备注、对话、未读和时间记录按原文保留，不自动翻译。</p></details>
   <details><summary>怎样看懂和整理时间线？</summary>
    <p>在游戏里发「/时间线」，可以看到每位联系人的来路。发「/回顾 2」，重温第二位和你经历过的事情。同一条人生可以有几个年份，作出不同选择才会分岔。旧档没有记下来源时会分开列出。</p>
@@ -148,9 +153,9 @@
    <label for="summary">旧分线摘要</label><textarea rows="5" maxlength="120000" id="summary" autocomplete="off" spellcheck="false"></textarea>
    <button id="convert" disabled>生成私人摘要图</button> <button class="link" id="wipe">清空</button><div id="legacy" aria-live="polite"></div>
   </details>
-  <details><summary>AI 读不出图，或长局装不下一张图</summary><p>先试未经裁剪的原图。需要换模型时，可在游戏里发「/配置」或<a href="models.html">查看设置指南</a>。</p><p>长局请在上方选择存档，生成副本后下载完整 JSON 备份，和同版主票原图一起发给 AI。收到朋友的分享卡，可以<a href="#receive">在这里拆信</a>并补印新图。</p></details>
-  <details><summary>怎样检查和确认升级？</summary><p>从 19.2 开始，开局和读档首轮显示版本，能联网时尝试检查更新。继续聊天保留旧版。</p><p>正在玩 19.2？先发「检查更新」，看到新版提示后再发「确认升级」。19.3 起请单独发「/检查更新」，看到提示再发「/确认升级」。</p><p>旧票内的规则不会自行改变。19.0 至 19.13 私档可在本页选择文件，核对版本后点击「确认升级并生成副本」。原件不变。旧档缺少某位联系人的上次聊天时间时，用原存档时间暂估，无记录则不猜。升级不快进，也不会清除未读。</p></details>
-  <details><summary>存档和分享卡有什么区别？</summary><p>「/存档」只给自己用。图片包含局内事实和完整规则，不含整段聊天。把它发给 AI 时，所用平台会收到图片。</p><p>发「/分享全部 @小满」或「/分享 全部 署名 @小满」直接预览整局。想隐藏署名就发「/匿名」。用「/保留」「/删改」「/改署名」调整后再看预览。</p><p>发「/确认制作」才会制卡。拿不到图片时，可以<a href="#share">在这里制卡</a>。朋友把原图发给 AI 后，发「/1」读故事，「/5」开始自己的故事，不会沿用你的经历或署名。</p><p>来信菜单保留「/4 看短片」。轻量版或当前 AI 无法生成、验播和交付 MP4 时，会标明暂不可用。</p></details>
+  <details><summary>AI 读不出图，或长局装不下一张图</summary><p>先试未经裁剪的原图。需要换模型时，可在游戏里发「/配置」或<a href="models.html">查看设置指南</a>。</p><p>也可在上方选择存档，生成副本。若仍无法制图，下载完整 JSON 和同版游戏主票原图，在新对话的同一条消息里发送这两个文件。收到朋友的分享卡，可以<a href="#receive">在这里拆信</a>并补印新图。</p></details>
+  <details><summary>怎样检查和确认升级？</summary><p>从 19.2 开始，开局和读档首轮显示版本，能联网时尝试检查更新。继续聊天保留旧版。</p><p>正在玩 19.2？先发「检查更新」，看到新版提示后再发「确认升级」。19.3 起请单独发「/检查更新」，看到提示再发「/确认升级」。</p><p>旧票内的规则不会自行改变。19.0 至 19.14 私档可在本页选择文件，核对版本后点击「确认升级并生成副本」。原件不变。旧档缺少某位联系人的上次聊天时间时，用原存档时间暂估，无记录则不猜。升级不快进，也不会清除未读。</p></details>
+  <details><summary>存档和分享卡有什么区别？</summary><p>「/存档」只给自己用。存档记录局内进度，不含整段聊天。把它发给 AI 时，所用平台会收到图片。</p><p>发「/分享全部 @小满」或「/分享 全部 署名 @小满」直接预览整局。想隐藏署名就发「/匿名」。用「/保留」「/删改」「/改署名」调整后再看预览。</p><p>发「/确认制作」才会制卡。拿不到图片时，可以<a href="#share">在这里制卡</a>。朋友把原图发给 AI 后，发「/1」读故事，「/5」开始自己的故事，不会沿用你的经历或署名。</p><p>来信菜单保留「/4 看短片」。轻量版或当前 AI 无法生成、验播和交付 MP4 时，会标明暂不可用。</p></details>
  </section>
  <noscript>请启用 JavaScript，以便在本机核对主票和处理存档。</noscript>
 </main>

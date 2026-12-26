@@ -1,5 +1,5 @@
 // An update never advances a character or reads messages.
-export const VERSION='19.14'
+export const VERSION='19.15'
 // Only these early schema-2 releases and 19.0 allowed an omitted lastAt.
 const earlySchema2=['19.1','19.2','19.3','19.4']
 // A shared state model. The selected page sets the outgoing wrapper and UI only.
@@ -78,7 +78,7 @@ function timeline(s){
 function inspect(s){
  safe(s)
  must(obj(s)&&s.format==='OTHERLINE',local('需要《异时来电》的私人存档。',"Select an OTHERLINE private save."))
- must((s.schema===1&&s.game==='19.0')||(s.schema===2&&[...earlySchema2,'19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13',VERSION].includes(s.game)),local('版本未知或与格式不符。请保留原件并检查更新。',"Unknown version or format. Keep the original and check for updates."))
+ must((s.schema===1&&s.game==='19.0')||(s.schema===2&&[...earlySchema2,'19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13','19.14',VERSION].includes(s.game)),local('版本未知或与格式不符。请保留原件并检查更新。',"Unknown version or format. Keep the original and check for updates."))
  const allowMissingTime=s.schema===1||earlySchema2.includes(s.game)
  must(str(s.id)&&integer(s.revision)&&s.revision>0&&timestamp(s.savedAt))
  must(obj(s.settings)&&['session','available'].includes(s.settings.memory)&&['story','free'].includes(s.settings.mode)&&typeof s.settings.hidden==='boolean')
@@ -214,8 +214,14 @@ export function manage(state,id,action){
  return validate(next)
 }
 export function readSave(raw){
- const t=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim()
+ let t=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim()
  must(t.length<=262144,local('文本过大，请保留原件。',"File too large. Keep the original file."))
+ // Chat exports may wrap a single private JSON object in Markdown. Never
+ // search for JSON inside a story, a broken packet or a mixed transcript.
+ const standalone=t.replace(/^【(?:私档|SAVE)】[ \t]*\n/,'').trim()
+ const fenced=/^```(?:json)?[ \t]*\n([\s\S]*)\n```$/i.exec(standalone)
+ const plain=(fenced?fenced[1]:standalone).trim()
+ if(plain.startsWith('{'))t=plain
  let data=t,version
  if(!t.startsWith('{')){
   if(/^(?:MA1:|【Muyan Arcade )/.test(t))throw Error(local('这是公开分享卡或大厅卡带。请到「拆信」打开故事，或选择私人存档续聊。',"This is a shared story or an arcade pass. Open a story under “Open a card” or choose a private save to resume."))
@@ -286,13 +292,19 @@ export function upgrade(input){
  must(stable(before)===stable(round),local('迁移前后记录不一致，请保留原件。',"Save verification failed. Keep your original."))
  return after
 }
-export function validRules(t){
- must(t.startsWith('【'+output.header+VERSION+'】\n')&&t.endsWith(output.end)&&t.indexOf(output.end)===t.length-output.end.length,local('规则尚未同步。请刷新后再试。',"The rules have not synced. Refresh and try again."))
+function language(lang) {
+ if(lang===undefined)return output
+ must(lang==='zh'||lang==='en')
+ return lang==='zh'?chinesePacket:englishPacket
+}
+export function validRules(t,lang){
+ const packet=language(lang)
+ must(t.startsWith('【'+packet.header+VERSION+'】\n')&&t.endsWith(packet.end)&&t.indexOf(packet.end)===t.length-packet.end.length,local('规则尚未同步。请刷新后再试。',"The rules have not synced. Refresh and try again."))
  return t
 }
-export function pack(rules,state){
+export function pack(rules,state,lang){
  must(validate(state).game===VERSION)
- return validRules(rules)+output.save+JSON.stringify(state)
+ return validRules(rules,lang)+language(lang).save+JSON.stringify(state)
 }
 export function legacy(rules,summary){
  const t=summary.trim()
