@@ -1,4 +1,4 @@
-# 异时来电 v24.0 · 另一条时间线
+# 异时来电 v25.0 · 另一条时间线
 
 **[获取中文启动卡 · Muyan Arcade](https://riseagain1.github.io/MUYAN-ARCADE/#pass)**　·　[English](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)
 

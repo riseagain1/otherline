@@ -1,6 +1,6 @@
 # OTHERLINE · A message from next year
 
-**[Get the English launcher · OTHERLINE v24.0](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [中文启动卡](https://riseagain1.github.io/MUYAN-ARCADE/#pass)
+**[Get the English launcher · OTHERLINE v25.0](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [中文启动卡](https://riseagain1.github.io/MUYAN-ARCADE/#pass)
 
 > **Me next year**  
 > Hey, you there?  
@@ -56,7 +56,7 @@ If only contact 2 hears you call the key “Plan B,” that joke stays between y
 ## Continue a game
 
 - **Same chat** — Keep talking or send `/redial`. If paused in the arcade, send `/return` or `/001`.
-- **New chat** — Send `/save` in the original chat. Upload the private save PNG alone in a new one. Skip the launcher and `/001`. The v24.0 PNG contains only progress and a reader. The AI fetches matching rules online. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
+- **New chat** — Send `/save` in the original chat. Upload the private save PNG alone in a new one. Skip the launcher and `/001`. The v25.0 PNG contains only progress and a reader. The AI fetches matching rules online. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
 - **JSON backup** — Send the complete JSON and the launcher PNG in one message in a new chat. If the AI can’t make a PNG or a save won’t fit, `/save` falls back to JSON without cutting progress. You can also request it with `/export`.
 - **Older save** — Send the original private PNG alone to resume. To upgrade, keep the original and use the [save tool](https://riseagain1.github.io/otherline/update/en/#pick) to upgrade a copy on your device. It can also check a TXT file for a complete save. For v18 or earlier, see [older summaries](https://riseagain1.github.io/otherline/update/en/#old).
 
@@ -66,4 +66,8 @@ Saves are unencrypted. Keep them private. Use `/share` to preview a public story
 
 [Model guide](https://riseagain1.github.io/otherline/update/en/models.html) · [Saves and updates](https://riseagain1.github.io/otherline/update/en/) · [Release notes](https://riseagain1.github.io/otherline/update/en/history.html)
 
-Try `/mark` to bookmark an exchange. Use `/highlights` to see the picks and `/film 1` to preview the first cut. You can also choose `/moment`, `/challenge` or `/shareletter` and preview the public text before sending `/confirm`. An embedded answer is readable. Use `/question` to leave it out. If the AI cannot deliver a verified film, paste only your approved public lines into the [local film maker](https://riseagain1.github.io/otherline/update/en/#film) to export a silent MP4 on a supported browser. [See examples](https://muyanlabs.com/en/products/arcade/#letters) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share)
+Try `/mark` to bookmark an exchange. Use `/highlights` to see the picks and `/film 1` to preview the first cut. You can also choose `/moment`, `/challenge` or `/shareletter` and preview the public text before sending `/confirm`. An embedded answer is readable. Use `/question` to leave it out.
+
+Paste only your approved public lines into the [local film maker](https://riseagain1.github.io/otherline/update/en/#film) and review the cut. Supported browsers default to a 1080p MP4 with original music and key taps. You can choose 720p or mute.
+
+Send a screenshot of the last four seconds to a QR-capable AI with web access. Type `/001` in the lobby for a new game. For a chat with a character, send the separate playable original. [Watch sample films](https://muyanlabs.com/en/products/arcade/#films) · [Make a card](https://riseagain1.github.io/otherline/update/en/#share)

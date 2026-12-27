@@ -22,7 +22,7 @@
 
 1. **[获取中文启动卡 · Muyan Arcade](https://riseagain1.github.io/MUYAN-ARCADE/#pass)**，保存 PNG 原图。请保留原文件，截图可能读不出来。
 2. 新开一个能识别二维码、能联网的 AI 对话，单独发这张图。没看到游戏大厅时，补一句「开机」。
-3. 在同一对话里单独发 **`/001`**，接通《异时来电》v24.0。看到「明年的我」就回一句「在」。想从虚构情境开始，发 `/虚构`。
+3. 在同一对话里单独发 **`/001`**，接通《异时来电》v25.0。看到「明年的我」就回一句「在」。想从虚构情境开始，发 `/虚构`。
 
 如果暂时连不上，请留在大厅，等 AI 能联网后再发 `/001`。
 
@@ -74,7 +74,7 @@
 
 ## 存档和分享
 
-**换个对话继续玩**　在原局发 `/存档`，把私人存档 PNG 原图单独发到新对话。v24.0 存档图只含进度和读档器，AI 需联网读取同版规则。如果读取失败，在刚发存档图的对话里补发[启动卡原图](https://riseagain1.github.io/MUYAN-ARCADE/#pass)重试，或到[存档页](https://riseagain1.github.io/otherline/update/#pick)检查。读档时无需发 `/001`。
+**换个对话继续玩**　在原局发 `/存档`，把私人存档 PNG 原图单独发到新对话。v25.0 存档图只含进度和读档器，AI 需联网读取同版规则。如果读取失败，在刚发存档图的对话里补发[启动卡原图](https://riseagain1.github.io/MUYAN-ARCADE/#pass)重试，或到[存档页](https://riseagain1.github.io/otherline/update/#pick)检查。读档时无需发 `/001`。
 
 **只有 JSON 备份**　把**完整 JSON 和启动卡原图放在同一条消息里**发到新对话。可用 `/导出` 获取备份。存档图装不下或 AI 无法制图时，`/存档` 会改用 JSON，保留进度。
 
@@ -88,7 +88,10 @@
 
 1. 发 `/拍短片 1` 预览第一段，或发 `/选镜` 加上起止原话。用 `/换剪法` 选择群聊喜剧、成长、分岔或重拨。谁说了什么、前后发生了什么，都以这局里你看过的内容为准。
 2. 核对字幕、封面、署名和互动卡中的文字，单独发 `/确认制作`。改过一个字，也要重新确认。
-3. 如果 AI 做不了 MP4，只粘贴核准过的公开稿到[本机短片页](https://riseagain1.github.io/otherline/update/#film)，一行一句。可以选海港电话亭、像素星河、家庭街机、雨夜站台。支持的浏览器可以导出无声 MP4。字幕和分镜也能单独保存。不要粘贴私人存档。
+3. 只粘贴核准过的公开稿到[本机短片页](https://riseagain1.github.io/otherline/update/#film)，一行一句，署名另填。可以选海港电话亭、像素星河、家庭街机、雨夜站台。别粘贴私人存档。
+4. 复核后在浏览器里导出。默认 1080p、每秒 24 帧，配原创音乐和按键音。可选 720p 或静音。设备不支持 MP4 时，仍可保存字幕、分镜和封面。
+
+**朋友看到最后四秒时**，把启动卡截清楚，单独发到能联网读码的新 AI 对话，进大厅后再发 `/001`。卡里只有启动地址。读不出时可改发启动卡原图。找片中人聊天需要配套互动原图。
 
 [看三段虚构样片](https://muyanlabs.com/products/arcade/#films) · [香港繁體剪片](https://riseagain1.github.io/otherline/update/hk/#film) · [香港繁體示範](https://muyanlabs.com/hk/products/arcade/#films)
 
@@ -107,7 +110,7 @@
 
 想玩同一道题？新局开场后自己输入 `/同题` 加上问题，例如 `/同题 赶上末班车，还是留在站台？`。只带入问题，不继承朋友的选择。香港繁體輸入 `/同題` 加問題即可。
 
-阅读图和视频可直接看。需要互动时请发送配套的 PNG 原图。码中的答案可以解读，真正想保密就用 `/只发问题` 自己揭晓。
+阅读图和视频可直接看。想让朋友拆信，请另发配套的 PNG 原图。码中的答案可以解读，真正想保密就用 `/只发问题` 自己揭晓。
 
 [简体制卡](https://riseagain1.github.io/otherline/update/#share) · [香港繁體製卡](https://riseagain1.github.io/otherline/update/hk/#share) · [香港繁體拆信](https://riseagain1.github.io/otherline/update/hk/#receive) · [香港繁體示範](https://muyanlabs.com/hk/products/arcade/#letters)
 
@@ -117,7 +120,7 @@
 
 ## English
 
-**[Play OTHERLINE in English · v24.0](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [Open a letter](https://riseagain1.github.io/otherline/update/en/#receive) · [Saves and updates](https://riseagain1.github.io/otherline/update/en/) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)
+**[Play OTHERLINE in English · v25.0](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [Open a letter](https://riseagain1.github.io/otherline/update/en/#receive) · [Saves and updates](https://riseagain1.github.io/otherline/update/en/) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)
 
 > **Me next year**  
 > Hey, you there?  
@@ -153,7 +156,7 @@ ChatGPT text chats with task support can schedule one notification at a time per
 
 **Returning to the same chat?** Keep talking or send `/redial`. If paused in the arcade, send `/return` or `/001`.
 
-**Switching chats?** Send `/save`, then upload the private save PNG alone in a new chat. A v24.0 save PNG contains only your progress and a reader. The AI needs web access to fetch rules for that edition. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
+**Switching chats?** Send `/save`, then upload the private save PNG alone in a new chat. A v25.0 save PNG contains only your progress and a reader. The AI needs web access to fetch rules for that edition. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
 
 **Only have a JSON backup?** Send the **complete JSON and launcher PNG in one message** in a new chat. Use `/export` to request a backup. If the save won’t fit or the AI can’t make a PNG, `/save` falls back to JSON without cutting progress.
 
@@ -169,7 +172,10 @@ Try `/share` for a film suggestion. A question you asked might have changed the 
 
 1. Preview the first cut with `/film 1` or use `/shots` with the first and last lines. Try `/cut` to match a group joke, a small triumph, a fork or a call back to the conversation.
 2. Check the subtitles, cover, credit and any playable card. Send `/confirm` on its own. Each change needs your approval again.
-3. If the AI can’t deliver a verified MP4, paste only the approved public excerpt into the [local film maker](https://riseagain1.github.io/otherline/update/en/#film), one message per line. Choose Harbour phone box, Pixel galaxy, Family arcade or Rainy platform. Export the silent MP4 on a supported browser or save the subtitles and storyboard. Keep private saves out of the maker.
+3. Paste only the approved public excerpt into the [local film maker](https://riseagain1.github.io/otherline/update/en/#film), one message per line. Choose Harbour phone box, Pixel galaxy, Family arcade or Rainy platform. Enter the credit separately. Keep private saves out of the maker.
+4. Review and export in your browser. The default is a 1080p portrait MP4 at 24 fps with original music and key taps. You can choose 720p or mute. If MP4 encoding is unavailable, save the subtitles, storyboard and cover.
+
+**In the last four seconds**, take a clear screenshot of the Launcher and send it alone to a QR-capable AI with web access. Type `/001` once the lobby appears. The code carries only the start address. If it is unreadable, use the original launcher PNG. Talking to a character requires the separate playable card.
 
 [Watch three fictional examples](https://muyanlabs.com/en/products/arcade/#films)
 
@@ -190,7 +196,7 @@ Use `/share` for all four formats or `/shareall @June` to preview the full lette
 
 To try the same dilemma in a fresh game, enter `/theme Catch the last train or stay on the platform?` after the opening. You bring just the question. You make your own choices.
 
-Images and videos can stand alone. Send the separate playable PNG for interaction. An embedded answer can be decoded. Use `/question` to leave it out and reveal it yourself.
+Images and videos can stand alone. Send the separate playable PNG to open the letter. An embedded answer can be decoded. Use `/question` to leave it out and reveal it yourself.
 
 [Make a card](https://riseagain1.github.io/otherline/update/en/#share) · [Open or reprint a card](https://riseagain1.github.io/otherline/update/en/#receive)
 
