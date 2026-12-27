@@ -78,3 +78,8 @@
 #filmStages [data-mode=rail] span{background:repeating-linear-gradient(110deg,#85e8f316 1px,transparent 2px 13px),linear-gradient(145deg,#07172c,#2b6170)}
 #filmStages [data-mode=rail] span::before{left:7%;top:29px;height:22px;width:89%;transform:skewY(-5deg);border-radius:6px 11px 0 0;background:repeating-linear-gradient(90deg,#ffcb8c 0 14px,#08314f 14px 18px) center top 5px/88% 8px no-repeat,linear-gradient(#76b0bf,#21597d 74%,#ea8b48 75%,#ec7746 87%,#122345 88%)}
 @media(max-width:640px){#filmStages>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#filmStages label{display:block;font-weight:650;margin:18px 0 6px}
+#filmStages input,#filmStages select{display:block;width:100%;min-width:0;box-sizing:border-box;background:#fff9eb;color:var(--ink);font:inherit;border:1px solid #827b70;border-radius:7px;padding:12px}
+#filmStages p,#filmReview .passDownload{display:block;margin:14px 0;line-height:1.5;font-size:14px}
+#filmReview .passDownload{color:inherit;text-decoration:underline}

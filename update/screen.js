@@ -1,9 +1,11 @@
 // The film and the editor share one renderer. Paint a harbour in depth, then
 // travel through it with separate camera moves for the two ends of the call.
-import {W,H,FPS} from './movie.js?v=24.0'
-import {words} from './formats.js?v=24.0'
-import {backdrop} from './backdrops.js?v=24.0'
-import {wrap} from './keepsake.js?v=24.0'
+import {director} from './director.js?v=25.0'
+import {endFrame} from './launcher.js?v=25.0'
+const W=720,H=1280
+import {FPS} from './movie.js?v=25.0'
+import {words} from './formats.js?v=25.0'
+import {wrap} from './keepsake.js?v=25.0'
 
 const cream='#ffefd3',coral='#ff9160',ice='#93e4d7'
 const mono='Menlo,Consolas,"Liberation Mono",monospace'
@@ -219,12 +221,13 @@ function paintText(c,shot,i,plan,fonts,rows,size,phase){
   const t=words(plan.lang)
   print('O T H E R L I N E',95,101,font(mono,19,700),cream,358)
   rect(63,89,4,23,coral);rect(71,94,4,13,coral);rect(55,94,4,13,coral)
-  print(String(i+1).padStart(2,'0')+' / '+String(plan.shots.length).padStart(2,'0'),654,101,font(mono,21),cream,150,'right')
+  if(plan.title)print(plan.title,654,101,font(sans,22,700),cream,297,'right')
+  else print(String(i+1).padStart(2,'0')+' / '+String(plan.shots.length).padStart(2,'0'),654,101,font(mono,21),cream,150,'right')
   line('#83bfc743',1,66,1101,654,1101)
   if(plan.credit)print(plan.credit,66,1143,font(sans,23,600),cream,300)
   print(t('虚构故事节选','虛構故事節錄','Fictional excerpt'),654,1143,font(sans,21),'#9dbabd',268,'right')
 }
-export function makeScene(plan,mode='harbour'){
+function harbourScene(plan){
   const t=words(plan.lang)
   const fonts={
     sans:t('"PingFang SC","Noto Sans CJK SC"','"PingFang HK","Noto Sans CJK HK"','"Helvetica Neue",Arial')+',sans-serif',
@@ -250,10 +253,9 @@ export function makeScene(plan,mode='harbour'){
     if(!previous||s.cut||s.mine!==previous.mine||s.coda!==previous.coda)start=s.first
     return {...s,rows,size,start}
   })
-  const alternate=mode==='harbour'?null:backdrop(mode)
-  const blue=alternate?null:harbour(false)
-  const sunset=!alternate&&shots.some(s=>s.part>0||s.coda)?harbour(true):blue
-  const phone=alternate?null:booth()
+  const blue=harbour(false)
+  const sunset=shots.some(s=>s.part>0||s.coda)?harbour(true):blue
+  const phone=booth()
   const total=plan.frames
   const matte=layer(W,H,(c,{wash})=>{
     wash(0,212,'#0211269c','#071b3300')
@@ -266,10 +268,7 @@ export function makeScene(plan,mode='harbour'){
     const c=canvas.getContext('2d',{alpha:false})
     const {rect,glow,line}=pencil(c)
     const age=f-s.first
-    if(alternate){
-      c.save()
-      try{alternate.paint(c,time,s,i,shots)}finally{c.restore()}
-    }else{
+    {
       const wide=s.mine||s.coda,back=(s.part%2||s.coda)?sunset:blue
       const push=(wide ? .035 : .078)*Math.min(1,(f-s.start)/(FPS*6))
       const drift=Math.sin(time*.52)*7
@@ -302,7 +301,27 @@ export function makeScene(plan,mode='harbour'){
     return i
   }
   return {draw,frames:total,dispose(){
-    alternate?.dispose()
     for(const c of new Set([blue,sunset,phone,matte]))if(c)c.width=c.height=0
   }}
+}
+
+export function makeScene(plan,mode='harbour'){
+  const classic=mode==='harbour'?harbourScene({...plan,shots:plan.shots.filter(s=>!s.launcher),frames:plan.storyFrames}):null
+  const unit=classic?null:director(plan,mode)
+  const pass=endFrame(plan.lang)
+  return {
+    frames:plan.frames,
+    draw(canvas,frame){
+      const f=Math.max(0,Math.min(plan.frames-1,Math.floor(frame)))
+      const i=plan.shots.findIndex(s=>s.end>f)
+      const c=canvas.getContext('2d',{alpha:false})
+      if(plan.shots[i].launcher)pass.draw(c)
+      else if(classic){
+        c.save()
+        try{c.scale(1.5,1.5);classic.draw(canvas,f)}finally{c.restore()}
+      }else unit.draw(c,f,i)
+      return i
+    },
+    dispose(){pass.dispose();unit?.dispose();classic?.dispose()}
+  }
 }

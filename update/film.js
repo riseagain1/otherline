@@ -1,7 +1,9 @@
-import {words} from './formats.js?v=24.0'
-import {storyboard,suggestions,acrossTimelines,subtitles,shotList,smaller} from './reel.js?v=24.0'
-import {makeScene} from './screen.js?v=24.0'
-import {exportMovie,W,H,FPS} from './movie.js?v=24.0'
+import {words} from './formats.js?v=25.0'
+import {filmPlan,storyboard,suggestions,acrossTimelines,subtitles,shotList,smaller} from './reel.js?v=25.0'
+import {makeScene} from './screen.js?v=25.0'
+import {publicDraft} from './share.js?v=25.0'
+import {passURL} from './launcher.js?v=25.0'
+import {prepareScore,exportMovie,W,H,FPS} from './movie.js?v=25.0'
 
 const $=id=>document.getElementById(id)
 function node(type,parent,text,props={}){
@@ -57,7 +59,7 @@ export function cutter(lang,validate){
       for(const cut of cuts){
         const button=node('button',items,'',{className:'cutChoice'})
         const duration=smaller(storyboard({lang,body:cut.body}).frames)
-        node('b',button,cut.label+'   /   '+(cut.start+1)+' – '+(cut.end+1)+'   /   '+duration)
+        node('b',button,cut.label+'   /   '+(cut.start+1)+' – '+(cut.end+1)+'   /   '+t('原话约 ','原話約 ','Dialogue ≈ ')+duration)
         node('span',button,cut.body)
         button.onclick=()=>{if(live===text.value)replace(cut.body);else clear()}
         const pair=acrossTimelines(body,cut,lang)
@@ -118,13 +120,26 @@ export function stagePicker(lang,reset){
       reset();choose(mode)
     }
   }
+  node('label',tray,t('片名 · 可留空','片名 · 可留空','Title · optional'),{htmlFor:'filmTitle'})
+  const title=node('input',tray,'',{id:'filmTitle',type:'text',maxLength:lang==='en'?42:18,autocomplete:'off'})
+  node('label',tray,t('画质与声音','畫質與聲音','Picture and sound'),{htmlFor:'filmQuality'})
+  const quality=node('select',tray,'',{id:'filmQuality'})
+  node('option',quality,t('1080p · 电影配乐与音效','1080p · 電影配樂及音效','1080p · Score and effects'),{value:'cinema'})
+  node('option',quality,t('1080p · 静音','1080p · 靜音','1080p · Silent'),{value:'silent'})
+  node('option',quality,t('720p · 静音兼容版','720p · 靜音兼容版','720p · Silent compatibility mode'),{value:'compact'})
+  node('p',tray,t('片尾 4 秒附公共启动卡，观众截图发给 AI 就能进入大厅。不会附带你的存档。','片尾 4 秒附公開啟動卡，觀眾可以截圖傳給 AI 進入大廳。不會附上你的存檔。','The last 4 seconds show a public Arcade pass. Viewers can send a screenshot to their AI to open the lobby. Your save stays private.'))
+  quality.onchange=title.oninput=()=>reset()
   $('cutDesk').after(tray)
   choose(selected)
   return {
     mode:()=>selected,
     label:()=>themes.find(([key])=>key===selected)[1],
     show:kind=>{tray.hidden=kind!=='film'},
-    reset:()=>choose('harbour')
+    options:()=>({
+      title:title.value.trim()?publicDraft('',title.value,lang).body:'',
+      sound:quality.value==='cinema',compact:quality.value==='compact'
+    }),
+    reset:()=>{choose('harbour');title.value='';quality.value='cinema'}
   }
 }
 export function projector(lang,approved,{link,release}){
@@ -144,13 +159,13 @@ export function projector(lang,approved,{link,release}){
     const heading=node('h3',panel,t('短片预览','短片預覽','Film preview'),{tabIndex:-1})
     let plan,scene
     try{
-      plan=storyboard(draft)
+      plan=filmPlan(draft)
       scene=makeScene(plan,draft.mode)
     }catch(e){
       node('p',panel,e.message+' '+t('仍可单独制作互动卡。','仍可單獨製作互動卡。','You can still make the companion card.'),{className:'error'})
       return
     }
-    node('p',panel,draft.setting+'    /    9∶16    /    '+smaller(plan.frames)+'    /    '+t('静音 · 原话字幕 · 第一镜作封面','無聲 · 原話字幕 · 首個鏡頭作封面','Silent · original dialogue · first frame cover'))
+    node('p',panel,draft.setting+'    /    9∶16    /    '+smaller(plan.frames)+'    /    '+(plan.compact?'720p':'1080p')+' · '+(plan.sound?t('配乐与音效','配樂及音效','Score and effects'):t('静音','靜音','Silent')))
     const grid=node('div',panel,'',{className:'filmGrid'})
     const player=node('div',grid,'',{className:'filmPlayer'})
     const canvas=node('canvas',player,'',{id:'filmCanvas',width:W,height:H})
@@ -170,6 +185,23 @@ export function projector(lang,approved,{link,release}){
       return button
     })
     let frame=0,active=-1,request=0,job=null,valid=true
+    const options={plan,mode:draft.mode,sound:plan.sound,compact:plan.compact}
+    const playerLoad=new AbortController()
+    const track=new Audio()
+    let trackURL=''
+    const notice=node('p',player,'',{hidden:true})
+    const muted=()=>{if(valid){
+      notice.textContent=t('暂时无法试听，请检查连接或选择静音版。','暫時無法試聽，請檢查連線或改選靜音版。','Audio preview unavailable. Check your connection or choose a silent cut.')
+      notice.hidden=false
+    }}
+    if(plan.sound){
+      play.disabled=true
+      prepareScore(options,playerLoad.signal).then(file=>{
+        if(!valid)return
+        track.src=trackURL=URL.createObjectURL(file)
+        track.preload='auto'
+      }).catch(muted).finally(()=>{if(valid)play.disabled=false})
+    }
     function seek(f){
       frame=Math.min(f,plan.frames-1)
       const i=scene.draw(canvas,frame)
@@ -185,18 +217,23 @@ export function projector(lang,approved,{link,release}){
     }
     function stop(){
       if(request)cancelAnimationFrame(request)
-      request=0
+      request=0;track.pause()
       play.textContent=ready
     }
     next.oninput=()=>{stop();seek(+next.value)}
     play.onclick=()=>{
       if(request){stop();return}
+      video.pause()
       if(frame===plan.frames-1)seek(0)
+      if(trackURL){
+        track.currentTime=frame/FPS
+        track.play().then(()=>notice.hidden=true).catch(e=>{if(e.name!=='AbortError')muted()})
+      }
       const start=performance.now()-frame*1000/FPS
       play.textContent=playing
       function tick(now){
         if(!valid)return
-        const f=Math.max(0,Math.floor((now-start)*FPS/1000))
+        const f=Math.max(0,Math.floor((trackURL&&!track.paused&&!track.ended?track.currentTime:(now-start)/1000)*FPS))
         if(f!==frame)seek(f)
         if(f>=plan.frames-1||document.hidden){stop();return}
         request=requestAnimationFrame(tick)
@@ -210,9 +247,13 @@ export function projector(lang,approved,{link,release}){
     const cancel=node('button',actions,t('停止制作','停止製作','Cancel render'),{id:'cancelFilm',className:'link',hidden:true})
     const status=node('div',panel,'',{id:'filmStatus'})
     status.setAttribute('role','status')
-    const video=node('video',panel,'',{hidden:true,controls:false,playsInline:true,muted:true,id:'filmResult'})
+    const video=node('video',panel,'',{hidden:true,controls:false,playsInline:true,muted:false,id:'filmResult'})
     const links=node('div',panel,'',{className:'links',id:'filmLinks'})
+    video.onplay=stop
+    const forward=node('button',panel,t('分享视频','分享影片','Share video'),{hidden:true,id:'shareMovie'})
+    node('a',panel,t('单独保存 Arcade 启动卡','另存 Arcade 啟動卡','Save the Arcade pass separately'),{className:'passDownload',href:passURL(lang),download:'MUYAN-Arcade-08-'+lang+'.png'})
     function scrap(){
+      forward.onclick=null;forward.hidden=true
       if(video.hasAttribute('src')){video.pause();video.removeAttribute('src');video.load()}
       video.hidden=true
       release('filmLinks')
@@ -221,6 +262,8 @@ export function projector(lang,approved,{link,release}){
     dispose=()=>{
       valid=false
       stop();job?.abort();scrap();scene.dispose()
+      playerLoad.abort()
+      if(trackURL){track.removeAttribute('src');track.load();URL.revokeObjectURL(trackURL)}
       canvas.width=canvas.height=0
     }
     start.onclick=async()=>{
@@ -252,15 +295,28 @@ export function projector(lang,approved,{link,release}){
           status.textContent=n===100?t('正在核对影片…','正在核對影片…','Checking playback…'):
             (live?t('正在实时录制，请勿离开页面','正在即時錄製，請勿離開頁面','Recording in real time. Stay on this page'):
               t('正在本机制作','正在本機製作','Rendering locally'))+'  '+n+'%'
-        })
+        },options)
         if(!still())return
         link(links.id,movie,t('保存短片 MP4','儲存短片 MP4','Save film MP4'),'Film.mp4',true)
         const file=links.lastElementChild
         links.prepend(file)
         video.src=file.href;video.controls=true;video.hidden=false
-        status.textContent=t('已核对时长和画面。播放后保存。互动请另发下方 PNG 原图。','已核對片長和畫面。播放後儲存。互動請另傳下方 PNG 原圖。','Duration and frames checked. Play and save your film. Send the playable PNG separately for interaction.')
+        status.textContent=movie.frameWidth+' × '+movie.frameHeight+'   /   '+(movie.hasAudio?t('有声','有聲','Sound'):t('静音','靜音','Silent'))+'  ·  '+t('已验播。片尾可开新游戏，想让朋友接着聊，请另发互动卡。','已試播。片尾可以開新遊戲，想朋友接住傾，請另傳互動卡。','Playback checked. The last frame starts a new game. Send the companion PNG to continue this exchange.')
+        if(navigator.canShare&&navigator.share){
+          const data={files:[new File([movie],file.download,{type:'video/mp4'})]}
+          let supported=false
+          try{supported=navigator.canShare(data)}catch{}
+          if(supported){
+            forward.hidden=false
+            forward.onclick=async()=>{
+              try{await navigator.share(data)}catch(e){
+                if(e.name!=='AbortError'&&valid)status.textContent=t('请先保存 MP4 再分享。','請先儲存 MP4 再分享。','Save the MP4 before sharing.')
+              }
+            }
+          }
+        }
       }catch{
-        if(still())status.textContent=t('本浏览器未能制作或验播 MP4，尚未出片。可先保存分镜和字幕，或换浏览器重试。','這個瀏覽器未能製作或試播 MP4，尚未出片。可先儲存分鏡及字幕，或換個瀏覽器再試。','No MP4 was produced. This browser could not encode or verify it. Save the shot list and captions, or try another browser.')
+        if(still())status.textContent=t('未能制作或验播 MP4，尚未出片。可保存字幕和分镜，或选择 720p 静音兼容版再试。','未能製作或試播 MP4，尚未出片。可儲存字幕及分鏡，或選 720p 靜音兼容版再試。','No MP4 was produced. Save the captions and shot list, or try 720p silent compatibility mode.')
       }finally{
         if(valid&&task.signal.aborted){scrap();status.textContent=t('已停止制作。','已停止製作。','Render cancelled.')}
         start.disabled=false;cancel.hidden=true;job=null

@@ -1,15 +1,15 @@
-import {initMail,storyPNG,verifiedRules} from '../mail.js?v=24.0'
-import {initShare} from '../share.js?v=24.0'
-import {manager} from './manager.js?v=24.0'
-import {readSave,upgrade,legacy,validRules,VERSION} from '../world.js?v=24.0'
-import {encodePacket,decodePacket} from '../codec.js?v=24.0'
-import {saveImage} from '../saves.js?v=24.0'
-import {drawCard} from '../art.js?v=24.0'
+import {initMail,storyPNG,verifiedRules} from '../mail.js?v=25.0'
+import {initShare} from '../share.js?v=25.0'
+import {manager} from './manager.js?v=25.0'
+import {readSave,upgrade,legacy,validRules,VERSION} from '../world.js?v=25.0'
+import {encodePacket,decodePacket} from '../codec.js?v=25.0'
+import {saveImage} from '../saves.js?v=25.0'
+import {drawCard} from '../art.js?v=25.0'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='7dab40b5ee7bb30aab252523c09cdc1978dbb40d20df4c0c0c70fb47cb42f83f'
+const hash='c62528d3e4f63401208980eb5b530563f1a5fc88128d2adf803cb7f5db1bd4a8'
 const countLabel=(n,noun)=>n+' '+noun+(n===1?'':'s')
 function show(id,text='',error=false){
  const node=$(id)

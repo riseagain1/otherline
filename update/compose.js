@@ -1,6 +1,6 @@
-import {cutter,projector,stagePicker} from './film.js?v=24.0'
-import {types,words} from './formats.js?v=24.0'
-import {edition,readingPreview} from './editions.js?v=24.0'
+import {cutter,projector,stagePicker} from './film.js?v=25.0'
+import {types,words} from './formats.js?v=25.0'
+import {edition,readingPreview} from './editions.js?v=25.0'
 const $=id=>document.getElementById(id)
 function node(tag,parent,text,attrs={}){
   const el=document.createElement(tag)
@@ -14,7 +14,7 @@ export function mountComposer(lang,reset,approved,files){
   const root=$('share')
   if(!root?.ownerDocument)return null // Plain form consumers keep the classic single-card path.
   const t=words(lang),en=lang==='en'
-  node('link',document.head,'',{rel:'stylesheet',href:new URL('cards.css?v=24.0',import.meta.url).href})
+  node('link',document.head,'',{rel:'stylesheet',href:new URL('cards.css?v=25.0',import.meta.url).href})
   const choices=types(lang), handle=$('handle'), story=$('story'),cover=$('coverQuote')
   const languageLinks=(id)=>{
     const nav=node('nav',null,'',{class:'mailLanguages','aria-label':t('制卡与拆信语言','製卡及拆信語言','Card language')})
@@ -37,7 +37,7 @@ export function mountComposer(lang,reset,approved,files){
     moment:t('把对话按原顺序逐行贴上，保留说话者和原有时间。默认只做阅读图。','請按原來次序逐行貼上對話，保留說話者及原有時間。預設只製作閱讀圖。','Paste the actual messages in order, one per line, keeping the speakers and any timestamps. The default image has no code.'),
     challenge:t('选两条真的见过的路。只有自己亲自选过，才设答案。只想口头揭晓就选「只发问题」。','挑兩個見過的選項。只有自己選過，才設定答案。如想親自揭曉，請選「只發問題」。','Use two real alternatives. Only set an answer if you actually chose one. Pick “Question only” to reveal the answer yourself.'),
     letter:t('像给一位朋友写信那样，留下你想问他的一句话。可以把正文和互动码分开发，也可以只发信封。','像給朋友寫信那樣，留下一個想問對方的問題。可以分開傳送正文和互動碼，也可以只寄信封。','Write to one friend. End on a question they can answer. Share the letter and the playable card separately, or keep the cover sealed.'),
-    film:t('在游戏里发「/拍短片」获取公开稿。每行「角色名：原话」，换线空一行。可在最后单独写一句问题。先预览，再在本机导出静音 MP4。','在遊戲裏輸入「/拍短片」取得公開稿。每行「角色名：原話」，轉線留一空行。可在最後單獨寫一句問題。先預覽，再在本機匯出無聲 MP4。','Use /film in the game for a public excerpt. Paste one “Name: message” per line, leaving a blank line between timelines. You can finish with a separate question. Preview, then export a silent MP4 on this device.')
+    film:t('在游戏里发「/拍短片」获取公开稿。每行「角色名：原话」，换线空一行。可在最后单独写一句问题。可试听配乐，在本机导出 MP4。','在遊戲裏輸入「/拍短片」取得公開稿。每行「角色名：原話」，轉線留一空行。可在最後單獨寫一句問題。可試聽配樂，在本機匯出 MP4。','Use /film in the game for a public excerpt. Paste one “Name: message” per line, leaving a blank line between timelines. You can finish with a separate question. Preview the score and export an MP4 on this device.')
   }
   const placeholder=t('我：钥匙还了吗？\n明年的我 · 23:17：还了。','我：鎖匙還了嗎？\n明年的我 · 23:17：還了。','Me: Did you give the key back?\nMe next year · 23:17: I did.')
   for(const [key,title] of Object.entries(choices)){
@@ -111,7 +111,7 @@ export function mountComposer(lang,reset,approved,files){
     const only=challenge&&answer.value==='only'
     const d=edition({kind,lang,alias:handle.value,body:only?'':story.value,quote:cover.hidden?'':cover.value,
       question:challenge?q.value:'',a:challenge?a.value:'',b:challenge?b.value:'',answer:only?'?':answer.value})
-    const scene=kind==='film'?{mode:stages.mode(),setting:stages.label()}:{}
+    const scene=kind==='film'?{mode:stages.mode(),setting:stages.label(),...stages.options()}:{}
     return Object.freeze({...d,...scene,only,attach:kind==='moment'&&attach.checked,hidden:kind==='letter'&&hidden.checked})
   }
   function review(d){

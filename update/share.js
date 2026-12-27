@@ -1,6 +1,6 @@
-import {mountComposer} from './compose.js?v=24.0'
-import {makeEdition} from './editions.js?v=24.0'
-import {words} from './formats.js?v=24.0'
+import {mountComposer} from './compose.js?v=25.0'
+import {makeEdition} from './editions.js?v=25.0'
+import {words} from './formats.js?v=25.0'
 // This path takes only the visible public draft. It has no access to the save editor.
 const reserved = /【(?:Muyan Arcade[^】]*|\/MA1|厅规完|LOBBY END)】|MA1:|【(?:异时来电[\d.]+|OTHERLINE [\d.]+|私档|旧摘要|正文完|来信|SAVE|LEGACY|END|LETTER)】|(?:OL[12]\s*[|｜]|OL19[A-D]:)|["'](?:format|reel|marks|shareHint|legacyReel_*|savedAt|branchId|lastAt|unread|origin|evo|legacyOrigin_*|legacyEvo_*|calls|blocked|queue|self|goal|limit|bond|reason|why|task_id|automation_id)["']\s*:|["'][bpxfvmc]["']\s*:\s*\[/i
 const controls = /[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/

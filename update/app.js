@@ -1,15 +1,15 @@
-import {initMail,storyPNG,verifiedRules} from './mail.js?v=24.0'
-import {initShare} from './share.js?v=24.0'
-import {manager} from './manager.js?v=24.0'
-import {readSave,upgrade,legacy,validRules,VERSION} from './world.js?v=24.0'
-import {encodePacket,decodePacket} from './codec.js?v=24.0'
-import {saveImage} from './saves.js?v=24.0'
-import {drawCard} from './art.js?v=24.0'
+import {initMail,storyPNG,verifiedRules} from './mail.js?v=25.0'
+import {initShare} from './share.js?v=25.0'
+import {manager} from './manager.js?v=25.0'
+import {readSave,upgrade,legacy,validRules,VERSION} from './world.js?v=25.0'
+import {encodePacket,decodePacket} from './codec.js?v=25.0'
+import {saveImage} from './saves.js?v=25.0'
+import {drawCard} from './art.js?v=25.0'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='4a06c38e8a34bcf8aa561bce480d7058e72b67fa70869ae1088eb18f0dd26ac7'
+const hash='f14f70a575f4fe404f47e5f87c9dba09a5f712cbbdd012890efaa3c18b66c18b'
 function show(id,text='',error=false){
  const node=$(id)
  node.textContent=text

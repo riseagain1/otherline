@@ -4,6 +4,16 @@
 
 旧版说明仅记录当时的玩法。旧存档和分享卡保留原来的内容。Older notes describe the releases as they were published.
 
+## v25.0 · 最后四秒，轮到你接了 / Four seconds to pick up · 2026-12-27
+
+- 在[本机短片页](https://riseagain1.github.io/otherline/update/#film)贴上核准的公开稿，选好画面、声音与画质后复核。支持的浏览器可导出 1080p 24 帧竖屏 MP4，包含原创配乐和按键音。也可选 720p 或静音。浏览器不支持时仍可保存字幕、分镜与封面。
+- 四秒片尾只带对应语言的启动入口。朋友把清晰截图单独发给能读码并联网的 AI，看到大厅后再发 `/001` 开新局。片中人物用另外的互动原图找，发 `/3` 聊天或 `/5` 开新局。
+- v24.0 标记可随存档副本升级，保留旧版单码、四码来信和历史入口。配套 Muyan Arcade v0.3.6。
+
+Paste approved lines into the [local film maker](https://riseagain1.github.io/otherline/update/en/#film). Choose one of four scenes and review your cut. Supported browsers can export a 1080p portrait MP4 at 24 fps with original music and key taps. You can also choose 720p or mute. Keep the subtitles, storyboard and cover if encoding is unavailable.
+
+Send a screenshot of the final four seconds to a QR-capable AI with web access. Type `/001` in the lobby for a new story. The Launcher carries only the localized start address. Use the separate playable original for `/3` to chat with a character or `/5` for a new game. Earlier cards still open. Upgrading a v24.0 save keeps bookmarks.
+
 ## v24.0 · 这一句，留着 / Keep that line · 2026-12-27
 
 - 发 `/分享` 先看短片建议，`/精彩瞬间` 最多列出三段。只用你参与、看过且能核对的原话。发 `/标记` 留个位置，局内不会后台录像。

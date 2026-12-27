@@ -1,5 +1,6 @@
-import {FPS} from './movie.js?v=24.0'
-import {words} from './formats.js?v=24.0'
+import {invitation,holdSeconds} from './launcher.js?v=25.0'
+import {FPS} from './movie.js?v=25.0'
+import {words} from './formats.js?v=25.0'
 
 // Only the submitted excerpt is examined. Source offsets let a person inspect
 // or undo a choice without transmitting the unselected lines.
@@ -181,6 +182,40 @@ export function storyboard(draft){
   if(frames>FPS*45)throw Error(t('片段超过 45 秒，请选一段，或只留下想说的几句。','片段超過 45 秒，請選一段，或只保留想說的幾句。','This cut is over 45 seconds. Pick a shorter exchange or trim the lines.'))
   return {shots,frames,lang:draft.lang,credit:draft.alias||''}
 }
+// The transcript stays separate from the public launch card. Timing relies
+// on reading effort and speaker changes, never on matching a sample script.
+export function filmPlan(draft){
+  const base=storyboard(draft)
+  let frames=0
+  const shots=base.shots.map((s,i,rows)=>{
+    const last=i===rows.length-1,first=frames,partEnd=rows[i+1]?.cut
+    const reading=(s.end-s.first)/FPS
+    const rhythms={
+      comic:(last?4.25:2.82)+(!last && rows[i+1]?.name!==s.name && i>0 ? .28 : 0),
+      rail:last?3.85:partEnd?3.34:2.05,
+      pixel:last?6.7:i===rows.length-2?4.8:3.2,
+      harbour:last?4:2.46
+    }
+    const pace=Math.max(reading,rhythms[draft.mode]||0)
+    frames+=Math.ceil(pace*FPS)
+    return {...s,first,end:frames}
+  })
+  if(frames>45*FPS){
+    // Compress only the extra dramatic pauses. Never cut the original text
+    // or its minimum reading time to fit.
+    const share=(45*FPS-base.frames)/(frames-base.frames)
+    frames=0
+    shots.forEach((s,i)=>{
+      const floor=base.shots[i].end-base.shots[i].first
+      const duration=floor+Math.floor((s.end-s.first-floor)*share)
+      s.first=frames;frames+=duration;s.end=frames
+    })
+  }
+  const storyFrames=frames
+  frames+=FPS*holdSeconds
+  shots.push({first:storyFrames,end:frames,cut:true,launcher:true,speaker:'MUYAN Arcade',text:invitation(draft.lang)})
+  return {...base,shots,storyFrames,frames,compact:!!draft.compact,sound:!!draft.sound,title:draft.title||'',mode:draft.mode}
+}
 const pad=n=>String(n).padStart(2,'0')
 export function clock(frame){
   const ms=Math.round(frame*1000/FPS)
@@ -193,8 +228,9 @@ export function subtitles(plan){
 }
 export function shotList(plan){
   const t=words(plan.lang)
-  return 'OTHERLINE'+(plan.credit?'   /   '+plan.credit:'')+'\n'+t('虚构故事节选 · 竖屏静音短片','虛構故事節錄 · 直度無聲短片','Fictional excerpt · silent portrait film')+
-    '   /   720 × 1280\n\n'+plan.shots.map((s,i)=>(s.cut?'\n':'')+pad(i+1)+'   '+smaller(s.first)+' – '+smaller(s.end)+'   /   '+
-      (s.coda?t('片尾','片尾','End card'):s.mine?t('右侧对白','右側對白','Right-aligned reply'):t('左侧对白','左側對白','Left-aligned reply'))+'\n'+
+  const sound=plan.sound?t('原创配乐与音效','原創配樂及音效','Original score and effects'):t('静音','無聲','Silent')
+  return 'OTHERLINE'+(plan.title?' · '+plan.title:'')+(plan.credit?'   /   '+plan.credit:'')+'\n'+t('虚构故事节选','虛構故事節錄','Fictional excerpt')+' · '+sound+
+    '   /   '+(plan.compact?'720 × 1280':'1080 × 1920')+'\n\n'+plan.shots.map((s,i)=>(s.cut?'\n':'')+pad(i+1)+'   '+smaller(s.first)+' – '+smaller(s.end)+'   /   '+
+      (s.launcher?'MUYAN Arcade':s.coda?t('片尾','片尾','End card'):s.mine?t('右侧对白','右側對白','Right-aligned reply'):t('左侧对白','左側對白','Left-aligned reply'))+'\n'+
       (s.speaker?s.speaker+'\n':'')+s.text).join('\n\n')
 }
