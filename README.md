@@ -22,7 +22,7 @@
 
 1. **[获取中文启动卡 · Muyan Arcade](https://riseagain1.github.io/MUYAN-ARCADE/#pass)**，保存 PNG 原图。请保留原文件，截图可能读不出来。
 2. 新开一个能识别二维码、能联网的 AI 对话，单独发这张图。没看到游戏大厅时，补一句「开机」。
-3. 在同一对话里单独发 **`/001`**，接通《异时来电》v22.1。看到「明年的我」就回一句「在」。想从虚构情境开始，发 `/虚构`。
+3. 在同一对话里单独发 **`/001`**，接通《异时来电》v23.0。看到「明年的我」就回一句「在」。想从虚构情境开始，发 `/虚构`。
 
 如果暂时连不上，请留在大厅，等 AI 能联网后再发 `/001`。
 
@@ -74,13 +74,28 @@
 
 ## 存档和分享
 
-**换个对话继续玩**　在原局发 `/存档`，把私人存档 PNG 原图单独发到新对话。v22.1 存档图只含进度和读档器，AI 需联网读取同版规则。如果读取失败，在刚发存档图的对话里补发[启动卡原图](https://riseagain1.github.io/MUYAN-ARCADE/#pass)重试，或到[存档页](https://riseagain1.github.io/otherline/update/#pick)检查。读档时无需发 `/001`。
+**换个对话继续玩**　在原局发 `/存档`，把私人存档 PNG 原图单独发到新对话。v23.0 存档图只含进度和读档器，AI 需联网读取同版规则。如果读取失败，在刚发存档图的对话里补发[启动卡原图](https://riseagain1.github.io/MUYAN-ARCADE/#pass)重试，或到[存档页](https://riseagain1.github.io/otherline/update/#pick)检查。读档时无需发 `/001`。
 
 **只有 JSON 备份**　把**完整 JSON 和启动卡原图放在同一条消息里**发到新对话。可用 `/导出` 获取备份。存档图装不下或 AI 无法制图时，`/存档` 会改用 JSON，保留进度。
 
 **手里有旧存档**　原图仍可单独发到新对话。想升级时，先保留原件，再到[存档页](https://riseagain1.github.io/otherline/update/#pick)在本机升级一份副本。也可以在这里检查 TXT 文件是否含有完整私档。旧票和旧分享卡仍按原版方式使用。
 
-**想把故事寄给朋友？** 发 `/分享全部 @小满`，把小满换成你的网名，也可以选 `/匿名`。预览后发 `/确认制作`。朋友把分享卡原图发给 AI，来信会自动打开。若没打开就补一句「拆信」。用 `/1` 读原文，`/4` 看短片。想开始自己的故事就发 `/5`，联网成功后启动器会自动选 `/001`，不用再传图。短片需要当前 AI 能制作并验播 MP4。
+**你猜我选了哪条路？** 小满要还一把钥匙。他可以亲自走到她家门口，也可以寄快递。朋友猜完，还能问问那个选择寄快递的小满，后来收到了什么。试试这段[虚构样局《钥匙》](https://muyanlabs.com/products/arcade/#letters)。
+
+| 想留下什么 | 在游戏里发送 | 朋友收到什么 |
+| --- | --- | --- |
+| 异时瞬间 | `/留念` | 两到六条原话，一张可以直接看的图 |
+| 人生分岔 | `/出题` | 两个选项。你选过就能猜，没选过就问对方怎么选 |
+| 异时来信 | `/寄信` | 一段写给朋友的故事，读完能问其中的角色 |
+| 人生短片 | `/拍短片` | 按消息顺序展开的竖屏短片，需要 AI 能制作、验播并交付 MP4 |
+
+发 `/分享` 看四种方式，或发 `/分享全部 @小满` 预览整局来信。默认匿名，可用 `/改署名`、`/删改`、`/藏封面`、`/匿名`。改后重新预览，确认封面、署名、正文、码内答案后单发 `/确认制作`。只生成文件，你决定发给谁。`/取消` 回到原对话。
+
+**收到互动原图？** 单独发到能读码的 AI，没打开就说「拆信」。遇到题先回 A 或 B。发 `/1` 读原文，`/2` 换你来选，`/3` 找某条线的人聊天，`/回信` 拟一段回复。只有 AI 能制片和验播时才可用 `/4`。发 `/5` 由 Muyan Arcade 联网加载 `/001`，成功后才开始你的故事，无需再传图。旧卡可按原来的方式读，也可在本机补印。
+
+阅读图和视频可直接看。需要互动时请发送配套的 PNG 原图。码中的答案可以解读，真正想保密就用 `/只发问题` 自己揭晓。
+
+[简体制卡](https://riseagain1.github.io/otherline/update/#share) · [香港繁體製卡](https://riseagain1.github.io/otherline/update/hk/#share) · [香港繁體拆信](https://riseagain1.github.io/otherline/update/hk/#receive) · [香港繁體示範](https://muyanlabs.com/hk/products/arcade/#letters)
 
 **私人存档未加密，别当作分享卡转发。** 游戏中的未来是虚构的。想只用本次对话，发 `/只用本局`。语音接线限 ChatGPT 实时语音，进入语音后说「帮我接通」。
 
@@ -88,7 +103,7 @@
 
 ## English
 
-**[Play OTHERLINE in English · v22.1](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [Open a letter](https://riseagain1.github.io/otherline/update/en/#receive) · [Saves and updates](https://riseagain1.github.io/otherline/update/en/) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)
+**[Play OTHERLINE in English · v23.0](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [Open a letter](https://riseagain1.github.io/otherline/update/en/#receive) · [Saves and updates](https://riseagain1.github.io/otherline/update/en/) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)
 
 > **Me next year**  
 > Hey, you there?  
@@ -124,13 +139,32 @@ ChatGPT text chats with task support can schedule one notification at a time per
 
 **Returning to the same chat?** Keep talking or send `/redial`. If paused in the arcade, send `/return` or `/001`.
 
-**Switching chats?** Send `/save`, then upload the private save PNG alone in a new chat. A v22.1 save PNG contains only your progress and a reader. The AI needs web access to fetch rules for that edition. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
+**Switching chats?** Send `/save`, then upload the private save PNG alone in a new chat. A v23.0 save PNG contains only your progress and a reader. The AI needs web access to fetch rules for that edition. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
 
 **Only have a JSON backup?** Send the **complete JSON and launcher PNG in one message** in a new chat. Use `/export` to request a backup. If the save won’t fit or the AI can’t make a PNG, `/save` falls back to JSON without cutting progress.
 
 **Have an older save?** Send the original PNG alone to resume. To move to a newer version, keep the original and [upgrade a copy on your device](https://riseagain1.github.io/otherline/update/en/#pick). Older tickets and story cards still follow their original instructions.
 
-**Saves are unencrypted. Keep them private.** To share with a friend, preview the story with `/shareall @June`, then use `/confirm` and send the public card. The letter opens automatically when your friend uploads the card to their AI. Use `/1` to read or `/5` to start a new story. With web access, the launcher runs `/001` without another upload. The future in the story is fictional.
+**Saves are unencrypted. Keep them private.** The future in the story is fictional.
+
+### What did I do with her key?
+
+I could take it back in person or put it in the mail. Guess what I chose, then ask the other me what happened. [Try the fictional story “The Key”.](https://muyanlabs.com/en/products/arcade/#letters)
+
+| Share | In the game | What your friend receives |
+| --- | --- | --- |
+| Moment | `/moment` | A readable image of two to six original messages |
+| Crossroads | `/challenge` | Two options. They can guess your choice or tell you what they would do |
+| Letter | `/shareletter` | A story for a friend, with characters they can talk to |
+| Short film | `/film` | A portrait film paced like the messages, if the AI can render, play and deliver an MP4 |
+
+Use `/share` for all four formats or `/shareall @June` to preview the full letter. Drafts start anonymous unless signed. Try `/credit`, `/edit`, `/hidecover` or `/anonymous`. After changes, review the cover, credit, text, and any answer in the code. Send `/confirm` on its own to make the files. You choose whether to send them. Use `/cancel` to return to the chat.
+
+**Got a playable card?** Upload the original PNG alone to a QR-capable AI. If needed, say “Open letter”. For a challenge, pick A or B first. Use `/1` to read, `/2` to choose, `/3` to talk to a character, or `/reply` to draft a reply. A capable AI can make and verify a film with `/4`. To start your own story, `/5` runs `/001` through Muyan Arcade online. The letter stays open until loading succeeds. No other upload is needed. Older cards keep their original instructions and can be reprinted locally.
+
+Images and videos can stand alone. Send the separate playable PNG for interaction. An embedded answer can be decoded. Use `/question` to leave it out and reveal it yourself.
+
+[Make a card](https://riseagain1.github.io/otherline/update/en/#share) · [Open or reprint a card](https://riseagain1.github.io/otherline/update/en/#receive)
 
 ---
 
