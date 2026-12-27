@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Timelines, saves and updates · OTHERLINE</title>
 <meta name="description" content="Start OTHERLINE with Muyan Arcade. Organize your contacts, explore your timelines or update a private save on this device.">
-<link rel="stylesheet" href="../page.css?v=22.1">
-<link rel="stylesheet" href="en.css?v=22.1">
-<script type="module" src="app.js?v=22.1"></script>
+<link rel="stylesheet" href="../page.css?v=23.0">
+<link rel="stylesheet" href="en.css?v=23.0">
+<script type="module" src="app.js?v=23.0"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -85,7 +85,7 @@
  </section>
  <details id="receive">
   <summary>Open a card from a friend</summary>
-  <p>Send the original card by itself to your AI. If needed, follow up with “Open letter”. Use <code>/1</code> to read the whole story. Opening a card won’t start a game.</p>
+  <p>Send the original playable PNG alone to your AI. If needed, say “Open letter”. For a challenge, choose A or B first. Use <code>/1</code> to read, <code>/2</code> to choose again, <code>/3</code> to talk to a character or <code>/reply</code> to draft a reply. Opening a card won’t start a game.</p>
   <p>Want to start your own story? On new cards, <code>/5</code> calls <code>/001</code> in Muyan Arcade online. No extra upload is needed. If it can’t connect, you can still read the letter. Try <code>/5</code> again when you’re back online.</p>
   <p>Having trouble with an older card? Read the story here or make a fresh PNG. The original stays unchanged.</p>
   <div class="openMail">
@@ -111,7 +111,7 @@
  </details>
  <details id="share">
   <summary>Make a story card</summary>
-  <p>Send <code>/shareall @June</code> in the game. Replace @June with your handle or <code>/anonymous</code>. Paste only the public story below and enter the credit separately.</p>
+  <p>Try <code>/moment</code>, <code>/challenge</code>, <code>/shareletter</code> or <code>/film</code> in the game. For the full story use <code>/shareall @June</code>. Paste only the approved text below. A playable card can contain a readable answer. Use <code>/question</code> for a question alone.</p>
   <p>The image carries the reading instructions, credit and public story. Long stories can use four codes on one card. If it still won’t fit, the draft stays here for you to edit. No part will be cut automatically.</p>
   <label for="handle">Credit · leave blank for anonymous</label>
   <input type="text" id="handle" autocomplete="off" spellcheck="false" dir="auto" placeholder="e.g. @June">
@@ -171,12 +171,12 @@
   </details>
   <details id="privacy" open><summary>What does the counter receive?</summary>
    <p>When starting, loading, opening a letter or checking manually for updates, the AI may fetch public rules or a version number from a fixed URL. Anonymous counts measure requests. They don’t identify players or include chat, saves, credits or stories.</p>
-   <p>This page processes files on your device and sends no requests to the counter. Automatic version checks also skip it. If the service is unavailable or returns invalid content, the AI tries GitHub Pages. Older images still work. You can also upgrade a copy of a v22.0 save.</p>
+   <p>This page processes files on your device and sends no requests to the counter. Automatic version checks also skip it. If the service is unavailable or returns invalid content, the AI tries GitHub Pages. Older images still work. You can also upgrade a copy of a v22.0 or v22.1 save.</p>
   </details>
   <details><summary>How do I upgrade a game?</summary>
    <p>The first message shows your version. Send <code>/check</code> to check for updates. Use <code>/upgrade</code> after a newer version appears or keep playing your current game.</p>
    <p>To update a file here, choose your save and review the details. Confirm to generate a new copy. Your original stays untouched. If a contact’s last chat time is missing, the old save time may serve as an estimate until you chat again. Updating keeps unread messages and never fast-forwards the story.</p>
-   <p>You can <a href="#pick">upgrade a copy</a> of a save from v19.0 through v19.15, v20.0, v21.0 or v22.0 in either language. The new copy uses the English edition and keeps existing names and messages in their original language. For v18 or earlier, use the <a href="#old">old notes option</a>.</p>
+   <p>You can <a href="#pick">upgrade a copy</a> of a save from v19.0 through v19.15, v20.0, v21.0, v22.0 or v22.1 in either language. The new copy uses the English edition and keeps existing names and messages in their original language. For v18 or earlier, use the <a href="#old">old notes option</a>.</p>
    <p>Upgrading preserves identity notes from v21.0 onward and the goals, boundaries, relationships and reasons to call recorded since v20.0. Your calls, pauses, disconnections and unread messages carry over. The game won’t invent traits or past events, and upgrading won’t schedule a notification.</p>
   </details>
   <details id="old"><summary>I have an OL2 note or a timeline summary from v18 or earlier</summary>
@@ -187,6 +187,10 @@
   <details><summary>What if the AI can’t read my image?</summary>
    <p>Try the original, uncropped image. For help choosing a model, send <code>/models</code> in the game or <a href="models.html">open the setup guide</a>.</p>
    <p>For a private save, <a href="#pick">choose it above</a> to create a new copy. If it still won’t fit, download the complete JSON and the Muyan Arcade launcher PNG. Send both in one message in a new chat. For a public story, <a href="#receive">open the card here</a> and make a fresh PNG.</p>
+  </details>
+  <details><summary>How can I share a moment or a choice?</summary>
+   <p>Send <code>/share</code> for all four formats. Drafts are anonymous unless signed. Use <code>/cancel</code> to return to your chat. On a challenge, friends can guess a choice you made or say what they would do. They can give you their answer in your usual chat.</p>
+   <p>Send a separate playable original for interaction. Keep the readable image or MP4 for viewing. Your AI needs to create and verify the video. <a href="https://muyanlabs.com/en/products/arcade/#letters">Explore The Key</a> · <a href="../hk/#share" lang="zh-Hant-HK">香港繁體製卡</a></p>
   </details>
   <details><summary>What’s safe to share?</summary>
    <p>Your <code>/save</code> image contains private story details. Anyone who can read the codes can recover those details. When you send a file to an AI, its provider receives the file.</p>

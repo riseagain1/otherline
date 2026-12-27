@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>製作分享卡及拆信 · 異時來電 OTHERLINE</title>
+<link rel="stylesheet" href="../page.css?v=23.0">
+<script type="module" src="app.js?v=23.0"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="brand" href="https://muyanlabs.com/hk/products/arcade/">異時來電 <span>OTHERLINE</span></a>
+ <nav><a href="../#share" lang="zh-Hans">简体</a><a href="../en/#share" lang="en">English</a></nav>
+</div></header>
+<main class="wrap">
+ <section class="intro">
+  <div><div class="label">異時通訊局　/　收寄處</div>
+  <h1>留幾句話，<br>給另一個人<span>。</span></h1>
+  <p>只會在你的裝置處理公開稿及來信。<br>私人存檔沒有加密，請勿轉發。</p></div>
+ </section>
+ <nav class="mailNav" aria-label="分享卡">
+  <a href="#receive">收到分享卡？拆信</a><a href="#share">製作分享卡</a>
+ </nav>
+ <noscript>請啟用 JavaScript 以在本機處理分享卡。</noscript>
+ <details id="receive">
+  <summary>收到分享卡？在這裏拆信</summary>
+  <p>把互動卡原圖單獨傳給 AI。如未能自動開啟，再傳送「拆信」。用「/1」讀信、「/2」換我來選、「/3」找角色聊天。閱讀圖及影片沒有互動碼。</p>
+  <p>想開始自己的故事？「/5」會透過 MUYAN Arcade 在網上開啟「/001」，無須再傳啟動卡。未能連線時會保留原信。</p>
+  <div class="openMail">
+   <label for="mailFile">選擇互動卡</label>
+   <input type="file" id="mailFile" accept=".png,.jpg,.jpeg,.txt,image/png,image/jpeg,text/plain" aria-describedby="mailHelp">
+   <button type="button" id="clearMail" class="link">清除</button>
+  </div>
+  <small id="mailHelp">支援單碼、四碼原圖及舊版來信 TXT。只在本機讀取。私人存檔請到<a href="../#pick">通訊錄（簡體中文）</a>開啟。</small>
+  <div id="mailStatus" role="status"></div>
+  <section id="mailReview" hidden aria-labelledby="mailName">
+   <div class="letter">
+    <small>異時來電　/　來信署名</small>
+    <h3 id="mailName" tabindex="-1" dir="auto"></h3>
+    <div id="mailStory" dir="auto"></div>
+   </div>
+   <p>補印不會改動原件。請把互動卡原圖傳到新的 AI 對話。用「/2」換我來選、「/3」與角色聊天，或「/5」開始自己的故事。</p>
+   <div class="links">
+    <button type="button" id="reissueMail">補印互動卡 PNG</button>
+    <div class="links" id="mailLinks"></div>
+   </div>
+   <div id="mailImageStatus" role="status"></div>
+  </section>
+ </details>
+ <details id="share">
+  <summary>製作分享卡</summary>
+  <p>在遊戲內輸入「/留念」「/出題」「/寄信」或「/拍短片」。整局來信可用「/分享全部 @小滿」。只貼上已核准的公開稿，署名另填。</p>
+  <p>互動碼會包含公開稿和讀信說明。長信會改用四個碼。圖片未能容納全文時，原稿仍會完整保留。</p>
+  <label for="handle">署名 · 留空即匿名</label>
+  <input type="text" id="handle" autocomplete="off" spellcheck="false" dir="auto" placeholder="例如 @小滿">
+  <label for="story">公開正文</label>
+  <textarea id="story" rows="8" spellcheck="false" autocomplete="off" dir="auto"></textarea>
+  <label for="coverQuote">封面摘句 · 可從正文選取最多 22 字，留空則不顯示摘句。</label>
+  <input type="text" id="coverQuote" autocomplete="off" spellcheck="false" dir="auto">
+  <button id="previewStory" class="outline">預覽公開稿</button>
+  <button class="link" id="clearStory">清除</button>
+  <div id="shareReview" hidden>
+   <div class="letter">
+    <small>異時來電　/　署名</small>
+    <h3 id="publicName" tabindex="-1" dir="auto"></h3>
+    <div id="publicQuote" dir="auto"></div>
+    <div id="publicText" dir="auto"></div>
+   </div>
+   <p>所有工序只在本機進行，不會讀取私人存檔、上載或代發。匿名只會隱藏署名。請檢查正文及題目裏的姓名和私人資料。摘句只印在圖片上。</p>
+   <div class="links"><button type="button" id="makeCard">製作分享卡 PNG</button></div>
+  </div>
+  <div id="shareStatus" role="status"></div>
+  <div id="shareLinks" class="links"></div>
+ </details>
+ <section class="entry"><h2>第一次玩？</h2><p>把啟動卡傳給 AI，看到遊戲大廳後，單獨傳送「/001」。</p>
+ <div class="links"><a class="action" href="https://muyanlabs.com/hk/products/arcade/">取得 MUYAN Arcade 啟動卡</a></div></section>
+</main>
+</body>
+</html>

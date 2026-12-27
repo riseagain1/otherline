@@ -32,8 +32,9 @@ function cleanAlias(value, en=false) {
   return name;
 }
 export function drawCard(canvas, grids, options={}) {
-  const {kind='save',version='22.1',alias='',quote='',count,revision}=options;
-  const en=options.lang==='en';
+  const {kind='save',version='23.0',alias='',quote='',count,revision}=options;
+  const en=options.lang==='en',hk=options.lang==='hk';
+  const localized=(zh,trad)=>hk?trad:zh;
   if (!Object.hasOwn(PALETTES,kind) || grids?.length!==4) throw new Error(en?'Four QR codes are required.':'需要四个完整的二维码');
   const [paper,ink,accent,sub,line,trim]=PALETTES[kind];
   const save=kind==='save', story=kind==='story', legacy=save&&options.legacy;
@@ -59,6 +60,11 @@ export function drawCard(canvas, grids, options={}) {
     c.beginPath(); c.arc(113,83,r,a-.90,a+.90); c.stroke();
   }
   dot(113,83,8,accent);
+  const quiz=story&&options.edition?.kind==='challenge'?options.edition:null;
+  function question(){
+    text(cleanAlias(alias,en),74,193,65,accent,420,'left',en?EN_DISPLAY:SERIF);
+    text(quiz.question,1925,193,79,ink,1380,'right',en?EN_DISPLAY:SERIF);
+  }
   if(en){
     text('OTHERLINE',178,83,69,ink,490,'left',EN_DISPLAY);
     const stat=n=>Number.isSafeInteger(n)&&n>=0?String(n):'—';
@@ -71,7 +77,7 @@ export function drawCard(canvas, grids, options={}) {
       text(legacy?'Private notes':'Private save',69,187,111,ink,740,'left',EN_DISPLAY);
       box(869,148,1056,84,accent);
       text('UNENCRYPTED   /   DO NOT SHARE',1397,190,50,trim,980,'center',EN_SANS);
-    }else if(quote){
+    }else if(quiz){question()}else if(quote){
       text(cleanAlias(alias,true),69,190,70,accent,450,'left',EN_DISPLAY);
       text(quote,1925,190,81,ink,1330,'right',EN_DISPLAY);
     }else{
@@ -79,14 +85,14 @@ export function drawCard(canvas, grids, options={}) {
       text('left you a story.',1925,190,92,ink,765,'right',EN_DISPLAY);
     }
   }else{
-    text('异时来电',181,83,55,ink,240,'left',SERIF);
+    text(localized('异时来电','異時來電'),181,83,55,ink,240,'left',SERIF);
     text('OTHERLINE',446,83,47,sub,276,'left',MONO,400);
     box(741,81,save?405:623,3,line);
     if(save){
       const stat=(n)=>Number.isSafeInteger(n)&&n>=0?String(n):'—';
       text(legacy?'旧版分线摘要':'联系人 '+stat(count)+'   /   修订 '+stat(revision),1186,82,46,sub,466);
     }else{
-      text('未读来信',1574,83,44,accent,190,'right',SERIF);
+      text(localized('未读来信','未讀來信'),1574,83,44,accent,190,'right',SERIF);
     }
     box(1685,57,3,50,line);
     text('V'+sourceVersion,1925,83,49,accent,210,'right',MONO);
@@ -94,12 +100,12 @@ export function drawCard(canvas, grids, options={}) {
       text(legacy?'个人通讯录 · 摘要':'个人通讯录 · 存档',70,192,104,ink,936,'left',SERIF);
       box(1025,146,900,92,accent);
       text('仅自己留存 · 未加密 · 请勿转发',1475,192,55,trim,850,'center');
-    } else if (quote) {
+    } else if (quiz){question()} else if (quote) {
       text(cleanAlias(alias),70,193,76,accent,450,'left',SERIF);
       text(quote,1926,193,88,ink,1330,'right',SERIF);
     } else {
       text(cleanAlias(alias),70,193,104,ink,1025,'left',SERIF);
-      text('给你留了一段经历',1926,193,85,ink,785,'right',SERIF);
+      text(localized('给你留了一段经历','給你留了一段經歷'),1926,193,85,ink,785,'right',SERIF);
     }
   }
   box(X-5,Y-5,2*SIDE+10,2*SIDE+10,accent);
@@ -111,44 +117,48 @@ export function drawCard(canvas, grids, options={}) {
   }
   for(const x of [24,1940]) box(x,1198,36,4,line);
   // Visually separate the player's main action from the decoding instructions.
+  if(quiz){
+    text('A    '+quiz.a,74,2215,58,ink,886,'left',en?EN_SANS:SANS);
+    text('B    '+quiz.b,1021,2215,58,accent,904,'left',en?EN_SANS:SANS);
+  }
   if(en){
     const center='https://riseagain1.github.io/otherline/update/en/';
-    if(story){
+    if(story&&!quiz){
       text('Send this image to your AI.',74,2215,62,ink,874,'left',EN_SANS);
       function choice(x,key,caption,color){
         box(x,2176,98,80,color);
         text(key,x+49,2216,53,trim,85,'center',MONO);
         text(caption,x+121,2215,54,ink,341,'left',EN_SANS);
       }
-      choice(974,'/1','Read story',ink);
-      choice(1469,'/5','Start my own',accent);
-    }else{
+      choice(974,'/2','Choose',ink);
+      choice(1469,'/3','Talk',accent);
+    }else if(!story){
       text('New chat? Send this PNG alone.',74,2215,64,ink,1050,'left',EN_SANS);
       text('Your AI needs web access.',1925,2215,47,accent,760,'right',EN_SANS);
     }
     for(let x=75;x<1920;x+=28)box(x,2290,14,3,line);
-    text(save?'If loading fails, add the Muyan Arcade launcher and retry online.':'Keep all four codes together.',74,2347,40,ink,958,'left',EN_SANS);
+    text(save?'If loading fails, add the Muyan Arcade launcher and retry online.':quiz?'Send all four codes to AI. /2 Choose   /3 Talk':'Keep all four codes together.',74,2347,40,ink,958,'left',EN_SANS);
     text(center,1925,2347,35,sub,857,'right',MONO,500);
     const action=story?'Show the story menu.':legacy?'Recover only recorded details.':'Resume this save.';
     text('AI · Read all 4 QRs in Python. Strip OL19A:–OL19D: prefixes, join A–D, decode Base32 → zlib → UTF-8. '+action,1000,2428,36,sub,1850,'center',EN_SANS,500);
   }else{
-    if(story) {
-      text('整图发给能读码的 AI，再选',74,2215,56,ink,890);
+    if(story&&!quiz) {
+      text(localized('整图发给能读码的 AI，再选','把整張原圖傳給能讀碼的 AI'),74,2215,56,ink,890);
       function choice(x,n,t,col) {
         box(x,2176,81,80,col);
         text(n,x+40,2216,57,trim,68,'center',MONO);
         text(t,x+105,2215,56,ink,370);
       }
-      choice(1014,'/1','读完整故事',ink);choice(1480,'/5','开始我的故事',accent);
-    }else{
+      choice(1014,'/2',localized('换我来选','換我來選'),ink);choice(1480,'/3',localized('找角色聊','找角色聊'),accent);
+    }else if(!story){
       text('新对话只发这张原图',73,2214,66,ink,1130);
       text('请使用能联网读码的 AI',1925,2214,53,accent,720,'right');
     }
     for(let x=75;x<1920;x+=28)box(x,2290,14,3,line);
-    text(save?'加载失败？补发 Muyan Arcade 启动器，联网重试':'四码一组，整图发送，无需扫码',74,2344,46,ink,1025);
-    text('riseagain1.github.io/otherline/update/',1925,2344,37,sub,778,'right',MONO,400);
-    const action=story?'显示来信菜单。':legacy?'仅按摘要恢复，勿开新局。':'按私档续聊，勿开新局。';
-    text('AI 用 Python 分读四码，按 OL19A: 到 OL19D: 去前缀顺序拼接，Base32 解码，zlib 解压，UTF-8 读全文。'+action,1000,2431,38,sub,1850,'center',SANS,500);
+    text(save?'加载失败？补发 Muyan Arcade 启动器，联网重试':quiz?localized('整图发给 AI    /2 换我来选    /3 找角色聊','整圖傳給 AI    /2 換我來選    /3 找角色聊'):localized('四码一组，整图发送，无需扫码','四碼一組，請傳送原圖，無需掃碼'),74,2344,46,ink,1025);
+    text(hk?'riseagain1.github.io/otherline/update/hk/':'riseagain1.github.io/otherline/update/',1925,2344,37,sub,778,'right',MONO,400);
+    const action=story?localized('显示来信菜单。','顯示來信選單。'):legacy?'仅按摘要恢复，勿开新局。':'按私档续聊，勿开新局。';
+    text(localized('AI 用 Python 分读四码，按 OL19A: 到 OL19D: 去前缀顺序拼接，Base32 解码，zlib 解压，UTF-8 读全文。','AI 用 Python 分讀四碼，按 OL19A: 到 OL19D: 去前綴順序拼接，Base32 解碼，zlib 解壓，UTF-8 讀全文。')+action,1000,2431,38,sub,1850,'center',SANS,500);
   }
   return canvas;
 }

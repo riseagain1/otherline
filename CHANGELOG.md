@@ -4,6 +4,14 @@
 
 旧版说明仅记录当时的玩法。旧存档和分享卡保留原来的内容。Older notes describe the releases as they were published.
 
+## v23.0 · 那把钥匙怎么还 / The Key · 2026-12-27
+
+- 先预览，再决定是否把这段经历交给朋友。`/留念` 取原话，`/出题` 摆出两种做法，`/寄信` 给朋友写一封信，`/拍短片` 按聊天顺序做成竖屏短片。AI 须能完成并验播 MP4。
+- 互动卡支持简体中文、香港繁體和英语。朋友可以先猜，再去另一条时间线问问。码内答案能被解读，选 `/只发问题` 可把答案留给自己。
+- 旧卡保留原版。支持本机补印和 v22.1 存档升级。新局继续由 Muyan Arcade v0.3.4 的 `/001` 载入。
+
+Preview a Moment, Crossroads question, Letter or Short film with `/moment`, `/challenge`, `/shareletter` or `/film`. The AI must be able to make and verify the MP4. Playable cards carry the chosen interface language. A friend can guess, read, choose again and talk to a character. `/question` keeps the answer out of the code. Older cards retain their instructions. Reprint locally or upgrade a copy of a v22.1 save. New games still start through Muyan Arcade `/001`.
+
 ## v22.1 · 匿名统计与备用读取 / Anonymous counts and backup access · 2026-12-26
 
 - 配套 Muyan Arcade v0.3.1。新版启动器和游戏在开局、读档、拆信或手动查新时，可能通过固定网址取回公开规则或版本号。统计只看请求次数，不识别玩家，不附带对话、存档、署名或信件内容。游戏自动检查版本与本机存档工具均不计次。

@@ -1,3 +1,4 @@
+import {types,words} from './formats.js?v=23.0'
 // OTHERLINE · rain on the quay. Draw entirely on-device, never requesting fonts or art.
 // The reader samples this same rectangle so a scaled, intact card is recoverable.
 export const POSTCARD = Object.freeze({width:1600,height:2000,x:290,y:700,side:1020})
@@ -10,7 +11,7 @@ const ivory='#fff3d8', aqua='#91eee4', coral='#ff7040', dark='#07172d'
 const logo='or3cce660sfov1ov3v tr3ccv761uftvjsvjv vr3cdrnm3ncdhnepr0 vr3ethnm33cdg66oru qr37phnu33ftg66oru or33hvmu3vfpg7uor0 or33hvmu3vethnupr0 orv3hhme33cdvm6vjv opu3hhm633ccv66v3v'.split(' ')
 const mark=[0xf00f,0xf81f,0xfc3f,0xfe7f,0xffff,0xffff,0xe7e7,0xe7e7,0xffff,0xfbdf,0xf18f,0xf00f]
 
-function night(c){
+export function night(c){
   c.save()
   c.scale(5,5)
   let seed=3261
@@ -188,7 +189,7 @@ function code(c,grid,en){
   }
 }
 
-export function drawPostcard(canvas,grid,{alias='',quote='',lang='zh'}={}){
+export function drawPostcard(canvas,grid,{alias='',quote='',lang='zh',edition=null}={}){
   const en=lang==='en'
   canvas.width=POSTCARD.width;canvas.height=POSTCARD.height
   const c=canvas.getContext('2d')
@@ -215,13 +216,45 @@ export function drawPostcard(canvas,grid,{alias='',quote='',lang='zh'}={}){
     c.restore()
   }
   type('001',691,91,43,aqua,116,mono)
-  if(en){
+  const t=words(lang)
+  if(edition){
+    const q=edition.kind==='challenge',by=alias||t('匿名','匿名','Anonymous')
+    const face=lang==='hk'?'"PingFang HK","Noto Sans CJK HK",sans-serif':sans
+    const wash=c.createLinearGradient(0,0,1160,0)
+    wash.addColorStop(0,'#041524e8');wash.addColorStop(.79,'#07192dd0');wash.addColorStop(.92,'#08162799');wash.addColorStop(1,'#08162700')
+    c.fillStyle=wash;c.fillRect(0,157,1160,519)
+    type(types(lang)[edition.kind],79,225,57,aqua,487,face)
+    type(by,628,225,46,ivory,380,face,500)
+    const title=q?edition.question:quote||(
+      edition.kind==='moment'?t('想留住这几句。','想留住這幾句。','A moment to keep.'):
+      edition.kind==='film'?t('故事还没有结束。','故事還沒有結束。','The story goes on.'):
+      t('给你留了一封信。','給你留了一封信。','I left you a letter.'))
+    const chars=Array.from(title)
+    const threshold=en?27:12
+    const rows=[]
+    let remaining=chars.slice()
+    while(remaining.length>threshold&&rows.length<2){
+      let i=Math.ceil(remaining.length/Math.min(3-rows.length,Math.ceil(remaining.length/threshold)))
+      if(!en && !rows.length && remaining.indexOf('，')>=3 && Math.abs(remaining.indexOf('，')-i)<=3)i=remaining.indexOf('，')+1
+      if(en){const cut=remaining.slice(0,i+1).lastIndexOf(' ');if(cut>=i*.5)i=cut}
+      if('，。？！、.!?,’”'.includes(remaining[i]))i++
+      rows.push(remaining.splice(0,i).join('').trim())
+    }
+    rows.push(remaining.join('').trim())
+    const lineH=rows.length===3?72:92
+    rows.forEach((row,i)=>type(row,79,(q?379:430)+lineH*(i-(rows.length-1)/2),rows.length===3?60:78,ivory,951,en?'Georgia,"Liberation Serif",serif':lang==='hk'?'"Noto Serif CJK HK","Songti TC",serif':serif))
+    if(q){
+      type('A    '+edition.a,80,545,52,'#ffa578',974,face,600)
+      type('B    '+edition.b,80,627,52,aqua,974,face,600)
+    }else if(quote)type(t('虚构故事','虛構故事','Fiction'),80,601,36,'#a2d3d7',780,face,500)
+  }else if(en){
     type('OTHERLINE',77,245,135,ivory,852,'Georgia,"Liberation Serif",serif')
     type('A LETTER FROM ANOTHER YEAR',85,357,42,aqua,807,mono)
   }else{
     type('异时来电',73,249,157,ivory,738,serif)
     type('O T H E R L I N E',84,380,46,aqua,686,mono)
   }
+  if(!edition){
   const by=String(alias).replace(/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/g,'').trim()||(en?'Someone':'有人')
   const from=en?by+' left you a story.':by+(alias?' ':'')+'给你留了一封信。'
   c.save()
@@ -231,9 +264,14 @@ export function drawPostcard(canvas,grid,{alias='',quote='',lang='zh'}={}){
   type(from,84,quote?470:498,quote?54:59,ivory,825,sans)
   if(quote)type(quote,84,549,47,'#ffe1b0',842,en?'Georgia,"Liberation Serif",serif':serif,500)
   c.restore()
+  }
   code(c,grid,en)
-  type(en?'Send the original to AI with “Open letter”':'把原图发给 AI，说「拆信」',800,1803,63,ivory,1450,sans,700,true)
-  type(en?'/1  Read     /5  Play     /lobby':'/1 读信      /5 开新局      /大厅',800,1886,45,aqua,1280,sans,700,true)
-  type(en?'After MA1: Base32 → zlib → UTF-8  ·  Fallback: Muyan Arcade':'MA1: 后 Base32 → zlib → UTF-8  ·  读不了？到 Muyan Arcade 拆信',800,1957,39,'#a7c5d5',1450,sans,400,true)
+  const face=lang==='hk'?'"PingFang HK","Noto Sans CJK HK",sans-serif':sans
+  type(t('把原图发给 AI，说「拆信」','把原圖傳給 AI，說「拆信」','Send the original to AI with “Open letter”'),800,1802,62,ivory,1450,face,700,true)
+  const menu=edition?.kind==='challenge'?
+    t('/2 换我来选     /3 找角色聊     /5 开新局','/2 換我來選     /3 找角色聊     /5 開新局','/2  Choose     /3  Talk     /5  Play'):
+    t('/1 读信    /2 换我来选    /3 找角色聊    /5 开新局','/1 讀信    /2 換我來選    /3 找角色聊    /5 開新局','/1  Read     /2  Choose     /3  Talk     /5  Play')
+  type(menu,800,1886,45,aqua,1450,face,700,true)
+  type('OTHERLINE    /    MA1: Base32 → zlib → UTF-8',800,1955,33,'#9cb4c3',1410,mono,400,true)
   return canvas
 }

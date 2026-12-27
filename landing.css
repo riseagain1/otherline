@@ -195,3 +195,24 @@ footer svg {width:15px;height:15px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .privacy{font-size:14px;line-height:1.7;color:inherit;padding-block:1.5rem;opacity:.8}
+
+.keyStory {border-block-start:1px solid var(--rule);padding-block:clamp(64px,8vw,120px);display:grid;grid-template-columns:1fr 1.02fr;align-items:center;gap:9%}
+.keyStory h2 {margin-block:24px}
+.keyMessages {max-width:29em;font-size:clamp(16px,1.3vw,21px);color:var(--milk)}
+.keyMessages p+p {margin-top:.6em}
+.keyMessages .keySelf {width:fit-content;max-width:94%;margin-left:auto;background:#123a43;color:#dbfbf2;border-radius:20px 20px 2px 20px;padding:.58em 1em}
+.keyMessages .keyContact {color:var(--mint);font-size:.85em;font-weight:550;letter-spacing:.055em;margin-top:1.4em}
+.keyModes dl {margin:1.4rem 0 1.8rem}
+.keyModes dl>div {border-top:1px solid var(--rule);padding:1.1em 0}
+.keyModes dl>div:last-child {border-bottom:1px solid var(--rule)}
+.keyModes dt,.keyActions {display:flex;justify-content:space-between;align-items:center;gap:1em;flex-wrap:wrap}
+.keyModes dt {color:var(--milk);font-weight:650;font-size:1.15rem}
+.keyModes code {font-size:.87rem;color:var(--mint)}
+.keyModes dd {margin:.2em 0 0;color:#b7ced9}
+.keyActions a {font-size:.96rem}
+.keyActions a:hover,.return p a:hover {color:var(--coral)}
+.return p a {color:var(--mint)}
+@media (max-width:760px),(max-aspect-ratio: 9/11) {
+  .keyStory {grid-template-columns:1fr;gap:2.7em}
+  .keyStory h2 {font-size:clamp(35px,9.6vw,50px)}
+}

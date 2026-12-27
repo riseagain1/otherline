@@ -1,10 +1,11 @@
 // Public mail carries a reader and public data. A recipient always gets a
 // fresh trusted rule set from this installation, never code from an upload.
-import {readers} from './readers.js?v=22.1'
-import {publicDraft,letter} from './share.js?v=22.1'
-import {drawCard} from './art.js?v=22.1'
-import {encodePacket,decodePacket,mailMatrix,unpackMailCode,readMailBits,findMailCode} from './codec.js?v=22.1'
-import {drawPostcard,POSTCARD} from './postcard.js?v=22.1'
+import {unpackEdition,words} from './formats.js?v=23.0'
+import {readers} from './readers.js?v=23.0'
+import {publicDraft,letter} from './share.js?v=23.0'
+import {drawCard} from './art.js?v=23.0'
+import {encodePacket,decodePacket,mailMatrix,unpackMailCode,readMailBits,findMailCode} from './codec.js?v=23.0'
+import {drawPostcard,POSTCARD} from './postcard.js?v=23.0'
 
 const start=lang=>lang==='en'?'【Muyan Arcade · 001 · LETTER】':'【Muyan Arcade · 001 · 来信】'
 const sep=lang=>lang==='en'?'\n【LETTER】\n':'\n【来信】\n'
@@ -29,6 +30,8 @@ export function readPublicMail(raw) {
   const credit=data.slice(0,split), body=data.slice(split+1)
   const draft=publicDraft(credit,body,lang)
   requireMail(draft.credit===credit&&draft.body===body.trim())
+  const edition=unpackEdition(draft.body)
+  if(edition)requireMail((edition.lang==='en')===(lang==='en'))
   return {lang,draft}
 }
 
@@ -47,7 +50,8 @@ export function drawMail(canvas,full,options) {
   const compact=compactLetter(full)
   const {draft,lang}=readPublicMail(compact)
   const {quote}=publicDraft(draft.alias,draft.body,lang,options?.quote||'')
-  const label={...options,alias:draft.alias,quote,lang}
+  const edition=unpackEdition(draft.body)
+  const label={...options,alias:draft.alias,quote:edition?.kind==='challenge'?'':quote,lang:edition?.lang||lang,edition}
   // Keep the original single-code design. A long story can use the older
   // four-tile layout, still carrying the same compact reader and complete draft.
   let grid
@@ -105,13 +109,13 @@ export async function mailFile(file){
   const bytes=new Uint8Array(await file.arrayBuffer())
   if((bytes[0]===137&&bytes[1]===80&&bytes[2]===78&&bytes[3]===71)||(bytes[0]===255&&bytes[1]===216)){
     const im=await createImageBitmap(file)
+    const c=document.createElement('canvas')
     try{
       requireMail(im.width*im.height<=24000000&&Math.max(im.width,im.height)<=8192)
-      const c=document.createElement('canvas')
       c.width=im.width;c.height=im.height
       c.getContext('2d',{willReadFrequently:true}).drawImage(im,0,0)
       return readMailImage(c)
-    }finally{im.close()}
+    }finally{im.close();c.width=c.height=0}
   }
   requireMail(bytes.length<=262144)
   const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes)
@@ -120,8 +124,14 @@ export async function mailFile(file){
 
 export async function storyPNG(full,options) {
   const canvas=document.createElement('canvas')
-  const compact=drawMail(canvas,full,options)
-  const file=await new Promise(r=>canvas.toBlob(r,'image/png'))
+  let compact,file
+  try{
+    compact=drawMail(canvas,full,options)
+    file=await new Promise(r=>canvas.toBlob(r,'image/png'))
+  }finally{
+    // Release the drawing surface before allocating the roundtrip decoder on mobile.
+    canvas.width=canvas.height=0
+  }
   requireMail(file&&await mailFile(file)===compact)
   return file
 }
@@ -136,9 +146,19 @@ export async function verifiedRules(text,hash){
 
 // Never fetch a URL from a letter. The page supplies the official hash,
 // the in-flight edition check and the fixed, same-origin recovery path.
-export async function resolveMail(raw,{lang,hash,readRules,loadGame,loadSnapshot}){
+export async function resolveMail(raw,{lang,hash,readRules,loadGame,loadSnapshot,localOnly=false}){
   const parsed=readPublicMail(raw), draft=parsed.draft
+  const format=unpackEdition(draft.body)
+  // A localized card travels independently. Reprints keep the original reader locale.
+  if(format && (format.lang==='en')!==(lang==='en')){
+    const target=format.lang==='en'?'en':'zh'
+    return {draft,full:false,packet:letter(readers[target],draft,target)}
+  }
   const wrap=(rules,full)=>({draft,full,packet:letter(rules,draft,lang)})
+  if(localOnly){
+    const reprint=format?draft:{...draft,body:'〔OL23 · hk · letter〕\n'+draft.body}
+    return {draft,full:false,packet:letter(readers[lang],reprint,lang)}
+  }
   if(parsed.lang===lang&&!raw.startsWith(start(lang))){
     const text=raw.replace(/\r\n?/g,'\n')
     const attached=text.slice(0,text.indexOf(end(lang)+sep(lang))+end(lang).length)
@@ -156,7 +176,8 @@ export async function resolveMail(raw,{lang,hash,readRules,loadGame,loadSnapshot
 export function initMail(options){
   const {lang,version,link,release,show}=options
   const $=id=>document.getElementById(id)
-  const t=(a,b)=>lang==='en'?b:a
+  const tr=words(options.locale||lang)
+  const t=(a,b,h=a)=>tr(a,h,b)
   let serial=0, current=null
   const pick=$('mailFile'),make=$('reissueMail')
   function clear(){
@@ -175,21 +196,43 @@ export function initMail(options){
   open()
   // The page language selects the trusted wrapper. The credit and story
   // retain their original spelling. Anonymous credits stay anonymous.
+  function present(draft){
+    const page=$('mailStory'),format=unpackEdition(draft.body)
+    if(format?.kind!=='challenge'){show('mailStory',format?.body??draft.body);return}
+    const q=document.createElement('p')
+    q.textContent=format.question
+    const buttons=document.createElement('div')
+    buttons.className='links'
+    const result=document.createElement('div')
+    result.setAttribute('role','status')
+    for(const key of ['A','B']){
+      const button=document.createElement('button')
+      button.type='button';button.textContent=key+'  '+format[key.toLowerCase()]
+      button.onclick=()=>{
+        const verdict=format.answer==='?'?tr('你的选择','你的選擇','You picked')+' '+key:
+          (key===format.answer?tr('猜对了','猜對了','Exactly'):tr('信里选的是','信裏選的是','The sender chose'))+' '+format.answer
+        result.textContent=verdict+(format.body?'\n\n'+format.body:'')
+        for(const b of buttons.children)b.disabled=true
+      }
+      buttons.append(button)
+    }
+    page.replaceChildren(q,buttons,result)
+  }
   function ready(result){
     current=result
     release('mailLinks')
     show('mailImageStatus')
     make.disabled=false
     show('mailStatus',result.full
-      ? t('已在本机拆信。','Letter opened on this device.')
-      : t('已在本机拆信。暂未取得完整版，新卡会在拆信时重试。','Opened on this device. The full game is unavailable here. The new card will retry in chat.'))
+      ? t('已在本机拆信。','Letter opened on this device.','已在本機拆信。')
+      : t('已在本机拆信。暂未取得完整版，新卡会在拆信时重试。','Opened on this device. The full game is unavailable here. The new card will retry in chat.','已在本機拆信。補印卡會在 AI 對話內載入相應語言的規則。'))
   }
   pick.onchange=async()=>{
     const file=pick.files?.[0]
     if(!file)return
     clear()
     const n=serial
-    show('mailStatus',t('正在本机拆信…','Opening on this device…'))
+    show('mailStatus',t('正在本机拆信…','Opening on this device…','正在本機拆信…'))
     try{
       const raw=await mailFile(file)
       if(n!==serial)return
@@ -197,12 +240,12 @@ export function initMail(options){
       const {draft}=result
       if(n!==serial)return
       show('mailName',draft.alias||t('匿名','Anonymous'))
-      show('mailStory',draft.body)
+      present(draft)
       $('mailReview').hidden=false
       ready(result)
       $('mailName').focus()
     }catch{
-      if(n===serial)show('mailStatus',t('未读到完整来信。请选择分享卡原图或旧版来信 TXT，私人存档请用存档入口。','Select an original public story PNG or a legacy letter TXT. Use the save tool for private files.'),true)
+      if(n===serial)show('mailStatus',t('未读到完整来信。请选择分享卡原图或旧版来信 TXT，私人存档请用存档入口。','Select an original public story PNG or a legacy letter TXT. Use the save tool for private files.','請選取互動卡 PNG 原圖或舊版來信 TXT。私人存檔請在通訊錄開啟。'),true)
     }
   }
   make.onclick=async()=>{
@@ -210,19 +253,20 @@ export function initMail(options){
     if(!selected||make.disabled)return
     make.disabled=true
     release('mailLinks')
-    show('mailImageStatus',t('正在核对新图…','Checking the new image…'))
+    show('mailImageStatus',t('正在核对新图…','Checking the new image…','正在核對新圖…'))
     try{
       const image=await storyPNG(selected.packet,{lang,version})
       if(current!==selected)return
-      link('mailLinks',image,t('保存分享卡 PNG','Download card PNG'),'Letter.png',true)
-      show('mailImageStatus',t('已核对署名和完整原文。把新图发到 AI 新对话中拆信。','Credit and story verified. Send the new image in a fresh AI chat.'))
+      link('mailLinks',image,t('保存分享卡 PNG','Download card PNG','儲存互動卡 PNG'),'Letter.png',true)
+      show('mailImageStatus',t('已核对署名和完整原文。把新图发到 AI 新对话中拆信。','Credit and story verified. Send the new image in a fresh AI chat.','已核對署名和完整原文。把新圖傳到新的 AI 對話拆信。'))
     }catch{
-      if(current===selected)show('mailImageStatus',t('未能核对图片，可能是来信过长。原件未变，仍可在这里读完整故事。','Could not verify the image. This story may be too long. The original is unchanged and the entire story is still available here.'),true)
+      if(current===selected)show('mailImageStatus',t('未能核对图片，可能是来信过长。原件未变，仍可在这里读完整故事。','Could not verify the image. This story may be too long. The original is unchanged and the entire story is still available here.','未能核對圖片，可能是來信過長。原件不變，仍可在這裏讀完整故事。'),true)
     }finally{if(current===selected)make.disabled=false}
   }
   // A successful manual update can promote a previously opened lite letter.
   return rules=>{
-    if(current&&!current.full){
+    const kind=current&&unpackEdition(current.draft.body)
+    if(current&&!current.full&&(!kind||(kind.lang==='en')===(lang==='en'))){
       const {draft}=current
       ready({draft,full:true,packet:letter(rules,draft,lang)})
     }

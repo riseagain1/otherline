@@ -1,0 +1,26 @@
+.mailLanguages{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin-bottom:15px}
+.mailLanguages a{padding:8px 0}
+.mailLanguages [aria-current=page]{color:var(--rust);text-decoration:none;font-weight:700}
+.letterDesk{background:#fffaf0;border:1px solid var(--rule);padding:14px;margin:20px 0;border-radius:5px}
+.formatPicker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.formatPicker button{padding:13px 12px;display:flex;flex-direction:column;align-items:start;gap:4px;color:var(--ink);border:1px solid transparent;background:transparent}
+.formatPicker button span{color:var(--rust);font:600 13px/1.5 ui-monospace,monospace}
+.formatPicker button[aria-pressed=true],.formatPicker button:hover:not(:disabled){color:var(--paper);background:var(--ink)}
+.formatPicker button[aria-pressed=true] span,.formatPicker button:hover span{color:#ffb694}
+.formatPicker button b{font-weight:650}
+.formatHelp{font-size:15px;line-height:1.66;padding:17px 10px 5px;margin:0}
+#crossroadsFields{border-top:1px dashed var(--rule);margin:12px 8px 0;padding-top:12px}
+#crossroadsFields input,#crossroadsFields select{font:inherit;color:var(--ink);background:white;border:1px solid var(--rule);border-radius:4px;width:100%;display:block;padding:10px;margin:7px 0 12px}
+#share label.editionTick{display:flex;align-items:center;gap:8px;min-height:40px;margin:5px 0 16px;font-weight:500}
+.editionTick input{width:19px;height:19px;accent-color:var(--rust);flex:none}
+#editionOutput:not(:empty){margin-top:16px;border-top:1px solid var(--rule);padding-top:16px}
+#editionOutput p{font-weight:600;font-size:15px;color:var(--rust)}
+#editionOutput canvas{display:block;width:min(100%,390px);height:auto;box-shadow:0 4px 23px #1837351c}
+#mailStory button{overflow-wrap:anywhere;min-width:0;white-space:normal}
+#mailStory button:disabled{cursor:default}
+@media(max-width:640px){
+ .formatPicker{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .formatPicker button{padding:12px 10px;font-size:15px}
+ .letterDesk{padding:9px}
+ #shareLinks a{width:100%;padding-inline:10px}
+}
