@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>製作分享卡及拆信 · 異時來電 OTHERLINE</title>
-<link rel="stylesheet" href="../page.css?v=23.0">
-<script type="module" src="app.js?v=23.0"></script>
+<link rel="stylesheet" href="../page.css?v=24.0">
+<script type="module" src="app.js?v=24.0"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -21,12 +21,12 @@
   <p>只會在你的裝置處理公開稿及來信。<br>私人存檔沒有加密，請勿轉發。</p></div>
  </section>
  <nav class="mailNav" aria-label="分享卡">
-  <a href="#receive">收到分享卡？拆信</a><a href="#share">製作分享卡</a>
+  <a href="#receive">收到分享卡？拆信</a><a href="#share">製作分享卡及短片</a>
  </nav>
- <noscript>請啟用 JavaScript 以在本機處理分享卡。</noscript>
+ <noscript>請啟用 JavaScript 以在本機剪片、製卡及拆信。</noscript>
  <details id="receive">
   <summary>收到分享卡？在這裏拆信</summary>
-  <p>把互動卡原圖單獨傳給 AI。如未能自動開啟，再傳送「拆信」。用「/1」讀信、「/2」換我來選、「/3」找角色聊天。閱讀圖及影片沒有互動碼。</p>
+  <p>把互動卡原圖單獨傳給 AI。如未能自動開啟，再傳送「拆信」。用「/1」讀信、「/2」換我來選、「/3」找角色聊天。閱讀圖及影片沒有互動碼。<a href="#film">在本機剪短片</a>，支援 MP4 編碼及播放的瀏覽器可直接匯出。</p>
   <p>想開始自己的故事？「/5」會透過 MUYAN Arcade 在網上開啟「/001」，無須再傳啟動卡。未能連線時會保留原信。</p>
   <div class="openMail">
    <label for="mailFile">選擇互動卡</label>
@@ -50,9 +50,10 @@
   </section>
  </details>
  <details id="share">
-  <summary>製作分享卡</summary>
-  <p>在遊戲內輸入「/留念」「/出題」「/寄信」或「/拍短片」。整局來信可用「/分享全部 @小滿」。只貼上已核准的公開稿，署名另填。</p>
+  <summary>製作分享卡及短片</summary>
+  <p>在遊戲內用「/精彩瞬間」選取對話，以「/標記」留待稍後剪片。輸入「/留念」「/出題」「/寄信」或「/拍短片」。整局來信可用「/分享全部 @小滿」。只貼上已核准的公開稿，署名另填。</p>
   <p>互動碼會包含公開稿和讀信說明。長信會改用四個碼。圖片未能容納全文時，原稿仍會完整保留。</p>
+  <div id="film"></div>
   <label for="handle">署名 · 留空即匿名</label>
   <input type="text" id="handle" autocomplete="off" spellcheck="false" dir="auto" placeholder="例如 @小滿">
   <label for="story">公開正文</label>

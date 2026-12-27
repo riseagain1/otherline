@@ -1,8 +1,8 @@
-import {mountComposer} from './compose.js?v=23.0'
-import {makeEdition} from './editions.js?v=23.0'
-import {words} from './formats.js?v=23.0'
+import {mountComposer} from './compose.js?v=24.0'
+import {makeEdition} from './editions.js?v=24.0'
+import {words} from './formats.js?v=24.0'
 // This path takes only the visible public draft. It has no access to the save editor.
-const reserved = /【(?:Muyan Arcade[^】]*|\/MA1|厅规完|LOBBY END)】|MA1:|【(?:异时来电[\d.]+|OTHERLINE [\d.]+|私档|旧摘要|正文完|来信|SAVE|LEGACY|END|LETTER)】|(?:OL[12]\s*[|｜]|OL19[A-D]:)|["'](?:format|savedAt|branchId|lastAt|unread|origin|evo|legacyOrigin_*|legacyEvo_*|calls|blocked|queue|self|goal|limit|bond|reason|why|task_id|automation_id)["']\s*:|["'][bpxfvmc]["']\s*:\s*\[/i
+const reserved = /【(?:Muyan Arcade[^】]*|\/MA1|厅规完|LOBBY END)】|MA1:|【(?:异时来电[\d.]+|OTHERLINE [\d.]+|私档|旧摘要|正文完|来信|SAVE|LEGACY|END|LETTER)】|(?:OL[12]\s*[|｜]|OL19[A-D]:)|["'](?:format|reel|marks|shareHint|legacyReel_*|savedAt|branchId|lastAt|unread|origin|evo|legacyOrigin_*|legacyEvo_*|calls|blocked|queue|self|goal|limit|bond|reason|why|task_id|automation_id)["']\s*:|["'][bpxfvmc]["']\s*:\s*\[/i
 const controls = /[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/
 const blankName = /^\/?(?:匿名|anonymous)$/i
 const contact = /[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:^|[^\d])(?:\+?\d[ -]?){10,15}(?!\d)/i
@@ -46,7 +46,10 @@ export function initShare({lang,version,readRules,png,link,release,show}) {
   function clear(){ name.value=cover.value=story.value='';reset();composer?.clear() }
   function read(){ return composer?composer.read():publicDraft(name.value,story.value,lang,cover.value) }
   function open(){ if(location.hash==='#share')$('share').open=true }
-  composer=mountComposer(lang,reset)
+  composer=mountComposer(lang,reset,stillApproved,{link,release})
+  // The enhanced editor uses bundled readers, independent of the full rules
+  // check for private saves. A failed version fetch must not block a local cut.
+  if(composer)$('previewStory').disabled=false
   open()
   window.addEventListener('hashchange',open)
   window.addEventListener('pagehide',clear)
@@ -61,7 +64,8 @@ export function initShare({lang,version,readRules,png,link,release,show}) {
       show('publicText',draft.body)
       composer?.review(draft)
       panel.hidden=false
-      $('publicName').focus()
+      if(composer)composer.focus()
+      else $('publicName').focus()
     }catch(e){reset();show('shareStatus',e instanceof RangeError?t('请缩短阅读图中的对话。','Choose a shorter excerpt for the reading image.','請縮短閱讀圖內的對話。'):e.message,true)}
   }
   function stillApproved(approved){

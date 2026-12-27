@@ -1,8 +1,8 @@
 // HK mail uses the built-in Chinese reader with a Traditional UI marker on each new card.
-import {initMail,storyPNG} from '../mail.js?v=23.0'
-import {initShare} from '../share.js?v=23.0'
-import {readers} from '../readers.js?v=23.0'
-import {VERSION} from '../world.js?v=23.0'
+import {initMail,storyPNG} from '../mail.js?v=24.0'
+import {initShare} from '../share.js?v=24.0'
+import {readers} from '../readers.js?v=24.0'
+import {VERSION} from '../world.js?v=24.0'
 const $=id=>document.getElementById(id)
 function show(id,text='',error=false){
   $(id).textContent=text

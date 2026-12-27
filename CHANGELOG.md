@@ -4,6 +4,14 @@
 
 旧版说明仅记录当时的玩法。旧存档和分享卡保留原来的内容。Older notes describe the releases as they were published.
 
+## v24.0 · 这一句，留着 / Keep that line · 2026-12-27
+
+- 发 `/分享` 先看短片建议，`/精彩瞬间` 最多列出三段。只用你参与、看过且能核对的原话。发 `/标记` 留个位置，局内不会后台录像。
+- `/拍短片 1` 先看分镜，`/换剪法` 可改节奏。改后重新确认。AI 无法生成并验播时，可把核准的公开稿粘贴到[本机短片页](https://riseagain1.github.io/otherline/update/#film)。画面有海港电话亭、像素星河、家庭街机、雨夜站台。能否导出无声 MP4 取决于浏览器。
+- 瞬间、分岔与来信照常可用。互动卡仍能读信、找角色聊或开新局。支持 v23.0 私档升级副本，保留旧卡与原版入口。配套 Muyan Arcade v0.3.5。
+
+Try `/share` for a short film suggestion. Use `/highlights` to review up to three exchanges you took part in or `/mark` to bookmark your own. No background recording. Preview with `/film 1`, change the pacing with `/cut` and approve the revised draft. If your AI cannot create and verify a film, paste just the approved text into the [local film maker](https://riseagain1.github.io/otherline/update/en/#film). Choose Harbour phone box, Pixel galaxy, Family arcade or Rainy platform. Silent MP4 export depends on browser support. Moments, Crossroads, Letters, earlier cards and v23.0 save upgrades are supported.
+
 ## v23.0 · 那把钥匙怎么还 / The Key · 2026-12-27
 
 - 先预览，再决定是否把这段经历交给朋友。`/留念` 取原话，`/出题` 摆出两种做法，`/寄信` 给朋友写一封信，`/拍短片` 按聊天顺序做成竖屏短片。AI 须能完成并验播 MP4。

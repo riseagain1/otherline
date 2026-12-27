@@ -7,6 +7,7 @@ const paths=all('[data-en]')
 for(const a of paths)a.dataset.zh=a.getAttribute('href')
 function translate(en){
   lang=en?'en':'zh'
+  updateReplayLabel()
   document.documentElement.lang=en?'en':'zh-Hans'
   document.title=tr('异时来电 OTHERLINE · 明年的你发来了一条消息','OTHERLINE · A message from next year')
   for(const a of paths)a.setAttribute('href',a.dataset[lang])
@@ -40,6 +41,43 @@ ring.onclick=async()=>{
 audio.onplay=()=>ring.setAttribute('aria-pressed','true')
 audio.onpause=audio.onended=()=>ring.setAttribute('aria-pressed','false')
 window.addEventListener('pagehide',()=>audio.pause())
+// Replay the five displayed lines only. No media request or autoplay.
+const playCut=$('cutPlay'),beats=all('[data-beat]')
+const duration=11
+let replayAt=duration,started=0,frame=0
+function updateReplayLabel(){
+  playCut.dataset.playing=String(Boolean(frame))
+  playCut.textContent=frame?tr('暂停','Pause'):replayAt>=duration?tr('回放','Replay'):tr('继续','Resume')
+}
+function drawCut(){
+  for(const line of beats)line.classList.toggle('later',Number(line.dataset.beat)>replayAt)
+  $('cutClock').textContent='00:'+String(Math.floor(replayAt)).padStart(2,'0')
+  $('cutFill').style.transform='scaleX('+replayAt/duration+')'
+}
+function pauseCut(){
+  if(frame)cancelAnimationFrame(frame)
+  frame=0
+  updateReplayLabel()
+}
+function nextBeat(now){
+  replayAt=Math.min(duration,Math.max(0,(now-started)/1000))
+  drawCut()
+  if(replayAt<duration)frame=requestAnimationFrame(nextBeat)
+  else pauseCut()
+}
+if(beats.length&&typeof requestAnimationFrame==='function'){
+  $('cutControls').hidden=false
+  playCut.onclick=()=>{
+    if(frame)return pauseCut()
+    if(replayAt>=duration)replayAt=0
+    started=performance.now()-1000*replayAt
+    drawCut()
+    frame=requestAnimationFrame(nextBeat)
+    updateReplayLabel()
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseCut()})
+  window.addEventListener('pagehide',pauseCut)
+}
 function route(){
   const hash=location.hash
   const english=hash==='#english'||hash==='#play-en'||
