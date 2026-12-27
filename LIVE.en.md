@@ -1,10 +1,10 @@
 # OTHERLINE · ChatGPT Voice
 
-**[Get the English launcher · OTHERLINE v23.0](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [中文启动卡](https://riseagain1.github.io/MUYAN-ARCADE/#pass) · [Play by text](PLAY.en.md)
+**[Get the English launcher · OTHERLINE v24.0](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [中文启动卡](https://riseagain1.github.io/MUYAN-ARCADE/#pass) · [Play by text](PLAY.en.md)
 
 For a new story, save the original launcher PNG from **Muyan Arcade**. Upload it alone in a new ChatGPT text chat with QR reading and web access. If the lobby doesn’t appear, say “Start”. Then send **`/001`** as a separate message in that chat.
 
-To continue, return to the original chat. If paused in the arcade, send `/return` or `/001`. Switching chats? Send your private save PNG alone before opening Voice. Skip the launcher and `/001`. The v23.0 reader needs web access to fetch the matching rules. See [how to resume](PLAY.en.md#continue-a-game) for connection problems, older saves or JSON backups.
+To continue, return to the original chat. If paused in the arcade, send `/return` or `/001`. Switching chats? Send your private save PNG alone before opening Voice. Skip the launcher and `/001`. The v24.0 reader needs web access to fetch the matching rules. See [how to resume](PLAY.en.md#continue-a-game) for connection problems, older saves or JSON backups.
 
 When the first message arrives, open live Voice and say **“Operator, connect me.”** After the line check, wait for the operator to put you through. The other self in the story cannot hear the check. The whole exchange stays in the same chat.
 
