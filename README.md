@@ -18,6 +18,8 @@
 
 《异时来电》是一款在 AI 对话里玩的互动小说。你只扮演今天的自己。聊起一个犹豫了很久的决定，去问问做了不同选择的两个你，后来过得怎么样。
 
+[▶ 观看官方影片《同一张卡，三种人生》](https://muyanlabs.com/products/arcade/#otherline-film) · 03:00 · 普通话原声 · [香港繁體字幕](https://muyanlabs.com/hk/products/arcade/#otherline-film)
+
 ## 第一次玩，接通第一条时间线
 
 1. **[获取中文启动卡 · Muyan Arcade](https://riseagain1.github.io/MUYAN-ARCADE/#pass)**，保存 PNG 原图。请保留原文件，截图可能读不出来。
@@ -127,6 +129,8 @@
 > I just sent myself a text. Why does it say it got delivered a year ago?
 
 Play as yourself, today. Ask a future you about a decision you are facing. Meet the one who chose differently. Pass a message between the two and call back three days later to find out what changed.
+
+[▶ Watch the official film · One Card, Three Lives](https://muyanlabs.com/en/products/arcade/#otherline-film) · 03:00 · Mandarin with English subtitles
 
 1. **[Get the English launcher · Muyan Arcade](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** and save the original PNG.
 2. Open a new AI chat with QR reading and web access. Upload the PNG alone. If the lobby doesn’t appear, say “Start”.
