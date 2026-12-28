@@ -24,7 +24,7 @@
 
 1. **[获取中文启动卡 · Muyan Arcade](https://riseagain1.github.io/MUYAN-ARCADE/#pass)**，保存 PNG 原图。请保留原文件，截图可能读不出来。
 2. 新开一个能识别二维码、能联网的 AI 对话，单独发这张图。没看到游戏大厅时，补一句「开机」。
-3. 在同一对话里单独发 **`/001`**，接通《异时来电》v25.0。看到「明年的我」就回一句「在」。想从虚构情境开始，发 `/虚构`。
+3. 在同一对话里单独发 **`/001`**，接通《异时来电》v26.0。看到「明年的我」就回一句「在」。想从虚构情境开始，发 `/虚构`。
 
 如果暂时连不上，请留在大厅，等 AI 能联网后再发 `/001`。
 
@@ -50,23 +50,36 @@
 | 看看有几个我，换个人聊 | `/联系人`，再发 `/切换 2` |
 | 看分岔从哪一刻开始 | `/时间线` |
 | 看 2 号哪里变了、为什么 | `/回顾 2`，只回顾你已看到的事，不会读掉未读 |
-| 看看三天后发生了什么 | `/三天后重拨` |
 | 在原对话续聊 | 直接回消息或发 `/重拨` |
 | 已暂停在游戏大厅 | 发 `/继续游戏` 或 `/001` 回到原处 |
 | 换个对话继续玩 | 在原对话发 `/存档`，把私人存档 PNG 原图单独发到新对话 |
 
-## 挂断后，还允许他们找到你吗？
+## 「还完钥匙，我能再打给你吗？」
 
-**默认只在游戏里留言。** 第一次 `/挂断` 会问你是否允许来电。忽略提示不会新增通知。挂断保留已有约定，随时发 `/来电` 查状态。
+> **明年的我**　明天去还钥匙。这回我想当面告诉她，我想她了。<br>
+> **你**　你真说得出口？<br>
+> **明年的我**　我也不知道。明晚九点我打给你，敢没敢说都告诉你。
+
+对话里有件事值得等，另一个你就可能主动开口。**直接回话就好，不用记指令。**
+
+| 收到的邀请 | 怎么回复 | 你同意了什么 |
+| --- | --- | --- |
+| 来电邀约 | 「接受邀约」「换个时间」或「婉拒」 | 核对来电人、约定的事，以及当地日期、时间和时区。接受后只约这一次，改时间要再确认 |
+| 保持连接 | 「保持连接」或「这次不用」 | 还定不下哪天，有新进展时才联系你。未来七天内最多一次意外来电，到期不续订，没接不催 |
+
+默认只在游戏里留言。拒绝、忽略或继续聊天都不会新增通知。挂断保留已有约定。想核对时问「我约了谁？」。只想取消这一通，说「取消这次提醒」。[香港繁體來電說明](https://riseagain1.github.io/otherline/update/hk/#calls)
+
+<details>
+<summary>只留游戏内留言、暂停或断开</summary>
 
 | 你的选择 | 单独发送 | 挂断以后 |
 | --- | --- | --- |
-| 保持连接 | `/保持连接` 或 `/允许一次` | 有值得告诉你的新进展时，未来七天内最多通知一次。到期不续订，没接不催 |
-| 约个时间 | `/约好` | 确认刚谈妥的事、日期、时间和时区，只约这一次 |
 | 仅局内 | `/仅局内` | 保留游戏内留言，请求取消本局定时通知 |
 | 切断连接 | `/切断连接` 或 `/切断连接 2` | 让本局所有人或仅 2 号停止主动联系，请求取消对应任务。保留进度和未读 |
 | 暂停游戏 | `/退出` | 停止本局主动联系，请求取消本局任务 |
 | 重新连接 | `/重新连接` 或 `/重新连接 2` | 仅恢复局内联系。现实通知需要重新允许 |
+
+</details>
 
 **收到来电**　通知只提示你回来。原局只有一通有效来电时，直接回复就能接着聊。也可以发 `/接听`。若通知打开了新对话，回原局接听，或先发最近的私人存档图。读档不会自动新建任务。
 
@@ -76,7 +89,7 @@
 
 ## 存档和分享
 
-**换个对话继续玩**　在原局发 `/存档`，把私人存档 PNG 原图单独发到新对话。v25.0 存档图只含进度和读档器，AI 需联网读取同版规则。如果读取失败，在刚发存档图的对话里补发[启动卡原图](https://riseagain1.github.io/MUYAN-ARCADE/#pass)重试，或到[存档页](https://riseagain1.github.io/otherline/update/#pick)检查。读档时无需发 `/001`。
+**换个对话继续玩**　在原局发 `/存档`，把私人存档 PNG 原图单独发到新对话。v26.0 存档图只含进度和读档器，AI 需联网读取同版规则。如果读取失败，在刚发存档图的对话里补发[启动卡原图](https://riseagain1.github.io/MUYAN-ARCADE/#pass)重试，或到[存档页](https://riseagain1.github.io/otherline/update/#pick)检查。读档时无需发 `/001`。
 
 **只有 JSON 备份**　把**完整 JSON 和启动卡原图放在同一条消息里**发到新对话。可用 `/导出` 获取备份。存档图装不下或 AI 无法制图时，`/存档` 会改用 JSON，保留进度。
 
@@ -122,13 +135,13 @@
 
 ## English
 
-**[Play OTHERLINE in English · v25.0](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [Open a letter](https://riseagain1.github.io/otherline/update/en/#receive) · [Saves and updates](https://riseagain1.github.io/otherline/update/en/) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)
+**[Play OTHERLINE in English · v26.0](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [Open a letter](https://riseagain1.github.io/otherline/update/en/#receive) · [Saves and updates](https://riseagain1.github.io/otherline/update/en/) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)
 
 > **Me next year**  
 > Hey, you there?  
 > I just sent myself a text. Why does it say it got delivered a year ago?
 
-Play as yourself, today. Ask a future you about a decision you are facing. Meet the one who chose differently. Pass a message between the two and call back three days later to find out what changed.
+Play as yourself, today. Ask a future you about a decision you are facing. Meet the one who chose differently. Pass a message between the two. One of them might ask to call you back.
 
 [▶ Watch the official film · One Card, Three Lives](https://muyanlabs.com/en/products/arcade/#otherline-film) · 03:00 · Mandarin with English subtitles
 
@@ -146,11 +159,19 @@ You used to say “I’ll be in the neighborhood” when you wanted to see her. 
 
 Try `/fork What if I had stayed?`, then `/accept` when invited. What you tell one contact in private stays on that path. Find a number with `/contacts`. Use `/recap 2` to see what changed for contact 2 and why, based only on what you’ve seen. [How each path evolves](https://riseagain1.github.io/otherline/update/en/#identity) · [More controls](PLAY.en.md)
 
-### Can they reach you after you hang up?
+### “Can I call you after I give her the key back?”
 
-**Calls stay in the game by default.** The first `/hangup` offers a choice. Skipping it adds no notifications. Hanging up keeps any existing arrangements. Check with `/calls`.
+> **Me next year**　I’m returning the key tomorrow. This time I want to tell her I miss her.<br>
+> **You**　Think you’ll actually say it?<br>
+> **Me next year**　No idea. Can I call you at nine tomorrow night? I’ll tell you either way.
 
-- `/connect` or `/once` allows up to one surprise notification over the next seven days, only if someone has a reason to call. No automatic renewal or repeat nudges. For a specific one-time appointment, agree on the date, time and time zone, then send `/book`.
+When there’s something to follow up on, another you may ask to call. **Reply in your own words. No commands to remember.**
+
+- **Call invitation** · Check who’s calling, what you’re waiting to hear and the date, time and time zone where you are. Reply “Accept invitation” for one call, “Change time” to review a new time or “Decline” to pass.
+- **Stay connected** · If there’s no date yet, reply “Stay connected” to allow up to one surprise call in the next seven days if there’s news. You can also say “Not this time.” No automatic renewal or repeat nudges.
+
+Messages stay in the game by default. Declining, ignoring the invitation or continuing the conversation won’t add a notification. Hanging up keeps existing plans. Ask “Who’s due to call?” to check, or say “Cancel this reminder” to cancel just that call.
+
 - `/local` keeps in-game messages and requests cancellation of this game’s notifications. `/exit` pauses the game and requests cancellation too.
 - `/disconnect` stops incoming messages from everyone in this game and requests cancellation of their tasks. `/disconnect 2` applies only to contact 2. Progress and unread messages stay intact. `/reconnect` or `/reconnect 2` restores in-game contact only.
 
@@ -160,7 +181,7 @@ ChatGPT text chats with task support can schedule one notification at a time per
 
 **Returning to the same chat?** Keep talking or send `/redial`. If paused in the arcade, send `/return` or `/001`.
 
-**Switching chats?** Send `/save`, then upload the private save PNG alone in a new chat. A v25.0 save PNG contains only your progress and a reader. The AI needs web access to fetch rules for that edition. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
+**Switching chats?** Send `/save`, then upload the private save PNG alone in a new chat. A v26.0 save PNG contains only your progress and a reader. The AI needs web access to fetch rules for that edition. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
 
 **Only have a JSON backup?** Send the **complete JSON and launcher PNG in one message** in a new chat. Use `/export` to request a backup. If the save won’t fit or the AI can’t make a PNG, `/save` falls back to JSON without cutting progress.
 

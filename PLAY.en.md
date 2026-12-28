@@ -1,6 +1,6 @@
 # OTHERLINE · A message from next year
 
-**[Get the English launcher · OTHERLINE v25.0](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [中文启动卡](https://riseagain1.github.io/MUYAN-ARCADE/#pass)
+**[Get the English launcher · OTHERLINE v26.0](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [中文启动卡](https://riseagain1.github.io/MUYAN-ARCADE/#pass)
 
 > **Me next year**  
 > Hey, you there?  
@@ -23,7 +23,6 @@ Ask about a choice you almost made. Send each command as its own message.
 | See where the paths split | `/timeline` |
 | Look back at what changed for contact 2 and why | `/recap 2` |
 | Pick up where you left off | `/redial` |
-| Hear what changed after three days | `/three` |
 | See more controls | `/help` |
 
 ## Identity Evolution
@@ -36,12 +35,15 @@ If only contact 2 hears you call the key “Plan B,” that joke stays between y
 
 ## Incoming calls
 
-**Start with in-game messages only.** On your first `/hangup` you can choose whether anyone can reach you outside the game. Ignore the choice and no new task is created. Send `/calls` to check the current setting and any appointment.
+**Reply in your own words.** When there’s news worth waiting for, the person you’re talking to may ask to call back. No commands to remember.
+
+- **Call invitation** · Check your local date, time and time zone. Reply “Accept invitation” for one call, “Change time” to review a new time, or “Decline.”
+- **Stay connected** · No date yet? Say “Stay connected” for up to one surprise call in seven days if there’s news, or “Not this time” to pass. Permission expires automatically. Surprise calls are scheduled outside 10 pm to 9 am local time, at least 48 hours after the last call.
+
+Messages stay in the game unless you explicitly accept a notification. Ignoring an invitation adds no task. Ask about your calls or type `/calls` to check the current setting and any appointment. Say “Cancel this reminder” to cancel a single booking.
 
 | What you want | What to send |
 | --- | --- |
-| One possible surprise in the next seven days | `/connect` or `/once`. Someone needs a reason to call. No automatic renewal. Surprise calls are scheduled outside 10 pm to 9 am local time, at least 48 hours after the last call. |
-| One agreed appointment | Confirm what you’ll follow up on, the date, time and time zone, then send `/book`. |
 | End the conversation, keep your plans | `/hangup` |
 | Keep messages in the game and cancel notifications | `/local` |
 | Pause the game and stop outreach | `/exit` |
@@ -56,7 +58,7 @@ If only contact 2 hears you call the key “Plan B,” that joke stays between y
 ## Continue a game
 
 - **Same chat** — Keep talking or send `/redial`. If paused in the arcade, send `/return` or `/001`.
-- **New chat** — Send `/save` in the original chat. Upload the private save PNG alone in a new one. Skip the launcher and `/001`. The v25.0 PNG contains only progress and a reader. The AI fetches matching rules online. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
+- **New chat** — Send `/save` in the original chat. Upload the private save PNG alone in a new one. Skip the launcher and `/001`. The v26.0 PNG contains only progress and a reader. The AI fetches matching rules online. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
 - **JSON backup** — Send the complete JSON and the launcher PNG in one message in a new chat. If the AI can’t make a PNG or a save won’t fit, `/save` falls back to JSON without cutting progress. You can also request it with `/export`.
 - **Older save** — Send the original private PNG alone to resume. To upgrade, keep the original and use the [save tool](https://riseagain1.github.io/otherline/update/en/#pick) to upgrade a copy on your device. It can also check a TXT file for a complete save. For v18 or earlier, see [older summaries](https://riseagain1.github.io/otherline/update/en/#old).
 
