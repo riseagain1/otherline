@@ -4,6 +4,14 @@
 
 旧版说明仅记录当时的玩法。旧存档和分享卡保留原来的内容。Older notes describe the releases as they were published.
 
+## v26.0 · 明晚九点，我再打给你好吗？ / Can I call you at nine tomorrow night? · 2026-12-28
+
+- 聊到一件值得再联系的事，另一个你可能主动发来[来电邀约](https://riseagain1.github.io/otherline/update/#calls)。看清当地时间，直接回「接受邀约」「换个时间」或「婉拒」。没有定下时间，也可以选择保持连接，未来七天内有新进展时最多一次意外来电。[香港繁體說明](https://riseagain1.github.io/otherline/update/hk/#calls)
+- 只有明确接受后，支持定时任务的 ChatGPT 才会在原来的文字对话中尝试安排通知。没有任务功能或创建失败时，只在游戏里留言。挂断保留约定，读档不会恢复通知授权。
+- 配套 Muyan Arcade v0.3.7。旧指令、旧版原图和来信继续可用，支持升级 v25.0 私档副本。
+
+Another you may [invite you to talk again](https://riseagain1.github.io/otherline/update/en/#calls). Check your local time, then accept, change the time or decline in your own words. No date yet? Stay connected for up to one surprise call in the next seven days if there’s news. The original ChatGPT text chat needs task support and your explicit agreement to schedule a notification. Otherwise messages stay in the game. Older shortcuts, cards and letters still work. Upgrade a copy of a v25.0 save without restoring notification permissions.
+
 ## v25.0 · 最后四秒，轮到你接了 / Four seconds to pick up · 2026-12-27
 
 - 在[本机短片页](https://riseagain1.github.io/otherline/update/#film)贴上核准的公开稿，选好画面、声音与画质后复核。支持的浏览器可导出 1080p 24 帧竖屏 MP4，包含原创配乐和按键音。也可选 720p 或静音。浏览器不支持时仍可保存字幕、分镜与封面。

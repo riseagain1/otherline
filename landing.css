@@ -66,6 +66,10 @@ a.primary:hover,button.primary:enabled:hover {color:#120f09;background:#ff9d78;t
 .glass {color:#fff2dd;background:#0b2238a8;border-color:#e1eee382;backdrop-filter:blur(9px)}
 .glass:hover {background:#11354d;border-color:var(--milk);transform:translateY(-2px)}
 .hint {font-size:13px;letter-spacing:.05em;margin-top:15px;color:#afc8d5}
+.movieLinks {display:flex;align-items:center;flex-wrap:wrap;gap:0 18px}
+.movieLinks a {display:inline-flex;align-items:center;min-height:36px}
+.movieLinks a.zh {white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+.movieLinks .textlink {letter-spacing:normal;font-size:clamp(13px,4.1vw,15px)}
 .footline {position:relative;justify-content:space-between;min-height:84px;padding:8px 0 24px;color:#d4e5ec;text-shadow:0 1px 5px #000}
 .frequency {width:20px;height:14px;background:linear-gradient(90deg,var(--mint) 15%,transparent 15% 28%,var(--mint) 28% 43%,transparent 43% 56%,var(--mint) 56% 71%,transparent 71% 84%,var(--mint) 84%);clip-path:polygon(0 75%,25% 75%,25% 52%,52% 52%,52% 26%,79% 26%,79% 0,100% 0,100% 100%,0 100%)}
 .channel i {height:12px;width:1px;background:var(--rule);transform:rotate(20deg)}

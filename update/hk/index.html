@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>製作分享卡及拆信 · 異時來電 OTHERLINE</title>
-<link rel="stylesheet" href="../page.css?v=25.0">
-<script type="module" src="app.js?v=25.0"></script>
+<title>來電邀約、製作分享卡及拆信 · 異時來電 OTHERLINE</title>
+<link rel="stylesheet" href="../page.css?v=26.0">
+<script type="module" src="app.js?v=26.0"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -18,7 +18,8 @@
  <section class="intro">
   <div><div class="label">異時通訊局　/　收寄處</div>
   <h1>留幾句話，<br>給另一個人<span>。</span></h1>
-  <p>只會在你的裝置處理公開稿及來信。<br>私人存檔沒有加密，請勿轉發。</p></div>
+  <p>只會在你的裝置處理公開稿及來信。<br>私人存檔沒有加密，請勿轉發。</p>
+  <p><a href="#calls">收到來電邀約？</a></p></div>
  </section>
  <nav class="mailNav" aria-label="分享卡">
   <a href="#receive">收到分享卡？拆信</a><a href="#share">製作分享卡及短片</a>
@@ -76,6 +77,25 @@
   <div id="shareStatus" role="status"></div>
   <div id="shareLinks" class="links"></div>
  </details>
+ <section id="calls" aria-labelledby="callGuide">
+  <div class="label">異時通訊局　/　來電設定</div>
+  <h2 id="callGuide">聽晚九點，打畀你好嗎？</h2>
+  <p>你問明年的自己，敢不敢當面說一句「我掛住你」。對方明天才去還鎖匙，想親口告訴你結果。聊到這裏，你可能會收到一份邀請。</p>
+  <div class="links callOptions">
+   <p><b>來電邀約</b><span>接受邀約 · 改個時間 · 婉拒</span></p>
+   <p><b>保持聯繫</b><span>保持聯繫 · 今次唔使</span></p>
+  </div>
+  <p><b>直接回覆「好呀，到時提我」就可以。</b> 預設只在遊戲內留言。你明確接受後，AI 才會嘗試安排通知。婉拒、略過或繼續傾偈，都不會新增通知。掛線會保留原有約定。<a href="../#calls" lang="zh-Hans">简体中文</a> · <a href="../en/#calls" lang="en">English</a></p>
+  <details><summary>約定時間，還是等一通意想不到的來電？</summary>
+   <p><b>來電邀約</b>　先核對來電人、約定的事、你所在地的日期、時間和時區。接受後只約這一次，改時間要再確認。若說好「面試之後再傾」，先約個時間。遊戲無法得知現實中的面試何時結束。</p>
+   <p><b>保持聯繫</b>　「我都唔知佢會唔會覆。收到回信，我可唔可以再搵你？」未定日期時，你可以答應對方，未來七日內有新消息才聯絡你，最多一次。沒有合適的事便不會建立任務，到期自動失效。這類來電會避開當地晚上十時至翌日上午九時，與上次來電至少相隔 48 小時。錯過了也不會催你。</p>
+   <p>請在支援定時任務的 ChatGPT 原有文字對話中接受。每局同時最多一個任務。收到平台確認才算安排成功，通知可能延遲。若不支援或建立失敗，只會在遊戲內留言。</p>
+  </details>
+  <details><summary>怎樣接聽或停止來電？</summary>
+   <p>通知只會提示你回來。原對話只有一通有效來電，直接回覆即可。若開啟了新對話，請返回原對話或先傳送最近的私人存檔 PNG 原圖。想用語音，請自行開啟 ChatGPT 即時語音。遊戲不會撥打真實電話。</p>
+   <p>說「取消今次提醒」可要求取消這一次的約定。「不用提醒」會關閉本局通知，保留遊戲內留言，直至你再次提出才會發出邀請。說「以後別再聯絡我」可停止主動聯絡並要求取消相關任務，保留進度及未讀訊息。未獲確認時，請到 ChatGPT 的 Scheduled 核對，再暫停或刪除對應任務。重新聯繫、讀檔或升級存檔都不會自動重開通知。</p>
+  </details>
+ </section>
  <section class="entry"><h2>第一次玩？</h2><p>把啟動卡傳給 AI，看到遊戲大廳後，單獨傳送「/001」。</p>
  <div class="links"><a class="action" href="https://muyanlabs.com/hk/products/arcade/">取得 MUYAN Arcade 啟動卡</a></div></section>
 </main>

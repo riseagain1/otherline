@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; media-src blob:; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Timelines, saves and updates · OTHERLINE</title>
 <meta name="description" content="Start OTHERLINE with Muyan Arcade. Organize your contacts, explore your timelines or update a private save on this device.">
-<link rel="stylesheet" href="../page.css?v=25.0">
-<link rel="stylesheet" href="en.css?v=25.0">
-<script type="module" src="app.js?v=25.0"></script>
+<link rel="stylesheet" href="../page.css?v=26.0">
+<link rel="stylesheet" href="en.css?v=26.0">
+<script type="module" src="app.js?v=26.0"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -162,7 +162,7 @@
   </details>
   <details><summary>Can I use ChatGPT Voice?</summary>
    <p>Start the game first. In live Voice, say “Operator, connect me.” Say “Call back” to reconnect, or “Back to text” to keep typing. The call is fictional. The line check stays in the same chat, and the other character won’t hear it in the story.</p>
-   <p>Typing those phrases leaves the game in text mode. Other assistants use text. For a three-day jump in your current chat, send <code>/three</code>.</p>
+   <p>Typing those phrases leaves the game in text mode. Other assistants use text. To accept a <a href="#calls">call invitation</a>, return to the original text chat.</p>
   </details>
   <details><summary>How do I organize my timelines?</summary>
    <p>Send <code>/timeline</code> to see where your paths diverged. Different years can belong to the same life. Earlier saves may have gaps in the record. Try <code>/recap 2</code> to revisit your history with contact 2.</p>
@@ -172,12 +172,12 @@
   </details>
   <details id="privacy" open><summary>What does the counter receive?</summary>
    <p>When starting, loading, opening a letter or checking manually for updates, the AI may fetch public rules or a version number from a fixed URL. Anonymous counts measure requests. They don’t identify players or include chat, saves, credits or stories.</p>
-   <p>This page processes files on your device and sends no requests to the counter. Automatic version checks also skip it. If the service is unavailable or returns invalid content, the AI tries GitHub Pages. Older images still work. You can also upgrade a copy of a v22.0, v22.1, v23.0 or v24.0 save.</p>
+   <p>This page processes files on your device and sends no requests to the counter. Automatic version checks also skip it. If the service is unavailable or returns invalid content, the AI tries GitHub Pages. Older images still work. You can also upgrade a copy of a v22.0, v22.1, v23.0, v24.0 or v25.0 save.</p>
   </details>
   <details><summary>How do I upgrade a game?</summary>
    <p>The first message shows your version. Send <code>/check</code> to check for updates. Use <code>/upgrade</code> after a newer version appears or keep playing your current game.</p>
    <p>To update a file here, choose your save and review the details. Confirm to generate a new copy. Your original stays untouched. If a contact’s last chat time is missing, the old save time may serve as an estimate until you chat again. Updating keeps unread messages and never fast-forwards the story.</p>
-   <p>You can <a href="#pick">upgrade a copy</a> of a save from v19.0 through v19.15, v20.0, v21.0, v22.0, v22.1, v23.0 or v24.0 in either language. The new copy uses the English edition and keeps existing names and messages in their original language. For v18 or earlier, use the <a href="#old">old notes option</a>.</p>
+   <p>You can <a href="#pick">upgrade a copy</a> of a save from v19.0 through v19.15, v20.0, v21.0, v22.0, v22.1, v23.0, v24.0 or v25.0 in either language. The new copy uses the English edition and keeps existing names and messages in their original language. For v18 or earlier, use the <a href="#old">old notes option</a>.</p>
    <p>Upgrading preserves identity notes from v21.0 onward and the goals, boundaries, relationships and reasons to call recorded since v20.0. Your calls, pauses, disconnections and unread messages carry over. The game won’t invent traits or past events, and upgrading won’t schedule a notification.</p>
   </details>
   <details id="old"><summary>I have an OL2 note or a timeline summary from v18 or earlier</summary>
@@ -202,15 +202,18 @@
  </section>
  <section id="calls" aria-labelledby="callGuide">
   <div class="label">Time Exchange　/　Incoming calls</div>
-  <h2 id="callGuide">Who can reach you after you hang up?</h2>
-  <p>Each version of you has plans of their own. One might promise to ask around. Another might take a few days to think of a different solution. What you tell one in private stays on that path.</p>
-  <p><b>Messages stay in the game by default.</b> In the game’s text chat, send <code>/calls</code> to check your settings. The first <code>/hangup</code> offers a choice. Skipping it adds no notifications. Hanging up keeps any existing appointments.</p>
-  <div class="links"><p><code>/connect</code> allows up to one surprise notification in seven days.<br><code>/disconnect</code> stops incoming contact and keeps your progress.</p></div>
-  <details><summary>Allow a surprise call or agree on a time</summary>
-   <p><b>Leave the line open.</b> Send <code>/connect</code> or <code>/once</code> by itself. Over the next seven days, you may get one ChatGPT notification if someone has a reason to call. If nobody does yet, the game waits until you chat again to consider scheduling a task. Permission expires automatically.</p>
-   <p>The game schedules surprise calls at least 48 hours after the last call and outside quiet hours, 10 pm to 9 am local time. Delivery can be delayed. Miss a call and you won’t get a second nudge.</p>
-   <p><b>Make a date.</b> If someone says “I’ll let you know after the show on Sunday,” agree on the date, time and time zone. Check them, then send <code>/book</code> for that one appointment. <code>/three</code> only advances the story.</p>
-   <p>Each game can have one scheduled task at a time. Use a ChatGPT text chat that supports tasks. Wait for ChatGPT to confirm creation. Without task support, you can still get messages when you return to the game.</p>
+  <h2 id="callGuide">Can I call you tomorrow at nine?</h2>
+  <p>You ask next year’s you, “Will you actually tell her you miss her?” They’re giving the key back tomorrow. They want to tell you how it goes. That’s when you might get an invitation.</p>
+  <div class="links callOptions">
+   <p><b>Call invitation</b><span>Accept invitation · Change time · Decline</span></p>
+   <p><b>Stay connected</b><span>Stay connected · Not this time</span></p>
+  </div>
+  <p><b>Reply in your own words.</b> Messages stay in the game by default. To accept, say something clear like “Yes, remind me tomorrow at nine.” Only then can the game try to schedule a notification. Decline, ignore it or keep chatting and no new task is created. Hanging up keeps existing plans. <a href="../#calls" lang="zh-Hans">简体中文</a> · <a href="../hk/#calls" lang="zh-Hant-HK">香港繁體</a></p>
+  <details><summary>Agree on a time or leave room for a surprise?</summary>
+   <p><b>Call invitation</b> · Check who’s calling, what they promised to tell you and the date, time and time zone where you are. Accept for one call. If you change the time, confirm the new one. “After my interview” needs a time first. The game can’t tell when a real interview ends.</p>
+   <p><b>Stay connected</b> · “I don’t know if she’ll write back. Can I call you if she does?” If there’s no date yet, you can allow up to one surprise call in the next seven days. The game needs a reason to schedule it. Permission expires automatically. Surprise calls are scheduled at least 48 hours apart, outside 10 pm to 9 am local time. No repeat nudges.</p>
+   <p>Accept in the original ChatGPT text chat with task support. Each game can have one scheduled task at a time. Wait for confirmation. Delivery can be delayed. If scheduling fails or isn’t available, messages stay in the game.</p>
+   <p>Familiar shortcuts still work. Use <code>/calls</code> to check status, <code>/book</code> to confirm a one-time appointment, or <code>/connect</code> or <code>/once</code> to allow a surprise call.</p>
   </details>
   <details><summary>Can I reply directly when a notification arrives?</summary>
    <p>The notification invites you back. The story stays in the game. If there’s one incoming call in the original chat, reply normally or send <code>/answer</code>. If several calls are waiting, choose a contact number first. Opening a notification alone won’t answer the call. Use <code>/accept</code> for a new fork.</p>
@@ -218,6 +221,7 @@
    <p>Calls arrive as messages. To hear them, open live ChatGPT Voice yourself and say “Operator, connect me.” The game never dials a phone or starts Voice for you. Arrange notifications in text.</p>
   </details>
   <details><summary>Stop notifications or disconnect</summary>
+   <p><b>Cancel one call.</b> Say “Cancel this reminder” and check which appointment is being cancelled. “No reminders” turns off notifications for this game and stops invitations until you ask again.</p>
    <p><b>Stop all incoming contact.</b> Send <code>/disconnect</code> or say “Please stop contacting me.” This stops everyone in this game from reaching out and requests cancellation of their scheduled tasks. Your story and unread messages stay intact.</p>
    <p><b>Disconnect one person.</b> Find their number with <code>/contacts</code>. Send <code>/disconnect 2</code> to silence contact 2 and request cancellation of only that person’s task.</p>
    <p><b>Keep messages in the game.</b> Send <code>/local</code> to request cancellation of this game’s notifications while keeping in-game messages. To pause the game and incoming contact and request cancellation, use <code>/exit</code>. A simple <code>/hangup</code> ends the current conversation only.</p>

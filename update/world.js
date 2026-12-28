@@ -1,5 +1,5 @@
 // An update never advances a character or reads messages.
-export const VERSION='25.0'
+export const VERSION='26.0'
 // Only these early schema-2 releases and 19.0 allowed an omitted lastAt.
 const earlySchema2=['19.1','19.2','19.3','19.4']
 // A shared state model. The selected page sets the outgoing wrapper and UI only.
@@ -201,7 +201,7 @@ export function disconnect(state,lineId=null){
  retirePending(calls,lineId)
  return validate(copy)
 }
-const supportsReel=s=>s.game==='24.0'||s.game===VERSION
+const supportsReel=s=>s.game==='24.0'||s.game==='25.0'||s.game===VERSION
 const supportsHint=s=>s.game==='23.0'||supportsReel(s)
 // Bookmarks locate player turns in the current chat. A locator carries neither
 // transcript nor approval, and must never be used as evidence after a reload.
@@ -219,7 +219,7 @@ function checkBookmarks(reel,ids){
 function inspect(s){
  safe(s)
  must(obj(s)&&s.format==='OTHERLINE',local('需要《异时来电》的私人存档。',"Select an OTHERLINE private save."))
- must((s.schema===1&&s.game==='19.0')||(s.schema===2&&[...earlySchema2,'19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13','19.14','19.15','20.0','21.0','22.0','22.1','23.0','24.0',VERSION].includes(s.game)),local('版本未知或与格式不符。请保留原件并检查更新。',"Unknown version or format. Keep the original and check for updates."))
+ must((s.schema===1&&s.game==='19.0')||(s.schema===2&&[...earlySchema2,'19.5','19.6','19.7','19.8','19.9','19.10','19.11','19.12','19.13','19.14','19.15','20.0','21.0','22.0','22.1','23.0','24.0','25.0',VERSION].includes(s.game)),local('版本未知或与格式不符。请保留原件并检查更新。',"Unknown version or format. Keep the original and check for updates."))
  if(supportsHint(s)&&obj(s.extra)&&own(s.extra,'shareHint'))
   must(typeof s.extra.shareHint==='boolean',local('分享提示状态有误。','Invalid sharing hint status.'))
  const allowMissingTime=s.schema===1||earlySchema2.includes(s.game)

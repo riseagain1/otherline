@@ -159,7 +159,16 @@ footer{border-top:3px double var(--rule);padding:22px 0 40px;color:var(--soft)}
 #mailLinks:empty,#shareLinks:empty{display:none}
 
 #calls{scroll-margin-top:20px;margin:34px 0 46px}
-#calls h2{margin:8px 0 14px}
+#calls h2{margin:8px 0 14px;text-wrap:balance}
+#calls .callOptions{display:grid;gap:10px;margin:14px 0}
+#calls .callOptions p{display:grid;gap:3px 18px;grid-template-columns:8rem auto}
+#calls .callOptions b{color:var(--ink)}
+#calls .callOptions span{font-size:15px;word-break:keep-all;text-wrap:balance}
+@media(max-width:640px){
+ #calls .callOptions p{grid-template-columns:1fr}
+ #calls .callOptions span{font-size:14px}
+ #calls .callOptions+p{margin-bottom:14px}
+}
 #calls .links{border-left:3px solid var(--rust);background:#f6e6cc;padding:14px 18px}
 #callReview{border-left:3px solid var(--rust);background:#f8e8d3;color:#85321f;padding:10px 14px;font-size:14px}
 #callSummary{color:var(--ink);font-weight:600;font-size:14px;margin:0 0 12px}

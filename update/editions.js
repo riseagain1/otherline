@@ -1,9 +1,9 @@
 // Independent public exports: no access to the dashboard, history or save state.
-import {readers} from './readers.js?v=25.0'
-import {publicDraft,letter} from './share.js?v=25.0'
-import {storyPNG} from './mail.js?v=25.0'
-import {prepareEdition} from './formats.js?v=25.0'
-import {drawReading} from './keepsake.js?v=25.0'
+import {readers} from './readers.js?v=26.0'
+import {publicDraft,letter} from './share.js?v=26.0'
+import {storyPNG} from './mail.js?v=26.0'
+import {prepareEdition} from './formats.js?v=26.0'
+import {drawReading} from './keepsake.js?v=26.0'
 export function edition(source){return prepareEdition(source,publicDraft)}
 export function readingPreview(d){
   if(d.kind==='film'||d.kind==='letter'&&d.hidden)return null
