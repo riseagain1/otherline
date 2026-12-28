@@ -1,11 +1,11 @@
 // The film and the editor share one renderer. Paint a harbour in depth, then
 // travel through it with separate camera moves for the two ends of the call.
-import {director} from './director.js?v=26.0'
-import {endFrame} from './launcher.js?v=26.0'
+import {director} from './director.js?v=26.1'
+import {endFrame} from './launcher.js?v=26.1'
 const W=720,H=1280
-import {FPS} from './movie.js?v=26.0'
-import {words} from './formats.js?v=26.0'
-import {wrap} from './keepsake.js?v=26.0'
+import {FPS} from './movie.js?v=26.1'
+import {words} from './formats.js?v=26.1'
+import {wrap} from './keepsake.js?v=26.1'
 
 const cream='#ffefd3',coral='#ff9160',ice='#93e4d7'
 const mono='Menlo,Consolas,"Liberation Mono",monospace'

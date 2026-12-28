@@ -1,4 +1,4 @@
-import {organize,manage,connectionSummary,disconnect,evolutionSummary} from './world.js?v=26.0'
+import {organize,manage,connectionSummary,disconnect,evolutionSummary} from './world.js?v=26.1'
 
 const $=id=>document.getElementById(id)
 function el(tag,text='',klass=''){

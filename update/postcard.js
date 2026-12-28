@@ -1,4 +1,4 @@
-import {types,words} from './formats.js?v=26.0'
+import {types,words} from './formats.js?v=26.1'
 // OTHERLINE · rain on the quay. Draw entirely on-device, never requesting fonts or art.
 // The reader samples this same rectangle so a scaled, intact card is recoverable.
 export const POSTCARD = Object.freeze({width:1600,height:2000,x:290,y:700,side:1020})

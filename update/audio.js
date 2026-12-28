@@ -3,8 +3,8 @@
 // Source audio and the layer recipe live in the private production project.
 const RATE=48000, AU=1024, BANK=2400, BLOCK=8
 const files=Object.freeze({
-  harbour:'scores/harbour.aac?v=26.0',pixel:'scores/pixel.aac?v=26.0',
-  comic:'scores/comic.aac?v=26.0',rail:'scores/rail.aac?v=26.0'
+  harbour:'scores/harbour.aac?v=26.1',pixel:'scores/pixel.aac?v=26.1',
+  comic:'scores/comic.aac?v=26.1',rail:'scores/rail.aac?v=26.1'
 })
 const cache=new Map()
 const check=ok=>{if(!ok)throw Error('Invalid score')}

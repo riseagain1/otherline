@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; media-src blob:; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Timelines, saves and updates · OTHERLINE</title>
 <meta name="description" content="Start OTHERLINE with Muyan Arcade. Organize your contacts, explore your timelines or update a private save on this device.">
-<link rel="stylesheet" href="../page.css?v=26.0">
-<link rel="stylesheet" href="en.css?v=26.0">
-<script type="module" src="app.js?v=26.0"></script>
+<link rel="stylesheet" href="../page.css?v=26.1">
+<link rel="stylesheet" href="en.css?v=26.1">
+<script type="module" src="app.js?v=26.1"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -170,14 +170,19 @@
    <p>Switch away from a chat before sending <code>/archive 2</code>. Archiving unpins a contact and keeps their story and unread messages. Use <code>/archived</code> to see the list, <code>/wake 2</code> to restore a contact, then <code>/switch 2</code> to read their messages.</p>
    <p>You can also open a save above and choose <b>Timelines, contacts and connections</b>. Create and download a copy before leaving this page, or your edits will be lost.</p>
   </details>
+  <details id="updates"><summary>Update notices in your current chat</summary>
+   <p>In a long chat, your AI can check for a new edition when you message it, after 72 hours or every 50 player messages if the clock is unreliable. Notices wait for a break in play. Minor updates appear in the menu only.</p>
+   <p>Reply “Update now”, “Later” or “Skip this version”. Later waits three days. Ignore a notice and you may see it just once more after seven days. Say “Mute game updates” or “Resume game updates” any time. These checks never schedule tasks or change your calls.</p>
+   <p>In an older chat send /check, then /upgrade once an update is offered. For Arcade use /arcade-check and /arcade-upgrade separately. Returning to the lobby keeps the highest version verified in this chat.</p>
+  </details>
   <details id="privacy" open><summary>What does the counter receive?</summary>
    <p>When starting, loading, opening a letter or checking manually for updates, the AI may fetch public rules or a version number from a fixed URL. Anonymous counts measure requests. They don’t identify players or include chat, saves, credits or stories.</p>
-   <p>This page processes files on your device and sends no requests to the counter. Automatic version checks also skip it. If the service is unavailable or returns invalid content, the AI tries GitHub Pages. Older images still work. You can also upgrade a copy of a v22.0, v22.1, v23.0, v24.0 or v25.0 save.</p>
+   <p>This page processes files on your device and sends no requests to the counter. Automatic version checks also skip it. If the service is unavailable or returns invalid content, the AI tries GitHub Pages. Older images still work. You can also upgrade a copy of a v22.0, v22.1, v23.0, v24.0, v25.0 or v26.0 save.</p>
   </details>
   <details><summary>How do I upgrade a game?</summary>
    <p>The first message shows your version. Send <code>/check</code> to check for updates. Use <code>/upgrade</code> after a newer version appears or keep playing your current game.</p>
    <p>To update a file here, choose your save and review the details. Confirm to generate a new copy. Your original stays untouched. If a contact’s last chat time is missing, the old save time may serve as an estimate until you chat again. Updating keeps unread messages and never fast-forwards the story.</p>
-   <p>You can <a href="#pick">upgrade a copy</a> of a save from v19.0 through v19.15, v20.0, v21.0, v22.0, v22.1, v23.0, v24.0 or v25.0 in either language. The new copy uses the English edition and keeps existing names and messages in their original language. For v18 or earlier, use the <a href="#old">old notes option</a>.</p>
+   <p>You can <a href="#pick">upgrade a copy</a> of a save from v19.0 through v19.15, v20.0, v21.0, v22.0, v22.1, v23.0, v24.0, v25.0 or v26.0 in either language. The new copy uses the English edition and keeps existing names and messages in their original language. For v18 or earlier, use the <a href="#old">old notes option</a>.</p>
    <p>Upgrading preserves identity notes from v21.0 onward and the goals, boundaries, relationships and reasons to call recorded since v20.0. Your calls, pauses, disconnections and unread messages carry over. The game won’t invent traits or past events, and upgrading won’t schedule a notification.</p>
   </details>
   <details id="old"><summary>I have an OL2 note or a timeline summary from v18 or earlier</summary>

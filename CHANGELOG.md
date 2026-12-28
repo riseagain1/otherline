@@ -4,6 +4,14 @@
 
 旧版说明仅记录当时的玩法。旧存档和分享卡保留原来的内容。Older notes describe the releases as they were published.
 
+## v26.1 · 旧对话里的更新提醒 / In-chat updates · 2026-12-28
+
+在同一个对话里玩久了，能联网的 AI 会在你发消息时尝试查新。距上次检查满 72 小时再查，时间不可靠时改为每 50 条玩家消息检查一次。通话中不会插话，挂断或打开菜单后再看。小版本只在菜单标记。 你可以回复「现在更新」「稍后提醒」或「跳过此版本」。选择稍后，三天后再查。忽略后七天内不催，同一版最多再提醒一次。说「关闭游戏更新提醒」或「恢复游戏更新提醒」可随时切换。不设定时任务，不影响已约好的来电。 旧会话可以先发「/检查更新」，看到新版后单发「/确认升级」。大厅另用「/检查大厅更新」和「/升级大厅」。新版返回时优先使用本会话已验证的最高版大厅。
+
+在同一段對話玩了一段時間，AI 會在你傳訊息時嘗試連線檢查更新。距上次檢查滿 72 小時再查，時間不可靠時改為每 50 則玩家訊息一次。通話期間不會打斷你，小版本只在選單標示。 可回覆「立即更新」「稍後提醒」或「略過此版本」。選擇稍後，三天後再查。如沒回覆，七天後最多再提一次。說「關閉遊戲更新提醒」或「恢復遊戲更新提醒」可隨時切換，不影響已約好的來電。 舊對話可先傳送「/檢查更新」，見到新版再單獨傳送「/確認升級」。大廳另用「/檢查大廳更新」和「/升級大廳」。舊版如未能辨認，可用簡體指令。返回時優先使用這段對話已核實的最高版本大廳。
+
+In a long chat, your AI can check for a new edition when you message it, after 72 hours or every 50 player messages if the clock is unreliable. Notices wait for a break in play. Minor updates appear in the menu only. Reply “Update now”, “Later” or “Skip this version”. Later waits three days. Ignore a notice and you may see it just once more after seven days. Say “Mute game updates” or “Resume game updates” any time. These checks never schedule tasks or change your calls. In an older chat send /check, then /upgrade once an update is offered. For Arcade use /arcade-check and /arcade-upgrade separately. Returning to the lobby keeps the highest version verified in this chat.
+
 ## v26.0 · 明晚九点，我再打给你好吗？ / Can I call you at nine tomorrow night? · 2026-12-28
 
 - 聊到一件值得再联系的事，另一个你可能主动发来[来电邀约](https://riseagain1.github.io/otherline/update/#calls)。看清当地时间，直接回「接受邀约」「换个时间」或「婉拒」。没有定下时间，也可以选择保持连接，未来七天内有新进展时最多一次意外来电。[香港繁體說明](https://riseagain1.github.io/otherline/update/hk/#calls)

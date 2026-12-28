@@ -1,6 +1,6 @@
-import {invitation,holdSeconds} from './launcher.js?v=26.0'
-import {FPS} from './movie.js?v=26.0'
-import {words} from './formats.js?v=26.0'
+import {invitation,holdSeconds} from './launcher.js?v=26.1'
+import {FPS} from './movie.js?v=26.1'
+import {words} from './formats.js?v=26.1'
 
 // Only the submitted excerpt is examined. Source offsets let a person inspect
 // or undo a choice without transmitting the unselected lines.
