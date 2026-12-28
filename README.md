@@ -24,7 +24,7 @@
 
 1. **[获取中文启动卡 · Muyan Arcade](https://riseagain1.github.io/MUYAN-ARCADE/#pass)**，保存 PNG 原图。请保留原文件，截图可能读不出来。
 2. 新开一个能识别二维码、能联网的 AI 对话，单独发这张图。没看到游戏大厅时，补一句「开机」。
-3. 在同一对话里单独发 **`/001`**，接通《异时来电》v26.0。看到「明年的我」就回一句「在」。想从虚构情境开始，发 `/虚构`。
+3. 在同一对话里单独发 **`/001`**，接通《异时来电》v26.1。看到「明年的我」就回一句「在」。想从虚构情境开始，发 `/虚构`。
 
 如果暂时连不上，请留在大厅，等 AI 能联网后再发 `/001`。
 
@@ -89,7 +89,11 @@
 
 ## 存档和分享
 
-**换个对话继续玩**　在原局发 `/存档`，把私人存档 PNG 原图单独发到新对话。v26.0 存档图只含进度和读档器，AI 需联网读取同版规则。如果读取失败，在刚发存档图的对话里补发[启动卡原图](https://riseagain1.github.io/MUYAN-ARCADE/#pass)重试，或到[存档页](https://riseagain1.github.io/otherline/update/#pick)检查。读档时无需发 `/001`。
+**同一对话玩了很久？**　在同一个对话里玩久了，能联网的 AI 会在你发消息时尝试查新。距上次检查满 72 小时再查，时间不可靠时改为每 50 条玩家消息检查一次。通话中不会插话，挂断或打开菜单后再看。小版本只在菜单标记。 [设置提醒](https://riseagain1.github.io/otherline/update/#updates) · [香港繁體](https://riseagain1.github.io/otherline/update/hk/#updates)
+
+旧会话可以先发「/检查更新」，看到新版后单发「/确认升级」。大厅另用「/检查大厅更新」和「/升级大厅」。新版返回时优先使用本会话已验证的最高版大厅。
+
+**换个对话继续玩**　在原局发 `/存档`，把私人存档 PNG 原图单独发到新对话。v26.1 存档图只含进度和读档器，AI 需联网读取同版规则。如果读取失败，在刚发存档图的对话里补发[启动卡原图](https://riseagain1.github.io/MUYAN-ARCADE/#pass)重试，或到[存档页](https://riseagain1.github.io/otherline/update/#pick)检查。读档时无需发 `/001`。
 
 **只有 JSON 备份**　把**完整 JSON 和启动卡原图放在同一条消息里**发到新对话。可用 `/导出` 获取备份。存档图装不下或 AI 无法制图时，`/存档` 会改用 JSON，保留进度。
 
@@ -135,7 +139,7 @@
 
 ## English
 
-**[Play OTHERLINE in English · v26.0](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [Open a letter](https://riseagain1.github.io/otherline/update/en/#receive) · [Saves and updates](https://riseagain1.github.io/otherline/update/en/) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)
+**[Play OTHERLINE in English · v26.1](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [Open a letter](https://riseagain1.github.io/otherline/update/en/#receive) · [Saves and updates](https://riseagain1.github.io/otherline/update/en/) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)
 
 > **Me next year**  
 > Hey, you there?  
@@ -181,7 +185,11 @@ ChatGPT text chats with task support can schedule one notification at a time per
 
 **Returning to the same chat?** Keep talking or send `/redial`. If paused in the arcade, send `/return` or `/001`.
 
-**Switching chats?** Send `/save`, then upload the private save PNG alone in a new chat. A v26.0 save PNG contains only your progress and a reader. The AI needs web access to fetch rules for that edition. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
+**Staying in this chat?** In a long chat, your AI can check for a new edition when you message it, after 72 hours or every 50 player messages if the clock is unreliable. Notices wait for a break in play. Minor updates appear in the menu only. [Manage notices](https://riseagain1.github.io/otherline/update/en/#updates)
+
+In an older chat send /check, then /upgrade once an update is offered. For Arcade use /arcade-check and /arcade-upgrade separately. Returning to the lobby keeps the highest version verified in this chat.
+
+**Switching chats?** Send `/save`, then upload the private save PNG alone in a new chat. A v26.1 save PNG contains only your progress and a reader. The AI needs web access to fetch rules for that edition. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
 
 **Only have a JSON backup?** Send the **complete JSON and launcher PNG in one message** in a new chat. Use `/export` to request a backup. If the save won’t fit or the AI can’t make a PNG, `/save` falls back to JSON without cutting progress.
 
