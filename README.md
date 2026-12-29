@@ -136,6 +136,10 @@
 
 **私人存档未加密，别当作分享卡转发。** 游戏中的未来是虚构的。想只用本次对话，发 `/只用本局`。语音接线限 ChatGPT 实时语音，进入语音后说「帮我接通」。
 
+**[《异时来电》使用许可](https://muyanlabs.com/products/arcade/otherline/license/)** · [香港繁體](https://muyanlabs.com/hk/products/arcade/otherline/license/) · [仓库内全文](LICENSE.md)
+
+个人游玩免费。欢迎分享启动卡、互动来信、截图和二创，直播、剪辑等创作收入归创作者。游戏本体的商业再发行权由 Muyan Labs 保留，换皮上架、订阅打包或另行托管游戏须事先取得书面授权。[授权咨询](mailto:support@muyanlabs.com) · [第三方组件许可](https://riseagain1.github.io/otherline/update/LICENSES.txt)
+
 **匿名统计** · 官网访问、启动卡下载点击、游戏规则加载和手动查新按日、入口、语言及版本汇总，最多显示 30 天。统计不记录玩家标识、对话、存档或来信内容。网页尊重 DNT 和 GPC。统计失败不影响游玩。
 
 ## English
@@ -238,5 +242,9 @@ Images and videos can stand alone. Send the separate playable PNG to open the le
 
 [MUYAN LABS](https://riseagain1.github.io/otherline/)　·　[001 in Muyan Arcade ↗](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)
 
+
+**[OTHERLINE Game License](https://muyanlabs.com/en/products/arcade/otherline/license/)** · [Full text in this repository](LICENSE.md)
+
+Play for free and share launcher cards, interactive letters, screenshots and fan creations. Keep your creator earnings, including from streams and edits. Muyan Labs reserves commercial redistribution rights in the game itself. Get prior written permission to rebrand, bundle or separately host the game. [Licensing inquiries](mailto:support@muyanlabs.com) · [Third-party notices](https://riseagain1.github.io/otherline/update/LICENSES.txt)
 
 **Anonymous counts** · We group site visits, launcher download clicks, rule requests and manual update checks by date, entry point, language and version for a 30-day view. No player identifiers, chats, saves or letters are stored in analytics. The website respects DNT and GPC. Play continues if counting fails.
