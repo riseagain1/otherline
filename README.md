@@ -92,7 +92,7 @@
 
 **同一对话玩了很久？**　在同一个对话里玩久了，能联网的 AI 会在你发消息时尝试查新。距上次检查满 72 小时再查，时间不可靠时改为每 50 条玩家消息检查一次。通话中不会插话，挂断或打开菜单后再看。小版本只在菜单标记。 [设置提醒](https://riseagain1.github.io/otherline/update/#updates) · [香港繁體](https://riseagain1.github.io/otherline/update/hk/#updates)
 
-旧会话可以先发「/检查更新」，看到新版后单发「/确认升级」。Arcade 另用「/检查Arcade更新」和「/升级Arcade」。新版返回时优先使用本会话已验证的最高版大厅。
+从 Arcade 0.4.3 起，发「/检查更新」就能检查当前应用。在游戏里查《异时来电》，发「/大厅」返回后查 Arcade。核对名称和版本后单发「/确认升级」。切换后请重新检查。旧卡如不识别新指令，请用「/检查大厅更新」和「/升级大厅」更新大厅。返回时保留本会话已验证的最高版大厅。
 
 **换个对话继续玩**　在原局发 `/存档`，把私人存档 PNG 原图单独发到新对话。v26.2 存档图只含进度和读档器，AI 需联网读取同版规则。如果读取失败，在刚发存档图的对话里补发[启动卡原图](https://riseagain1.github.io/MUYAN-ARCADE/#pass)重试，或到[存档页](https://riseagain1.github.io/otherline/update/#pick)检查。读档时无需发 `/001`。
 
@@ -192,7 +192,7 @@ ChatGPT text chats with task support can schedule one notification at a time per
 
 **Staying in this chat?** In a long chat, your AI can check for a new edition when you message it, after 72 hours or every 50 player messages if the clock is unreliable. Notices wait for a break in play. Minor updates appear in the menu only. [Manage notices](https://riseagain1.github.io/otherline/update/en/#updates)
 
-In an older chat send /check, then /upgrade once an update is offered. For Arcade use /arcade-check and /arcade-upgrade separately. Returning to the lobby keeps the highest version verified in this chat.
+From Arcade 0.4.3, send /check-update to check OTHERLINE while playing or Arcade after /lobby. Check the name and version, then send /confirm-upgrade on its own. Check again after switching. Older cards still accept /check and /upgrade for the game and /arcade-check and /arcade-upgrade for the lobby. Returning keeps the highest verified lobby version in this chat.
 
 **Switching chats?** Send `/save`, then upload the private save PNG alone in a new chat. A v26.2 save PNG contains only your progress and a reader. The AI needs web access to fetch rules for that edition. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
 
