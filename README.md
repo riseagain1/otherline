@@ -5,7 +5,7 @@
 <h1 align="center">异时来电　/　OTHERLINE</h1>
 <p align="center"><strong>明年的你，发来了一条消息。</strong></p>
 <p align="center">
-  <a href="https://riseagain1.github.io/MUYAN-ARCADE/#pass"><b>获取 Muyan Arcade 启动卡 ↗</b></a>　·　
+  <a href="https://riseagain1.github.io/MUYAN-ARCADE/#pass"><b>获取 MUYAN Arcade 启动卡 ↗</b></a>　·　
   <a href="https://riseagain1.github.io/otherline/update/#receive">拆开朋友的来信</a>　·　
   <a href="https://riseagain1.github.io/otherline/update/#calls">来电与断开</a>　·　
   <a href="https://riseagain1.github.io/otherline/update/">存档与更新</a>　·　
@@ -22,7 +22,7 @@
 
 ## 第一次玩，接通第一条时间线
 
-1. **[获取中文启动卡 · Muyan Arcade](https://riseagain1.github.io/MUYAN-ARCADE/#pass)**，保存 PNG 原图。请保留原文件，截图可能读不出来。
+1. **[获取中文启动卡 · MUYAN Arcade](https://riseagain1.github.io/MUYAN-ARCADE/#pass)**，保存 PNG 原图。请保留原文件，截图可能读不出来。
 2. 新开一个能识别二维码、能联网的 AI 对话，单独发这张图。没看到游戏大厅时，补一句「开机」。
 3. 在同一对话里单独发 **`/001`**，接通《异时来电》v26.2。看到「明年的我」就回一句「在」。想从虚构情境开始，发 `/虚构`。
 
@@ -92,7 +92,7 @@
 
 **同一对话玩了很久？**　在同一个对话里玩久了，能联网的 AI 会在你发消息时尝试查新。距上次检查满 72 小时再查，时间不可靠时改为每 50 条玩家消息检查一次。通话中不会插话，挂断或打开菜单后再看。小版本只在菜单标记。 [设置提醒](https://riseagain1.github.io/otherline/update/#updates) · [香港繁體](https://riseagain1.github.io/otherline/update/hk/#updates)
 
-旧会话可以先发「/检查更新」，看到新版后单发「/确认升级」。大厅另用「/检查大厅更新」和「/升级大厅」。新版返回时优先使用本会话已验证的最高版大厅。
+旧会话可以先发「/检查更新」，看到新版后单发「/确认升级」。Arcade 另用「/检查Arcade更新」和「/升级Arcade」。新版返回时优先使用本会话已验证的最高版大厅。
 
 **换个对话继续玩**　在原局发 `/存档`，把私人存档 PNG 原图单独发到新对话。v26.2 存档图只含进度和读档器，AI 需联网读取同版规则。如果读取失败，在刚发存档图的对话里补发[启动卡原图](https://riseagain1.github.io/MUYAN-ARCADE/#pass)重试，或到[存档页](https://riseagain1.github.io/otherline/update/#pick)检查。读档时无需发 `/001`。
 
@@ -126,7 +126,7 @@
 
 发 `/分享` 看四种方式，或发 `/分享全部 @小满` 预览整局来信。默认匿名，可用 `/改署名`、`/删改`、`/藏封面`、`/匿名`。改后重新预览，确认封面、署名、正文、码内答案后单发 `/确认制作`。只生成文件，你决定发给谁。`/取消` 回到原对话。
 
-**收到互动原图？** 单独发到能读码的 AI，没打开就说「拆信」。遇到题先回 A 或 B。发 `/1` 读原文，`/2` 换你来选，`/3` 找某条线的人聊天，`/回信` 拟一段回复。只有 AI 能制片和验播时才可用 `/4`。发 `/5` 由 Muyan Arcade 联网加载 `/001`，成功后才开始你的故事，无需再传图。旧卡可按原来的方式读，也可在本机补印。
+**收到互动原图？** 单独发到能读码的 AI，没打开就说「拆信」。遇到题先回 A 或 B。发 `/1` 读原文，`/2` 换你来选，`/3` 找某条线的人聊天，`/回信` 拟一段回复。只有 AI 能制片和验播时才可用 `/4`。发 `/5` 由 MUYAN Arcade 联网加载 `/001`，成功后才开始你的故事，无需再传图。旧卡可按原来的方式读，也可在本机补印。
 
 想玩同一道题？新局开场后自己输入 `/同题` 加上问题，例如 `/同题 赶上末班车，还是留在站台？`。只带入问题，不继承朋友的选择。香港繁體輸入 `/同題` 加問題即可。
 
@@ -154,7 +154,7 @@ Play as yourself, today. Ask a future you about a decision you are facing. Meet 
 
 [Explore OTHERLINE and its playable preview](https://muyanlabs.com/en/products/arcade/)
 
-1. **[Get the English launcher · Muyan Arcade](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** and save the original PNG.
+1. **[Get the English launcher · MUYAN Arcade](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** and save the original PNG.
 2. Open a new AI chat with QR reading and web access. Upload the PNG alone. If the lobby doesn’t appear, say “Start”.
 3. Send **`/001`** as a separate message in that chat. When “Me next year” texts, reply in your own words or switch to [ChatGPT Voice](LIVE.en.md).
 
@@ -230,7 +230,7 @@ I could take it back in person or put it in the mail. Guess what I chose, then a
 
 Use `/share` for all four formats or `/shareall @June` to preview the full letter. Drafts start anonymous unless signed. Try `/credit`, `/edit`, `/hidecover` or `/anonymous`. After changes, review the cover, credit, text, and any answer in the code. Send `/confirm` on its own to make the files. You choose whether to send them. Use `/cancel` to return to the chat.
 
-**Got a playable card?** Upload the original PNG alone to a QR-capable AI. If needed, say “Open letter”. For a challenge, pick A or B first. Use `/1` to read, `/2` to choose, `/3` to talk to a character, or `/reply` to draft a reply. A capable AI can make and verify a film with `/4`. To start your own story, `/5` runs `/001` through Muyan Arcade online. The letter stays open until loading succeeds. No other upload is needed. Older cards keep their original instructions and can be reprinted locally.
+**Got a playable card?** Upload the original PNG alone to a QR-capable AI. If needed, say “Open letter”. For a challenge, pick A or B first. Use `/1` to read, `/2` to choose, `/3` to talk to a character, or `/reply` to draft a reply. A capable AI can make and verify a film with `/4`. To start your own story, `/5` runs `/001` through MUYAN Arcade online. The letter stays open until loading succeeds. No other upload is needed. Older cards keep their original instructions and can be reprinted locally.
 
 To try the same dilemma in a fresh game, enter `/theme Catch the last train or stay on the platform?` after the opening. You bring just the question. You make your own choices.
 
@@ -240,7 +240,7 @@ Images and videos can stand alone. Send the separate playable PNG to open the le
 
 ---
 
-[MUYAN LABS](https://riseagain1.github.io/otherline/)　·　[001 in Muyan Arcade ↗](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)
+[MUYAN LABS](https://riseagain1.github.io/otherline/)　·　[001 in MUYAN Arcade ↗](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)
 
 
 **[OTHERLINE Game License](https://muyanlabs.com/en/products/arcade/otherline/license/)** · [Full text in this repository](LICENSE.md)
