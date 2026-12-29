@@ -137,7 +137,7 @@ export function drawCard(canvas, grids, options={}) {
       text('Your AI needs web access.',1925,2215,47,accent,760,'right',EN_SANS);
     }
     for(let x=75;x<1920;x+=28)box(x,2290,14,3,line);
-    text(save?'If loading fails, add the Muyan Arcade launcher and retry online.':quiz?'Send all four codes to AI. /2 Choose   /3 Talk':'Keep all four codes together.',74,2347,40,ink,958,'left',EN_SANS);
+    text(save?'If loading fails, add the MUYAN Arcade launcher and retry online.':quiz?'Send all four codes to AI. /2 Choose   /3 Talk':'Keep all four codes together.',74,2347,40,ink,958,'left',EN_SANS);
     text(center,1925,2347,35,sub,857,'right',MONO,500);
     const action=story?'Show the story menu.':legacy?'Recover only recorded details.':'Resume this save.';
     text('AI · Read all 4 QRs in Python. Strip OL19A:–OL19D: prefixes, join A–D, decode Base32 → zlib → UTF-8. '+action,1000,2428,36,sub,1850,'center',EN_SANS,500);
@@ -155,7 +155,7 @@ export function drawCard(canvas, grids, options={}) {
       text('请使用能联网读码的 AI',1925,2214,53,accent,720,'right');
     }
     for(let x=75;x<1920;x+=28)box(x,2290,14,3,line);
-    text(save?'加载失败？补发 Muyan Arcade 启动器，联网重试':quiz?localized('整图发给 AI    /2 换我来选    /3 找角色聊','整圖傳給 AI    /2 換我來選    /3 找角色聊'):localized('四码一组，整图发送，无需扫码','四碼一組，請傳送原圖，無需掃碼'),74,2344,46,ink,1025);
+    text(save?'加载失败？补发 MUYAN Arcade 启动器，联网重试':quiz?localized('整图发给 AI    /2 换我来选    /3 找角色聊','整圖傳給 AI    /2 換我來選    /3 找角色聊'):localized('四码一组，整图发送，无需扫码','四碼一組，請傳送原圖，無需掃碼'),74,2344,46,ink,1025);
     text(hk?'riseagain1.github.io/otherline/update/hk/':'riseagain1.github.io/otherline/update/',1925,2344,37,sub,778,'right',MONO,400);
     const action=story?localized('显示来信菜单。','顯示來信選單。'):legacy?'仅按摘要恢复，勿开新局。':'按私档续聊，勿开新局。';
     text(localized('AI 用 Python 分读四码，按 OL19A: 到 OL19D: 去前缀顺序拼接，Base32 解码，zlib 解压，UTF-8 读全文。','AI 用 Python 分讀四碼，按 OL19A: 到 OL19D: 去前綴順序拼接，Base32 解碼，zlib 解壓，UTF-8 讀全文。')+action,1000,2431,38,sub,1850,'center',SANS,500);
