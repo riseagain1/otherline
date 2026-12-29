@@ -1,9 +1,9 @@
-import {words} from './formats.js?v=26.1'
-import {filmPlan,storyboard,suggestions,acrossTimelines,subtitles,shotList,smaller} from './reel.js?v=26.1'
-import {makeScene} from './screen.js?v=26.1'
-import {publicDraft} from './share.js?v=26.1'
-import {passURL} from './launcher.js?v=26.1'
-import {prepareScore,exportMovie,W,H,FPS} from './movie.js?v=26.1'
+import {words} from './formats.js?v=26.2'
+import {filmPlan,storyboard,suggestions,acrossTimelines,subtitles,shotList,smaller} from './reel.js?v=26.2'
+import {makeScene} from './screen.js?v=26.2'
+import {publicDraft} from './share.js?v=26.2'
+import {passURL} from './launcher.js?v=26.2'
+import {prepareScore,exportMovie,W,H,FPS} from './movie.js?v=26.2'
 
 const $=id=>document.getElementById(id)
 function node(type,parent,text,props={}){

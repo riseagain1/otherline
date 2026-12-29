@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; media-src blob:; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Timelines, saves and updates · OTHERLINE</title>
 <meta name="description" content="Start OTHERLINE with Muyan Arcade. Organize your contacts, explore your timelines or update a private save on this device.">
-<link rel="stylesheet" href="../page.css?v=26.1">
-<link rel="stylesheet" href="en.css?v=26.1">
-<script type="module" src="app.js?v=26.1"></script>
+<link rel="stylesheet" href="../page.css?v=26.2">
+<link rel="stylesheet" href="en.css?v=26.2">
+<script type="module" src="app.js?v=26.2"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -142,8 +142,9 @@
   <h2>How to play</h2>
   <details id="identity" open><summary>Identity Evolution · How can I tell what changed?</summary>
    <p>Ask both versions of you, “What will you say when you return her key?” You used to say “I’ll be in the neighborhood.” The one who missed a goodbye that way might now say “I miss you.”</p>
-   <p>Just keep talking. You start with the same habits of thought and speech. Only a turning point on that path or convincing evidence can change a contact’s outlook, priorities or voice. Both can give the same answer. Repeating advice won’t make them take it.</p>
-   <p>Find a number with <code>/contacts</code>, then try <code>/recap 2</code>. See changes you’ve witnessed, what caused them and what’s still open. You stay in your chat and unread messages stay unread. A joke only contact 2 heard stays between you. Even on the same path, an earlier you can’t see the future.</p>
+   <p>You start with the same texting habits. In time, one of you might still send three texts in a row while the other replies “yeah.” Experiences and fresh evidence can change their minds. Repeating advice may get you nowhere.</p>
+   <p>Find a number with <code>/contacts</code>, then try <code>/recap 2</code>. See changes you’ve witnessed, what caused them and what’s still open. You stay in your chat and unread messages stay unread.</p>
+   <p>Once both are connected, send <code>/invite 1 2</code> and say hello. They can reply to each other. Each sees only group messages sent after they joined. Private chats stay private. Send <code>/leave</code> to go back.</p>
    <p>A private save records only relevant details, automatically. It keeps one shared note about who you were before the fork, up to 160 Unicode code points. Each contact has up to 320 more in total for differences in beliefs, priorities, formative experiences, blind spots, voice, memories you share and reasons for changes. IDs and other metadata count separately.</p>
    <p>The game combines repeated details and leaves out long transcripts. For these notes, this page shows only the number of contacts covered and the size in bytes before compression. The notes stay out of story cards and scheduled tasks. A change never turns on notifications. <a href="#calls">Check call settings</a>.</p>
   </details>
@@ -177,12 +178,12 @@
   </details>
   <details id="privacy" open><summary>What does the counter receive?</summary>
    <p>When starting, loading, opening a letter or checking manually for updates, the AI may fetch public rules or a version number from a fixed URL. Anonymous counts measure requests. They don’t identify players or include chat, saves, credits or stories.</p>
-   <p>This page processes files on your device and sends no requests to the counter. Automatic version checks also skip it. If the service is unavailable or returns invalid content, the AI tries GitHub Pages. Older images still work. You can also upgrade a copy of a v22.0, v22.1, v23.0, v24.0, v25.0 or v26.0 save.</p>
+   <p>This page processes files on your device and sends no requests to the counter. Automatic version checks also skip it. If the service is unavailable or returns invalid content, the AI tries GitHub Pages. Older images still work. You can also upgrade a copy of a v22.0, v22.1, v23.0, v24.0, v25.0, v26.0 or v26.1 save.</p>
   </details>
   <details><summary>How do I upgrade a game?</summary>
    <p>The first message shows your version. Send <code>/check</code> to check for updates. Use <code>/upgrade</code> after a newer version appears or keep playing your current game.</p>
    <p>To update a file here, choose your save and review the details. Confirm to generate a new copy. Your original stays untouched. If a contact’s last chat time is missing, the old save time may serve as an estimate until you chat again. Updating keeps unread messages and never fast-forwards the story.</p>
-   <p>You can <a href="#pick">upgrade a copy</a> of a save from v19.0 through v19.15, v20.0, v21.0, v22.0, v22.1, v23.0, v24.0, v25.0 or v26.0 in either language. The new copy uses the English edition and keeps existing names and messages in their original language. For v18 or earlier, use the <a href="#old">old notes option</a>.</p>
+   <p>You can <a href="#pick">upgrade a copy</a> of a save from v19.0 through v19.15, v20.0, v21.0, v22.0, v22.1, v23.0, v24.0, v25.0, v26.0 or v26.1 in either language. The new copy uses the English edition and keeps existing names and messages in their original language. For v18 or earlier, use the <a href="#old">old notes option</a>.</p>
    <p>Upgrading preserves identity notes from v21.0 onward and the goals, boundaries, relationships and reasons to call recorded since v20.0. Your calls, pauses, disconnections and unread messages carry over. The game won’t invent traits or past events, and upgrading won’t schedule a notification.</p>
   </details>
   <details id="old"><summary>I have an OL2 note or a timeline summary from v18 or earlier</summary>

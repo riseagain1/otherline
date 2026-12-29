@@ -4,6 +4,14 @@
 
 旧版说明仅记录当时的玩法。旧存档和分享卡保留原来的内容。Older notes describe the releases as they were published.
 
+## v26.2 · 两个我，聊到一块儿去了 / When two versions of you get talking · 2026-12-29
+
+聊天时，只有发言者的昵称会加粗。有人回一个「啊？」，有人连发几条，也有人聊起往事才肯多写几句。分岔以后，连打字习惯都可能慢慢变。你在群里起个头，两个自己也能互相接话。每人只看得到自己进群后的群消息，私聊仍留在原处。
+
+傾偈時，只有發訊者的暱稱會加粗。有人只回一句「吓？」，有人會連發幾句，講起往事又可能打成一大段。分岔之後，連打字習慣都可能慢慢變。你在群組起個頭，兩個自己也可以互相接話。每人只看得到自己加入後的群組訊息，私訊不會帶入群組。
+
+In chat, only the sender’s name appears in bold. You might get a single “wait” or three texts in a row. An old story might fill a whole paragraph. Even the way you text can change as your lives diverge. Start a group conversation and two versions of you can pick up on each other’s jokes. Each sees only group messages sent after they joined. Private chats stay private.
+
 ## v26.1 · 旧对话里的更新提醒 / In-chat updates · 2026-12-28
 
 在同一个对话里玩久了，能联网的 AI 会在你发消息时尝试查新。距上次检查满 72 小时再查，时间不可靠时改为每 50 条玩家消息检查一次。通话中不会插话，挂断或打开菜单后再看。小版本只在菜单标记。 你可以回复「现在更新」「稍后提醒」或「跳过此版本」。选择稍后，三天后再查。忽略后七天内不催，同一版最多再提醒一次。说「关闭游戏更新提醒」或「恢复游戏更新提醒」可随时切换。不设定时任务，不影响已约好的来电。 旧会话可以先发「/检查更新」，看到新版后单发「/确认升级」。大厅另用「/检查大厅更新」和「/升级大厅」。新版返回时优先使用本会话已验证的最高版大厅。
