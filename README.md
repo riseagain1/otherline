@@ -24,7 +24,7 @@
 
 1. **[获取中文启动卡 · MUYAN Arcade](https://riseagain1.github.io/MUYAN-ARCADE/#pass)**，保存 PNG 原图。请保留原文件，截图可能读不出来。
 2. 新开一个能识别二维码、能联网的 AI 对话，单独发这张图。没看到游戏大厅时，补一句「开机」。
-3. 在同一对话里单独发 **`/001`**，接通《异时来电》v27.0。看到「明年的我」就回一句「在」。想从虚构情境开始，发 `/虚构`。
+3. 在同一对话里单独发 **`/001`**，接通《异时来电》v27.1。看到「明年的我」就回一句「在」。想从虚构情境开始，发 `/虚构`。
 
 如果暂时连不上，请留在大厅，等 AI 能联网后再发 `/001`。
 
@@ -94,7 +94,7 @@
 
 从 Arcade 0.4.3 起，发「/检查更新」就能检查当前应用。在游戏里查《异时来电》，发「/大厅」返回后查 Arcade。核对名称和版本后单发「/确认升级」。切换后请重新检查。旧卡如不识别新指令，请用「/检查大厅更新」和「/升级大厅」更新大厅。返回时保留本会话已验证的最高版大厅。
 
-**换个对话继续玩**　在原局发 `/存档`，把私人存档 PNG 原图单独发到新对话。v27.0 存档图只含进度和读档器，AI 需联网读取同版规则。如果读取失败，在刚发存档图的对话里补发[启动卡原图](https://riseagain1.github.io/MUYAN-ARCADE/#pass)重试，或到[存档页](https://riseagain1.github.io/otherline/update/#pick)检查。读档时无需发 `/001`。
+**换个对话继续玩**　在原局发 `/存档`，把私人存档 PNG 原图单独发到新对话。v27.1 存档图只含进度和读档器，AI 需联网读取同版规则。如果读取失败，在刚发存档图的对话里补发[启动卡原图](https://riseagain1.github.io/MUYAN-ARCADE/#pass)重试，或到[存档页](https://riseagain1.github.io/otherline/update/#pick)检查。读档时无需发 `/001`。
 
 **只有 JSON 备份**　把**完整 JSON 和启动卡原图放在同一条消息里**发到新对话。可用 `/导出` 获取备份。存档图装不下或 AI 无法制图时，`/存档` 会改用 JSON，保留进度。
 
@@ -106,9 +106,17 @@
 
 **把两个自己叫进同一场聊天**　在 `/联系人` 里找好编号，发 `/邀请进群 1 2`。成员只能听到进群后说的话。发 `/离开群聊` 回到单聊。想用群里接过的梗剪一段喜剧，可以先发 `/标记`。
 
+**留给自己，或给朋友看**
+
+「帮我留着」只会做私人标记。在对话中不会提示收藏。你主动回顾或挂断后，偶尔会看到「想留着这段？ /标记」。可以忽略，或说「别再提醒我收藏」。
+
+「这段我想发给朋友看看」或 `/分享` 会先给一份匿名预览。接梗适合聊天图，朋友猜选择适合出题，给一个人说心事可以寄信，有铺垫和兑现的故事适合短片。可以直接指定。你在同一群里看过的群友对话也能入选，未读消息和单聊不会拼进去。
+
+香港繁體 · 「幫我留低呢段」只做私人標記。想畀朋友估你點揀，講「畀朋友估吓我揀咗邊個」就可以睇預覽。單獨輸入 `/確認製作` 先會製作檔案。
+
 **把刚才那句话剪进短片**
 
-发 `/分享`，看看你的一句追问，怎么让另一个自己改了口。用 `/精彩瞬间` 或 `/录像带` 看最多三段原话和入选理由。哪句舍不得剪掉，当场发 `/标记`。这些位置只记在本局，没有后台录像。换对话后可能需要你补回原话。
+用 `/精彩瞬间` 或 `/录像带` 看最多三段原话和转折。哪句舍不得剪掉，当场发 `/标记`。这些位置只记在本局，没有后台录像。换对话后可能需要你补回原话。
 
 1. 发 `/拍短片 1` 预览第一段，或发 `/选镜` 加上起止原话。用 `/换剪法` 选择群聊喜剧、成长、分岔或重拨。谁说了什么、前后发生了什么，都以这局里你看过的内容为准。
 2. 核对字幕、封面、署名和互动卡中的文字，单独发 `/确认制作`。改过一个字，也要重新确认。
@@ -128,7 +136,7 @@
 | 人生分岔 | `/出题` | 两个选项。你选过就能猜，没选过就问对方怎么选 |
 | 异时来信 | `/寄信` | 一段写给朋友的故事，读完能问其中的角色 |
 
-发 `/分享` 看四种方式，或发 `/分享全部 @小满` 预览整局来信。默认匿名，可用 `/改署名`、`/删改`、`/藏封面`、`/匿名`。改后重新预览，确认封面、署名、正文、码内答案后单发 `/确认制作`。只生成文件，你决定发给谁。`/取消` 回到原对话。
+问「有哪些分享方式」看四种方式，或发 `/分享全部 @小满` 预览整局来信。默认匿名，可用 `/改署名`、`/删改`、`/藏封面`、`/匿名`。改后重新预览，确认封面、署名、正文、码内答案后单发 `/确认制作`。只生成文件，你决定发给谁。`/取消` 回到原对话。
 
 **收到互动原图？** 单独发到能读码的 AI，没打开就说「拆信」。遇到题先回 A 或 B。发 `/1` 读原文，`/2` 换你来选，`/3` 找某条线的人聊天，`/回信` 拟一段回复。只有 AI 能制片和验播时才可用 `/4`。发 `/5` 由 MUYAN Arcade 联网加载 `/001`，成功后才开始你的故事，无需再传图。旧卡可按原来的方式读，也可在本机补印。
 
@@ -148,7 +156,7 @@
 
 ## English
 
-**[Play OTHERLINE in English · v27.0](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [Open a letter](https://riseagain1.github.io/otherline/update/en/#receive) · [Saves and updates](https://riseagain1.github.io/otherline/update/en/) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)
+**[Play OTHERLINE in English · v27.1](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [Open a letter](https://riseagain1.github.io/otherline/update/en/#receive) · [Saves and updates](https://riseagain1.github.io/otherline/update/en/) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)
 
 > **Me next year**  
 > Hey, you there?  
@@ -200,7 +208,7 @@ From Arcade 0.4.3, send /check-update to check OTHERLINE while playing or Arcade
 
 **Keep the group.** Use `/rooms`, `/room 1`, `/roomname Ferry` and `/history`. Switching away or restoring a v27 save keeps the room. Newcomers learn earlier events through retellings or your confirmed `/forward 2` with a seen group line. Private conversations stay private. If the gap is reliable and something was left open, the AI may simulate a short exchange on your return. It never sends background group messages. Earlier saves keep their progress without inventing past groups. If the PNG must trim recent read lines, download the complete JSON too.
 
-**Switching chats?** Send `/save`, then upload the private save PNG alone in a new chat. A v27.0 save PNG contains only your progress and a reader. The AI needs web access to fetch rules for that edition. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
+**Switching chats?** Send `/save`, then upload the private save PNG alone in a new chat. A v27.1 save PNG contains only your progress and a reader. The AI needs web access to fetch rules for that edition. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
 
 **Only have a JSON backup?** Send the **complete JSON and launcher PNG in one message** in a new chat. Use `/export` to request a backup. If the save won’t fit or the AI can’t make a PNG, `/save` falls back to JSON without cutting progress.
 
@@ -210,9 +218,15 @@ From Arcade 0.4.3, send /check-update to check OTHERLINE while playing or Arcade
 
 **Bring two of your selves into a group.** Look up their numbers with `/contacts` and send `/invite 1 2`. They hear only what is said after they join. Use `/mark` to keep a good exchange, then `/leave` to return to the original conversation.
 
+### Keep it private or show a friend
+
+“Bookmark that” saves only a position. You may occasionally see “Keep that bit?” after asking for a recap or hanging up. Ignore it or say “Stop bookmark reminders”.
+
+“I want to show this to my friends” or `/share` starts one anonymous preview. Try an image for a quick exchange, a challenge for two real choices, a letter to one friend or a film for a longer story. Your explicit choice comes first. If you only watched, highlights can still include exchanges you saw in a single group, with the original speakers. No unread messages or stitched private chats.
+
 ### Make a short film from your conversation
 
-Try `/share` for a film suggestion. A question you asked might have changed the very next reply. Check `/highlights` or `/reel` for up to three exchanges and why they work. Use `/mark` to bookmark your own pick. There’s no background recording. A new chat may need the original lines again.
+Check `/highlights` or `/reel` for up to three exchanges and why they work. Use `/mark` to bookmark your own pick. There’s no background recording. A new chat may need the original lines again.
 
 1. Preview the first cut with `/film 1` or use `/shots` with the first and last lines. Try `/cut` to match a group joke, a small triumph, a fork or a call back to the conversation.
 2. Check the subtitles, cover, credit and any playable card. Send `/confirm` on its own. Each change needs your approval again.
@@ -234,7 +248,7 @@ I could take it back in person or put it in the mail. Guess what I chose, then a
 | Crossroads | `/challenge` | Two options. They can guess your choice or tell you what they would do |
 | Letter | `/shareletter` | A story for a friend, with characters they can talk to |
 
-Use `/share` for all four formats or `/shareall @June` to preview the full letter. Drafts start anonymous unless signed. Try `/credit`, `/edit`, `/hidecover` or `/anonymous`. After changes, review the cover, credit, text, and any answer in the code. Send `/confirm` on its own to make the files. You choose whether to send them. Use `/cancel` to return to the chat.
+Ask about the four formats or `/shareall @June` to preview the full letter. Drafts start anonymous unless signed. Try `/credit`, `/edit`, `/hidecover` or `/anonymous`. After changes, review the cover, credit, text, and any answer in the code. Send `/confirm` on its own to make the files. You choose whether to send them. Use `/cancel` to return to the chat.
 
 **Got a playable card?** Upload the original PNG alone to a QR-capable AI. If needed, say “Open letter”. For a challenge, pick A or B first. Use `/1` to read, `/2` to choose, `/3` to talk to a character, or `/reply` to draft a reply. A capable AI can make and verify a film with `/4`. To start your own story, `/5` runs `/001` through MUYAN Arcade online. The letter stays open until loading succeeds. No other upload is needed. Older cards keep their original instructions and can be reprinted locally.
 
