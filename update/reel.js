@@ -1,6 +1,6 @@
-import {invitation,holdSeconds} from './launcher.js?v=27.0'
-import {FPS} from './movie.js?v=27.0'
-import {words} from './formats.js?v=27.0'
+import {invitation,holdSeconds} from './launcher.js?v=27.1'
+import {FPS} from './movie.js?v=27.1'
+import {words} from './formats.js?v=27.1'
 
 // Only the submitted excerpt is examined. Source offsets let a person inspect
 // or undo a choice without transmitting the unselected lines.
@@ -84,7 +84,29 @@ function structure(slice){
   }
   return null
 }
-export function suggestions(body,lang){
+// The caller must attest to one already-read room in this pasted draft.
+// Insist on a concrete echo between different speakers, not just a pronoun.
+function witnessedTurn(slice){
+  const last=slice.at(-1)
+  if(!slice.every(r=>r.named&&!r.mine&&!/^(system|assistant|user|系统|系統|未读|未讀|unread)$/i.test(r.name))||
+     !substantive(last.text))return false
+  const anchor=slice[0]
+  if(!substantive(anchor.text))return false
+  // Question → confirmation → a question about the intervening years.
+  if(slice.length===3&&anchor.name===last.name&&slice[1].name!==anchor.name&&
+     question.test(anchor.text)&&question.test(last.text)&&/^(?:嗯|是|對|对|係|没错|冇错|係呀|yes|yeah|yep|right)$/i.test(content(slice[1].text))&&
+     /(?:那我|咁我|所以我|\b(?:so|then|what|where)\b)/i.test(last.text)&&
+     /(?:[0-9零一二两兩三四五六七八九十幾几]+年|\byears?\b)/i.test(last.text))return true
+  if(!/(?:原來|原来|居然|没想到|沒想到|結果|结果|反而|竟然|點知|却|卻|偏偏|可是|但係|兑现|兌現|寄回|退回|送到了|\b(?:but|instead|actually|turned out|returned|delivered|finally|after all)\b)/i.test(last.text))return false
+  const meaning=s=>content(s.replace(/^(?:其实|其實|原来|原來|結果|结果|點知|可是|但係|竟然|居然|没想到|沒想到|actually\b|but\b|instead\b|it turned out\b)\s*/i,''))
+  if(anchor.name===last.name||meaning(anchor.text)===meaning(last.text))return false
+  const keys=text=>new Set((text.toLowerCase().match(/[a-z]{3,}|[㐀-鿿]{2,}/g)||[]).flatMap(word=>
+    /^[a-z]/.test(word)?[word]:Array.from(word.slice(1),(_,i)=>word.slice(i,i+2))))
+  const outcome=keys(last.text)
+  return [...keys(anchor.text)].some(k=>outcome.has(k)&&
+    !/^(?:这个|這個|他们|他們|我们|我們|你们|你們|原来|原來|还是|還是|结果|結果|其实|其實|没有|沒有|今天|刚才|剛才|the|and|that|this|have|then|what|when|here|there|they|with|will|just|your|still|only|from|you|was|were|for|but|actually|instead|finally|she|his|her|our)$/.test(k))
+}
+export function suggestions(body,lang,{witnessed=false}={}){
   const {rows,lines}=dialog(body),t=words(lang)
   const items=[]
   for(let from=0;from<lines.length;from++){
@@ -98,6 +120,11 @@ export function suggestions(body,lang){
       seen.add(last.name)
       if(seen.size<2)continue
       const slice=lines.slice(from,to+1)
+      if(witnessed===true&&witnessedTurn(slice)){
+        items.push({start:head.index,end:last.index,score:8,quote:last.text,role:last.name,
+          label:t('群友接话','群友接話','Group exchange'),player:null,witnessed:true})
+        continue
+      }
       const pattern=structure(slice)
       if(pattern){
         const label=pattern.kind==='handoff'?t('群聊接话','群組接話','Group exchange'):
@@ -130,7 +157,7 @@ export function suggestions(body,lang){
   }
   const picked=[]
   for(const item of items.sort((a,b)=>b.score-a.score||(a.end-a.start)-(b.end-b.start)||b.start-a.start)){
-    if(picked.some(p=>p.quote===item.quote||p.player===item.player||
+    if(picked.some(p=>p.quote===item.quote||(item.player&&p.player===item.player)||
       (Math.min(p.end,item.end)-Math.max(p.start,item.start)+1)*2>Math.min(p.end-p.start,item.end-item.start)+1))continue
     picked.push({...item,body:rows.slice(item.start,item.end+1).join('\n')})
     if(picked.length===3)break
@@ -141,6 +168,7 @@ export function suggestions(body,lang){
 // Pair only adjacent blocks that explicitly name the same contact on opposite
 // paths, concern the same event and contain the player's words on both sides.
 export function acrossTimelines(body,selection,lang){
+  if(selection.witnessed)return null
   const {rows,lines}=dialog(body)
   const target=lines.find(s=>s.index===selection.start)
   if(!target||!target.part)return null

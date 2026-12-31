@@ -8,8 +8,8 @@
 <title>选哪个 AI 模型？ · 异时来电 OTHERLINE</title>
 <meta name="description" content="用手边的 AI 开始文字游戏，按产品查看模型按钮和实测记录。了解怎样读图、恢复存档、接通语音和分享故事。">
 <link rel="alternate" hreflang="en" href="en/models.html">
-<link rel="stylesheet" href="page.css?v=27.0">
-<link rel="stylesheet" href="models.css?v=27.0">
+<link rel="stylesheet" href="page.css?v=27.1">
+<link rel="stylesheet" href="models.css?v=27.1">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -87,7 +87,7 @@
    <p>分享卡通常有一个二维码。长信、私档和部分旧分享卡有四个。AI 需要支持上传原图，能用 Python 等工具读码、按需拼接并解压全文。能看图也可能读不了码。发 <code>/存档</code> 做图还要能生成、验读和提供下载。缺工具或存档仍然过大时，<code>/存档</code> 会改给 JSON 备份，也可主动发 <code>/导出</code>。</p>
   </details>
   <details><summary>人格演化需要额外设置吗？</summary>
-   <p>不用。用 v27.0 照常聊天。发 <code>/联系人</code> 查编号，再发 <code>/回顾 2</code> 看你已见过的变化和缘由。想换模型时，先保存私档。<a href="./#identity">了解每个人分别记得什么</a></p>
+   <p>不用。用 v27.1 照常聊天。发 <code>/联系人</code> 查编号，再发 <code>/回顾 2</code> 看你已见过的变化和缘由。想换模型时，先保存私档。<a href="./#identity">了解每个人分别记得什么</a></p>
   </details>
   <details><summary>让另一个我在挂断后联系我</summary>
    <p>对方可能邀你约个时间，或问你愿不愿意保持连接，七天内最多一次意外来电。直接回复即可。只有你明确接受后，支持定时任务的 ChatGPT 文字对话才会尝试安排通知。等平台确认。没开通知也可以在游戏里看留言。</p>
@@ -102,7 +102,7 @@
   <details><summary>公开分享卡与视频</summary>
    <p>发 <code>/分享</code>，核对署名和正文后单发 <code>/确认制作</code>。AI 无法制图时，只把公开定稿粘贴到<a href="./#share">本机制卡页</a>，预览后生成 PNG 原图。别粘贴私档。</p>
    <p>收到新版分享卡后，发 <code>/1</code> 读完整故事。发 <code>/5</code> 会联网调用 MUYAN Arcade 的 <code>/001</code> 开始自己的故事，无需另发启动器。</p>
-   <p>新版分享卡联网后会核对读信所需的规则。看到「完整版 v27.0 · 白鹭台」后，若 AI 忘了指令，可让它回读同版规则。看到「仅可读信」时仍可发 <code>/1</code>，联网后再试 <code>/5</code>。若 AI 读不出旧图，可在<a href="./#receive">拆信页</a>补印一张新图发到新对话。</p>
+   <p>新版分享卡联网后会核对读信所需的规则。看到「完整版 v27.1 · 白鹭台」后，若 AI 忘了指令，可让它回读同版规则。看到「仅可读信」时仍可发 <code>/1</code>，联网后再试 <code>/5</code>。若 AI 读不出旧图，可在<a href="./#receive">拆信页</a>补印一张新图发到新对话。</p>
    <p>来信菜单的 <code>/4</code> 需要完整版和能生成、验播并交付 MP4 的 AI。自己玩时，发 <code>/精彩瞬间</code> 找片段，再发 <code>/拍短片 1</code> 预览。把核准的公开稿贴到<a href="./#film">本机短片页</a>，无需 AI 编码。选择海港电话亭、像素星河、家庭街机或雨夜站台。支持的浏览器默认导出 1080p 竖屏 MP4，含原创配乐和按键音。可选 720p 或静音。不能编码时仍可保存字幕、分镜和封面。</p>
    <p>短片最后四秒是启动卡。发清晰截图给能读码和联网的 AI，进大厅后发 <code>/001</code> 开新局。识别失败可换启动卡原图。去找片中人物，要另发配套的互动卡原图。</p>
   </details>
@@ -114,7 +114,7 @@
    <div><dt class="limited">Limited</dt><dd><b>v19.9 · ChatGPT 访客网页 · 中文来信</b>测试中，来信菜单显示了「白鹭台」，但发 /5 后，AI 有时会照抄旧版示例对话。19.10 已移除这段示例。</dd></div>
    <div><dt class="good">Playable</dt><dd><b>v19.7 · ChatGPT 访客网页 · 中文来信</b>分别粘贴解码后的来信和完整版 TXT，都直接进入阅读菜单。旧版读信器能读出全文并开启简短对话。完整版经 /大厅 和 /继续游戏 返回来信，再发 /5 直接开局。图片由独立读码工具核对，未测试登录后的直接发图。</dd></div>
    <div><dt class="good">Playable</dt><dd><b>v19.6 · ChatGPT 访客网页 · 中文 TXT</b>三个独立对话中，一局从头玩，两局收到同一封来信。两次都保留了署名。直接发 /5 和先读 /1 再发 /5，都只显示新局开场，没有带入来信情节。另一局完成了跨线传话、重拨和署名预览。未测登录后的图片收发。</dd></div>
-   <div><dt class="pending">Untested</dt><dd><b>v27.0 · 上述具体型号</b>各型号能否读码、联网加载，以及读档后能否保持每个人的独立判断与记忆，仍待逐一实测。定时通知的实际送达和取消也待验证。</dd></div>
+   <div><dt class="pending">Untested</dt><dd><b>v27.1 · 上述具体型号</b>各型号能否读码、联网加载，以及读档后能否保持每个人的独立判断与记忆，仍待逐一实测。定时通知的实际送达和取消也待验证。</dd></div>
    <div><dt class="good">Playable</dt><dd><b>v19.5 · ChatGPT 访客网页 · 完整 TXT</b>文字可以玩。未验证长期多线、原图往返和语音。</dd></div>
    <div><dt class="limited">Unsupported</dt><dd><b>ChatGPT 访客网页 · PNG 原图</b>此前尝试上传时要求登录。仅指当时未登录的上传入口，登录后的读码能力待测。</dd></div>
   </dl>

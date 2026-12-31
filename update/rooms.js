@@ -1,5 +1,6 @@
 // The chat host narrates the game. These pure operations check, replay and
 // transfer its room state. No clocks, network, platform tasks or DM writes.
+export const hasRooms=s=>s.game==='27.0'||s.game==='27.1'
 const own=(o,k)=>Object.hasOwn(o,k)
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)
 const shape=(o,keys)=>object(o)&&Object.keys(o).length===keys.length&&keys.every(k=>own(o,k))
@@ -67,7 +68,7 @@ export function checkRooms(data,ids){
  check(data.focus===null||keys.has(data.focus))
 }
 export function clearRoomTime(s,id=null){
- if(s.game!=='27.0')return
+ if(!hasRooms(s))return
  for(const r of s.extra?.rooms?.list??[]){
   if(id===null||r.members.some(m=>m.id===id))r.at=null
  }
@@ -80,7 +81,7 @@ function eligible(s){
  return new Set(paused(s)?[]:s.lines.filter(l=>!l.archived&&!blocked.has(l.id)).map(l=>l.id))
 }
 function rooms(s){
- check(s.game==='27.0')
+ check(hasRooms(s))
  const data=object(s.extra)&&own(s.extra,'rooms')?s.extra.rooms:{focus:null,list:[]}
  checkRooms(data,new Set(s.lines.map(l=>l.id)))
  return data
@@ -100,7 +101,7 @@ export function perspective(s,id,member){
   bonds:structuredClone(r.bonds.filter(e=>e.from===member)),plans:structuredClone(r.plans.filter(e=>e.from===member))}
 }
 export function roomStats(s){
- if(s.game!=='27.0')return []
+ if(!hasRooms(s))return []
  const allowed=eligible(s)
  const data=rooms(s)
  return data.list.map((r,i)=>({number:i+1,focused:r.id===data.focus,
@@ -137,7 +138,7 @@ export function inviteRoom(s,ids){
 export function focusRoom(s,id){
  const next=structuredClone(s)
  if(id!==null)selected(next,id)
- if(next.game==='27.0'&&next.extra?.rooms)next.extra.rooms.focus=id
+ if(hasRooms(next)&&next.extra?.rooms)next.extra.rooms.focus=id
  return next
 }
 // Record a line already shown to the player. Reading a message and
