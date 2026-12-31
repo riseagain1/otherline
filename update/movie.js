@@ -1,6 +1,6 @@
 // Offline, fast-start ISO BMFF muxer. WebCodecs supplies H.264 access units
 // without frame reordering. Stereo AAC-LC is cut locally from our own score.
-import {soundtrack} from './audio.js?v=27.0'
+import {soundtrack} from './audio.js?v=27.1'
 const bytes=(...n)=>new Uint8Array(n)
 const word=n=>bytes(n>>>8,n)
 const uint=n=>bytes(n>>>24,n>>>16,n>>>8,n)

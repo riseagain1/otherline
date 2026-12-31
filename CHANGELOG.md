@@ -4,6 +4,17 @@
 
 旧版说明仅记录当时的玩法。旧存档和分享卡保留原来的内容。Older notes describe the releases as they were published.
 
+## v27.1 · 留住这一段 / Keep that bit? · 2026-12-31
+
+- 说「帮我留着」只作私人标记。对话中不插话，主动回顾或挂断后偶尔提示，可随时关闭。
+- 说「这段我想给朋友看」或发 `/分享`，先看一份匿名稿。聊天图、两选一、私人来信、短片按内容选择，也可自己指定。
+- 同一群里亲眼看过的接话可以入选，即使你没发言。原话按实际说话人排列，不补未读或私聊。
+- 单发 `/确认制作` 才做文件。修改后再确认，游戏不会代发。旧档、旧卡、27.0 的群和原有提醒偏好继续可用。
+
+香港繁體 · 「幫我留低呢段」只會做私人標記。想分享可先睇匿名預覽，群友接話亦可入選。輸入 `/確認製作` 先會製作，唔會代你發送。
+
+English · Bookmark privately without breaking the conversation. Ask to share for one anonymous preview tailored to the scene. Highlights can include exchanges you witnessed in a single group. Only a separate `/confirm` makes files. Nothing is sent automatically. Older saves, reminders, groups and playable cards still work.
+
 ## v27.0 · 2026-12-31
 
 切去私聊或读档后可回原群。成员可以记住亲历的事，有自己的牵挂。新成员只听见到场后的消息。可靠时间和未完话题都具备时，回来才可能模拟一小段讨论。聊天和留念只强调发言昵称。

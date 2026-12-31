@@ -1,7 +1,7 @@
 // Build a smaller PNG only from a copy. The JSON download always uses the
 // complete validated original, including anything omitted from that PNG.
-import {VERSION,pack} from './world.js?v=27.0'
-import {encodePacket} from './codec.js?v=27.0'
+import {VERSION,pack} from './world.js?v=27.1'
+import {encodePacket} from './codec.js?v=27.1'
 
 // Test the actual four-code encoder. The single-code letter has a
 // different capacity. Older saves with no room cache still render once.

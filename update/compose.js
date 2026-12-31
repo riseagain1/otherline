@@ -1,6 +1,6 @@
-import {cutter,projector,stagePicker} from './film.js?v=27.0'
-import {types,words} from './formats.js?v=27.0'
-import {edition,readingPreview} from './editions.js?v=27.0'
+import {cutter,projector,stagePicker} from './film.js?v=27.1'
+import {types,words} from './formats.js?v=27.1'
+import {edition,readingPreview} from './editions.js?v=27.1'
 const $=id=>document.getElementById(id)
 function node(tag,parent,text,attrs={}){
   const el=document.createElement(tag)
@@ -14,7 +14,7 @@ export function mountComposer(lang,reset,approved,files){
   const root=$('share')
   if(!root?.ownerDocument)return null // Plain form consumers keep the classic single-card path.
   const t=words(lang),en=lang==='en'
-  node('link',document.head,'',{rel:'stylesheet',href:new URL('cards.css?v=27.0',import.meta.url).href})
+  node('link',document.head,'',{rel:'stylesheet',href:new URL('cards.css?v=27.1',import.meta.url).href})
   const choices=types(lang), handle=$('handle'), story=$('story'),cover=$('coverQuote')
   const languageLinks=(id)=>{
     const nav=node('nav',null,'',{class:'mailLanguages','aria-label':t('制卡与拆信语言','製卡及拆信語言','Card language')})
@@ -32,7 +32,7 @@ export function mountComposer(lang,reset,approved,files){
   const picker=node('div',wrap,'',{class:'formatPicker',role:'group','aria-label':t('分享形式','分享形式','Sharing format')})
   const description=node('p',wrap,'',{class:'formatHelp'})
   const buttons={}
-  let kind='letter'
+  let kind='moment'
   const formats={
     moment:t('把对话按原顺序逐行贴上，保留说话者和原有时间。默认只做阅读图。','請按原來次序逐行貼上對話，保留說話者及原有時間。預設只製作閱讀圖。','Paste the actual messages in order, one per line, keeping the speakers and any timestamps. The default image has no code.'),
     challenge:t('选两条真的见过的路。只有自己亲自选过，才设答案。只想口头揭晓就选「只发问题」。','挑兩個見過的選項。只有自己選過，才設定答案。如想親自揭曉，請選「只發問題」。','Use two real alternatives. Only set an answer if you actually chose one. Pick “Question only” to reveal the answer yourself.'),
@@ -154,7 +154,7 @@ export function mountComposer(lang,reset,approved,files){
     },
     clear:()=>{
       stages.reset()
-      q.value=a.value=b.value='';answer.value='?';attach.checked=hidden.checked=false;select(location.hash==='#film'?'film':'letter')
+      q.value=a.value=b.value='';answer.value='?';attach.checked=hidden.checked=false;select(location.hash==='#film'?'film':'moment')
     }
   }
 }

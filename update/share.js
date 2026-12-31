@@ -1,8 +1,8 @@
-import {mountComposer} from './compose.js?v=27.0'
-import {makeEdition} from './editions.js?v=27.0'
-import {words} from './formats.js?v=27.0'
+import {mountComposer} from './compose.js?v=27.1'
+import {makeEdition} from './editions.js?v=27.1'
+import {words} from './formats.js?v=27.1'
 // This path takes only the visible public draft. It has no access to the save editor.
-const reserved = /【(?:Muyan Arcade[^】]*|\/MA1|厅规完|LOBBY END)】|MA1:|【(?:异时来电[\d.]+|OTHERLINE [\d.]+|私档|旧摘要|正文完|来信|SAVE|LEGACY|END|LETTER)】|(?:OL[12]\s*[|｜]|OL19[A-D]:)|["'](?:format|rooms|legacyRooms_*|members|memories|bonds|plans|recent|who|join|focus|seq|reel|marks|shareHint|legacyReel_*|savedAt|branchId|lastAt|unread|origin|evo|legacyOrigin_*|legacyEvo_*|calls|blocked|queue|self|goal|limit|bond|reason|why|task_id|automation_id)["']\s*:|["'][bpxfvmc]["']\s*:\s*\[/i
+const reserved = /【(?:Muyan Arcade[^】]*|\/MA1|厅规完|LOBBY END)】|MA1:|【(?:异时来电[\d.]+|OTHERLINE [\d.]+|私档|旧摘要|正文完|来信|SAVE|LEGACY|END|LETTER)】|(?:OL[12]\s*[|｜]|OL19[A-D]:)|["'](?:format|rooms|legacyRooms_*|members|memories|bonds|plans|recent|who|join|focus|seq|keeps|legacyKeeps_*|room|reel|marks|shareHint|legacyReel_*|savedAt|branchId|lastAt|unread|origin|evo|legacyOrigin_*|legacyEvo_*|calls|blocked|queue|self|goal|limit|bond|reason|why|task_id|automation_id)["']\s*:|["'][bpxfvmc]["']\s*:\s*\[/i
 const controls = /[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/
 const blankName = /^\/?(?:匿名|anonymous)$/i
 const contact = /[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:^|[^\d])(?:\+?\d[ -]?){10,15}(?!\d)/i

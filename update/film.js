@@ -1,9 +1,9 @@
-import {words} from './formats.js?v=27.0'
-import {filmPlan,storyboard,suggestions,acrossTimelines,subtitles,shotList,smaller} from './reel.js?v=27.0'
-import {makeScene} from './screen.js?v=27.0'
-import {publicDraft} from './share.js?v=27.0'
-import {passURL} from './launcher.js?v=27.0'
-import {prepareScore,exportMovie,W,H,FPS} from './movie.js?v=27.0'
+import {words} from './formats.js?v=27.1'
+import {filmPlan,storyboard,suggestions,acrossTimelines,subtitles,shotList,smaller} from './reel.js?v=27.1'
+import {makeScene} from './screen.js?v=27.1'
+import {publicDraft} from './share.js?v=27.1'
+import {passURL} from './launcher.js?v=27.1'
+import {prepareScore,exportMovie,W,H,FPS} from './movie.js?v=27.1'
 
 const $=id=>document.getElementById(id)
 function node(type,parent,text,props={}){
@@ -18,6 +18,9 @@ export function cutter(lang,validate){
   const t=words(lang),text=$('story'),cover=$('coverQuote')
   const desk=node('div',null,'',{id:'cutDesk'})
   text.after(desk)
+  const room=node('label',desk,'',{className:'editionTick'})
+  const seen=node('input',room,'',{id:'seenGroup',type:'checkbox',autocomplete:'off'})
+  node('span',room,t('这是同一个群里我已读过的对话，也选群友之间的片段','呢段係同一個群組入面我睇過嘅對話，亦可選群友之間嘅片段','I read these messages in one group. Include exchanges between other members.'))
   const find=node('button',desk,t('找精彩瞬间','找精彩瞬間','Find highlights'),{className:'outline',id:'findCut'})
   const undo=node('button',desk,t('还原选段前的公开稿','還原選段前的公開稿','Restore earlier draft'),{className:'link',id:'undoCut',hidden:true})
   const message=node('p',desk,'',{id:'cutStatus'})
@@ -25,12 +28,14 @@ export function cutter(lang,validate){
   const items=node('div',desk,'',{id:'cutItems'})
   let before=null
   function clear(){
+    seen.checked=false
     before=null;undo.hidden=true
     message.textContent=''
     items.replaceChildren()
   }
   function replace(body){
     if(!before)before={body:text.value,quote:cover.value}
+    seen.checked=false
     text.value=body
     if(!body.includes(cover.value))cover.value=''
     text.oninput()
@@ -45,6 +50,11 @@ export function cutter(lang,validate){
     text.oninput();clear();text.focus()
   }
   text.addEventListener('input',clear)
+  seen.onchange=()=>{
+    items.replaceChildren()
+    message.textContent=''
+    text.oninput()
+  }
   find.onclick=()=>{
     const live=text.value
     items.replaceChildren()
@@ -52,9 +62,9 @@ export function cutter(lang,validate){
       const body=validate().body
       const lines=body.split('\n')
       if(lines.length>500||body.length>30000)throw Error(t('请先选一段较短的公开对话。','請先選一段較短的公開對話。','Start with a shorter public excerpt.'))
-      const cuts=suggestions(body,lang)
+      const cuts=suggestions(body,lang,{witnessed:seen.checked})
       message.textContent=cuts.length?
-        t('只看你贴的对话，优先找你的话引出的反差或回应。点一段再改。','只看你貼上的對話，優先找你的話帶來的反差或回應。選取後可以修改。','These excerpts pair your words with a turn or a reply. Choose one to edit.'):
+        t('只看你贴的公开对话。点一段，核对原话和说话人。','只會用你貼上嘅公開對話。揀一段，再核對原話同發言人。','Only the public text you pasted was used. Pick a passage and check the words and speakers.'):
         t('没找到明确转折。可手选原话，或直接预览。','找不到明確轉折。可自行選擇原話，或直接預覽。','No clear turn found. Pick your own lines or preview the draft as it stands.')
       for(const cut of cuts){
         const button=node('button',items,'',{className:'cutChoice'})
@@ -87,7 +97,12 @@ export function cutter(lang,validate){
           message.textContent=t('结束句要在起始句之后。','結束句要在起始句之後。','Choose an end line after the start.')
           return
         }
-        replace(lines.slice(+start.value,+end.value+1).join('\n'))
+        const range=lines.slice(+start.value,+end.value+1)
+        if(seen.checked&&(range.length>10||range.some(line=>!line.trim()))){
+          message.textContent=t('请选同一场景中连续的 2 至 10 句。','請揀同一場景入面連續嘅 2 至 10 句。','Choose 2 to 10 consecutive messages in one scene.')
+          return
+        }
+        replace(range.join('\n'))
       }
     }catch(e){message.textContent=e.message}
   }
