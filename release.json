@@ -1,5 +1,12 @@
 {
-  "version": "27.1",
-  "zh": "944e59273a79b019bf77fdf6ccf47193aa4e3c79aabfa66e5c5df35a4ec44fe1",
-  "en": "335f118e3a7e7cf323b8421431a26a75aaa831330d92e5c0160c188d276c8868"
+  "version": "27.2",
+  "build": "27.2",
+  "publicVersion": "1.1.0",
+  "notes": {
+    "zh": "对话精彩收尾后偶尔提示 /留念，手动预览匿名截图。旧存档和提醒偏好保留。",
+    "hk": "精彩對話告一段落後偶爾提示 /留念，自己選擇預覽匿名截圖。保留舊存檔同提醒設定。",
+    "en": "An occasional /moment hint after a memorable exchange opens an anonymous preview on request. Saves and reminder choices carry over."
+  },
+  "zh": "85117e85b190947eff3d9d7db8e3c9d1d51f365ec113c5dd58f8ca01ea0c6541",
+  "en": "0b6c1c9b642684c82b6ac7f4a18281ba16b98b8702c95ee915de1931b6a525ca"
 }

@@ -1,7 +1,7 @@
 // A keepsake is legible on its own. No hidden fields, private state, QR or network requests.
 // All quote/body lines are measured before painting. Overlong text never gets silently cropped.
-import {night} from './postcard.js?v=27.1'
-import {types,words} from './formats.js?v=27.1'
+import {night} from './postcard.js?v=27.2'
+import {types,words} from './formats.js?v=27.2'
 const ink='#132f34',cream='#faf3e0',red='#b73c27',teal='#167669',mint='#8edac3'
 const W=1440,H=1800,L=96,R=W-L,M=720
 const mono='"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace'

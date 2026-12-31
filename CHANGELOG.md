@@ -4,6 +4,13 @@
 
 旧版说明仅记录当时的玩法。旧存档和分享卡保留原来的内容。Older notes describe the releases as they were published.
 
+## v27.2 · 2026-12-31 · OTHERLINE v1.1.0
+
+- 玩家看到 v1.1，手动检查显示 v1.1.0。Build 27.2 沿用原有编号，旧卡、存档和更新选择继续有效。
+- 对话里的转折被接住、角色自然说完后，偶尔出现「· /留念 ·」。不打断提问、告别、敏感话题或系统事务。随时手动输入可预览匿名截图，单独确认后才制作。
+- 香港繁體沿用 /留念。關閉提醒、私人標記及冷卻時間會保留。
+- Shorter release labels, unchanged save identity. A rare · /moment · hint can follow a resolved callback. Preview on request, confirm separately. No automatic sharing.
+
 ## v27.1 · 留住这一段 / Keep that bit? · 2026-12-31
 
 - 说「帮我留着」只作私人标记。对话中不插话，主动回顾或挂断后偶尔提示，可随时关闭。

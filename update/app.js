@@ -1,15 +1,15 @@
-import {initMail,storyPNG,verifiedRules} from './mail.js?v=27.1'
-import {initShare} from './share.js?v=27.1'
-import {manager} from './manager.js?v=27.1'
-import {readSave,upgrade,legacy,validRules,VERSION} from './world.js?v=27.1'
-import {encodePacket,decodePacket} from './codec.js?v=27.1'
-import {saveImage} from './saves.js?v=27.1'
-import {drawCard} from './art.js?v=27.1'
+import {initMail,storyPNG,verifiedRules} from './mail.js?v=27.2'
+import {initShare} from './share.js?v=27.2'
+import {manager} from './manager.js?v=27.2'
+import {readSave,upgrade,legacy,validRules,VERSION} from './world.js?v=27.2'
+import {encodePacket,decodePacket} from './codec.js?v=27.2'
+import {saveImage} from './saves.js?v=27.2'
+import {drawCard} from './art.js?v=27.2'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='944e59273a79b019bf77fdf6ccf47193aa4e3c79aabfa66e5c5df35a4ec44fe1'
+const hash='85117e85b190947eff3d9d7db8e3c9d1d51f365ec113c5dd58f8ca01ea0c6541'
 function show(id,text='',error=false){
  const node=$(id)
  node.textContent=text
@@ -39,7 +39,7 @@ const renderContacts=manager((next,dirty)=>{
  $('build').disabled=false
  const current=state.game===VERSION
  $('build').textContent=current?(edited?'保存为新副本':'重新生成副本'):'确认升级并生成副本'
- show('progress',dirty?'更改仅保留在本页，原档和平台任务均未改动。':current?'当前为 V'+VERSION:'可以升级　V'+state.game+' → V'+VERSION)
+ show('progress',dirty?'更改仅保留在本页，原档和平台任务均未改动。':current?'当前为 v1.1.0':'可以升级　Build '+state.game+' → v1.1.0')
 })
 function clear(){
  serial++;state=null;edited=false;renderContacts(null)
@@ -78,10 +78,10 @@ async function check(manual){
   rules=validRules(await verifiedRules(t,hash))
   mailReady(rules)
   const confirmed=meta.status==='fulfilled'&&meta.value.trim()==='OTHERLINE '+VERSION
-  show('version','V'+VERSION+(confirmed?(manual?' · 已是最新':''):' · 版本未核实'),!confirmed)
+  show('version','V1.1.0'+(confirmed?(manual?' · 已是最新':''):' · 版本未核实'),!confirmed)
   for(const id of ['pick','convert','previewStory'])$(id).disabled=false
  }catch{
-  show('version',rules?'V'+VERSION+' · 检查失败':'暂未取得完整规则，请重试',true)
+  show('version',rules?'V1.1.0'+' · 检查失败':'暂未取得完整规则，请重试',true)
  }finally{$('check').disabled=false}
 }
 let loading
@@ -122,7 +122,7 @@ $('file').onchange=async()=>{
   renderContacts(input)
   state=input
   const current=state.game===VERSION
-  show('progress',current?'这份存档已经是 V'+VERSION+'，可以重新制图。':'可以升级　V'+state.game+' → V'+VERSION)
+  show('progress',current?'这份存档已经是 v1.1.0'+'，可以重新制图。':'可以升级　Build '+state.game+' → v1.1.0')
   show('stats',state.lines.length+' 位联系人　·　'+state.events.length+' 条事件　·　'+state.lines.reduce((v,l)=>v+l.unread.length,0)+' 条未读　·　修订 '+state.revision)
   const missing=state.lines.filter(l=>!(state.schema===1?l:l.clock).lastAt&&l.last?.trim()&&!l.unread.includes(l.last)).length
   show('repair',missing?(state.savedAt?missing+' 位联系人缺少聊天时间。生成副本时会暂用原存档时间估算，下次聊天再校准。':'原档没有足够的时间信息。保留空值，等下次对话重新计时。'):'')

@@ -1,15 +1,15 @@
-import {initMail,storyPNG,verifiedRules} from '../mail.js?v=27.1'
-import {initShare} from '../share.js?v=27.1'
-import {manager} from './manager.js?v=27.1'
-import {readSave,upgrade,legacy,validRules,VERSION} from '../world.js?v=27.1'
-import {encodePacket,decodePacket} from '../codec.js?v=27.1'
-import {saveImage} from '../saves.js?v=27.1'
-import {drawCard} from '../art.js?v=27.1'
+import {initMail,storyPNG,verifiedRules} from '../mail.js?v=27.2'
+import {initShare} from '../share.js?v=27.2'
+import {manager} from './manager.js?v=27.2'
+import {readSave,upgrade,legacy,validRules,VERSION} from '../world.js?v=27.2'
+import {encodePacket,decodePacket} from '../codec.js?v=27.2'
+import {saveImage} from '../saves.js?v=27.2'
+import {drawCard} from '../art.js?v=27.2'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='335f118e3a7e7cf323b8421431a26a75aaa831330d92e5c0160c188d276c8868'
+const hash='0b6c1c9b642684c82b6ac7f4a18281ba16b98b8702c95ee915de1931b6a525ca'
 const countLabel=(n,noun)=>n+' '+noun+(n===1?'':'s')
 function show(id,text='',error=false){
  const node=$(id)
@@ -40,7 +40,7 @@ const renderContacts=manager((next,dirty)=>{
  $('build').disabled=false
  const current=state.game===VERSION
  $('build').textContent=current?(edited?'Create edited copy':'Create a copy'):'Upgrade a copy'
- show('progress',dirty?'Changes are pending on this page. Your original save is untouched.':current?'Current version · v'+VERSION:'Upgrade available · v'+state.game+' → v'+VERSION)
+ show('progress',dirty?'Changes are pending on this page. Your original save is untouched.':current?'Current version · v1.1.0':'Upgrade available · Build '+state.game+' → v1.1.0')
 })
 function clear(){
  serial++;state=null;edited=false;renderContacts(null)
@@ -79,10 +79,10 @@ async function check(manual){
   rules=validRules(await verifiedRules(t,hash))
   mailReady(rules)
   const confirmed=meta.status==='fulfilled'&&meta.value.trim()==='OTHERLINE '+VERSION
-  show('version','v'+VERSION+(confirmed?(manual?' · Up to date':''):' · Unverified'),!confirmed)
+  show('version','v1.1.0'+(confirmed?(manual?' · Up to date':''):' · Unverified'),!confirmed)
   for(const id of ['pick','convert','previewStory'])$(id).disabled=false
  }catch{
-  show('version',rules?'v'+VERSION+' · Check failed':'Couldn’t load the full rules. Try again.',true)
+  show('version',rules?'v1.1.0'+' · Check failed':'Couldn’t load the full rules. Try again.',true)
  }finally{$('check').disabled=false}
 }
 let loading
@@ -126,7 +126,7 @@ $('file').onchange=async()=>{
   renderContacts(input)
   state=input
   const current=state.game===VERSION
-  show('progress',current?'Already on v'+VERSION+'. You can create a new copy.':'Upgrade available · v'+state.game+' → v'+VERSION)
+  show('progress',current?'Already on v1.1.0'+'. You can create a new copy.':'Upgrade available · Build '+state.game+' → v1.1.0')
   show('stats',countLabel(state.lines.length,'contact')+' · '+countLabel(state.events.length,'event')+' · '+state.lines.reduce((v,l)=>v+l.unread.length,0)+' unread · Revision '+state.revision)
   const missing=state.lines.filter(l=>!(state.schema===1?l:l.clock).lastAt&&l.last?.trim()&&!l.unread.includes(l.last)).length
   show('repair',missing?(state.savedAt?'Last chat time missing for '+countLabel(missing,'contact')+'. We’ll use the original save time as an estimate until you chat again.':'Some chat times are unknown. They’ll stay blank until the next conversation.'):'')
