@@ -1,6 +1,6 @@
 // The chat host narrates the game. These pure operations check, replay and
 // transfer its room state. No clocks, network, platform tasks or DM writes.
-export const hasRooms=s=>s.game==='27.0'||s.game==='27.1'
+export const hasRooms=s=>s.game==='27.0'||s.game==='27.1'||s.game==='27.2'
 const own=(o,k)=>Object.hasOwn(o,k)
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)
 const shape=(o,keys)=>object(o)&&Object.keys(o).length===keys.length&&keys.every(k=>own(o,k))

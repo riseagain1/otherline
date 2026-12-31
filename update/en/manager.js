@@ -1,5 +1,5 @@
-import {roomStats} from '../rooms.js?v=27.1'
-import {organize,manage,connectionSummary,disconnect,evolutionSummary} from '../world.js?v=27.1'
+import {roomStats} from '../rooms.js?v=27.2'
+import {organize,manage,connectionSummary,disconnect,evolutionSummary} from '../world.js?v=27.2'
 
 const $=id=>document.getElementById(id)
 function el(tag,text='',klass=''){

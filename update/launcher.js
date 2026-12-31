@@ -1,7 +1,7 @@
 // A portrait re-layout of the official MUYAN Arcade 08 pass. No player data,
 // external URL lookup, storage, dynamic QR payload or analytics in this module.
-import {matrices} from './codes.js?v=27.1'
-import {words} from './formats.js?v=27.1'
+import {matrices} from './codes.js?v=27.2'
+import {words} from './formats.js?v=27.2'
 export const holdSeconds=4
 export function passURL(lang){
   if(!Object.hasOwn(matrices,lang))throw Error('Unknown pass')
