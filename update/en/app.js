@@ -1,15 +1,15 @@
-import {initMail,storyPNG,verifiedRules} from '../mail.js?v=26.2'
-import {initShare} from '../share.js?v=26.2'
-import {manager} from './manager.js?v=26.2'
-import {readSave,upgrade,legacy,validRules,VERSION} from '../world.js?v=26.2'
-import {encodePacket,decodePacket} from '../codec.js?v=26.2'
-import {saveImage} from '../saves.js?v=26.2'
-import {drawCard} from '../art.js?v=26.2'
+import {initMail,storyPNG,verifiedRules} from '../mail.js?v=27.0'
+import {initShare} from '../share.js?v=27.0'
+import {manager} from './manager.js?v=27.0'
+import {readSave,upgrade,legacy,validRules,VERSION} from '../world.js?v=27.0'
+import {encodePacket,decodePacket} from '../codec.js?v=27.0'
+import {saveImage} from '../saves.js?v=27.0'
+import {drawCard} from '../art.js?v=27.0'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='c13be15b3c4fa22893558cffb3f0d9ca62fc2241019a1eae1756ee502897aba6'
+const hash='08a5e962752c573f73529365373dc178643b8a96b076ffb20f6432713248c199'
 const countLabel=(n,noun)=>n+' '+noun+(n===1?'':'s')
 function show(id,text='',error=false){
  const node=$(id)
@@ -170,6 +170,7 @@ $('build').onclick=async()=>{
   if(edited)$('actionNote').textContent='Your copy is ready. Download it to keep your changes.'
   const instructions={
    compact:'Verified. Send the save PNG alone to a new chat that can read QR codes and go online.',
+   shortened:'The PNG includes fewer recent read messages. All unread, facts, promises and ties remain. Download JSON for the full cache.',
    backup:'The PNG was too large or failed verification. Your complete progress is in the JSON. Send it together with the Muyan Arcade launcher PNG in one message.'
   }
   show('progress',instructions[mode],!image)

@@ -4,6 +4,12 @@
 
 旧版说明仅记录当时的玩法。旧存档和分享卡保留原来的内容。Older notes describe the releases as they were published.
 
+## v27.0 · 2026-12-31
+
+切去私聊或读档后可回原群。成员可以记住亲历的事，有自己的牵挂。新成员只听见到场后的消息。可靠时间和未完话题都具备时，回来才可能模拟一小段讨论。聊天和留念只强调发言昵称。
+
+Groups survive switching and save recovery. Members remember their own experiences. A credible gap and an unfinished thread can lead to a short simulated exchange upon return. No background posts. Message bodies stay plain in chat and keepsakes.
+
 ## v26.2 · 两个我，聊到一块儿去了 / When two versions of you get talking · 2026-12-29
 
 聊天时，只有发言者的昵称会加粗。有人回一个「啊？」，有人连发几条，也有人聊起往事才肯多写几句。分岔以后，连打字习惯都可能慢慢变。你在群里起个头，两个自己也能互相接话。每人只看得到自己进群后的群消息，私聊仍留在原处。

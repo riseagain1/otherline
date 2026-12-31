@@ -1,15 +1,15 @@
-import {initMail,storyPNG,verifiedRules} from './mail.js?v=26.2'
-import {initShare} from './share.js?v=26.2'
-import {manager} from './manager.js?v=26.2'
-import {readSave,upgrade,legacy,validRules,VERSION} from './world.js?v=26.2'
-import {encodePacket,decodePacket} from './codec.js?v=26.2'
-import {saveImage} from './saves.js?v=26.2'
-import {drawCard} from './art.js?v=26.2'
+import {initMail,storyPNG,verifiedRules} from './mail.js?v=27.0'
+import {initShare} from './share.js?v=27.0'
+import {manager} from './manager.js?v=27.0'
+import {readSave,upgrade,legacy,validRules,VERSION} from './world.js?v=27.0'
+import {encodePacket,decodePacket} from './codec.js?v=27.0'
+import {saveImage} from './saves.js?v=27.0'
+import {drawCard} from './art.js?v=27.0'
 
 const $=id=>document.getElementById(id)
 const urls=new Map()
 let rules='',state=null,serial=0,edited=false
-const hash='e6342ae6e56078a63812ad43af9468190c0b3cb8ed9eba951805c8b75343d106'
+const hash='18b40bfde939e10fe35d38b14b3d151ba709428a090fb7a957838b4fcd8485d8'
 function show(id,text='',error=false){
  const node=$(id)
  node.textContent=text
@@ -162,6 +162,7 @@ $('build').onclick=async()=>{
   if(edited)$('actionNote').textContent='已生成新副本，记得保存到设备。'
   const instructions={
    compact:'已回读核对，进度完整。把存档 PNG 原图单独发到能联网读码的新对话。',
+   shortened:'存档图只缩减了已读群消息，未读、记忆、约定和关系均保留。请同时下载完整 JSON 备份。',
    backup:'单图装不下或未通过核验。完整进度已保留在 JSON 中。请把 JSON 和 Muyan Arcade 启动器 PNG 原图放在同一条消息里发送。'
   }
   show('progress',instructions[mode],!image)

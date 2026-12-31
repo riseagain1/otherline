@@ -1,7 +1,7 @@
 // Player-facing 2D camera and scenery. No dialogue, cast lists or samples
 // are loaded from the web. The editor and both encoders paint the same frame.
-import {FPS} from './movie.js?v=26.2'
-import {words} from './formats.js?v=26.2'
+import {FPS} from './movie.js?v=27.0'
+import {words} from './formats.js?v=27.0'
 
 export function director(plan,mode){
 const train=mode==='rail',group=mode==='comic',lang=plan.lang

@@ -1,4 +1,5 @@
-import {organize,manage,connectionSummary,disconnect,evolutionSummary} from '../world.js?v=26.2'
+import {roomStats} from '../rooms.js?v=27.0'
+import {organize,manage,connectionSummary,disconnect,evolutionSummary} from '../world.js?v=27.0'
 
 const $=id=>document.getElementById(id)
 function el(tag,text='',klass=''){
@@ -93,6 +94,8 @@ export function manager(onEdit){
   $('roster').replaceChildren()
   $('tree').replaceChildren()
   $('groupStatus').textContent=''
+  $('roomSummary').hidden=true
+  $('roomSummary').textContent=''
   $('all').hidden=true
   if(!data){
    $('identitySummary').hidden=true
@@ -101,6 +104,9 @@ export function manager(onEdit){
    return
   }
   const identity=evolutionSummary(data)
+  const rs=roomStats(data)
+  $('roomSummary').hidden=!rs.length
+  if(rs.length)$('roomSummary').textContent='Rooms · '+rs.length+' · '+rs.reduce((n,r)=>n+r.unread,0)+' unread · '+rs.reduce((n,r)=>n+r.memories,0)+' memories'
   $('identitySummary').hidden=!identity.bytes
   $('identitySummary').textContent=identity.bytes?'Contacts with personality notes · '+identity.contacts+' · '+identity.bytes+' bytes before compression':''
   const calls=connectionSummary(data)

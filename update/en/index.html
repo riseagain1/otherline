@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; media-src blob:; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Timelines, saves and updates · OTHERLINE</title>
 <meta name="description" content="Start OTHERLINE with MUYAN Arcade. Organize your contacts, explore your timelines or update a private save on this device.">
-<link rel="stylesheet" href="../page.css?v=26.2">
-<link rel="stylesheet" href="en.css?v=26.2">
-<script type="module" src="app.js?v=26.2"></script>
+<link rel="stylesheet" href="../page.css?v=27.0">
+<link rel="stylesheet" href="en.css?v=27.0">
+<script type="module" src="app.js?v=27.0"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -55,6 +55,7 @@
     <p id="callReview" role="status" hidden></p>
     <p id="callSummary" aria-live="polite"></p>
     <p id="identitySummary" hidden></p>
+    <p id="roomSummary" hidden></p>
     <p id="repair"></p>
     <details id="contacts" hidden>
      <summary>Timelines, contacts and connections</summary>
@@ -145,6 +146,7 @@
    <p>You start with the same texting habits. In time, one of you might still send three texts in a row while the other replies “yeah.” Experiences and fresh evidence can change their minds. Repeating advice may get you nowhere.</p>
    <p>Find a number with <code>/contacts</code>, then try <code>/recap 2</code>. See changes you’ve witnessed, what caused them and what’s still open. You stay in your chat and unread messages stay unread.</p>
    <p>Once both are connected, send <code>/invite 1 2</code> and say hello. They can reply to each other. Each sees only group messages sent after they joined. Private chats stay private. Send <code>/leave</code> to go back.</p>
+   <p>Use <code>/rooms</code> to find your group and <code>/room 1</code> to return, even after switching chats or restoring a v27 save. <code>/history</code> shows missed messages. New arrivals only learn the past through a retelling or a confirmed <code>/forward 2</code>. If the time gap is clear, the AI may simulate a short exchange when you return. No background messages are sent.</p>
    <p>A private save records only relevant details, automatically. It keeps one shared note about who you were before the fork, up to 160 Unicode code points. Each contact has up to 320 more in total for differences in beliefs, priorities, formative experiences, blind spots, voice, memories you share and reasons for changes. IDs and other metadata count separately.</p>
    <p>The game combines repeated details and leaves out long transcripts. For these notes, this page shows only the number of contacts covered and the size in bytes before compression. The notes stay out of story cards and scheduled tasks. A change never turns on notifications. <a href="#calls">Check call settings</a>.</p>
   </details>

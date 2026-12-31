@@ -1,4 +1,5 @@
-import {organize,manage,connectionSummary,disconnect,evolutionSummary} from './world.js?v=26.2'
+import {roomStats} from './rooms.js?v=27.0'
+import {organize,manage,connectionSummary,disconnect,evolutionSummary} from './world.js?v=27.0'
 
 const $=id=>document.getElementById(id)
 function el(tag,text='',klass=''){
@@ -93,6 +94,8 @@ export function manager(onEdit){
   $('roster').replaceChildren()
   $('tree').replaceChildren()
   $('groupStatus').textContent=''
+  $('roomSummary').hidden=true
+  $('roomSummary').textContent=''
   $('all').hidden=true
   if(!data){
    $('identitySummary').hidden=true
@@ -101,6 +104,9 @@ export function manager(onEdit){
    return
   }
   const identity=evolutionSummary(data)
+  const rs=roomStats(data)
+  $('roomSummary').hidden=!rs.length
+  if(rs.length)$('roomSummary').textContent='群聊 · '+rs.length+' 个 · '+rs.reduce((n,r)=>n+r.unread,0)+' 条未读 · '+rs.reduce((n,r)=>n+r.memories,0)+' 条共同记忆'
   $('identitySummary').hidden=!identity.bytes
   $('identitySummary').textContent=identity.bytes?'人格记录 · 已记录 '+identity.contacts+' 位联系人 · 压缩前共 '+identity.bytes+' 字节':''
   const calls=connectionSummary(data)

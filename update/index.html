@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>时间线与存档 · 异时来电 OTHERLINE</title>
-<link rel="stylesheet" href="page.css?v=26.2">
-<script type="module" src="app.js?v=26.2"></script>
+<link rel="stylesheet" href="page.css?v=27.0">
+<script type="module" src="app.js?v=27.0"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -49,6 +49,7 @@
     <p id="callReview" role="status" hidden></p>
     <p id="callSummary" aria-live="polite"></p>
     <p id="identitySummary" hidden></p>
+    <p id="roomSummary" hidden></p>
     <p id="repair"></p>
     <details id="contacts" hidden>
      <summary>时间线、联系人与断联设置</summary>
@@ -143,6 +144,7 @@
    <p>分岔前，你们说话的习惯很像。后来，一个人可能还爱连发三条，另一个人只回一个「嗯」。各自的经历和眼前的证据会改变他们的想法，反复劝说不一定管用。</p>
    <p>发「/联系人」查编号，再发「/回顾 2」。只会讲你已看到的变化、缘由和未决的事，不切换联系人，不清未读。</p>
    <p>接通两人后，单独发 <code>/邀请进群 1 2</code>，由你开个头。他们可以互相接话，只看得到各自进群后的群消息。私聊不会带进群。发 <code>/离开群聊</code> 回到单聊。</p>
+   <p>切去私聊也不会散群。用 <code>/群聊</code> 找群号，发 <code>/回群 1</code> 回去，或用 <code>/群记录</code> 看错过的消息。新人只从进群时开始了解情况，可以听人转述，也可以用 <code>/转发到群 2</code> 选群消息，确认后转发。间隔明确时，AI 可能在你回来时模拟一小段对话，不在后台发消息。</p>
    <p>私档自动记下必要的线索。分岔前的共同特征只存一份，最多 160 个 Unicode 码点。每位联系人新增的文字合计最多 320 个码点，只记不同的信念、取舍、关键经历、盲点、口吻、你们独有的回忆和改变的原因。编号等信息另计。</p>
    <p>重复的线索会合并，不保存整段聊天。这里的人格记录只显示涉及的人数和压缩前的字节数。私密记录不会写进分享卡或通知任务。人格变化不会自动开启来电。<a href="#calls">查看来电设置</a></p>
   </details>

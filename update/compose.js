@@ -1,6 +1,6 @@
-import {cutter,projector,stagePicker} from './film.js?v=26.2'
-import {types,words} from './formats.js?v=26.2'
-import {edition,readingPreview} from './editions.js?v=26.2'
+import {cutter,projector,stagePicker} from './film.js?v=27.0'
+import {types,words} from './formats.js?v=27.0'
+import {edition,readingPreview} from './editions.js?v=27.0'
 const $=id=>document.getElementById(id)
 function node(tag,parent,text,attrs={}){
   const el=document.createElement(tag)
@@ -14,7 +14,7 @@ export function mountComposer(lang,reset,approved,files){
   const root=$('share')
   if(!root?.ownerDocument)return null // Plain form consumers keep the classic single-card path.
   const t=words(lang),en=lang==='en'
-  node('link',document.head,'',{rel:'stylesheet',href:new URL('cards.css?v=26.2',import.meta.url).href})
+  node('link',document.head,'',{rel:'stylesheet',href:new URL('cards.css?v=27.0',import.meta.url).href})
   const choices=types(lang), handle=$('handle'), story=$('story'),cover=$('coverQuote')
   const languageLinks=(id)=>{
     const nav=node('nav',null,'',{class:'mailLanguages','aria-label':t('制卡与拆信语言','製卡及拆信語言','Card language')})
