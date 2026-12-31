@@ -1,4 +1,4 @@
-# 异时来电 v27.1 · 明年的我
+# 异时来电 v1.1 · 明年的我
 
 **[获取中文启动卡 · MUYAN Arcade](https://riseagain1.github.io/MUYAN-ARCADE/#pass)**　·　[English](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)
 
