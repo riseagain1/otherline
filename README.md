@@ -24,7 +24,7 @@
 
 1. **[获取中文启动卡 · MUYAN Arcade](https://riseagain1.github.io/MUYAN-ARCADE/#pass)**，保存 PNG 原图。请保留原文件，截图可能读不出来。
 2. 新开一个能识别二维码、能联网的 AI 对话，单独发这张图。没看到游戏大厅时，补一句「开机」。
-3. 在同一对话里单独发 **`/001`**，接通《异时来电》v26.2。看到「明年的我」就回一句「在」。想从虚构情境开始，发 `/虚构`。
+3. 在同一对话里单独发 **`/001`**，接通《异时来电》v27.0。看到「明年的我」就回一句「在」。想从虚构情境开始，发 `/虚构`。
 
 如果暂时连不上，请留在大厅，等 AI 能联网后再发 `/001`。
 
@@ -94,11 +94,15 @@
 
 从 Arcade 0.4.3 起，发「/检查更新」就能检查当前应用。在游戏里查《异时来电》，发「/大厅」返回后查 Arcade。核对名称和版本后单发「/确认升级」。切换后请重新检查。旧卡如不识别新指令，请用「/检查大厅更新」和「/升级大厅」更新大厅。返回时保留本会话已验证的最高版大厅。
 
-**换个对话继续玩**　在原局发 `/存档`，把私人存档 PNG 原图单独发到新对话。v26.2 存档图只含进度和读档器，AI 需联网读取同版规则。如果读取失败，在刚发存档图的对话里补发[启动卡原图](https://riseagain1.github.io/MUYAN-ARCADE/#pass)重试，或到[存档页](https://riseagain1.github.io/otherline/update/#pick)检查。读档时无需发 `/001`。
+**换个对话继续玩**　在原局发 `/存档`，把私人存档 PNG 原图单独发到新对话。v27.0 存档图只含进度和读档器，AI 需联网读取同版规则。如果读取失败，在刚发存档图的对话里补发[启动卡原图](https://riseagain1.github.io/MUYAN-ARCADE/#pass)重试，或到[存档页](https://riseagain1.github.io/otherline/update/#pick)检查。读档时无需发 `/001`。
 
 **只有 JSON 备份**　把**完整 JSON 和启动卡原图放在同一条消息里**发到新对话。可用 `/导出` 获取备份。存档图装不下或 AI 无法制图时，`/存档` 会改用 JSON，保留进度。
 
 **手里有旧存档**　原图仍可单独发到新对话。想升级时，先保留原件，再到[存档页](https://riseagain1.github.io/otherline/update/#pick)在本机升级一份副本。也可以在这里检查 TXT 文件是否含有完整私档。旧票和旧分享卡仍按原版方式使用。
+
+**把群带走**　发 `/群聊` 找群号，`/回群 1` 回到群里，`/群记录` 查看未读和近期消息。`/群名 漂流瓶` 改群名。切去私聊、返回大厅或从 v27 私档恢复，群都还在。新人可以听群友讲旧事，也可以由你发 `/转发到群 2` 加已读群消息原话，确认后转给另一个群。私聊不会自动公开。
+
+有可靠时间和未完的话题时，AI 可能在你回来后模拟一段群友间的对话，也可能很安静。没有后台轮询和自动推送。旧存档会保留原有进度，不补编旧群。存档图容量不足时只缩减已读群消息缓存，同时提供完整 JSON。原档未加密，请勿转发。
 
 **把两个自己叫进同一场聊天**　在 `/联系人` 里找好编号，发 `/邀请进群 1 2`。成员只能听到进群后说的话。发 `/离开群聊` 回到单聊。想用群里接过的梗剪一段喜剧，可以先发 `/标记`。
 
@@ -144,7 +148,7 @@
 
 ## English
 
-**[Play OTHERLINE in English · v26.2](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [Open a letter](https://riseagain1.github.io/otherline/update/en/#receive) · [Saves and updates](https://riseagain1.github.io/otherline/update/en/) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)
+**[Play OTHERLINE in English · v27.0](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass)** · [Open a letter](https://riseagain1.github.io/otherline/update/en/#receive) · [Saves and updates](https://riseagain1.github.io/otherline/update/en/) · [Model guide](https://riseagain1.github.io/otherline/update/en/models.html)
 
 > **Me next year**  
 > Hey, you there?  
@@ -194,7 +198,9 @@ ChatGPT text chats with task support can schedule one notification at a time per
 
 From Arcade 0.4.3, send /check-update to check OTHERLINE while playing or Arcade after /lobby. Check the name and version, then send /confirm-upgrade on its own. Check again after switching. Older cards still accept /check and /upgrade for the game and /arcade-check and /arcade-upgrade for the lobby. Returning keeps the highest verified lobby version in this chat.
 
-**Switching chats?** Send `/save`, then upload the private save PNG alone in a new chat. A v26.2 save PNG contains only your progress and a reader. The AI needs web access to fetch rules for that edition. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
+**Keep the group.** Use `/rooms`, `/room 1`, `/roomname Ferry` and `/history`. Switching away or restoring a v27 save keeps the room. Newcomers learn earlier events through retellings or your confirmed `/forward 2` with a seen group line. Private conversations stay private. If the gap is reliable and something was left open, the AI may simulate a short exchange on your return. It never sends background group messages. Earlier saves keep their progress without inventing past groups. If the PNG must trim recent read lines, download the complete JSON too.
+
+**Switching chats?** Send `/save`, then upload the private save PNG alone in a new chat. A v27.0 save PNG contains only your progress and a reader. The AI needs web access to fetch rules for that edition. If that fails, add the [launcher PNG](https://riseagain1.github.io/MUYAN-ARCADE/?lang=en#pass) in the same chat to retry, or [check your save](https://riseagain1.github.io/otherline/update/en/#pick).
 
 **Only have a JSON backup?** Send the **complete JSON and launcher PNG in one message** in a new chat. Use `/export` to request a backup. If the save won’t fit or the AI can’t make a PNG, `/save` falls back to JSON without cutting progress.
 
